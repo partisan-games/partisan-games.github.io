@@ -1,6 +1,6 @@
 # Me 262 · reference za teksturu
 
-Ovi uzori služe za [Me 262 u katalogu](http://localhost:8080/pages/catalog.html#3d/avioni/messerschmitt-me-262), čija ratna upotreba na jugoslovenskom ratištu nije pouzdano potvrđena. Nova tekstura je stilska rekonstrukcija kasne šeme, bez tvrdnje da projektni model predstavlja određeni fabrički broj ili jedinicu.
+Ovi uzori služe za [Me 262 u katalogu](http://localhost:8080/pages/catalog.html#3d/messerschmitt-me-262), čija ratna upotreba na jugoslovenskom ratištu nije pouzdano potvrđena. Nova tekstura je stilska rekonstrukcija kasne šeme, bez tvrdnje da projektni model predstavlja određeni fabrički broj ili jedinicu.
 
 - [Eduard 4420, str. 7](https://www.eduard.com/out/media/4420.pdf#page=7), [sačuvana kolor tabla](eduard-4420-scheme-a.png): Me 262 A-1a, Kommando Nowotny, Lechfeld, novembar 1944. Šema navodi RLM 81/82 gore i RLM 76 dole; korisna je za krupne uglaste površine, donju boju i zelene okvire kabine. Sekundarni maketarski izvor. Jedinica, žuta traka, broj 4 i oznake sa table nisu preneti na naš prethodno neobeležen model.
 - [Tamiya 61091, Me 262 A-1a](https://cdn.simba-dickie-group.de/downloads/300061091/300061091_Messerschmitt__Me262_A-1a_Clear_Edition.pdf#page=12): tekst o varijantama šeme 81/82/76 i ranijim sivim šemama. Potvrđuje da jedna šema nije zajednička svim Me 262; ne izvoditi tačnu RGB vrednost iz skenirane crno-bele table.

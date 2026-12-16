@@ -1,0 +1,68 @@
+{
+  "batina.png": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "a35a27aa217ad6bf2150037ea14dd39574347beb20a8569187efeabfb7aac272",
+    "ground": 930,
+    "doorBoundsApprox": [
+      276,
+      863,
+      300,
+      914
+    ],
+    "doorHeightMetresApprox": 2.48
+  },
+  "batina.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "e6a40260052cb3a7f7d14d4f9c22ff233ebc63ffff7939027eecd9c014ceb419"
+  },
+  "jesen-1944.png": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "2e833f57bd60ee9f8fbf43e69091e893704c6c1924f21a159482f8decff38151",
+    "ground": 900,
+    "doorBoundsApprox": [
+      302,
+      836,
+      324,
+      877
+    ],
+    "doorHeightMetresApprox": 2.0
+  },
+  "jesen-1944.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "649ecf6a9d7031fec47f57225927500632ee53d8560738a4cb7c42ae53dc291c"
+  },
+  "prolece-1945.png": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "dc84df86dbd2185386fe852c08ccfb68dc0a4e75e1b9446078bbb89901f4ca92",
+    "ground": 930,
+    "doorBoundsApprox": [
+      311,
+      854,
+      339,
+      899
+    ],
+    "doorHeightMetresApprox": 2.19
+  },
+  "prolece-1945.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "d5c5e834dd3167113b8c651e0c9e12457942f6dadd54161bf3e9ece5d41cbbee"
+  }
+}

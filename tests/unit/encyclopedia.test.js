@@ -122,13 +122,14 @@ test('vehicle and artillery tables display every registered model link on its ow
 
 test('vehicle and artillery links name existing catalogue stories, and pool vehicles with statistics are linked', async() => {
   createPageElements()
-  const [{ default: kinds }, { addressOf }, { default: pool }, { default: machines }] = await Promise.all([
+  const [{ default: kinds }, { addressOf, lastingAddressOf }, { default: pool }, { default: machines }] = await Promise.all([
     import('/catalog/stories/index.js'), import('/catalog/catalog.js'),
     import('/data/ww2Vehicles.json', { with: { type: 'json' } }),
     import('/data/modelStatistics.json', { with: { type: 'json' } }),
   ])
-  const entries = kinds.flatMap(kind => kind.stories.map(story => ({ story, address: addressOf(kind, story) })))
-  const available = new Set(entries.map(({ address }) => address))
+  const entries = kinds.flatMap(kind => kind.stories.map(story => ({ story, address: lastingAddressOf(kinds, kind, story) })))
+  const available = new Set([...entries.map(({ address }) => address),
+    ...kinds.flatMap(kind => kind.stories.map(story => addressOf(kind, story)))])
   const html = ['vozila', 'artiljerija'].map(part => {
     const root = { innerHTML: '' }
     renderEncyclopedia(root, part)

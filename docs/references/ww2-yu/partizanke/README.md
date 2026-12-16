@@ -40,8 +40,8 @@ Galerija čuva sve skice iz zbirke i pet prvobitnih vlasnikovih izbora. Fotograf
 
 | Izgled u katalogu | Atlas | Izvori, promptovi i priprema |
 |---|---|---|
-| [Partizanka sa puškom](http://localhost:8080/pages/catalog.html#2d/vojnici/partizani/partizanka) | 44 sličice: [osnovni](../../../../assets/images/game-ready/vojnici/partizanka-03/primary.webp) i [stajanje](../../../../assets/images/game-ready/vojnici/partizanka-03/standing.webp) | Metapodaci |
-| [Partizanka (ogrtač)](http://localhost:8080/pages/catalog.html#2d/vojnici/partizani/partizanka-ogrtac) | 44 sličice: [osnovni](../../../../assets/images/game-ready/vojnici/partizanka-ogrtac/primary.webp) i [stajanje](../../../../assets/images/game-ready/vojnici/partizanka-ogrtac/standing.webp) | Metapodaci, priprema |
-| [Partizanka (Drvar)](http://localhost:8080/pages/catalog.html#2d/vojnici/partizani/partizanka-drvar) | [52 sličice, 11 radnji](../../../../assets/images/game-ready/vojnici/partizanka-drvar-1944/atlas.webp) | Metapodaci, priprema, animirani pregled |
+| [Partizanka sa puškom](http://localhost:8080/pages/catalog.html#2d/partizanka) | 44 sličice: [osnovni](../../../../assets/images/game-ready/vojnici/partizanka-03/primary.webp) i [stajanje](../../../../assets/images/game-ready/vojnici/partizanka-03/standing.webp) | Metapodaci |
+| [Partizanka (ogrtač)](http://localhost:8080/pages/catalog.html#2d/partizanka-ogrtac) | 44 sličice: [osnovni](../../../../assets/images/game-ready/vojnici/partizanka-ogrtac/primary.webp) i [stajanje](../../../../assets/images/game-ready/vojnici/partizanka-ogrtac/standing.webp) | Metapodaci, priprema |
+| [Partizanka (Drvar)](http://localhost:8080/pages/catalog.html#2d/partizanka-drvar) | [52 sličice, 11 radnji](../../../../assets/images/game-ready/vojnici/partizanka-drvar-1944/atlas.webp) | Metapodaci, priprema, animirani pregled |
 
 Tačan model automata na ilustraciji sa ogrtačem nije potvrđen i ne vodi se kao MP40. Provere slika i ograničenja zabeleženi su uz resurse; 2D nivoi ih uzimaju iz [zajedničkog arta](../../../../core/actor/soldiers/partisanWomenArt.js).

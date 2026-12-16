@@ -243,7 +243,7 @@
       "armament": "3 topa 88 mm i 20 mm",
       "whereWhen": "Više od 30 na Jadranu 1944–1945; tri kod Bakra 13. 4. 1945",
       "sources": "[Zbornik, str. 39, 277, 565](https://znaci.org/00003/740.pdf)",
-      "models": ["3d/brodovi/mfp-af"],
+      "models": ["3d/mfp-af"],
       "statistics": ["mfp"]
     },
     {
@@ -345,7 +345,7 @@
       "variants": "C",
       "whereWhen": "Pula, nemačka baza podmornica 1943–1944: U-81 potopljen u luci bombama američkih aviona 9. 1. 1944, izvađen 22. 4. 1944. i izrezan; još dve nemačke podmornice na popravci u Puli",
       "sources": "[U-81](https://en.wikipedia.org/wiki/German_submarine_U-81_(1941)), [uboat.net, poslednja patrola U-81](https://www.uboat.net/boats/patrols/patrol_3612.html), [Frka, Navy Operations in the Adriatic](https://www.parkvojaskezgodovine.si/wp-content/uploads/2023/03/Navy-Operations-in-the-Adriatic-from-September-1943-to-May-1945_Danijel-Frka_ANG.pdf)",
-      "models": ["3d/brodovi/u-boot"]
+      "models": ["3d/u-boot"]
     }
   ]
 }

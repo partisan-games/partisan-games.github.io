@@ -1,6 +1,6 @@
 # Peko Dapčević · uzori 1944
 
-Vlasnik je dostavio tri fotografije za osnovni izgled i dva dopunska profila za [Peka u katalogu](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/peko/bluza-1944/goloruk). Sačuvane su neizmenjene; adrese, dimenzije, datumi i SHA-256 otisci su u [metapodacima](sources.json). Fotografije služe istraživanju i nisu slane generatoru.
+Vlasnik je dostavio tri fotografije za osnovni izgled i dva dopunska profila za [Peka u katalogu](http://localhost:8080/pages/catalog.html#3d/peko/bluza-1944/goloruk). Sačuvane su neizmenjene; adrese, dimenzije, datumi i SHA-256 otisci su u [metapodacima](sources.json). Fotografije služe istraživanju i nisu slane generatoru.
 
 - [Sremski front](peko-sremski-front-1944.jpg), [Commons](https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_na_Sremskom_frontu.jpg): 1944, nepoznat fotograf; *Naši Španci*, Ljubljana, 1961; PD-Yugoslavia. Jasno lice i kapa sa ovalnom kokardom, ali ovde nosi dvoredni šinjel. Šinjel nije prenet na bluzu iz druge fotografije.
 - [Portret 1944](peko-1944.jpg), [Commons](https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_(1944).jpg): isečak fotografije sa Mitrom Bakićem i sovjetskim predstavnicima, iz znaci.net, nepoznat fotograf. Commons navodi javno dobro prema izvoru, bez detaljnije potvrde licencnog osnova. Glavni uzor bluze: vojnička kragna, naramenice, prsni džepovi, kaiš preko grudi i partizanska kapa. Sitni detalji su mutni.

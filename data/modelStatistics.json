@@ -90,7 +90,7 @@
     "source": "https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV",
     "note": "Masa, snaga 300 PS, brzina, posada i naoružanje iz infoboksa Vikipedije, [Sturmgeschütz IV](https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV); oklop je tamo dat samo kao raspon 10–80 mm, pa je bok od 30 mm uzet od trupa Panzera IV, na kom je građen.",
     "models": [
-      "3d/tenkovi/samohodna-orudja/stug-iv"
+      "3d/stug-iv"
     ]
   },
   "stug-iii": {
@@ -369,7 +369,7 @@
     "country": "Nemačka",
     "whereWhen": "Jugoslavija, 1943. Arhivska identifikacija kamiona na snimku prevoza trupa trajektom je uslovna.",
     "models": [
-      "3d/obicna-vozila/kamioni/opel-blitz"
+      "3d/opel-blitz"
     ],
     "name": "Opel Blitz",
     "description": "Nemački kamion. Na snimku nemačkog transporta trupa trajektom u Jugoslaviji 1943. arhiv je kamion uslovno identifikovao kao Opel Blitz.",
@@ -394,7 +394,7 @@
     "note": "Izvor za brzinu daje podatak za porodicu Krupp-Protze. Fotografija iz Muzeja Jugoslavije objavljena je uz identifikaciju vozila u [BK 0319](https://bandenkampf.blogspot.com/2018/02/bk0319.html). Podtip kamiona s fotografije nije naveden."
 ,
     "models": [
-      "3d/obicna-vozila/kamioni/krupp-protze"
+      "3d/krupp-protze"
     ]
   },
   "einheitsdiesel": {
@@ -411,7 +411,7 @@
     "note": "Ukupna masa je zbir 4.925 kg praznog kamiona i 2.375 kg korisnog tereta. Isti pregled donosi fotografiju s potpisom koji je datira u Jugoslaviju 1941."
 ,
     "models": [
-      "3d/obicna-vozila/kamioni/einheitsdiesel"
+      "3d/einheitsdiesel"
     ]
   },
   "ford-v3000s": {
@@ -460,7 +460,7 @@
     "country": "Italija",
     "whereWhen": "Kod Mrkalja blizu Vlasenice, decembar 1943, u nemačkoj službi. Fiat 626NM prepoznat je i na ratnom snimku iz Kopra.",
     "models": [
-      "3d/obicna-vozila/kamioni/fiat-626"
+      "3d/fiat-626"
     ],
     "name": "Fiat 626",
     "description": "Italijanski srednji kamion. Fotografisan je u nemačkoj službi kod Mrkalja blizu Vlasenice decembra 1943, a neoklopni Fiat 626NM identifikovan je i na ratnom snimku kolone u Kopru.",
@@ -592,7 +592,7 @@
   "fiat-618": {
     "country": "Italija",
     "models": [
-      "3d/obicna-vozila/kamioni/fiat-618"
+      "3d/fiat-618"
     ],
     "name": "Fiat 618",
     "description": "Italijanski laki kamion; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
@@ -647,7 +647,7 @@
     "source": "https://en.wikipedia.org/wiki/Raupenschlepper_Ost",
     "note": "Masa (2,5–3 t, uzeta gornja), snaga 85 PS benzinskog Steyr V8 (RSO/01), brzina 30 km/h i posada iz infoboksa Vikipedije, [Raupenschlepper Ost](https://en.wikipedia.org/wiki/Raupenschlepper_Ost).",
     "models": [
-      "3d/obicna-vozila/kamioni/steyr-rso"
+      "3d/steyr-rso"
     ]
   },
   "zundapp-k600": {
@@ -691,10 +691,10 @@
     "source": "https://muzej-policije.gov.hr/UserDocsImages/dokumenti/Cestovna_vozila_hrvatske_policije_web.pdf#page=59",
     "note": "Tehnički podaci su iz publikacije Muzeja policije, čija je fotografija iz 1958. Ratni primerak sa Žumberka identifikovan je u opisu [BK 0194](https://bandenkampf.blogspot.com/2016/10/bk0194.html). Identifikacija na snimku iz Splita je uslovna ([Bundesarchiv 101I-049-1553-39](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-39,_Jugoslawien,_Split,_Soldat_mit_Motorrad.jpg)). Masa 420 kg sa prikolicom i 840 kg natovaren je iz [CycleChaos](https://www.cyclechaos.com/wiki/Z%C3%BCndapp_KS750).",
     "models": [
-      "3d/obicna-vozila/motocikli/zundapp-ks-750",
-      "3d/obicna-vozila/motocikli/zundapp-ks-750-bez-prikolice"
+      "3d/zundapp-ks-750",
+      "3d/zundapp-ks-750-bez-prikolice"
     ],
-    "defaultModel": "3d/obicna-vozila/motocikli/zundapp-ks-750"
+    "defaultModel": "3d/zundapp-ks-750"
   },
   "fw-189": {
     "size": {
@@ -946,7 +946,7 @@
     "crew": "1",
     "source": "https://en.wikipedia.org/wiki/Fiat_CR.42_Falco",
     "models": [
-      "3d/avioni/fiat-cr-42-falco"
+      "3d/fiat-cr-42-falco"
     ]
   },
   "imam-ro57": {
@@ -977,7 +977,7 @@
     "source": "https://en.wikipedia.org/wiki/DFS_230",
     "note": "Brzina je najveća brzina vuče; podaci su za DFS 230 B-1 iz [Vikipedije](https://en.wikipedia.org/wiki/DFS_230).",
     "models": [
-      "3d/avioni/dfs-230"
+      "3d/dfs-230"
     ]
   },
   "storch": {
@@ -1736,7 +1736,7 @@
     "note": "Konvoji sa teglenicama MFP borili su se protiv britanskih snaga kod Visa, Šibenika i Zadra; u jednom napadu kod Visa tri su izgubljene ([Navy Operations in the Adriatic](https://www.parkvojaskezgodovine.si/wp-content/uploads/2023/03/Navy-Operations-in-the-Adriatic-from-September-1943-to-May-1945_Danijel-Frka_ANG.pdf#page=8)). Infoboks je bez brojeva."
 ,
     "models": [
-      "3d/brodovi/mfp-af"
+      "3d/mfp-af"
     ]
   },
   "vorpostenboot": {
@@ -1749,10 +1749,10 @@
   "flak-38": {
     "country": "Nemačka",
     "models": [
-      "3d/artiljerija/flak-38-2",
-      "3d/artiljerija/flak-38"
+      "3d/flak-38-2",
+      "3d/flak-38"
     ],
-    "defaultModel": "3d/artiljerija/flak-38-2",
+    "defaultModel": "3d/flak-38-2",
     "name": "2 cm FlaK 38",
     "modelLabels": {"flak-38":"2 cm FlaK 38 (1)","flak-38-2":"2 cm FlaK 38 (2)"},
     "description": "Nemački protivavionski top; upotreba ovog jednocevnog topa na jugoslovenskom ratištu nije potvrđena.",
@@ -1771,7 +1771,7 @@
   "flak-18": {
     "country": "Nemačka",
     "models": [
-      "3d/artiljerija/flak-18"
+      "3d/flak-18"
     ],
     "name": "8,8 cm FlaK 18",
     "description": "Nemački 88-mm protivavionski top; topovi ove porodice branili su Beograd 1944.",
@@ -1785,7 +1785,7 @@
   "pak-38": {
     "country": "Nemačka",
     "models": [
-      "3d/artiljerija/5-cm-pak-38"
+      "3d/5-cm-pak-38"
     ],
     "name": "5 cm PaK 38",
     "description": "Nemački protivtenkovski top; partizani su zarobili jedan na poluguseničaru Sd.Kfz. 250 u Jugoslaviji.",
@@ -1821,7 +1821,7 @@
   "skoda-149": {
     "country": "Austrougarska",
     "models": [
-      "3d/artiljerija/skoda-149-mm"
+      "3d/skoda-149-mm"
     ],
     "name": "15 cm schwere Feldhaubitze M 14/16",
     "description": "Austrougarska teška haubica iz porodice M.14. Italijanska varijanta Obice da 149/13 dokumentovana je kod Dubrovnika u septembru 1943.",
@@ -1834,7 +1834,7 @@
   "fk-96": {
     "country": "Nemačka",
     "models": [
-      "3d/artiljerija/7-7-cm-fk-96"
+      "3d/7-7-cm-fk-96"
     ],
     "name": "7,7 cm FK 96 n.A.",
     "description": "Nemački poljski top iz Prvog svetskog rata; upotreba u Drugom svetskom ratu mu nije potvrđena.",
@@ -1853,7 +1853,7 @@
   "m1a1-howitzer": {
     "country": "SAD",
     "models": [
-      "3d/artiljerija/m1a1-haubica"
+      "3d/m1a1-haubica"
     ],
     "name": "75 mm Pack Howitzer M1A1",
     "description": "Američka brdska haubica od 75 mm; saveznički odred koristio je haubicu te porodice na Pelješcu u junu 1944.",
@@ -1866,7 +1866,7 @@
   "flakvierling-38": {
     "country": "Nemačka",
     "models": [
-      "3d/artiljerija/flakvierling-38"
+      "3d/flakvierling-38"
     ],
     "name": "2 cm Flakvierling 38",
     "firearm": "flakvierling38",
@@ -1879,7 +1879,7 @@
   "flak-88": {
     "country": "Nemačka",
     "models": [
-      "3d/artiljerija/flak-88"
+      "3d/flak-88"
     ],
     "name": "8,8 cm FlaK 36",
     "description": "Nemački 88-mm protivavionski top; topovi ove porodice branili su Beograd 1944.",
@@ -1893,7 +1893,7 @@
   "mortar-81": {
     "country": "Italija",
     "models": [
-      "3d/artiljerija/italijanski-minobacac"
+      "3d/italijanski-minobacac"
     ],
     "name": "Mortaio da 81 Mod. 35",
     "description": "Italijanski pešadijski minobacač 81 mm Mod. 35, kakav je italijanska vojska vodila i u Jugoslaviji.",
@@ -1903,7 +1903,7 @@
   },
   "field-gun-75": {
     "models": [
-      "3d/artiljerija/poljski-top"
+      "3d/poljski-top"
     ],
     "name": "Poljski top 75 mm",
     "description": "Poljski top iz Jablanice, neprepoznatog porekla.",
@@ -2312,8 +2312,8 @@
   },
   "ba-20": {
     "models": [
-      "3d/oklopna-vozila/oklopna-kola/ba-20",
-      "3d/oklopna-vozila/oklopna-kola/ba-20-2"
+      "3d/ba-20",
+      "3d/ba-20-2"
     ],
     "name": "BA-20",
     "modelLabels": {"ba-20":"BA-20","ba-20-2":"BA-20 (2)"},
@@ -2348,7 +2348,7 @@
     "country": "Nemačka",
     "whereWhen": "Jeleč kod Foče, maj–jun 1943. Fotografisan kod 118. lovačke divizije tokom operacije Schwarz.",
     "models": [
-      "3d/obicna-vozila/motocikli/kettenkrad"
+      "3d/kettenkrad"
     ],
     "name": "Kettenkrad",
     "description": "Nemački polugusenični motocikl i laki traktor, korišćen kao vozilo Wehrmachta tokom Drugog svetskog rata.",
@@ -2373,7 +2373,7 @@
     "note": "Brzina i snaga su referentni podaci za osnovni Typ 901, a prikazana je masa praznog vozila. Tačna proizvodna izvedba sa ratnih snimaka nije utvrđena. Fotografije 53 i 54 u monografiji [Beogradska operacija](https://macedonia.kroraina.com/bo/lvov_moshchanskij_belgradskaya_operacija.pdf#page=31) identifikuju vozilo kao Horch 901 Kfz. 15."
 ,
     "models": [
-      "3d/obicna-vozila/automobili/horch-901"
+      "3d/horch-901"
     ]
   },
   "horch-108": {
@@ -2387,8 +2387,8 @@
     "note": "Brzina prema muzejskom prikazu porodice vozila. [Bundesarchiv 101I-158-0094-35](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-158-0094-35,_Balkan,_PKW_der_Leibstandarte_Adolf_Hitler.jpg) navodi Balkan, 1941. U opisu su Horch 108 i Horch 801 navedeni sa znakom pitanja."
 ,
     "models": [
-      "3d/obicna-vozila/automobili/horch-108",
-      "3d/obicna-vozila/automobili/horch-108-lowpoly"
+      "3d/horch-108",
+      "3d/horch-108-lowpoly"
     ]
   },
   "fiat-1100": {
@@ -2406,10 +2406,10 @@
   "kubelwagen": {
     "country": "Nemačka",
     "models": [
-      "3d/obicna-vozila/automobili/kubelwagen",
-      "3d/obicna-vozila/automobili/kubelwagen-s-krovom"
+      "3d/kubelwagen",
+      "3d/kubelwagen-s-krovom"
     ],
-    "defaultModel": "3d/obicna-vozila/automobili/kubelwagen",
+    "defaultModel": "3d/kubelwagen",
     "name": "Kübelwagen",
     "modelLabels": {"kubelwagen-s-krovom":"Kübelwagen (mit Verdeck)"},
     "description": "Nemački laki vojni automobil Volkswagen Typ 82, fotografisan uz nemačke vojnike kod srušenog mosta u Splitu u septembru 1943.",
@@ -2423,7 +2423,7 @@
   "schwimmwagen": {
     "country": "Nemačka",
     "models": [
-      "3d/obicna-vozila/automobili/schwimmwagen"
+      "3d/schwimmwagen"
     ],
     "name": "Schwimmwagen",
     "description": "Nemački amfibijski automobil Volkswagen Typ 166. Vojni vozač Leonhard Kuhn opisuje dolazak u Jugoslaviju sa dodeljenim Schwimmwagenom u julu 1943.",
@@ -2437,7 +2437,7 @@
   "volkswagen-82e": {
     "country": "Nemačka",
     "models": [
-      "3d/obicna-vozila/automobili/volkswagen-82e"
+      "3d/volkswagen-82e"
     ],
     "name": "Volkswagen 82E",
     "description": "Nemački putnički automobil na šasiji Kübelwagena sa karoserijom nalik Beetleu; upotreba u Jugoslaviji nije potvrđena.",
@@ -2450,11 +2450,11 @@
   "willys-mb": {
     "country": "SAD",
     "models": [
-      "3d/obicna-vozila/automobili/willys-mb",
-      "3d/obicna-vozila/automobili/willys-mb-sa-krovom",
-      "3d/obicna-vozila/automobili/willys-mb-lowpoly"
+      "3d/willys-mb",
+      "3d/willys-mb-sa-krovom",
+      "3d/willys-mb-lowpoly"
     ],
-    "defaultModel": "3d/obicna-vozila/automobili/willys-mb",
+    "defaultModel": "3d/willys-mb",
     "name": "Willys MB",
     "modelLabels": {"willys-mb-sa-krovom":"Willys MB (with canvas top)","willys-mb-lowpoly":"Willys MB (lowpoly)"},
     "description": "Američki laki terenski automobil, džip; nemački padobranci zaplenili su nekoliko savezničkih džipova posle desanta na Drvar 1944.",
@@ -2471,7 +2471,7 @@
   "ford-model-a": {
     "country": "SAD",
     "models": [
-      "3d/obicna-vozila/automobili/ford-model-a"
+      "3d/ford-model-a"
     ],
     "name": "Ford Model A",
     "description": "Putnički automobil američkog proizvođača Ford iz međuratnog perioda; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
@@ -2484,7 +2484,7 @@
   "ford-model-a-sedan": {
     "country": "SAD",
     "models": [
-      "3d/obicna-vozila/automobili/ford-a-limuzina"
+      "3d/ford-a-limuzina"
     ],
     "name": "Ford Model A Sedan",
     "description": "Limuzinska karoserijska varijanta američkog automobila Ford Model A; njena upotreba na jugoslovenskom ratištu nije potvrđena.",
@@ -2497,7 +2497,7 @@
   "gaz-aaa": {
     "country": "SSSR",
     "models": [
-      "3d/obicna-vozila/kamioni/gaz-aaa"
+      "3d/gaz-aaa"
     ],
     "name": "GAZ-AAA",
     "description": "Sovjetski troosovinski kamion; korišćen je u Crvenoj armiji, ali konkretna isporuka ili upotreba u Jugoslaviji nije potvrđena.",
@@ -2511,7 +2511,7 @@
     "country": "Nemačka",
     "whereWhen": "Upotreba sanitetske varijante u Jugoslaviji nije potvrđena.",
     "models": [
-      "3d/obicna-vozila/kamioni/sanitetski-blitz"
+      "3d/sanitetski-blitz"
     ],
     "name": "Opel Blitz Krankenwagen",
     "description": "Nemački sanitetski kamion na šasiji Opel Blitz, sa zatvorenim prostorom za prevoz ranjenika.",
@@ -2526,10 +2526,10 @@
   "zis-5": {
     "country": "SSSR",
     "models": [
-      "3d/obicna-vozila/kamioni/zis-5",
-      "3d/obicna-vozila/kamioni/zis-5-bez-cerade"
+      "3d/zis-5",
+      "3d/zis-5-bez-cerade"
     ],
-    "defaultModel": "3d/obicna-vozila/kamioni/zis-5",
+    "defaultModel": "3d/zis-5",
     "modelLabels": { "zis-5-bez-cerade": "Bez cerade" },
     "name": "ZiS-5",
     "description": "Sovjetski srednji kamion za prevoz tereta; široko korišćen u Crvenoj armiji, ali konkretna upotreba u Jugoslaviji nije potvrđena.",
@@ -2542,7 +2542,7 @@
   "katyusha": {
     "country": "SSSR",
     "models": [
-      "3d/obicna-vozila/kamioni/katjusa"
+      "3d/katjusa"
     ],
     "name": "BM-13 Katyusha",
     "description": "Sovjetski višecevni raketni bacač BM-13; gardijski minobacački pukovi Crvene armije koristili su ga u borbama za oslobođenje Srbije i na pravcu prema Beogradu 1944.",
@@ -2708,7 +2708,7 @@
   "opel-maultier": {
     "country": "Nemačka",
     "models": [
-      "3d/obicna-vozila/kamioni/opel-maultier"
+      "3d/opel-maultier"
     ],
     "name": "Opel Maultier",
     "description": "Nemački polugusenični kamion Opel Blitz; njegova upotreba u Jugoslaviji nije potvrđena.",
@@ -2724,7 +2724,7 @@
   "polski-fiat-621": {
     "country": "Poljska",
     "models": [
-      "3d/obicna-vozila/kamioni/polski-fiat-621"
+      "3d/polski-fiat-621"
     ],
     "name": "Polski Fiat 621",
     "description": "Poljski kamion, posle 1939. i u nemačkoj službi; njegova upotreba u Jugoslaviji nije potvrđena.",
@@ -2935,7 +2935,7 @@
     "country": "SSSR",
     "whereWhen": "Mesto i vreme ratne upotrebe u Jugoslaviji nisu utvrđeni.",
     "models": [
-      "3d/artiljerija/maxim-m1910"
+      "3d/maxim-m1910"
     ],
     "name": "Maxim PM M1910",
     "description": "Sovjetski teški mitraljez 7,62 mm na Sokolovljevom postolju sa točkovima i štitom.",

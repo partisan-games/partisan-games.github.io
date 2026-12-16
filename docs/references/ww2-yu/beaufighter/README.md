@@ -1,6 +1,6 @@
 # Beaufighter · prednji prsten motora
 
-Reference za vlasnikov zahtev da se upadljiva crvena boja kod propelera [Beaufightera](http://localhost:8080/pages/catalog.html#3d/avioni/bristol-beaufighter) zameni prikladnijim tonom.
+Reference za vlasnikov zahtev da se upadljiva crvena boja kod propelera [Beaufightera](http://localhost:8080/pages/catalog.html#3d/bristol-beaufighter) zameni prikladnijim tonom.
 
 - [Fotografija muzejskog TF.X u Hendonu](https://commons.wikimedia.org/wiki/File:London_RAF_Museum_Hendon_Bristol_Beaufighter_TF.X_03.jpg), Ad Meskens, 19. 10. 2024: prikazuje tamne prstenove ispred gondola motora. [Lokalna kopija za pregled](hendon-collector-reference.webp) je smanjena na 1200 px; [preuzeti JPEG](hendon-collector-reference.jpg) je sačuvan neizmenjen. Autor © Ad Meskens / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); izvorni URL, hash i mere su u [source.json](source.json). Muzejsko osvetljenje i restauracija nisu dokaz tačnog ratnog RGB tona.
 - [Istorijat muzejskog RD253, RAF Museum](https://www.rafmuseum.org.uk/documents/collections/74-A-13_Beaufighter_X_RD253.pdf): izvor za poreklo i restauraciju tog primerka; njegov kompletan izgled ne prenosi se na projektni model.

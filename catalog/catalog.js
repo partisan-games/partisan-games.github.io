@@ -33,12 +33,21 @@ export const slug = name => normalize(name).replace(/[^a-z0-9]+/g, '-').replace(
  */
 export const addressOf = (kind, story) => [dimensionOf(story), ...groupOf(kind, story), story.name].filter(Boolean).map(slug).join('/')
 
-/** Every story by its address; two stories at one address, or two looks or weapons of one by one name, are an error. */
+/**
+ * The short address of a story: its dimension and name, without its groups, so a link saved in data or docs outlives a
+ * renamed group (owner). It leads to the story only while no other story of its dimension has its name.
+ */
+export const shortAddressOf = story => [dimensionOf(story), story.name].filter(Boolean).map(slug).join('/')
+
+/** Every story by its address, and by its short address where that is its alone; two stories at one address, or two
+ * looks or weapons of one by one name, are an error. */
 const addresses = new WeakMap()
 function storiesByAddress(kinds) {
   if (addresses.has(kinds)) return addresses.get(kinds)
-  const found = new Map()
+  const found = new Map(), short = new Map()
   for (const kind of kinds) for (const story of kind.stories) {
+    const own = shortAddressOf(story)
+    short.set(own, short.has(own) ? null : { kind, story })
     const address = addressOf(kind, story)
     if (found.has(address)) throw new Error(`Two stories at the catalogue address ${address}: give one another name`)
     for (const choices of [story.looks, story.weapons].filter(Boolean)) {
@@ -48,8 +57,15 @@ function storiesByAddress(kinds) {
     }
     found.set(address, { kind, story })
   }
+  for (const [address, entry] of short) if (entry && !found.has(address)) found.set(address, entry)
   addresses.set(kinds, found)
   return found
+}
+
+/** The address to save in data or docs: the short one where it leads to the story alone, else the full one. */
+export function lastingAddressOf(kinds, kind, story) {
+  const short = shortAddressOf(story)
+  return storiesByAddress(kinds).get(short)?.story === story ? short : addressOf(kind, story)
 }
 
 /**

@@ -12,7 +12,7 @@ Profil jasno pokazuje gustu kosu češljanu unazad i iza uha, koja se skraćuje 
 
 [Tito i Moša Pijade u Foči](tito-mosa-foca-1942.jpg), [Commons stranica](https://commons.wikimedia.org/wiki/File:Tito_and_Mo%C5%A1a_Pijade_1942.jpg), 1942, nepoznat fotograf, zbirka Digitalne biblioteke Slovenije ZY3HRA87, PD-Slovenia. Tito je levo: vidi se partizanska kapa, zatvorenija bluza sa velikom kragnom, prsni džepovi i široki kožni opasač. To je drugi komplet odeće; ne mešati sve detalje njegovog kroja sa reverima iz Jajca.
 
-Obe slike su crno-bele: ne potvrđuju tačnu boju tkanine niti sitne oznake. [Komandant u katalogu](../../../../pages/catalog.html#3d/vojnici/partizani/tito/komandant/goloruk) zato koristi prigušenu sivosmeđu rekonstrukciju, postojeću partizansku kapu i običnu odeću bez kasnijih maršalskih vezova. Model ne prikazuje dvogled i dijagonalni kaiš iz Jajca; rukavice i čizme su nasleđene iz odobrene osnove, nisu potvrđene ovim kadrovima. Izvornici slika sačuvani su neizmenjeni, sa otiscima u [metapodacima](sources.json).
+Obe slike su crno-bele: ne potvrđuju tačnu boju tkanine niti sitne oznake. [Komandant u katalogu](../../../../pages/catalog.html#3d/tito/komandant/goloruk) zato koristi prigušenu sivosmeđu rekonstrukciju, postojeću partizansku kapu i običnu odeću bez kasnijih maršalskih vezova. Model ne prikazuje dvogled i dijagonalni kaiš iz Jajca; rukavice i čizme su nasleđene iz odobrene osnove, nisu potvrđene ovim kadrovima. Izvornici slika sačuvani su neizmenjeni, sa otiscima u [metapodacima](sources.json).
 
 Slike koje je vlasnik dostavio za uniformu i lica maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
 

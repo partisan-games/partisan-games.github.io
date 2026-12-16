@@ -276,6 +276,29 @@ test('renaming a story changes its address, and two stories at one address are a
   assert.throws(() => findStory(twins, ''), /Two stories at the catalogue address/)
 })
 
+test('a short address opens the one story of its dimension with that name, and data saves no other', async() => {
+  const { addressOf, lastingAddressOf } = await import('/catalog/catalog.js')
+  const vehicles = [{ id: 'vozila', title: 'Vozila', stories: [
+    { id: 'su-76-3d', name: 'SU-76', dimension: '3d' }, { id: 'panj-a', name: 'Panj', dimension: '3d' },
+    { id: 'panj-b', name: 'Panj', dimension: '3d', catalogGroup: ['Selo'] }] }]
+  const [kind] = vehicles
+  assert.equal(findStory(vehicles, '3d/su-76').story.id, 'su-76-3d')
+  assert.equal(lastingAddressOf(vehicles, kind, kind.stories[0]), '3d/su-76')
+  // two stories of one name keep their full addresses
+  assert.equal(lastingAddressOf(vehicles, kind, kind.stories[2]), addressOf(kind, kind.stories[2]))
+  const json = path => import(path, { with: { type: 'json' } }).then(module => module.default)
+  const tables = await Promise.all([...['tanks', 'armoredVehicles', 'aircraft', 'ships', 'armoredTrains', 'infantryWeapons']
+    .map(name => json(`/data/theatre/${name}.json`).then(table => table.records ?? table)), json('/data/modelStatistics.json').then(Object.values)])
+  // a record out of the war names its models only to hide them from the catalogue
+  const saved = tables.flat().filter(({ outOfWar }) => !outOfWar)
+    .flatMap(({ models = [], variantModels = [], defaultModel }) => [...models, ...variantModels, defaultModel])
+    .filter(Boolean)
+  for (const address of new Set([...saved, ...await json('/assets/images/thumbnails/thumbnails.json')])) {
+    const { kind: found, story } = findStory(kinds, address)
+    assert.equal(lastingAddressOf(kinds, found, story), address, address)
+  }
+})
+
 test('Pixel art is the default look of Koča', () => {
   const candidate = findStory(kinds, '3d/vojnici/partizani/koca')
   assert.equal(candidate.story.name, 'Koča')

@@ -6,7 +6,7 @@ Marka po izgledu: motori Merlin u šiljatim gondolama, providan nos sa jednim Vi
 
 ## Lakša verzija
 
-[Lakši](../../../../pages/catalog.html#3d/avioni/handley-page-halifax) koristi [light.glb](light.glb), jedini izgled u katalogu i bazenu aviona.
+[Lakši](../../../../pages/catalog.html#3d/handley-page-halifax) koristi [light.glb](light.glb), jedini izgled u katalogu i bazenu aviona.
 
 ### Nove tehnike
 

@@ -4,4 +4,4 @@
 
 ## Lakša verzija
 
-[Lakši](../../../../pages/catalog.html#3d/avioni/dfs-230) je jedini izgled u katalogu i koristi se u bazenu aviona.
+[Lakši](../../../../pages/catalog.html#3d/dfs-230) je jedini izgled u katalogu i koristi se u bazenu aviona.

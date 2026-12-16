@@ -60,3 +60,34 @@ test('clouds move behind the environment; observers remain behind their foregrou
 test('the environment can be viewed alone without clouds or ambient characters', () => {
   assert.deepEqual(render(10, { actors: false, clouds: false }), [[images.base, 0, 0, 1536, 1024]])
 })
+
+test('the new monochrome environment keeps moving clouds behind unfiltered authored art', () => {
+  const stops = [], draws = [], stack = []
+  const ctx = {
+    filter: 'none',
+    save() {
+      stack.push(this.filter)
+    },
+    restore() {
+      this.filter = stack.pop()
+    },
+    createLinearGradient() {
+      return { addColorStop: (...stop) => stops.push(stop) }
+    },
+    fillRect() {},
+    drawImage(...args) {
+      draws.push({ args, filter: this.filter })
+    },
+  }
+  const options = { actors: false, skyColors: ['#dedede', '#f4f4f4'], cloudFilter: 'grayscale(100%)' }
+  renderBatina(ctx, images, layout, 0, options)
+  assert.deepEqual(stops, [[0, '#dedede'], [1, '#f4f4f4']])
+  assert.deepEqual(draws.map(draw => [draw.args[0], draw.filter]), [
+    [images.clouds, 'grayscale(100%)'], [images.clouds, 'grayscale(100%)'], [images.base, 'none'],
+  ])
+  const firstCloudX = draws[0].args[1]
+  draws.length = 0
+  renderBatina(ctx, images, layout, 10, options)
+  assert.notEqual(draws[0].args[1], firstCloudX, 'cloud movement remains tied to scene time')
+  assert.equal(ctx.filter, 'none', 'the cloud filter does not leak to the battlefield or actors')
+})

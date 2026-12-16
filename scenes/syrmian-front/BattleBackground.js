@@ -69,41 +69,43 @@ export const battlefields = {
   },
   sremFront1944: {
     label: 'Syrmian Front, October 1944',
-    src: 'background/srem-mirno/jesen-1944.webp', width: 768, height: 512, ground: 828 / 1024,
+    src: 'background/srem-crno-belo/jesen-1944.webp', width: 768, height: 512, ground: 900 / 1024,
     paintedSmoke: true, preserveAspect: true,
     props: [
-      { id: 'pak38', x: 941, y: 727, scale: .49 },
-      { id: 'german-fallen-supine', x: 1001, y: 740, scale: .42, flip: true },
-      { id: 'blood-patch', x: 485, y: 807, scale: .42 },
-      { id: 'partisan-fallen-prone', x: 501, y: 803, scale: .55, flip: true },
+      { id: 'pak38', x: 1050, y: 865, scale: .49 },
+      { id: 'german-fallen-supine', x: 1001, y: 885, scale: .42, flip: true },
+      { id: 'blood-patch', x: 485, y: 895, scale: .42 },
+      { id: 'partisan-fallen-prone', x: 501, y: 890, scale: .55, flip: true },
     ],
     // three, as the owner chose: the broken roof, the trench timber and a farm on the plain
-    ...burningSpots([[300, 370, .6, 0, 1.1], [935, 560, .35, 4.1, 3.4], [1160, 350, .2, 1.4, 5.2]]),
+    ...burningSpots([[280, 800, .3, 0, 1.1], [960, 820, .2, 4.1, 3.4], [1160, 685, .15, 1.4, 5.2]]),
   },
   // Selected animated Batina: sky, drifting clouds, environment and ambient characters.
   batina: {
     label: 'Batina, November 1944',
-    src: 'background/srem-mirno/batina.webp', layers: 'background/batina-1944/', actors: false, preserveAspect: true,
-    width: 768, height: 512, ground: 852 / 1024, pozari: [], stuboviDima: [],
+    src: 'background/srem-crno-belo/batina.webp', layers: 'background/batina-1944/', actors: false, preserveAspect: true,
+    skyColors: ['#dedede', '#f4f4f4'],
+    cloudFilter: 'grayscale(100%)',
+    width: 768, height: 512, ground: 930 / 1024, pozari: [], stuboviDima: [],
     props: [
-      { id: 'partisan-fallen-prone', x: 461, y: 812, scale: .47, flip: true },
-      { id: 'blood-smear', x: 1037, y: 834, scale: .39 },
-      { id: 'german-fallen-supine', x: 1047, y: 830, scale: .52, flip: true },
+      { id: 'partisan-fallen-prone', x: 461, y: 916, scale: .47, flip: true },
+      { id: 'blood-smear', x: 1037, y: 920, scale: .39 },
+      { id: 'german-fallen-supine', x: 1047, y: 916, scale: .52, flip: true },
     ],
   },
   sremFront1945: {
     label: 'Syrmian Front, April 1945',
-    src: 'background/srem-mirno/prolece-1945.webp', width: 768, height: 512, ground: 852 / 1024,
+    src: 'background/srem-crno-belo/prolece-1945.webp', width: 768, height: 512, ground: 930 / 1024,
     paintedSmoke: true, preserveAspect: true,
     props: [
-      { id: 'field-gun-wreck', x: 1340, y: 610, scale: .42 },
-      { id: 'opel-blitz', x: 1233, y: 699, scale: .39, flip: true },
-      { id: 'german-fallen-supine', x: 1093, y: 766, scale: .44 },
-      { id: 'blood-pool', x: 449, y: 826, scale: .38 },
-      { id: 'partisan-fallen-prone', x: 462, y: 821, scale: .56 },
+      { id: 'field-gun-wreck', x: 1340, y: 920, scale: .42 },
+      { id: 'opel-blitz', x: 1233, y: 920, scale: .39, flip: true },
+      { id: 'german-fallen-supine', x: 1093, y: 915, scale: .44 },
+      { id: 'blood-pool', x: 449, y: 925, scale: .38 },
+      { id: 'partisan-fallen-prone', x: 462, y: 920, scale: .56 },
     ],
     // the ruined house, the trench and the wrecked gun
-    ...burningSpots([[280, 390, .45, 3.2, 3.9], [1065, 575, .3, .9, 2.1], [1340, 598, .3, 5.3, 4.6]]),
+    ...burningSpots([[310, 820, .3, 3.2, 3.9], [960, 860, .2, .9, 2.1], [1340, 908, .2, 5.3, 4.6]]),
   },
   grahovo: {
     label: 'Grahovo, 1941',
@@ -205,7 +207,9 @@ export default class BattleBackground {
     if (this.place.layers) {
       const { layers, scene } = this
       if (!layers || !Object.values(layers.images).every(image => image.complete && image.naturalWidth)) return null
-      layers.render(scene.getContext('2d'), layers.images, layers.layout, t, { actors: Boolean(layers.images.actors) })
+      layers.render(scene.getContext('2d'), layers.images, layers.layout, t, {
+        actors: Boolean(layers.images.actors), skyColors: this.place.skyColors, cloudFilter: this.place.cloudFilter,
+      })
       picture = scene
     }
     if (!this.scenery) return picture

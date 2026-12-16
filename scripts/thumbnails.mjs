@@ -52,7 +52,9 @@ try {
       location.hash = hash
     }, address)
     try {
-      await page.waitForFunction(name => document.querySelector('#catalog-panel h2') && location.hash.slice(1) === name, address, { timeout: 60_000 })
+      // the catalogue turns a short address into the story's full one once it shows it
+      await page.waitForFunction(name => document.querySelector('#catalog-panel h2') && location.hash.slice(1) !== name
+        && location.hash.endsWith('/' + name.split('/').at(-1)), address, { timeout: 60_000 })
       await page.waitForLoadState('networkidle')
       await page.waitForTimeout(800)
       let picture

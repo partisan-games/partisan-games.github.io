@@ -13,7 +13,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Borbena grupa Eberlein, pruga Busovača–Lašva kod Travnika, 25. 2. 1945",
       "sources": "[BK 0208](https://bandenkampf.blogspot.com/2017/03/bk0208.html)",
-      "models": ["3d/vozovi/oklopni-vozovi/oklopna-lokomotiva-br-57", "3d/vozovi/oklopni-vozovi/oklopni-vagon"]
+      "models": ["3d/oklopna-lokomotiva-br-57", "3d/oklopni-vagon"]
     },
     {
       "name": "Oklopni voz BP-42",

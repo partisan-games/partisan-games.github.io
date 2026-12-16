@@ -242,13 +242,13 @@ function encyclopediaNames(slug) {
   }
 }
 
-function catalogLinks(kinds, addressOf, slug) {
+function catalogLinks(kinds, lastingAddressOf, slug) {
   const byId = new Map(kinds.flatMap(kind => kind.stories.map(story => [story.id, { kind, story }])))
   return model => {
     const entry = byId.get(`${model.id}-3d`)
     if (!entry) return null
     const { kind, story } = entry
-    const address = addressOf(kind, story)
+    const address = lastingAddressOf(kinds, kind, story)
     const look = story.looks?.find(option => option.value?.file === model.file)
     return `http://localhost:8080/pages/catalog.html#${address}${look ? `/${slug(look.name)}` : ''}`
   }
@@ -300,10 +300,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const matches = list.filter(model => model.labels.length > 0 && selected.every(label => model.labels.includes(label)))
   if (args.includes('--json')) console.log(JSON.stringify(matches, null, 2))
   else {
-    const [{ default: kinds }, { addressOf, slug }] = await Promise.all([
+    const [{ default: kinds }, { lastingAddressOf, slug }] = await Promise.all([
       import('/catalog/stories/index.js'), import('/catalog/catalog.js'),
     ])
-    const report = markdownReport(matches, slug, catalogLinks(kinds, addressOf, slug))
+    const report = markdownReport(matches, slug, catalogLinks(kinds, lastingAddressOf, slug))
     if (!args.includes('--write')) console.log(report)
     else await Promise.all([
       writeFile(new URL('../docs/SPREMNOST-MODELA.md', import.meta.url), report + '\n'),

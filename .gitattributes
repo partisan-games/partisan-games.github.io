@@ -1,0 +1,2 @@
+# every text file ends its lines with LF on every machine, so scripts that rewrite data see one form (owner)
+* text=auto eol=lf
