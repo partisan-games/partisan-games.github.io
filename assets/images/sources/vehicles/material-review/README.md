@@ -20,7 +20,7 @@ Ista priprema primenjena je na registrovani izvorni izgled. Bezgubitno čuvanje 
 
 Oba Sd.Kfz. 222 imaju Draco. Podrazumevani nemački fajl smanjen je sa 485.448 na 287.836 bajtova, izvorni sa 381.628 na 184.012. Poređenje GLTFLoader-om potvrđuje čvorove, trouglove, normale i UV unutar postojećih granica Draco preciznosti. Obe varijacije pregledane su u katalogu, a vožnja okreće sva četiri točka.
 
-T-34-85 pixel.glb je 38.188 umesto 41.232 bajta, a tender BR 57 je 150.124 umesto 151.484. Svaka pretvorena slika ima potpuno iste dekodirane RGBA piksele. Geometrija je ostala sabijena i bajtovski identična.
+Tender BR 57 je 150.124 umesto 151.484. Svaka pretvorena slika ima potpuno iste dekodirane RGBA piksele. Geometrija je ostala sabijena i bajtovski identična.
 
 SU-85 ima četiri umesto šest definicija materijala, a SU-100 dve umesto četiri. Spajaju se samo definicije jednake u svemu osim imenu. Binarnim podacima geometrije nije menjana nijedna vrednost. U istom kataloškom prikazu SU-85 ima 8 umesto 10 poziva crtanja, a SU-100 7 umesto 9. Vožnja i uništenje provereni su na oba, a dve SU-100 gusenice čuvaju zasebne materijale i pomeranje UV-a.
 

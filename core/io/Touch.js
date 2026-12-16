@@ -82,7 +82,9 @@ const buttonKeys = ['jump', 'run', 'crouch', 'strafeLeft', 'strafeRight', 'attac
 const defaultIcons = { jump: icons.jump }
 
 export default class Touch {
-  constructor({ useJoystick, buttonDict, enabled = true, toggleRun = false }) {
+  /** `arrows` are the joystick's arrows a game uses: one it does not use is left out, not shown dead. */
+  constructor({ useJoystick, arrows = arrowsData.map(({ key }) => key), buttonDict, enabled = true, toggleRun = false }) {
+    this.arrows = arrows
     this.up = false
     this.down = false
     this.left = false
@@ -151,7 +153,7 @@ export default class Touch {
     this.joystick = document.createElement('div')
     this.joystick.className = 'joystick'
 
-    arrowsData.forEach(data => this.addArrow(data))
+    arrowsData.filter(({ key }) => this.arrows.includes(key)).forEach(data => this.addArrow(data))
     document.body.appendChild(this.joystick)
   }
 

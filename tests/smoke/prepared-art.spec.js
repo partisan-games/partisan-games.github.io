@@ -16,9 +16,16 @@ test.beforeEach(async({ page }) => {
   })
 })
 
-const drawn = (page, src, x = null, y = null) => page.waitForFunction(({ src, x, y }) =>
-  window.artDraws.some(draw => draw.at > performance.now() - 150 && draw.src.endsWith(src)
-    && (x === null || draw.source[0] === x) && (y === null || draw.source[1] === y)), { src, x, y }, { timeout: 5000 })
+/**
+ * Waits for `src` in the latest frame drawn, at `x`, `y` of its atlas if given. The frame is measured from the last draw,
+ * not from now: a machine loaded by the whole suite draws less often, and a picture shown only for a moment, as a
+ * Hummel's shot, fell out of a window counted from now before the check saw it.
+ */
+const drawn = (page, src, x = null, y = null) => page.waitForFunction(({ src, x, y }) => {
+  const latest = window.artDraws.at(-1)?.at
+  return window.artDraws.some(draw => draw.at > latest - 50 && draw.src.endsWith(src)
+    && (x === null || draw.source[0] === x) && (y === null || draw.source[1] === y))
+}, { src, x, y }, { timeout: 5000 })
 
 /** Presses the panel button `selector` with the record of drawn art cleared. */
 async function press(page, selector) {

@@ -56,7 +56,11 @@ test('every pool gun flashes at the mouth of its barrel, a small ring, not on a 
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
     return {}
   })
-  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (_url, onLoad) => {
+    const texture = new THREE.Texture()
+    queueMicrotask(() => onLoad?.(texture))
+    return texture
+  })
   for (const Loader of [GLTFLoader, FBXLoader])
     t.mock.method(Loader.prototype, 'loadAsync', async url => {
       const bytes = await readFile('.' + url), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
@@ -90,7 +94,11 @@ test('no pool vehicle is painted near black: its paint, over its whole surface, 
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
     return {}
   })
-  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (_url, onLoad) => {
+    const texture = new THREE.Texture()
+    queueMicrotask(() => onLoad?.(texture))
+    return texture
+  })
   for (const Loader of [GLTFLoader, FBXLoader])
     t.mock.method(Loader.prototype, 'loadAsync', async url => {
       const bytes = await readFile('.' + url), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
@@ -138,7 +146,11 @@ test('a tank whose wheels are pictures on squares draws them without the corners
     queueMicrotask(() => onLoad({ width: 256, height: 256 }))
     return {}
   })
-  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (_url, onLoad) => {
+    const texture = new THREE.Texture()
+    queueMicrotask(() => onLoad?.(texture))
+    return texture
+  })
   t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile('.' + url)
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')

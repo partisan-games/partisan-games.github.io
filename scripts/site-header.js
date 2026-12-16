@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const marked = /<!-- site-header -->[\s\S]*?<!-- \/site-header -->/
 
 /** The pages that carry the header. */
-export const pages = ['index.html', 'art/index.html', ...readdirSync(join(root, 'pages')).filter(name => name.endsWith('.html')).map(name => `pages/${name}`)]
+export const pages = ['index.html', ...readdirSync(join(root, 'pages')).filter(name => name.endsWith('.html')).map(name => `pages/${name}`)]
   .filter(page => marked.test(readFileSync(join(root, page), 'utf8')))
 
 /** The header as a page carries it, between its marks. */

@@ -402,7 +402,7 @@ def png(pixels):
     return out.getvalue()
 
 
-T_34_LOWPOLY = 'assets/models/tank/t-34-lowpoly/model.glb'
+T_34_LOWPOLY = 'assets/images/sources/vehicles/t-34-lowpoly-detail/model-source.glb'
 # its 32 px palette as squares of 4 px in the bottom row, left to right, and their paints (owner): the two greens and
 # the dark green road wheels, whose tyres share their square, steel with the tracks, the orange headlight steel grey
 # its tracks in TRACK, as the Panzer I's, and its road wheels a shade lighter so they show against them (owner)
@@ -713,6 +713,12 @@ GLB_COLOURS = {
     'assets/models/vehicle/car/kubelwagen-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     # the Jagdpanzer 38(t) from a print STL, in Dunkelgrau (owner): its tracks and running gear steel
     'assets/models/tank/jagdpanzer-38t/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Einheitsdiesel without pictures: its body, frame (drawn in red primer) and rims Dunkelgrau, its tyres rubber
+    'assets/models/vehicle/truck/einheitsdiesel/model.glb': {'truck': from_afar(GREY), 'chasis': from_afar(GREY),
+                                                            'Cube.022__0': from_afar(GREY), 'rueda_llanta': from_afar(GREY),
+                                                            'ruega_goma': RUBBER, 'window': GLASS},
+    # the Horch 901 keeps its pictures, grey with rust; its folded hood, black in the source, a darker grey canvas
+    'assets/models/vehicle/car/horch-901/model.glb': {'roof': [.7 * c for c in from_afar(GREY)]},
     # the StuG IV from a Blender scene: hull, gun, skirts, wheels, rollers and boxes Dunkelgrau, the grilles over its
     # vents darker, its machine gun black
     'assets/models/tank/stug-iv/model.glb': {'dark bule': from_afar(GREY), 'Metal': from_afar(GREY),
@@ -866,13 +872,13 @@ BARE_COLOURS = {
     # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
     'assets/models/vehicle/car/willys-mb-lowpoly/model.glb': {'tyre': BLACK},
     # German vehicles with Dunkelgelb pictures, in Dunkelgrau as all German vehicles in Yugoslavia (owner)
-    'assets/models/tank/stug-iii-g/model.glb': {name: from_afar(GREY) for name in
-                                                ('mat_0-118e1e0.jpg', 'mat_4-e89e9e0.jpg', 'mat_5-14967860.jpg')},
+    'assets/images/sources/vehicles/stug-iii-g/model-source.glb': {name: from_afar(GREY) for name in
+                                                                  ('mat_0-118e1e0.jpg', 'mat_4-e89e9e0.jpg', 'mat_5-14967860.jpg')},
     'assets/models/tank/panzer-iv-ausf-g/model.glb': {name: from_afar(GREY) for name in
                                                       ('mat_0-149666c0.jpg', 'mat_4-14949ae0.jpg', 'mat_11-14970aa0.jpg')},
     # its tyres, cut from the wheels by radius from the rim's lip out, a copy of the wheels' material with its picture;
     # the hubs in the paint
-    'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'tyre': RUBBER},
+    'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': {'tyre': RUBBER},
     # its tyres, the triangles drawn from the treads' half of the wheels' picture (scripts/glb-uv-to-material.mjs)
     'assets/models/vehicle/armored-car/sdkfz-231/model.glb': {'tyre': RUBBER},
     # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner), under its picture of plates
@@ -897,7 +903,7 @@ BARE_COLOURS = {
 
 # GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
 MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1'],
-             'assets/models/vehicle/armored-car/sdkfz-222/model.glb': ['Body1Mtl', 'Wheels1Mtl', 'tyre'],
+             'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': ['Body1Mtl', 'Wheels1Mtl', 'tyre'],
              # the B-25's painted parts, matt as the tanks' paint (owner)
              'assets/models/aircraft/north-american-b-25-mitchell/model.glb': [
                  'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',

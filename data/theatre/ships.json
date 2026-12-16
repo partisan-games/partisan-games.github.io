@@ -242,7 +242,9 @@
       "armies": ["Nemci"],
       "armament": "3 topa 88 mm i 20 mm",
       "whereWhen": "Više od 30 na Jadranu 1944–1945; tri kod Bakra 13. 4. 1945",
-      "sources": "[Zbornik, str. 39, 277, 565](https://znaci.org/00003/740.pdf)"
+      "sources": "[Zbornik, str. 39, 277, 565](https://znaci.org/00003/740.pdf)",
+      "models": ["3d/brodovi/mfp-af"],
+      "statistics": ["mfp"]
     },
     {
       "name": "Siebelfähre",

@@ -206,3 +206,37 @@ test('a pixel-art texture of a model, given or its own, is drawn by the nearest 
   assert.equal((await mapOf(true)).magFilter, THREE.NearestFilter, 'its own picture')
   assert.equal((await mapOf(false, 'terrain/beton.gif')).magFilter, THREE.LinearFilter)
 })
+
+test('a look that paints a model anew changes only the materials it names, each picture on the sampling it replaces', async t => {
+  const loaders = await import('/core3d/loaders.js')
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+  const THREE = await import('three')
+  const own = new THREE.Texture()
+  own.flipY = false
+  own.colorSpace = THREE.SRGBColorSpace
+  const materials = {
+    hull: new THREE.MeshStandardMaterial({ name: 'hull', map: own }),
+    wheel: new THREE.MeshStandardMaterial({ name: 'wheel', map: own }),
+    track: new THREE.MeshStandardMaterial({ name: 'track', map: own, color: 0x222222 }),
+    trim: new THREE.MeshStandardMaterial({ name: 'trim' }),
+  }
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async() => ({ scene: new THREE.Group()
+    .add(...Object.values(materials).map(material => new THREE.Mesh(new THREE.BoxGeometry(), material))), animations: [] }))
+  const pictures = []
+  t.mock.method(THREE.TextureLoader.prototype, 'loadAsync', async url => {
+    pictures.push(url)
+    return new THREE.Texture()
+  })
+  await loaders.loadGlb({ file: 'tank/t/model.glb', materials: {
+    hull: { map: 'tank/t/camo.webp', pixelated: true }, wheel: { map: 'tank/t/camo.webp' }, trim: { color: [.34, .236, .103] } } })
+  assert.deepEqual(pictures, ['/assets/models/tank/t/camo.webp'], 'a picture two materials share loads once')
+  const { hull, wheel, track, trim } = materials
+  assert.notEqual(hull.map, own)
+  assert.equal(hull.map.source, wheel.map.source)
+  assert.equal(hull.map.flipY, false)
+  assert.equal(hull.map.colorSpace, THREE.SRGBColorSpace)
+  assert.equal(hull.map.magFilter, THREE.NearestFilter)
+  assert.equal(wheel.map.magFilter, THREE.LinearFilter)
+  assert.equal(track.map, own)
+  assert.deepEqual(trim.color.toArray(), [.34, .236, .103])
+})

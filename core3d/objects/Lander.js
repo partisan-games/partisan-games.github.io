@@ -20,7 +20,8 @@ export default class Lander extends GameObject {
   constructor({ platform, mesh = loadedModel(model) }) {
     super({ mesh })
     this.name = 'player'
-    this.input = new Input()
+    // the engines fire down and to the sides; nothing pushes the lander down, so there is no arrow up
+    this.input = new Input({ arrows: ['down', 'left', 'right'] })
     this.platform = platform
     this.thrustSound = new Sound('rocket-thrust.mp3', { volume: .3, loop: true, profile: 'engine', spatial: audioPoint(this) })
     this.contactSound = new Sound('metal-impact.mp3', { profile: 'impact', spatial: audioPoint(this) })

@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen.imagegen (ugrađeni režim)",
+  "output": "generated.png",
+  "inputs": [
+    "uv-guide.png",
+    "../stug-iii-g/body-generated.png"
+  ],
+  "prompt": "Paint a finished top-down game UV atlas based on IMAGE 1, the EXACT technical template for a Panzer III tank. IMAGE 2 is the finished StuG III G texture and a PAINT STYLE reference only. Image 1 defines where every part appears: heavily locked UV, use same width, full square, same placement and shape of all light ochre colored islands. The dark holes/elongated dark track islands and axles must stay dark charcoal-brown steel with little to no paint. Paint all warm beige zones in image 1, including all small shapes on the right, with the restrained WW2 base of dark golden tan, broad diagonal muted olive stripes and muted red-brown brushed areas as in image 2, with tan dominant about 58 percent, olive about 24 percent, brown about 18. A little edge wear, small subtle bolts and tiny nicks, no speckle, no photoreal noise, no lettering or markings. Metal matte. No new shapes, no changing positions of mechanical islands, no extra large shadow edges. The shape that runs through the whole top left fills exactly that region; do not split the existing islands with ink outlines. Straight texture atlas with correct flat colors intended for 512px nearest sampling.",
+  "sha256": {
+    "assets/images/sources/vehicles/panzer-iii-camo/generated.png": "4bd76e8276bb147e99c671bdb0a0c0724accdf7635a2489ddad6fece699c2c0f",
+    "assets/models/tank/panzer-III-detailed/camo.webp": "c200c20e8a7e75f82b55b604a816bf47dea46cb16359c9249e6fb891b16746f5",
+    "assets/images/sources/vehicles/panzer-iii-camo/uv-guide.png": "32765d5eee859b9e5471af7a0ebb0b8838f8a973dadc9ca2149fd64d47da7460",
+    "assets/images/sources/vehicles/stug-iii-g/body-generated.png": "6701875aa4354f0ad3c231edc9e61e6a239e726c9d60a517582f8d0c377e5be1"
+  }
+}

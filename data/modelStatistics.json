@@ -392,6 +392,10 @@
     "speedKmh": 70,
     "source": "https://en.wikipedia.org/wiki/Krupp_Protze",
     "note": "Izvor za brzinu daje podatak za porodicu Krupp-Protze. Fotografija iz Muzeja Jugoslavije objavljena je uz identifikaciju vozila u [BK 0319](https://bandenkampf.blogspot.com/2018/02/bk0319.html). Podtip kamiona s fotografije nije naveden."
+,
+    "models": [
+      "3d/kamioni/krupp-protze"
+    ]
   },
   "einheitsdiesel": {
     "name": "Einheitsdiesel",
@@ -405,6 +409,10 @@
     "powerHp": 80,
     "source": "https://de.wikipedia.org/wiki/Einheitsdiesel",
     "note": "Ukupna masa je zbir 4.925 kg praznog kamiona i 2.375 kg korisnog tereta. Isti pregled donosi fotografiju s potpisom koji je datira u Jugoslaviju 1941."
+,
+    "models": [
+      "3d/kamioni/einheitsdiesel"
+    ]
   },
   "ford-v3000s": {
     "name": "Ford V 3000 S",
@@ -936,7 +944,10 @@
     "powerHp": 841,
     "armament": "1 × 12,7 mm i 1 × 7,7 mm Breda-SAFAT; do 200 kg bombi",
     "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Fiat_CR.42_Falco"
+    "source": "https://en.wikipedia.org/wiki/Fiat_CR.42_Falco",
+    "models": [
+      "3d/avioni/fiat-cr-42-falco"
+    ]
   },
   "imam-ro57": {
     "name": "IMAM Ro.57 bis",
@@ -950,6 +961,24 @@
     "crew": "1",
     "source": "https://en.wikipedia.org/wiki/IMAM_Ro.57",
     "note": "Italijansko vazduhoplovstvo ih je koristilo u malom broju; pregledani izvori ne potvrđuju dejstva u Jugoslaviji ([Aeronautica Militare](https://www.aeronautica.difesa.it/en/2023/10/06/imam-ro-57-2/))."
+  },
+  "dfs-230": {
+    "name": "DFS 230",
+    "description": "Nemačka desantna jedrilica za pilota i devet vojnika; njima je spušten desant na Drvar 25. maja 1944.",
+    "group": "aircraft",
+    "variant": "B-1",
+    "speedKmh": 209,
+    "unladenMassKg": 860,
+    "massKg": 2100,
+    "crew": "1 + 9",
+    "armament": "po potrebi 1 × MG 15 i 2 × MG 34",
+    "forwardGuns": [],
+    "bombLoad": "nema",
+    "source": "https://en.wikipedia.org/wiki/DFS_230",
+    "note": "Brzina je najveća brzina vuče; podaci su za DFS 230 B-1 iz [Vikipedije](https://en.wikipedia.org/wiki/DFS_230).",
+    "models": [
+      "3d/avioni/dfs-230"
+    ]
   },
   "storch": {
     "name": "Fieseler Fi 156 Storch",
@@ -1705,6 +1734,10 @@
     "group": "ship",
     "source": "https://en.wikipedia.org/wiki/Marinef%C3%A4hrprahm",
     "note": "Konvoji sa teglenicama MFP borili su se protiv britanskih snaga kod Visa, Šibenika i Zadra; u jednom napadu kod Visa tri su izgubljene ([Navy Operations in the Adriatic](https://www.parkvojaskezgodovine.si/wp-content/uploads/2023/03/Navy-Operations-in-the-Adriatic-from-September-1943-to-May-1945_Danijel-Frka_ANG.pdf#page=8)). Infoboks je bez brojeva."
+,
+    "models": [
+      "3d/brodovi/mfp-af"
+    ]
   },
   "vorpostenboot": {
     "name": "Vorpostenboot",
@@ -2338,6 +2371,10 @@
     "powerHp": 80,
     "source": "https://real-j.mtak.hu/11408/1/HT_2015-1_teljes_red.pdf#page=42",
     "note": "Brzina i snaga su referentni podaci za osnovni Typ 901, a prikazana je masa praznog vozila. Tačna proizvodna izvedba sa ratnih snimaka nije utvrđena. Fotografije 53 i 54 u monografiji [Beogradska operacija](https://macedonia.kroraina.com/bo/lvov_moshchanskij_belgradskaya_operacija.pdf#page=31) identifikuju vozilo kao Horch 901 Kfz. 15."
+,
+    "models": [
+      "3d/automobili/horch-901"
+    ]
   },
   "horch-108": {
     "name": "Horch 108",
@@ -2348,6 +2385,10 @@
     "speedKmh": 84,
     "source": "https://360carmuseum.com/en/museum/37/exhibit/1942",
     "note": "Brzina prema muzejskom prikazu porodice vozila. [Bundesarchiv 101I-158-0094-35](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-158-0094-35,_Balkan,_PKW_der_Leibstandarte_Adolf_Hitler.jpg) navodi Balkan, 1941. U opisu su Horch 108 i Horch 801 navedeni sa znakom pitanja."
+,
+    "models": [
+      "3d/automobili/horch-108"
+    ]
   },
   "fiat-1100": {
     "name": "Fiat 1100",

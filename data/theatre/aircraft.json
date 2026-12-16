@@ -166,6 +166,7 @@
       "country": "Italija",
       "armies": ["Italijani", "Mađari", "NDH"],
       "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 89](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/avioni/fiat-cr-42-falco"],
       "statistics": ["fiat-cr42"],
       "whereWhen": "Italijanska jurišna sekcija od 3, pa 8 aviona; 22 u Jugoslaviji na dan kapitulacije Italije"
     },
@@ -174,7 +175,9 @@
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "Jedrilica, desant na Drvar, 25. 5. 1944; vuku ih Ju 87 iz Cerklja i Alibunara, mart 1944",
-      "sources": "[BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html), [Vazduhoplovstvo u strategiji NOR, str. 82](https://znaci.org/00003/741.pdf)"
+      "sources": "[BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html), [Vazduhoplovstvo u strategiji NOR, str. 82](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/avioni/dfs-230"],
+      "statistics": ["dfs-230"]
     },
     {
       "name": "Dornier Do J Wal",

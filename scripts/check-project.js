@@ -1,5 +1,6 @@
-// Checks what the browser would only report at runtime: broken imports, missing assets, menu entries without a scene
-// and pages that reach a bare import, as `three`, without the import map that names it.
+// Checks what the browser would only report at runtime: broken imports, missing assets, menu entries without a scene,
+// pages that reach a bare import, as `three`, without the import map that names it, and models copied for a colour.
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -199,7 +200,7 @@ function anchors(file) {
 }
 for (const file of markdownFiles)
   readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, block => block.replace(/[^\n]/g, '')).split('\n').forEach((line, index) => {
-    for (const [, link] of line.replace(/`[^`]*`/g, '').matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+    for (const [, link] of line.replace(/`[^`]*`/g, '').matchAll(/\]\(<?([^)\s>]+)>?(?:\s+"[^"]*")?\)/g)) {
       if (/^[a-z]+:/i.test(link)) continue
       const [path, anchor] = link.split('#')
       const target = path ? resolve(path.startsWith('/') ? root : dirname(file), decodeURIComponent(path).replace(/^\//, '')) : file
@@ -208,6 +209,35 @@ for (const file of markdownFiles)
         report(file, index + 1, `link to a missing heading: ${link}`)
     }
   })
+
+// A colour of a model is a look that paints its one file anew (`materials`, docs/KATALOG.md), not a copy of its geometry;
+// the copies made before that rule are listed in model-copies.json until each is folded into one file
+const geometryOf = path => {
+  const bytes = readFileSync(path), length = bytes.readUInt32LE(12)
+  const { meshes = [], accessors, bufferViews } = JSON.parse(bytes.subarray(20, 20 + length))
+  const binary = bytes.subarray(28 + length), hash = createHash('sha256')
+  const view = index => {
+    const { byteOffset = 0, byteLength } = bufferViews[index]
+    hash.update(binary.subarray(byteOffset, byteOffset + byteLength))
+  }
+  for (const { primitives } of meshes)
+    for (const { attributes, indices, extensions } of primitives) {
+      const draco = extensions?.KHR_draco_mesh_compression
+      if (draco) view(draco.bufferView)
+      else for (const accessor of [attributes.POSITION, indices]) if (accessors[accessor]?.bufferView !== undefined) view(accessors[accessor].bufferView)
+    }
+  return meshes.length ? hash.digest('hex') : null
+}
+const copies = new Map()
+for (const model of assets.filter(path => path.startsWith('assets/models/') && path.endsWith('.glb'))) {
+  const geometry = geometryOf(join(root, model))
+  if (geometry) copies.set(geometry, [...copies.get(geometry) ?? [], model.slice('assets/models/'.length)])
+}
+const knownCopiesFile = join(root, 'scripts/model-copies.json')
+const knownCopies = new Set(JSON.parse(readFileSync(knownCopiesFile, 'utf8')).map(group => group.join(' ')))
+for (const group of [...copies.values()].filter(group => group.length > 1).map(group => group.sort().join(' ')))
+  if (!knownCopies.delete(group)) report(knownCopiesFile, 1, `same geometry in ${group}: give a colour as a look with materials, not as a copy`)
+for (const group of knownCopies) report(knownCopiesFile, 1, `no longer copies, take them off the list: ${group}`)
 
 if (problems.length) {
   console.error(problems.join('\n'))

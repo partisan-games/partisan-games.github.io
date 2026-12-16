@@ -49,6 +49,7 @@ test('a match goes to two won rounds, each on the next battlefield; both lost at
   assert.deepEqual(game.score, [1, 0])
   assert.equal(game.ui.screen, 'round')
   assert.match(document.getElementById('modal').textContent, /Round 1: Partisan tank wins/)
+  assert.deepEqual([...document.querySelectorAll('#modal button')].map(button => button.id), ['next-round'], 'the match goes on; the way out is the pause')
 
   game.nextRound()
   assert.equal(game.ui.screen, null)

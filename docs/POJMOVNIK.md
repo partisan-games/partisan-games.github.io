@@ -66,7 +66,6 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Vidljivost, magla | [visibility](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Završna dorada, final touch | Kadar, atmosfera, tragovi razaranja i optimizacija nivoa na kraju rada; uzor je Drvar ([veština](../.agents/skills/final-touch/SKILL.md)) | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | **KATALOG** | | |
-| Art katalog | [art/index.html](../art/index.html): izvorni art po folderima `assets/images/armies` i `assets/models`, bez pripremljenog game-ready arta | [Art katalog](KATALOG.md#art-katalog) |
 | Frakcija, vojska | Sekcija kataloga po vojsci uniforme (`army`): Partizani, Nemci, Četnici, Italijani | [Uniforma i pripadnost](KATALOG.md#uniforma-i-pripadnost) |
 | Izgled, varijacija; oružje | Izbori unutar stavke kataloga, `looks` i `weapons` priče; varijacija je samo izgled: uniforma, boja, lice | [Stavke kataloga](KATALOG.md#stavke-kataloga-i-varijante) |
 | Kandidat | Akter u katalogu pre izbora za nivo | [Stavke kataloga](KATALOG.md#stavke-kataloga-i-varijante) |

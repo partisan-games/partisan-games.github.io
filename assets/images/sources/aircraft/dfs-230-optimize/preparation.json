@@ -1,0 +1,23 @@
+{
+  "source": "assets/images/sources/aircraft/dfs-230-optimize/model-source.glb",
+  "before": {
+    "triangles": 36632,
+    "materials": 8,
+    "primitives": 8,
+    "bytes": 293680
+  },
+  "after": {
+    "triangles": 18150,
+    "materials": 8,
+    "primitives": 8,
+    "bytes": 173812
+  },
+  "preservedWheels": 5048,
+  "method": "Palette colors to linear vertex colors, preserve wheel components, decimate structure and painted panels separately, rejoin wheels, Draco",
+  "sha256": {
+    "assets/models/aircraft/dfs-230/light.glb": "8461b27dfae08238da72f0943f6e341436f967cc79ceabe4fe50aec7949d18e0",
+    "assets/images/sources/aircraft/dfs-230-optimize/prepare.py": "f1e5bf564adfc0a73ee3a79c13aa75ec921d0ab0bfd310fd531cdb22a0c09a52",
+    "assets/images/sources/aircraft/dfs-230-optimize/finish.mjs": "cb78ea2e8480d1e2bbfc51cfa8bd643a6e8206179da7a447338c384c0e932a2f",
+    "assets/images/sources/aircraft/dfs-230-optimize/model-source.glb": "499b9594c35c063627fb8e6996e0ba10a33a0fc2650cb55e867773a9964fb6f8"
+  }
+}

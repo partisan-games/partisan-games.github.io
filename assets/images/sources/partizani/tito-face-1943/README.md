@@ -6,7 +6,7 @@ Provereni su [maršalski zadnji poluprofil](hair-marshal-rear.png), [potiljak](h
 
 Uši su lokalno popravljene prema UV-u detaljne glave: raniji široki crtež prelazio je na teme i površinu iza ušiju, pa se otpozadi razvlačio. [Novi izvor](ears-generated.png) povezan je preko [maske](ears-mask.png) sa [prethodnom mapom](head-before-ear-repair.webp); središnji deo lica i svi pikseli van maske ostaju potpuno isti. Paleta svake strane usklađena je prema susednoj koži. Model, odeća i prethodni izbor lica nisu menjani. [Profil](ears-side.png), [zadnji poluprofil](ears-rear.png), [potiljak](ears-back.png) i [prednji poluprofil](ears-front.png) prikazuju ispravku na modelu; isti atlas koriste obe uniforme.
 
-Dodatni izbor **Lik → Portret 1943** u [zasebnom katalogu Maršala Tita](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/marsalska-1944/goloruk). Prethodno lice ostaje sačuvano; uniforma, kapa i oznake nisu precrtavane.
+Dodatni izbor **Lik → Portret 1943** u [zasebnom katalogu Maršala Tita](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/tito/marsalska-1944/goloruk). Prethodno lice ostaje sačuvano; uniforma, kapa i oznake nisu precrtavane.
 
 [Novi ceo atlas glave](generated.png) nacrtan je ugrađenim imagegen alatom prema tekstualnom opisu [četiri sačuvana portreta iz 1942–43](../../../../../docs/references/ww2-yu/tito/README.md#dopunski-portreti-za-zasebno-lice), sa Jajcem 1943 kao glavnim uzorom. Fotografije nisu slane generatoru. Opis naglašava šire čelo i obraze, mirnije obrve, izražen nos, stisnute usne i začešljanu kosu. Crno-beli izvori ne potvrđuju tačne nijanse kože, kose i dužice; prigušena paleta je usklađena sa postojećim artom.
 

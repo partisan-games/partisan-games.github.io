@@ -13,7 +13,7 @@
     "cloth": "1x1 RGB wool sampled from generated atlas at normalized(0.15,0.70)",
     "cap": "Reuse existing partisan cap via wearPartisanCap; no new geometry authored"
   },
-  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/komandant/goloruk",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/tito/komandant/goloruk",
   "clothRGB": [
     59,
     56,

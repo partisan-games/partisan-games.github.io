@@ -1,6 +1,6 @@
 """Pack the new painting on the unchanged model. Run from any directory; keeps the original GLB."""
 from pathlib import Path
-import importlib.util,copy,io,numpy as np
+import importlib.util,copy,io,runpy,numpy as np
 from PIL import Image,ImageDraw
 from scipy.interpolate import LinearNDInterpolator
 
@@ -37,6 +37,7 @@ cross=Image.open(ROOT/'assets/images/markings/cross.webp').convert('RGBA').resiz
 for x,y in [(222,103),(82,220)]:atlas.paste(cross,(x-6,y-7),cross)
 atlas=atlas.quantize(colors=32,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).convert('RGB')
 # The owner's original running gear supplies the real track path and link layout.
+atlas.save(HERE/'armor-base.webp','WEBP',lossless=True,exact=True,method=6)
 # These are the side island and front/rear tread strips in the original 256px atlas.
 view=g['bufferViews'][g['images'][2]['bufferView']]
 basic=Image.open(io.BytesIO(b[view.get('byteOffset',0):view.get('byteOffset',0)+view['byteLength']])).convert('RGB')
@@ -81,3 +82,6 @@ for i,view in enumerate(old['bufferViews']):
  nv=g['bufferViews'][i];assert b[view.get('byteOffset',0):view.get('byteOffset',0)+view['byteLength']]==out[nv['byteOffset']:nv['byteOffset']+nv['byteLength']]
 glb.write(MODEL/'model.glb',g,bytes(out))
 print('256x256; 32 colors; unchanged geometry/UV; bytes', (MODEL/'model.glb').stat().st_size)
+
+# The owner approved the later camouflage drawing for both looks.
+runpy.run_path(str(HERE/'apply-camo-tracks.py'), run_name='__main__')

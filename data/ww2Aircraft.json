@@ -302,6 +302,13 @@
     "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "c-47"
   },
+  "dfs-230": {
+    "name": "DFS 230",
+    "file": "aircraft/dfs-230/light.glb",
+    "size": 2.68,
+    "noseDeg": 180,
+    "physical": "dfs-230"
+  },
   "b-25-lowpoly": {
     "name": "North American B-25 Mitchell lowpoly",
     "file": "aircraft/north-american-b-25-mitchell-lowpoly/model.glb",
@@ -761,6 +768,24 @@
       }
     ]
   },
+  "fiat-cr42": {
+    "name": "Fiat CR.42 Falco",
+    "file": "aircraft/fiat-cr42/model.glb",
+    "size": 3.49,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller"],
+    "physical": "fiat-cr42",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 400,
+        "at": [
+          { "ahead": -0.6, "up": 0.55, "side": -0.15 }
+        ]
+      }
+    ]
+  },
   "g-50": {
     "name": "Fiat G.50 Freccia",
     "file": "aircraft/fiat-g-50/model.glb",
@@ -991,7 +1016,7 @@
   },
   "halifax": {
     "name": "Handley Page Halifax",
-    "file": "aircraft/handley-page-halifax/model.glb",
+    "file": "aircraft/handley-page-halifax/light.glb",
     "size": 6.909,
     "propellerNames": ["Propeller_1", "Propeller_2", "Propeller_3", "Propeller_4"],
     "physical": "halifax",

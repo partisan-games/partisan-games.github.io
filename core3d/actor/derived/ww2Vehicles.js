@@ -11,17 +11,18 @@ import { gunSounds } from '/core/actor/gunSounds.js'
  * the mouth of its barrel, unless its model has a part `muzzle` there, which turns with its turret and gun. The parts of a pool vehicle
  * merge into one draw per material, but for those its model marks as moving, as a turret or a belt.
  */
-const model = ({ file, size, noseDeg = 0 }) =>
-  ({ file, size, angle: noseDeg * Math.PI / 180, fitVisible: true, mergeStill: true })
+const model = ({ file, size, noseDeg = 0, materials }) =>
+  ({ file, size, angle: noseDeg * Math.PI / 180, fitVisible: true, mergeStill: true, ...materials && { materials } })
 
 /**
  * The vehicles of the Second World War the project has models of and no game uses yet ([data](../../../data/ww2Vehicles.json)):
- * a pool for games, each with the paint of its army and its model; a look with a `file` of its own is another model.
+ * a pool for games, each with the paint of its army and its model; a look with a `file` of its own is another model,
+ * one with `materials` its model painted anew.
  */
 export const vehicles = Object.fromEntries(Object.entries(pool).map(([id, { file, size, noseDeg, paint, looks, ...record }]) =>
   [id, { ...record, paint: paints[paint], model: model({ file, size, noseDeg }),
-    ...looks && { looks: looks.map(({ file: lookFile, size: lookSize, noseDeg: lookNose = noseDeg, ...look }) =>
-      ({ ...look, ...lookFile && { model: model({ file: lookFile, size: lookSize, noseDeg: lookNose }) } })) } }]))
+    ...looks && { looks: looks.map(({ file: lookFile, size: lookSize = size, noseDeg: lookNose = noseDeg, materials, ...look }) =>
+      ({ ...look, ...(lookFile || materials) && { model: model({ file: lookFile ?? file, size: lookSize, noseDeg: lookNose, materials }) } })) } }]))
 
 const poolTravel = (mesh, body) => vehicleTravel(mesh, () => body)
 

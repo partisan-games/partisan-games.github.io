@@ -12,6 +12,8 @@ const model = (file, size) => ({ file, size, angle: Math.PI, fitVisible: true })
  */
 export const ships = {
   'u-boot': { name: 'U-boot', length: 67.1, model: model('ship/submarine-u-boat/model.fbx', 13.48) },
+  // an Artilleriefährprahm, the gun lighter built on the hull of the MFP type A, 47 m long
+  'mfp-af': { name: 'MFP (AF)', length: 47, model: model('ship/mfp-af/model.glb', 15.03) },
 }
 
 export const models = Object.values(ships).map(({ model }) => model)

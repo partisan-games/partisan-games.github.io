@@ -200,7 +200,7 @@
   "authoringTriangles": 8010,
   "authoringSha256": "dbd4ba0a9fbf11ad2909ae789b9b13b8cd1f134ac46111fa07883ed5a7d14f0e",
   "references": "docs/references/ww2-yu/tito/sources.json",
-  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/marsalska-1944/goloruk",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/tito/marsalska-1944/goloruk",
   "textureFiles": {
     "mat_0-2cefef40.jpg": "assets/models/character/soldier/marsal-tito/textures/cap-base.webp",
     "mat_7-2cefef40.jpg": "assets/models/character/soldier/marsal-tito/textures/cap-base.webp",

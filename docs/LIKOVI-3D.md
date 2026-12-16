@@ -90,4 +90,4 @@ Zajednički pokreti su u [folderu animacija](../assets/models/character/soldier/
 ## Provera
 
 - Glava, kapa, cokule i zglobovi se gledaju izbliza sa četiri strane i u drugoj pozi, hodu ili čučnju (`npm run probe`, zum i okret), a zglob i u Blenderu, u pozi iz animacije igre. Blender crta bez zadnjih strana lica, pa rupe na njegovim snimcima ne znače rupe u igri, koja lik crta sa obe strane.
-- Posle izmene modela obnoviti art katalog i README (trouglovi, veličina).
+- Posle izmene modela obnoviti README (trouglovi, veličina).

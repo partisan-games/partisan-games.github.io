@@ -23,6 +23,12 @@ Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo dr
 2. Referenci iz 2D arta daj ulogu likovnog uzora, a postojećoj UV mapi ulogu tehničkog rasporeda. Nacrtaj nove bojene površine i detalje u čitljivim grupama oštrih piksela. Za raster koristi imagegen ako zadatak traži generisanje ili precrtavanje, pa rezultat svedi na pravu mrežu i paletu prema [pravilu za generisan pixel art](../../../docs/ART.md#generisan-pixel-art). Čuvaj traženi identitet, osnovne materijale, oznake i oblik. Za jednobojan materijal ostavi jednobojnu teksturu kad je tako dogovoreno, pa neka volumen daje svetlo scene.
 3. Poravnaj novi crtež sa stvarnim UV koordinatama. Za pomerena ostrva koristi uparene tačke kao u [pripremi Kočinih tekstura](../../../scripts/prepare-sutjeska-pixel-art.py). Za oznaku koja prelazi UV šav proveri veličinu i položaj na samom modelu. Za lokalnu doradu izmeni samo pripadajuću mapu ili njenu masku. Postojeće mere, geometrija, UV koordinate, kostur i animacije vode prikaz i posle precrtavanja. Sačuvaj izvornik, poreklo i ponovljivu pripremu.
 
+## Teksture tenkova
+
+- Kada vlasnik traži više detalja, nacrtaj prepoznatljive delove prema modelu i referenci, poput šrafova, šarki, rešetki, otvora i nosača. Za raspored i poravnanje koristi [postupak za teksture tenkova](../../../docs/OBRADA-3D.md#teksture-tenkova). Pri lokalnoj doradi čuvaj prihvaćene površine maskom.
+- Pregled obuhvata oba boka, prednju i zadnju stranu i palubu odozgo. Točkove proveri po centrima glavčina i obručima, a gusenice i po gazištu viđenom spreda i otpozadi. Kupolu okreni u oba smera uz podignutu cev i posmatraj spoj s krovom trupa u svakom traženom izgledu.
+- Kada vlasnik traži uklanjanje izgleda, primeni [uklanjanje varijacije](../../../docs/KATALOG.md#uklanjanje-varijacije-modela), uključujući izvore za ponovljivu pripremu.
+
 ## Boje i granice na avionima
 
 - **Paleta čuva materijale.** Paletu računaj iz korišćenih UV ostrva, bez dominacije prazne podloge. Staklu rezerviši sopstvene plave nijanse da ga svođenje boja ne pretvori u zeleno; okvire, alfu i ostale površine čuvaj lokalnom maskom.
@@ -41,7 +47,7 @@ Bez generatora slika pixel art je postojeća slika prepolovljena i obojena sa ne
 - Jednobojna slika (npr. Dunkelgrau bez ikakvog crteža) nema iz čega da se umanji, pa umanjena ostaje ravna boja: takav model se crta ispočetka iz svog oblika u `SUBJECTS` [pixel-paint-glb.py](../../../scripts/pixel-paint-glb.py), sa svetlom po nagibu ploča, senkama iz njegove slike okluzije, tamnim i istrošenim ivicama i blatom pri dnu. Slike koje GLB samo imenuje (`uri`) katalog ne prepoznaje po imenu, jer ih učitava bez adrese, pa „Osnovna” dolazi iz kopije GLB-a u `art-source/` koja nosi originale; skript je pravi sam.
 - Pixel art je podrazumevan i u igrama, a original ostaje druga varijacija, „Osnovna” (vlasnik): oba skripta upisuju par pixel art → original u [pixelArt.json](../../../data/pixelArt.json), a katalog po njemu nudi dugmad „Pixel art” i „Osnovna” ([pixelArt.js](../../../catalog/pixelArt.js)). Model iz `WEAR_ORIGINAL` (npr. Proleterka) nosi original, a pixel art ide u `pixel-art/` pored njega. Original se zato nikad ne briše iz `art-source/`.
 - Providnost (lišće, ograde) se čuva kao cela ili nikakva; piksel pokriven bar četvrtinom ostaje, inače se tanke grane prorede.
-- Slika-paleta od par ravnih boja i slike od 32 px nemaju šta da se precrtaju.
+- Kod male slike-palete proveri koliko UV prostora koristi svaki deo. Za tražene nacrtane detalje proširi atlas i poravnaj UV postojećih ploha prema [postupku za teksture tenkova](../../../docs/OBRADA-3D.md#teksture-tenkova).
 - Posle izmene pregledaj stare i nove slike jednu pored druge: mediancut ume da stopi bliske boje kamuflaže, pa slika te traži više boja.
 
 ## Oznake odvojene od teksture

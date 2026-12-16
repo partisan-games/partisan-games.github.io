@@ -35,11 +35,13 @@
     "tracks-input.webp": "f518a3a7e720524503d3dcc7800f554a89c79e0ba74495e25a0b1b89a877ad92",
     "tracks-generated.png": "d55b9e116c925a99d10cebb32dfe4e610a0ee4105f08282f2813e534cf4dc7ab",
     "tracks-redraw.json": "6dcac1a3119e4235aab07987ade6e5c865196f3b47f47171d7910d7bc237a361",
-    "armor.webp": "1538d75b76151a12b998125ddcce0ecaa3291b5332e34f3d55d72d6f0a013c5e",
+    "armor.webp": "268c8077f45fd50772871fb43e495357944bc4c8770f7f0f5a8c2d15b121cfd6",
     "hatch-0.webp": "c851fcc0560771b0c7d6b14c9f0304961116838dc0e71149522e81bf54123640",
     "hatch-1.webp": "94e041291265b5596a8e79e774869e5559a308a534cf45811e4df07a108270a2",
-    "prepare.py": "7aa90da37e80e4b77756961ddd1dd0d6a5380a541a5833b58c74918b45bfa0de",
-    "geometry-source.glb": "6a72ef0d897bd19e95b319860044ebe2840ebcd24f76b04ef038004006e7b4eb"
+    "prepare.py": "47383fc99ea6b429c616f22197057c8d1e2bfa9b88ee17b9ea8a9eb1d1204bc4",
+    "geometry-source.glb": "2061edbb743605d6385ef35388c458f6f88ca78583a1cb8c3bedcf8f0f0f369f",
+    "apply-camo-tracks.py": "284b4d27af83d4e0693da4f07cb97625863e391b503dab1f0db63af68bc370f0",
+    "armor-base.webp": "f59c159342dc6f081f110aae5c1c65ad04208c035bd2fc240660f8854ef026a1"
   },
   "trackCorrection": {
     "referenceModel": "geometry-source.glb",
@@ -79,5 +81,11 @@
     ],
     "method": "The original shape is the reference; a new imagegen drawing replaces the running gear only through the fixed UV mask. Most frequent color per output cell, existing palette, no dithering; hull pixels outside the mask and both hatches are identical to tracks-input.webp and their earlier hashes."
   },
-  "trackRedraw": "tracks-redraw.json"
+  "trackRedraw": "tracks-redraw.json",
+  "sharedTracks": {
+    "source": "../panzer-i-camo/tracks-generated.png",
+    "preparation": "apply-camo-tracks.py",
+    "mask": "../panzer-i-camo/prepare.py:track_mask",
+    "hullRestoration": "armor-base.webp through legacy track mask minus current track mask"
+  }
 }

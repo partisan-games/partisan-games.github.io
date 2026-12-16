@@ -2,7 +2,7 @@
 
 Zaseban dodatni izbor **Maršal Tito · portret 1943** ima [svoj izvor, uzore i pripremu](../tito-face-1943/README.md); postojeće lice i mape uniforme ostaju sačuvani.
 
-U [zasebnom katalogu Maršala Tita](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/marsalska-1944/goloruk) odvojeni su **Maršalska 1944** odeća, **Maršalske · NOVJ 1944** oznake i izbor dva lica. Ranija maršalska kombinacija uklonjena je iz SS oficira, a aktivne teksture premeštene uz Titov model.
+U [zasebnom katalogu Maršala Tita](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/tito/marsalska-1944/goloruk) odvojeni su **Maršalska 1944** odeća, **Maršalske · NOVJ 1944** oznake i izbor dva lica. Ranija maršalska kombinacija uklonjena je iz SS oficira, a aktivne teksture premeštene uz Titov model.
 
 [Glava](head-v2-generated.png) je zaseban ceo atlas; [odeća](coat-plain-generated.png) i [kapa](cap-base-generated.png) nemaju ugrađene oznake čina. [Oznake](insignia-generated.png) su zasebni crteži kragne, epoleta, oboda šapke i rukava, uz [posebnu petokraku sa vencem](cap-badge-generated.png). Grb sa klasjem i trake odlikovanja iz atlasa nisu upotrebljeni. [Metapodaci](generation.json) čuvaju stvarne promptove, potrebne izvornike, isečke, pripremu i hashove aktivnih mapa; fotografije nisu slane generatoru.
 

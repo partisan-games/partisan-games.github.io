@@ -7,7 +7,7 @@ a steered axle hangs from a node `steer-<axle>-<side>` at the same place, which 
 
 The wheels are chosen by `nodes` (each named node is one wheel), by `material` (the large connected pieces of that material
 that rest on the ground, grouped by where their middles lie; its small pieces lying within a tyre, as its hub cap, join
-it, and so, with `caps`, do those of other materials) or by `at` (a locomotive's, whose wheels touch each other and so are not pieces of their
+it, and so, with `caps`, do those of other materials, or with `nodes` the small pieces of other nodes) or by `at` (a locomotive's, whose wheels touch each other and so are not pieces of their
 own: the faces lying wholly in the disc of the `radius` (or of `reach`, taking a face by its middle, with the disc's middle at `centre` over the ground) about each position `at`, along the vehicle's front, with the
 tyres standing on the ground, and across it between the two distances of `across` from the middle; the middle of
 the wheel is exact then, and its radius is `radius`). A coupling rod, a piece that reaches from one axle to another of
@@ -48,13 +48,20 @@ WHEELS = {
     'assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb': {
         'nodes': ['Object_17', 'Object_18', 'Object_19', 'Object_20'], 'front': '+x', 'steered': ['front']},
     # the four tyres and their hub caps are the material `Wheels1Mtl`; the front is +x, as its nose turns -z in the game
-    'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'material': 'Wheels1Mtl', 'front': '+x', 'steered': ['front']},
+    'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': {'material': 'Wheels1Mtl', 'front': '+x', 'steered': ['front']},
     # eight tyres, each with its hub of the paint's material, two discs of up to 189 faces; the gun points to +y. The real car steered all eight wheels
     # the second 222 (Sketchfab): the four tyres and their hubs are the material `Material.002`; the front is +x
     # the Zündapp KS 750: each wheel a node of its own, the motorcycle's two and the sidecar's; the front one steers
     'assets/models/vehicle/motorcycle/zundapp-ks750/model.glb': {'nodes': ['Object_2', 'Object_3', 'Object_4'], 'front': '-y',
                                                                  'steered': ['front']},
     # the ZIS-5 with an open bed: twin rear tyres a wheel on each side, its spare lying in the bed off the ground
+    # the hubs are the ends of the axles, small pieces of the chassis' nodes
+    'assets/models/vehicle/truck/einheitsdiesel/model.glb': {'nodes': [f'Cylinder{n}_{m}_0' for n in ('', '.001', '.002', '.010', '.011', '.012') for m in ('ruega_goma', 'rueda_llanta')], 'caps': True, 'cap_faces': 200, 'front': '+y', 'steered': ['front']},
+    # its tyres, rims and hubs are pieces of nodes that hold all four, so a wheel is the faces in its disc
+    'assets/models/vehicle/car/horch-108/model.glb': {'at': [-1.26, 1.51], 'radius': .41, 'across': (.4, .9), 'front': '-y', 'steered': ['front']},
+    # its spare wheels, hung free amidships to help it over rough ground, stay on the body
+    'assets/models/vehicle/car/horch-901/model.glb': {'nodes': ['wheel_low_wheel_0', 'wheel_low004_wheel_0', 'wheel_low005_wheel_0', 'wheel_low007_wheel_0'], 'front': '+y', 'steered': ['front']},
+    'assets/models/vehicle/truck/krupp-protze/model.glb': {'material': 'Material__26', 'front': '+y', 'steered': ['front']},
     'assets/models/vehicle/truck/zis-5-flatbed/model.glb': {'material': 'tyre', 'caps': True, 'front': '+x', 'steered': ['front']},
     'assets/models/vehicle/armored-car/sdkfz-222-2/model.glb': {'material': 'Material.002', 'caps': True, 'front': '+x', 'steered': ['front']},
     # the BA-20 of Night Sky Miniatures: the BA-64's wheels (`glb-wheel-reuse.mjs`), tyre and hub; the front is +y. Its spare,
@@ -219,6 +226,8 @@ def candidates(spec):
                     found.append((obj, piece, *bounds(obj, piece)))
                 elif len(piece) <= spec.get('cap_faces', CAP_FACES):
                     caps.append((obj, piece, *bounds(obj, piece)))
+        elif spec.get('caps'):
+            caps += [(obj, piece, *bounds(obj, piece)) for piece in pieces(obj) if len(piece) <= spec.get('cap_faces', CAP_FACES)]
     if 'material' in spec and found:
         # a tyre material also covers small pieces and a spare tyre: the wheels are the large pieces that rest on the ground
         tall = max(piece[3].z - piece[2].z for piece in found)

@@ -1,7 +1,9 @@
 // Plays every game of the home page as a phone lying sideways would, as every game is played, and prints one line per
 // game: what breaks, what does not fit or cannot be reached, which touch controls change nothing, how heavy a frame
 // is on a slow phone, and which of pause, continue, playing again and the way home do not work by touch.
-// Usage: npm run mobile-check -- [game...] [--throttle=4] [--portrait] [--size=667x375] [--shots]
+// With --play[=seconds] it only plays each game by touch, at random, as a child would, until it is won or lost, and tells
+// the result and its time, or that none came within the seconds (240 by default) and leaves a shot of where it stood.
+// Usage: npm run mobile-check -- [game...] [--throttle=4] [--portrait] [--size=667x375] [--shots] [--play[=240]]
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import { readFileSync } from 'node:fs'
@@ -22,6 +24,7 @@ const throttle = Number(options.throttle ?? 4)
 /** The smallest side of a control a finger hits reliably, in CSS pixels. */
 const minTouchSize = 44
 const pressMs = 600
+const playSeconds = 'play' in options && Number(options.play ?? 240)
 // --shots saves the start screen and the game at play, to judge by eye whether texts read on a phone
 const shots = 'shots' in options && 'test-results/mobile'
 
@@ -234,6 +237,67 @@ const windowsFlow = async page => {
   return failed
 }
 
+/** A touch of `finger` on the page at `x`, `y`, as the screen sends it: `touchStart`, `touchMove` or `touchEnd`. */
+const touchAt = (cdp, type, x, y, finger = 1) => cdp.send('Input.dispatchTouchEvent', {
+  type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: finger }],
+})
+
+/**
+ * Plays by touch at random until the game is won or lost: holds one or two of its controls at once, taps or drags across
+ * the game, and taps the buttons of its own windows, as a dialog's answers. Returns `won` or `lost` with the seconds
+ * taken, or `none` when no result came within `playSeconds`.
+ */
+const playToResult = async(page, cdp) => {
+  const started = Date.now()
+  // the last moves, to tell what led out of the game when it is left
+  const moves = []
+  const over = async() => {
+    const where = await page.evaluate(() => window.sceneManager.instance.scene?.session?.state
+      ?? `no scene at '${location.hash}', last click ${window.lastClick}`)
+    if (where.startsWith('no scene') || where === 'paused') throw new Error(`${where} after ${moves.slice(-4).join(', ')}`)
+    return where === 'finished'
+  }
+  const random = n => Math.floor(Math.random() * n)
+  const { width, height } = page.viewportSize()
+  while (Date.now() - started < playSeconds * 1000) {
+    if (await over()) break
+    const controls = await page.locator('.joystick-btn:visible, .game-btn:visible').all()
+    const answers = await page.locator('button:visible:not(.joystick-btn, .game-btn, .pause-button, #menu)').all()
+    const choice = Math.random()
+    if (answers.length && choice < .1) {
+      const answer = answers[random(answers.length)]
+      moves.push(`tap ${await answer.evaluate(button => button.id || button.className || button.textContent.trim()).catch(() => '?')}`)
+      await answer.tap({ timeout: 2000 }).catch(() => {})
+    } else if (controls.length && choice < .75) {
+      moves.push('hold')
+      const held = [...new Set([controls[random(controls.length)], ...Math.random() < .4 ? [controls[random(controls.length)]] : []])]
+      for (const [i, control] of held.entries())
+        await control.dispatchEvent('pointerdown', { pointerId: 7 + i, pointerType: 'touch', isPrimary: !i, bubbles: true }).catch(() => {})
+      await page.waitForTimeout(300 + random(1200))
+      for (const [i, control] of held.entries())
+        await control.dispatchEvent('pointerup', { pointerId: 7 + i, pointerType: 'touch', isPrimary: !i, bubbles: true }).catch(() => {})
+    } else {
+      // a tap or a drag across the middle of the game, away from the buttons at its edges
+      const x = width * (.25 + Math.random() * .5), y = height * (.2 + Math.random() * .5)
+      // a button there, as the main menu of a window between rounds, is answered by the taps above, never by chance
+      if (await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button, a, input, select'), [x, y])) continue
+      moves.push(`touch ${Math.round(x)},${Math.round(y)}`)
+      await touchAt(cdp, 'touchStart', x, y)
+      if (Math.random() < .5) for (let step = 1; step <= 5; step++) {
+        await touchAt(cdp, 'touchMove', x + step * (random(41) - 20), y + step * (random(21) - 10))
+        await page.waitForTimeout(40)
+      }
+      await touchAt(cdp, 'touchEnd', x, y)
+    }
+    await page.waitForTimeout(100)
+  }
+  const seconds = Math.round((Date.now() - started) / 1000)
+  if (!await over()) return { result: 'none', seconds }
+  await page.locator('#play-again:visible').waitFor({ timeout: 15_000 }).catch(() => {})
+  const won = await page.evaluate(() => window.sceneManager.instance.scene.ui.outro.includes('olive'))
+  return { result: won ? 'won' : 'lost', seconds }
+}
+
 /** Held upright, a game covers itself with the request to turn the phone: it must be seen, and its way home work. */
 const turnPhone = async page => {
   if (!await page.locator('.turn-phone').isVisible()) return 'no turn-phone request'
@@ -268,6 +332,10 @@ try {
     const line = [`${game}:`]
     try {
       await page.addInitScript(countDraws)
+      // what the last click hit, and in which state of the game, to tell what led out of it
+      await page.addInitScript(() => document.addEventListener('click', event => {
+        window.lastClick = `${event.target.closest?.('button')?.id || event.target.tagName} (${window.sceneManager?.instance?.scene?.session?.state})`
+      }, true))
       await page.addInitScript(() => import('/scenes/SceneManager.js').then(module => {
         window.sceneManager = module.default
       }))
@@ -275,7 +343,12 @@ try {
       await page.waitForFunction(() => window.sceneManager?.instance?.scene, null, { timeout: 90_000 })
       await page.waitForTimeout(1500)
       if (upright) line.push(await turnPhone(page))
-      else {
+      else if (playSeconds) {
+        await startGame(page)
+        const { result, seconds } = await playToResult(page, await context.newCDPSession(page))
+        line.push(`${result} ${seconds}s`)
+        if (result === 'none') await page.screenshot({ path: `test-results/mobile/${game}-none.png` })
+      } else {
         const start = await page.evaluate(layoutFindings, { minTouchSize })
         if (shots) await page.screenshot({ path: `${shots}/${game}-start.png` })
         await startGame(page)
@@ -299,6 +372,7 @@ try {
     } catch (error) {
       failed = true
       line.push(`FAILED ${error.message.split('\n')[0]}`)
+      await page.screenshot({ path: `test-results/mobile/${game}-failed.png` }).catch(() => {})
     }
     if (errors.length) {
       failed = true

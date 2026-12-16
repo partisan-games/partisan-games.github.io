@@ -13,7 +13,6 @@ import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanMovement } from '/core/actor/actionArt.js'
 import { italianRiflemanViews } from '/core/actor/uprisingArt.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
-import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { keys, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import Controls, { playerControls } from '/ui/Controls.js'
@@ -419,12 +418,12 @@ export default class UstanakScene extends Scene2D {
     this.showRoundResult()
   }
 
+  /** Between rounds the match goes on, as a set does in tennis; the way out is the pause (owner). */
   showRoundResult() {
     this.ui.showScreen('round', /* html */`
       <div class="central-screen flex-column ${currentStyleClasses().container}">
         <h3>${text.roundWon(this.round, this.sideName(this.roundWinner), this.vsComputer && this.roundWinner === 0)}</h3>
         <p>${this.score.join(' : ')}</p>
-        ${mainMenuButton('bg-olive')}
         <button class="bg-olive" id="next-round">Next round</button>
       </div>
     `)

@@ -678,7 +678,7 @@ const ww2Stories = [
   },
   // his cap is of his model as marshal, and of his clothes as commander
   withPartisanAccessories({
-    ...bookStory('marsal-tito-3d', 'Drug Tito', marshalLowpolyModule, 'tito'),
+    ...bookStory('marsal-tito-3d', 'Tito', marshalLowpolyModule, 'tito'),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: lookBook.tito.uniform,
     weapons: [bareHands, ...offered(partisanGuns, marshalLowpolyModule.description)],
     create: (stage, way, lookId, weapon, choices) =>

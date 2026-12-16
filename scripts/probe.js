@@ -2,7 +2,7 @@
 // stops when done. Usage: npm run probe -- <address> [steps...] [--size=1200x800] [--no-start] [--touch] [--slow=kbit]
 //   --touch  a phone: a touch screen without a mouse or keyboard
 //   --slow   a slow connection, as a phone's on the road: this many kilobits a second down, 150 ms each way
-//   address  a game, as `jablanica`, a page, as `/art/#3d/nature`, or a story, as `catalog/2d/tenkovi/partizanski-tenk` (a look may follow by its name)
+//   address  a game, as `jablanica`, a page, as `/pages/enciklopedija.html`, or a story, as `catalog/2d/tenkovi/partizanski-tenk` (a look may follow by its name)
 //   Key:ms   holds a key (Playwright's name: ArrowUp, Space, Enter, KeyA...) for that many milliseconds
 //   mouse:ms holds the left mouse button in the middle of the page
 //   click:selector, wait:ms, eval:expression (prints its result), shot or shot:name (saves test-results/probe/name.png)

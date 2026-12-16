@@ -1,0 +1,49 @@
+{
+  "source": "assets/images/sources/aircraft/halifax-optimize/model-source.glb",
+  "before": {
+    "triangles": 32664,
+    "materials": 29,
+    "primitives": 64,
+    "bytes": 407240
+  },
+  "after": {
+    "triangles": 25306,
+    "materials": 29,
+    "primitives": 64,
+    "bytes": 370848
+  },
+  "sha256": {
+    "assets/models/aircraft/handley-page-halifax/light.glb": "006aee77c88d094f7bec3257280bd4c1a5bd546396e444891695807d855dad5f",
+    "assets/images/sources/aircraft/halifax-optimize/prepare.py": "fc9811648b8b636df199d44eed38fff8b4a9d5f394326030dd9e0307d6af2c79",
+    "assets/images/sources/aircraft/halifax-optimize/model-source.glb": "e3bca232773ddd230abf5ec7d0222fec906d5d46fc39ceaca6e2c467b6d8db4f",
+    "assets/images/sources/aircraft/halifax-optimize/meshopt.mjs": "d1bcca392753ebb964cf6dd2e89f42090c896f964f2926a6c0980163ebb4e54c",
+    "assets/images/sources/aircraft/halifax-optimize/meshopt-report.json": "f7026b471ed66dd6a8fe031ebee87dd3f101116de92a14ec043cc70993bb0f21",
+    "assets/images/sources/aircraft/halifax-optimize/remesh.py": "55d0403293c8de26155d56c7453d56600f12b86565395a0a425b18855bef31e7",
+    "assets/images/sources/aircraft/halifax-optimize/remesh-report.json": "e15d69c78c2505803c7f45605ff70cfdfaed69c75a3f57c894bc476b69553375",
+    "assets/images/sources/aircraft/halifax-optimize/previous-light.glb": "de2b7d1b232183d2062100fa04ce40ed20b9e2b10bc4ea5799ef87e2e8bf29b8"
+  },
+  "rejected": "Connected-component decimation including Flat produced visible green interior fragments through the nose",
+  "priorDecimation": {
+    "triangles": 30480,
+    "materials": 29,
+    "primitives": 64,
+    "bytes": 396256
+  },
+  "method": "Existing selective decimation followed by meshoptimizer simplifyWithAttributes with LockBorder; Flat, fuselage, glass, gear and propellers protected",
+  "protectedGeometryCheck": {
+    "primitives": 47,
+    "maxPositionQuantizationError": 0
+  },
+  "experiments": {
+    "planarRetriangulation": {
+      "before": 30480,
+      "after": 30480,
+      "report": "remesh-report.json"
+    },
+    "attributeSimplification": {
+      "before": 30480,
+      "after": 25306,
+      "report": "meshopt-report.json"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Tito · Komandant 1942
 
-[Katalog](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/komandant/goloruk): dodatna varijacija pored maršalske, na istom odobrenom telu i glavi. Odeća, izbor oba postojeća lica i oznake ostaju odvojeni; „Prema uniformi“ daje običan ratni komplet bez kasnijih maršalskih vezova. Na ovoj varijaciji šapka se izostavlja postojećim mehanizmom za odeću, a postojeća partizanska kapa postavlja se na kost glave.
+[Katalog](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/tito/komandant/goloruk): dodatna varijacija pored maršalske, na istom odobrenom telu i glavi. Odeća, izbor oba postojeća lica i oznake ostaju odvojeni; „Prema uniformi“ daje običan ratni komplet bez kasnijih maršalskih vezova. Na ovoj varijaciji šapka se izostavlja postojećim mehanizmom za odeću, a postojeća partizanska kapa postavlja se na kost glave.
 
 [Dva sačuvana fotografska uzora](../../../../../docs/references/ww2-yu/tito/README.md#komandant-1942): reveri i jednostavna bluza prema Jajcu, partizanska kapa potvrđena i u Foči. Sivosmeđa boja je rekonstrukcija, ne podatak iz crno-bele fotografije. Nasleđeni kroj, rukavice i čizme nisu potpuna rekonstrukcija kompleta iz Jajca; dvogled i dijagonalni kaiš nisu dodati, jer je zadatak varijacija uniforme na postojećem modelu. Ne dodavati naslikane dijagonalne kaiševe ili džepove bez provere zajedničkog prednjeg/zadnjeg UV-a.
 

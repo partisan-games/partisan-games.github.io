@@ -1,0 +1,23 @@
+{
+  "tool": "image_gen.imagegen (ugrađeni režim)",
+  "referenceDate": "2026-12-15",
+  "sha256": {
+    "body-uv-guide.png": "823693952d62d948f91cc8f34e4cccc6df39209f384a430db3280977b1b1b1d4",
+    "body-generated.png": "6701875aa4354f0ad3c231edc9e61e6a239e726c9d60a517582f8d0c377e5be1",
+    "tracks-uv-guide.png": "49785be482802c1276c8e67c8c6b54017ec9ddf139b64777fccc22129be9db0c",
+    "tracks-generated.png": "8239c07a5c19af190d78507c0088103763fffe937a13131fb6f8d6af8830b967",
+    "pixel.glb": "1a390f9f9b48dd6189bb8e1ca853a4cd22a922ff048ed052bf8c763698f1f941"
+  },
+  "assets": [
+    {
+      "guide": "body-uv-guide.png",
+      "output": "body-generated.png",
+      "prompt": "Repaint the supplied exact square UV template for a WWII StuG III Ausf. G game-model BASE COLOR texture. This is a texture atlas, never a picture of a vehicle. Keep the original orientation, positions, shapes, gaps, scale, and full-bleed canvas. Pixel-precise technical registration is more important than adding any detail. Fill the light UV islands, extending matching colors over their outlines to prevent seams. The dark gaps are a neutral drab matching the adjacent paint, without outlines. Surface style: high-quality restrained hand-painted pixel art, matte and readable at game scale. Paint a dusty dark yellow / warm tan dominant coat, with a few broad connected muted dark olive green and subdued red-brown brush patches, laid out in a loose diagonal flow rather than spots or tiny camouflage confetti. Rich enough to see under game lighting, no faded photo-gray wash, no gritty high-frequency noise. Paint occasional small edge chips, subtle scuffed steel, a few oily dark seams and short scratches. Keep most broad plates clean. UV disks: wheel at x14%, y83% needs a deep charcoal rubber outer tire, muted painted-metal hub, clear bolt ring and metal nut. Maintain actual circles centered and scaled to the supplied shapes. The rings near top center and upper right are cast steel sprocket and hub: preserve apertures exactly, use dark slate-gray steel and warm thin worn edge. Keep the ring at x37% y17% as dark rubber. Upper-center square small mechanical parts muted dark steel. On actual armor islands add only faint original-looking hinges and rivets when the existing contour suggests their position. Uniform diffuse atlas lighting, no cast shadows, no black graffiti, no text, no logos, no insignia, no orange rust or paint bucket outlines. Make this look like a finished 2D pixel texture, exact same UV arrangement, not concept art."
+    },
+    {
+      "guide": "tracks-uv-guide.png",
+      "output": "tracks-generated.png",
+      "prompt": "Repaint this exact technical UV texture atlas for the steel tracks of a WWII vehicle, square, orthographic albedo flat texture. Keep the exact eight evenly spaced horizontal rows, exact edges, pin centers and hatch shapes, square dimensions, no frame or margins. Left 57% is the external track shoe faces: each row one rectangular cast-steel link with the two trapezoidal punched shape/details and small pin circles in their exact positions. Paint a narrow worn raised horizontal traction cleat aligned to the existing horizontal bar in each row. Right 43% is a secondary part of the link with two trapezoidal inner guide horns per row. Whole metal material is low-contrast dark charcoal-brown manganese steel, worn slate visible only on raised contact surfaces, with subtle warm dust in the corners and dark deep recesses. Crisp game pixel-art texture that stays legible at 256px, repeated link structure, extremely sparse chips. No blown highlights, no yellow glow, no green, no orange rust, no photoreal grime, no 3D perspective, no lettering, no shadows outside the flat link faces. Bleed the painted steel between neighboring rows so their seam is a narrow pin-joint, not a blank horizontal gap. Make a game-ready repeating track atlas with the exact existing layout."
+    }
+  ]
+}

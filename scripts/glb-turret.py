@@ -47,13 +47,13 @@ TURRETS = {
         'gun': [{'y': (None, -11.5), 'z': (17.5, None)}],
         'ring': 16.5, 'trunnion': (.55, -11, 19.4), 'elevation': (-10, 20),
     },
-    # the APX 1 CE turret of the Somua S35, the Germans' and the Partisans' alike; its 47 mm SA 35 lays from -18 to +18
+    # the APX 1 CE turret of the Somua S35; its 47 mm SA 35 lays from -18 to +18
     # degrees (littlewars.se/french1940/s35.html, quartermastersection.com)
-    **{f'assets/models/tank/{name}/model.glb': {
+    'assets/models/tank/somua-s35/model.glb': {
         'turret': [{'z': (17.15, None), 'y': (-25, 2), 'x': (-7.5, 7.5)}],
         'gun': [{'y': (None, -14.5), 'z': (18, None), 'x': (-3.5, .5)}],
         'ring': 17, 'trunnion': (-1.5, -13, 19.4), 'elevation': (-18, 18),
-    } for name in ('somua-s35', 'somua-s35-partisan')},
+    },
     # the APX-R turret of the Renault R35; its 37 mm SA 18 lays from -16 to +20 degrees (littlewars.se/french1940/r35.html)
     'assets/models/tank/renault-r35/model.glb': {
         'turret': [{'z': (14.25, None), 'x': (-9, 8), 'y': (-7.5, 7.5)}],
@@ -109,7 +109,7 @@ TURRETS = {
     },
     # the downloaded lowpoly T-34, its gun a part of its own; the 76 mm F-34 lays from -5 to +25 degrees (Zaloga, T-34/76
     # Medium Tank 1941-45)
-    'assets/models/tank/t-34-lowpoly/model.glb': {
+    'assets/images/sources/vehicles/t-34-lowpoly-detail/model-source.glb': {
         'turret': [{'z': (.42, None)}], 'gun nodes': ['Gun_Material_0'],
         'ring': .4, 'trunnion': (0, -.9, .55), 'elevation': (-5, 25),
     },
@@ -157,7 +157,7 @@ TURRETS = {
         'gun': [{'y': (None, -1.45), 'z': (1.7, None), 'x': (-.35, .45)}],
         'ring': 1.55, 'trunnion': (.07, -1.3, 1.93), 'elevation': (-10, 20),
     },
-    'assets/models/tank/m4-sherman-lowpoly/model.glb': {
+    'assets/images/sources/vehicles/sherman-m4-pixel/model-source.glb': {
         'turret': [], 'turret nodes': ['Object_55', 'Object_56', 'Object_58', 'Object_59'], 'gun nodes': ['Object_57'],
         'ring': 2.05, 'trunnion': (0, -.85, 2.4), 'elevation': (-10, 25),
     },
@@ -222,7 +222,7 @@ TURRETS = {
     # the Sd.Kfz. 222, its front along +x: an open-topped turret, its sloping skirt and mesh frame in one piece above
     # the hull roof, and the 2 cm KwK 30 with its mount. The laying is an estimate: the KwK 30 dips to -9.5 degrees
     # (Wikipedia, 2 cm KwK 30) and the same open turret of the Sd.Kfz. 234/1 raises its gun to +70 (Wikipedia, Sd.Kfz. 234)
-    'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {
+    'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': {
         'turret': [{'z': (7.03, None), 'x': (90.8, 101), 'y': (-132.3, -125.3)}],
         'gun': [{'x': (97.9, None), 'y': (-129, -128.5)}, {'x': (95.8, 97.9), 'y': (-129.1, -128.35), 'z': (7.3, 8.3)}],
         'ring': 7, 'trunnion': (96, -128.7, 7.8), 'elevation': (-9.5, 70),

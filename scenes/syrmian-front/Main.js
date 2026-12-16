@@ -2,7 +2,6 @@ import { viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import BattleBackground, { battlefields } from './BattleBackground.js'
 import { healthBar, powerBar } from '/ui/components.js'
-import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import Controls, { tankLeftControls, tankRightControls } from '/ui/Controls.js'
 import Tank, { tankKinds } from '/core/gameplay/bodies/vehicles/Tank.js'
@@ -153,12 +152,12 @@ export default class TenkiciScene extends Scene2D {
     this.showRoundResult()
   }
 
+  /** Between rounds the match goes on, as a set does in tennis; the way out is the pause (owner). */
   showRoundResult() {
     this.ui.showScreen('round', /* html */`
       <div class="central-screen flex-column ${currentStyleClasses().container}">
         <h3>${text.roundWon(this.round, this.sideName(this.roundWinner))}</h3>
         <p>${this.score.join(' : ')}</p>
-        ${mainMenuButton('bg-olive')}
         <button class="bg-olive" id="next-round">Next round</button>
       </div>
     `)

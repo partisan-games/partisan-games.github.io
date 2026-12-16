@@ -23,7 +23,33 @@ const createGroup = model => {
   return group
 }
 
-const prepareMesh = async({ model: imported, file, size = 2, texture, pixelated, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
+/**
+ * Paints anew the materials of `model` that `materials` names, so one file serves several looks: each gets its `color`
+ * (linear, as glTF writes it) and its `map`, a picture under the models folder drawn on the UVs and sampling of the
+ * picture it replaces, sharp when `pixelated`.
+ */
+async function repaint(model, materials) {
+  const pictures = new Map()
+  const picture = path => {
+    if (!pictures.has(path)) pictures.set(path, textureLoader.loadAsync(`${assets.models}${path}`))
+    return pictures.get(path)
+  }
+  const named = new Set()
+  model.traverse(child => child.isMesh && [child.material].flat()
+    .forEach(material => Object.hasOwn(materials, material.name) && named.add(material)))
+  await Promise.all([...named].map(async material => {
+    const { color, map, pixelated } = materials[material.name]
+    if (color) material.color.setRGB(...color)
+    if (!map) return
+    const painted = material.map.clone()
+    painted.source = (await picture(map)).source
+    painted.needsUpdate = true
+    if (pixelated) pixelate(painted)
+    material.map = painted
+  }))
+}
+
+const prepareMesh = async({ model: imported, file, size = 2, texture, materials, pixelated, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
   let model = imported
   if (fitVisible) {
     // Keep the imported rig's scale and bind matrices intact. Its visible skin can be offset from its skeleton.
@@ -42,6 +68,7 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, pixelated,
   if (shouldCenter) centerMesh(model)
   if (shouldAdjustHeight) adjustHeight(model)
 
+  if (materials) await repaint(imported, materials)
   const map = texture ? await textureLoader.loadAsync(`${assets.textures}${texture}`) : null
 
   model.traverse(child => {
@@ -319,7 +346,7 @@ export const sharedClips = ({ prefix, clipStarts, forearmTwist }, names) =>
 
 /*
 * Handle model load and preparation (scale, rotate, etc.)
-* param object: { file, size, texture, mtl, angle, axis, shouldCenter, shouldAdjustHeight, ... }
+* param object: { file, size, texture, materials, mtl, angle, axis, shouldCenter, shouldAdjustHeight, ... }
   * param.animDict is needed for separate fbx animations; param.clipStarts cuts some of them to begin later (`startClips`);
   * param.forearmTwist turns the forearms with the hands (`spreadTwist`); param.motionHips, the height of the hips of
   * the rig the shared motions were made for, in its own units, fits them to a body of other proportions (`scaleHips`)

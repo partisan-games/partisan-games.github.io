@@ -58,3 +58,9 @@ test('holding a touch button does not open the browser menu', t => {
     assert.ok(longPress.defaultPrevented)
   }
 })
+
+test('the joystick shows only the arrows its game uses', t => {
+  const touch = new Touch({ useJoystick: true, arrows: ['down', 'left', 'right'] })
+  t.after(() => touch.end())
+  assert.equal(document.querySelectorAll('.joystick-btn').length, 3)
+})

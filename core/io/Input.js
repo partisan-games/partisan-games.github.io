@@ -12,14 +12,14 @@ const keyChanges = { document: ['keydown', 'keyup', 'visibilitychange', 'game-in
  */
 class Input {
   constructor({
-    useKeyboard = hasMouse, useJoystick = isTouchScreen, buttonDict, attackKey, touchPressesPointer, mode,
+    useKeyboard = hasMouse, useJoystick = isTouchScreen, arrows, buttonDict, attackKey, touchPressesPointer, mode,
     screenArrowsStrafe = false, tapToAttack = false, toggleRun = false,
   } = {}) {
     if (mode !== undefined && !['mouse', 'screen'].includes(mode)) throw new Error(`Unknown input mode: ${mode}`)
     if (mode === 'mouse' && !useKeyboard) throw new Error('Mouse controls require a keyboard input.')
     if (useKeyboard) this.keyboard = new Keyboard({ attackKey, touchPressesPointer, listen: mode !== 'screen' })
     this.screen = new Touch({
-      useJoystick,
+      useJoystick, arrows,
       buttonDict, enabled: mode !== 'mouse', toggleRun,
     })
     if (this.keyboard && mode !== 'screen') this.listenKeys('addEventListener')

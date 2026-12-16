@@ -82,7 +82,7 @@ def registered(name, landmarks):
 
 
 def main():
-    gltf, binary = TOOLS['read_glb']((MODEL / 'model.glb').read_bytes())
+    gltf, binary = TOOLS['read_glb']((SOURCE / 'model-source.glb').read_bytes())
     images = {'Body1Mtl': registered('body', BODY), 'Wheels1Mtl': registered('wheels', WHEELS)}
     replacements = {}
     for material in gltf['materials']:

@@ -97,26 +97,12 @@
     "redAndBlueChannels": "identical",
     "geometryAlbedoAlphaAndMaterials": "identical bytes"
   },
-  "vehicle/armored-car/sdkfz-222/model.glb": {
-    "inputSha256": "4d57b008080e14fe635fab739ce9da84e656868f5c0b95bb523d50ef6c37c695",
-    "outputSha256": "65b4f553b8a82137415c90ec9af50c8fa5eaf3bbf9bf098298b76c4979573d4f",
-    "bytesBefore": 381628,
-    "bytesAfter": 184012,
-    "tool": "glb-draco.mjs"
-  },
   "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb": {
     "inputSha256": "d58c5334cb451d9e35c262c472fb2493cf53e2bcf118e41da58bd8cebadc02e5",
     "outputSha256": "7b6f3a46ec742031100809a9fcc983ec53ac529948ce72fbbedf852aeff0d311",
     "bytesBefore": 485448,
     "bytesAfter": 287836,
     "tool": "glb-draco.mjs"
-  },
-  "tank/t-34-85/pixel.glb": {
-    "inputSha256": "7d715aa49c645e5a6b63871313436570a55e5c6bdd8308672e89475c2ef089cb",
-    "outputSha256": "ab9beb45571d677b026ce9c59b4b8f8c02bdd4711809a8a60961ba226f55284a",
-    "bytesBefore": 41232,
-    "bytesAfter": 38188,
-    "tool": "glb-textures-webp.py"
   },
   "vehicle/train/br57-armored-tender/model.glb": {
     "inputSha256": "cef0718a65c71c10fcd080ab99f9533b10eb5b820eff4c9c7c1ab61346572d70",

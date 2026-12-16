@@ -218,10 +218,8 @@ if __name__ == '__main__':
         apply('vehicle/train/br50/model.glb', br50)
         apply('vehicle/train/br50/art-source/model.glb', br50)
     elif phase == 'delivery':
-        for name in ('model.glb', 'german-dunkelgrau.glb'):
-            apply('vehicle/armored-car/sdkfz-222/' + name, lambda path: run_tool('glb-draco.mjs', path))
-        for name in ('tank/t-34-85/pixel.glb', 'vehicle/train/br57-armored-tender/model.glb'):
-            apply(name, lambda path: run_tool('glb-textures-webp.py', path))
+        apply('vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb', lambda path: run_tool('glb-draco.mjs', path))
+        apply('vehicle/train/br57-armored-tender/model.glb', lambda path: run_tool('glb-textures-webp.py', path))
     elif phase == 'materials':
         for name in ('tank/su-85/model.glb', 'tank/su-100/model.glb'):
             apply(name, lambda path: run_tool('glb-merge-materials.py', path))

@@ -188,7 +188,7 @@ const gunTower = model => async stage => {
  * fighters.
  */
 
-const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47', 'halifax', 'blenheim-iv'])
+const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47', 'halifax', 'blenheim-iv', 'dfs-230'])
 
 export const aircraft = [
   { id: 'bombarder-b-17-3d', name: 'Boeing B-17 Flying Fortress', block: warplaneModule, stage: Stage3D,

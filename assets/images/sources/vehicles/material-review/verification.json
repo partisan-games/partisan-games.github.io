@@ -14,19 +14,9 @@
     "meshCountIdentical": true,
     "compressedGeometry": "identical bytes"
   },
-  "vehicle/armored-car/sdkfz-222/model.glb": {
-    "nodesIdentical": true,
-    "meshCountIdentical": true
-  },
   "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb": {
     "nodesIdentical": true,
     "meshCountIdentical": true
-  },
-  "tank/t-34-85/pixel.glb": {
-    "nodesIdentical": true,
-    "meshCountIdentical": true,
-    "compressedGeometry": "identical bytes",
-    "images": "identical decoded RGBA"
   },
   "vehicle/train/br57-armored-tender/model.glb": {
     "nodesIdentical": true,

@@ -1,6 +1,6 @@
 # Handley Page Halifax
 
-[model.glb](model.glb) je britanski četvoromotorni teški bombarder Halifax B Mk II Series IA, iz GLB-a `halifax.glb`; 148. eskadrila RAF-a njime je od 1944. iz Brindizija spuštala potrepštine partizanima ([avijacija](../../../../docs/references/ww2-yu/avijacija/README.md)). Model je u bazenu aviona i katalogu, a podaci su u [statistici](../../../../data/modelStatistics.json) (`halifax`).
+[Izvorni model](../../../images/sources/aircraft/halifax-optimize/model-source.glb) je britanski četvoromotorni teški bombarder Halifax B Mk II Series IA, iz GLB-a `halifax.glb`; 148. eskadrila RAF-a njime je od 1944. iz Brindizija spuštala potrepštine partizanima ([avijacija](../../../../docs/references/ww2-yu/avijacija/README.md)). Model je u bazenu aviona i katalogu, a podaci su u [statistici](../../../../data/modelStatistics.json) (`halifax`).
 
 Ugrađeni metapodaci navode autora [manilov.ap](https://sketchfab.com/manilov.ap), [izvornu stranicu](https://sketchfab.com/3d-models/halifax-2ecaec6695ae48e1b8b0335b8a2e87f0) i licencu CC BY 4.0.
 
@@ -19,3 +19,17 @@ Pre: 40.647 trouglova, 37 materijala, 106 crtanja, 26 slika, 3,1 MB. Posle: 32.6
 Elise su providni diskovi sa zamućenim lopaticama, kakvi su i u izvoru; svaki disk sa svojom kapom je čvor `Propeller_1` … `Propeller_4` ([glb-group-nodes.py](../../../../scripts/glb-group-nodes.py)), pa se okreće. Točkovi, noge, poklopci trapa i repni točak su pod čvorom `Gear_1`, koji igra prikazuje samo kad avion stoji ili sleće.
 
 Nos je ka −z. Raspon modela je 29,95 m, pa `size` 6,909 daje pravi raspon Mk II, 30,12 m ([bazen aviona](../../../../data/ww2Aircraft.json)). Vickers K u nosu je na vrhu cevi modela; osam bombi u bazenu je procena.
+
+## Lakša verzija
+
+[Lakši](../../../../pages/catalog.html#3d/avioni/handley-page-halifax) koristi [light.glb](light.glb), sa 25.306 trouglova prema 32.664 u originalu, odnosno 22,5% manje. Fajl ima 370.848 bajtova prema 407.240. Broj materijala ostaje 29, a primitiva 64. Lakša verzija je jedini izgled u katalogu i koristi se u bazenu aviona. Izvorni model čuva se uz pripremu.
+
+Smanjenje je ograničeno na odabrane materijale čvora `Body`. Trup `fuzel-FACES`, unutrašnji sklop `Flat`, providne površine, trap i elise zadržavaju izvornu geometriju. Pokušaj razdvajanja na povezane komponente i smanjenja `Flat` dao je 29.391 trougao, ali su se pri krupnom pregledu pojavili zeleni fragmenti kroz nos, pa je odbačen.
+
+Upoređeni su ceo model iz pet uglova i krupni pogledi na nos, kabinu, leđnu kupolu, ploču iza nje, krila i rep. [Ponovljiva priprema](../../../images/sources/aircraft/halifax-optimize/prepare.py) i [mere sa hashovima](../../../images/sources/aircraft/halifax-optimize/preparation.json).
+
+### Nove tehnike
+
+Posle selektivne decimacije ostajalo je 30.480 trouglova. Pretriangulacija ravnih povezanih ploha uz očuvane granične tačke i interpolaciju nije donela uštedu. [Skript pokušaja](../../../images/sources/aircraft/halifax-optimize/remesh.py) i [izveštaj](../../../images/sources/aircraft/halifax-optimize/remesh-report.json).
+
+Meshoptimizerov `simplifyWithAttributes` zatim je smanjio broj sa 30.480 na 25.306, odnosno još 17%. Menja se izbor trouglova uz očuvane postojeće vrednosti temena, težine normala i UV koordinata i zaključane otvorene granice `LockBorder`. Posle toga geometrija prolazi Draco. Unutrašnji `Flat` i trup `fuzel-FACES` izuzeti su iz ove faze jer njihovim smanjenjem nastaju vidljivi proboji oko kabine. [Skript](../../../images/sources/aircraft/halifax-optimize/meshopt.mjs), [mere po delovima](../../../images/sources/aircraft/halifax-optimize/meshopt-report.json) i [prethodna verzija](../../../images/sources/aircraft/halifax-optimize/previous-light.glb).

@@ -50,6 +50,12 @@ SUBJECTS = {'sdkfz-231': ('vehicle/armored-car/sdkfz-231', {
     # the cab, the sides of the bed and the road wheels under a camouflage of sand and green; the bed's floor keeps its wood
     'Car_Color_A_blinn': (DUNKELGRAU, [], 2), 'Car_Color_B_blinn': (DUNKELGRAU, [], 2),
     'Rims_Color_blinn': (DUNKELGRAU, [], 2),
+}), 'krupp-protze': ('vehicle/truck/krupp-protze', {
+    # one picture for cab, bed and seats under a camouflage of three colours on a dark ground; the wheels keep their picture
+    'Material__30': (DUNKELGRAU, [], 4),
+}), 'horch-108': ('vehicle/car/horch-108', {
+    # the body, its hood and the rims and frame in Dunkelgelb; the tyres, seats and glass keep theirs
+    'body_metal1': (DUNKELGRAU, []), 'metal1': (DUNKELGRAU, []),
 }), 'sdkfz-251-applepie': ('vehicle/armored-car/sdkfz-251-applepie', {
     # hull and wheels in one picture under a camouflage of three colours; its machine gun keeps its own
     'Main1Mtl': (DUNKELGRAU, [], 3),

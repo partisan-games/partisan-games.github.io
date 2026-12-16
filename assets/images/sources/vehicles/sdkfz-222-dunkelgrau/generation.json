@@ -10,7 +10,7 @@
     "sha256": "d58c5334cb451d9e35c262c472fb2493cf53e2bcf118e41da58bd8cebadc02e5"
   },
   "initialReferenceSha256": {
-    "assets/models/vehicle/armored-car/sdkfz-222/model.glb": "eca9a866a4939860c3736ae7822ef9ed0426aa4cef25ed3b4ad7a24cec13e46e",
+    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb": "eca9a866a4939860c3736ae7822ef9ed0426aa4cef25ed3b4ad7a24cec13e46e",
     "assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb": "24efffa455989dcc9dacacb2dbcb2fccce5424219276e6a5e1b7025dee0435f7"
   },
   "sha256": {

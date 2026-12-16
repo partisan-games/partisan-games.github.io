@@ -28,7 +28,11 @@
     "file": "tank/panzer-III-detailed/model.glb",
     "size": 2.5,
     "noseDeg": 180,
-    "muzzle": [0.01, 1.96, -2.86]
+    "muzzle": [0.01, 1.96, -2.86],
+    "looks": [
+      { "id": "dunkelgrau", "name": "Dunkelgrau" },
+      { "id": "camo", "name": "Kamuflaža", "materials": { "Material.002": { "map": "tank/panzer-III-detailed/camo.webp", "pixelated": true } } }
+    ]
   },
   "panzer-iii-heavy": {
     "name": "Panzer III teški",
@@ -68,19 +72,7 @@
     "file": "tank/somua-s35/model.glb",
     "size": 2.62,
     "noseDeg": 180,
-    "muzzle": [0.152, 1.977, -2.406],
-    "looks": [
-      {
-        "id": "nemacki",
-        "name": "Nemački"
-      },
-      {
-        "id": "partizanski",
-        "name": "Partizanski",
-        "file": "tank/somua-s35-partisan/model.glb",
-        "size": 2.62
-      }
-    ]
+    "muzzle": [0.152, 1.977, -2.406]
   },
   "panzer-i": {
     "name": "Panzer I",
@@ -106,7 +98,16 @@
     "paint": "dunkelgrau",
     "file": "tank/panzer-i-lowpoly/model.glb",
     "size": 1.64,
-    "noseDeg": -90
+    "noseDeg": -90,
+    "looks": [
+      { "id": "pixel", "name": "Pixel art" },
+      { "id": "camo", "name": "Kamuflaža", "materials": {
+        "material": { "color": [0.34, 0.236, 0.103] },
+        "Pz.Kpfw.I_Ausf.A__LIMITED_to_500px": { "map": "tank/panzer-i-lowpoly/camo.webp" },
+        "Pz.Kpfw.I_Ausf.A__LIMITED_to_500px__1": { "map": "tank/panzer-i-lowpoly/camo-1.webp" },
+        "Pz.Kpfw.I_Ausf.A__LIMITED_to_500px__2": { "map": "tank/panzer-i-lowpoly/camo-2.webp" }
+      } }
+    ]
   },
   "renault-r35": {
     "name": "Renault R35",
@@ -229,7 +230,7 @@
     "kind": "mediumTank",
     "paint": "green4BO",
     "shell": "shell75",
-    "file": "tank/t-34-lowpoly/model.glb",
+    "file": "tank/t-34-lowpoly/detail.glb",
     "size": 2.45,
     "noseDeg": 180,
     "muzzle": [0, 2.01, -3.103]
@@ -261,7 +262,7 @@
     "kind": "mediumTank",
     "paint": "green4BO",
     "shell": "shell75",
-    "file": "tank/t-34-85/pixel.glb",
+    "file": "tank/t-34-85/model.glb",
     "size": 2.457,
     "noseDeg": 0,
     "muzzle": [0.018, 1.894, -4.029],
@@ -269,13 +270,17 @@
     "looks": [
       {
         "id": "pixel",
-        "name": "Pixel art"
+        "name": "Pixel art",
+        "materials": {
+          "metal_T34": { "map": "tank/t-34-85/pixel-metal.webp", "pixelated": true },
+          "tread_metal_t34tread": { "map": "tank/t-34-85/pixel-tread.webp", "pixelated": true },
+          "wheel_metal_masked_T34wheel": { "map": "tank/t-34-85/pixel-wheel.webp", "pixelated": true },
+          "wheel_metal_masked_T34wheelb": { "map": "tank/t-34-85/pixel-wheel-b.webp", "pixelated": true }
+        }
       },
       {
         "id": "original",
-        "name": "Original",
-        "file": "tank/t-34-85/model.glb",
-        "size": 2.457
+        "name": "Original"
       }
     ]
   },
@@ -360,7 +365,7 @@
     "kind": "mediumTank",
     "paint": "dunkelgrau",
     "shell": "shell75",
-    "file": "tank/stug-iii-g/model.glb",
+    "file": "tank/stug-iii-g/pixel.glb",
     "size": 2.2,
     "noseDeg": 90,
     "muzzle": [0.659, 1.23, -3.388]
@@ -401,7 +406,7 @@
     "kind": "mediumTank",
     "paint": "oliveDrab",
     "shell": "shell75",
-    "file": "tank/m4-sherman-lowpoly/model.glb",
+    "file": "tank/m4-sherman-lowpoly/pixel.glb",
     "size": 2.691,
     "noseDeg": 180,
     "muzzle": [0, 1.979, -2.917],
@@ -481,8 +486,11 @@
       {
         "id": "original",
         "name": "Original",
-        "file": "vehicle/armored-car/sdkfz-222/model.glb",
-        "size": 2.17
+        "materials": {
+          "Body1Mtl": { "map": "vehicle/armored-car/sdkfz-222/original-body.webp" },
+          "Wheels1Mtl": { "map": "vehicle/armored-car/sdkfz-222/original-wheels.webp" },
+          "tyre": { "map": "vehicle/armored-car/sdkfz-222/original-wheels.webp" }
+        }
       }
     ]
   },
@@ -802,6 +810,39 @@
     "size": 0.995,
     "noseDeg": 180,
     "sizeNote": "u razmeri kompleta, po dužini KS 750 sa prikolicom, 2,385 m"
+  },
+  "horch-108": {
+    "name": "Horch 108",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/horch-108/german-dunkelgrau.glb",
+    "size": 1.94,
+    "noseDeg": 180,
+    "sizeNote": "visina modela; izvor ne daje mere"
+  },
+  "horch-901": {
+    "name": "Horch 901",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/horch-901/model.glb",
+    "size": 1.94,
+    "sizeNote": "stvarna dužina 4,70 m; krov je spušten"
+  },
+  "einheitsdiesel": {
+    "name": "Einheitsdiesel",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/einheitsdiesel/model.glb",
+    "size": 2.22,
+    "sizeNote": "procena po gumama 210-18; izvor ne daje mere"
+  },
+  "krupp-protze": {
+    "name": "Krupp-Protze",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/krupp-protze/german-dunkelgrau.glb",
+    "size": 1.96,
+    "sizeNote": "visina iz Vikipedije, sa podignutim vetrobranom"
   },
   "steyr-rso": {
     "name": "Steyr RSO",

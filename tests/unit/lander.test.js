@@ -39,3 +39,11 @@ test('a lander touching down too fast breaks, a gentle one lands', async() => {
   assert.equal(soft.lander.hasLanded, true)
   assert.deepEqual(soft.lander.velocity.toArray(), [0, 0])
 })
+
+test('a lander has no arrow up on a touch screen: nothing pushes it down', async() => {
+  createPageElements()
+  const { default: Lander } = await import('/core3d/objects/Lander.js')
+  const lander = new Lander({ platform: { position: { y: 0 } }, mesh: new Group() })
+  assert.ok(!lander.input.screen.arrows.includes('up'))
+  lander.end()
+})
