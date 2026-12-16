@@ -131,6 +131,53 @@ test('in neretva only the Germans use trenches and the Chetniks rise from behind
   assert.deepEqual([...images()], ['kamenje.webp'])
 })
 
+test('Neretva mixes three prepared Chetniks in both rows, with real volleys and the same identity after replacement', async t => {
+  const { default: Neretva } = await import('/scenes/neretva/Main.js')
+  const { chetnikRiflemanViews, chetnikAssaultViews, chetnikGunnerViews } = await import('/core/actor/soldiers/cetnikArt.js')
+  const { frontSoldier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
+  const expected = [chetnikRiflemanViews.front, chetnikAssaultViews.front, chetnikGunnerViews.front]
+  const scene = new Neretva()
+  scene.init()
+  scene.clear = () => {}
+  t.after(() => scene.end())
+  t.mock.method(scene.ui, 'showMessage')
+  scene.bringChetniks()
+  for (const row of scene.ucestalost.keys()) scene.ucestalost.set(row, 0)
+  for (const row of [scene.bliziRovovi, scene.daljiRovovi]) {
+    assert.deepEqual(new Set(row.map(post => post.art)), new Set(expected))
+    for (const post of row) {
+      const sprite = post.view.view
+      assert.equal(post.art.view, 'front')
+      assert.ok(Math.abs(post.art.standingPixels * sprite.scaleOf(post.art) - sprite.height) < 1e-9)
+      assert.equal(sprite.anchorAt(post.art).y, sprite.y + sprite.height / 2)
+      assert.equal(post.body.kind.weapon.firearm, post.art.firearm)
+    }
+  }
+  for (const art of expected) {
+    const post = scene.bliziRovovi.find(post => post.art === art)
+    const { body, cover, view, fighter } = post
+    const health = scene.energija
+    fighter.raise()
+    for (let time = 0; fighter.risen && time < 15; time += 1 / 120) scene.update(1 / 120)
+    assert.equal(fighter.risen, false, 'each soldier ducks after his actual volley')
+    assert.equal(body.shotsFired, art.firearm === 'zb26' ? 5 : 2)
+    assert.ok(Math.abs(health - scene.energija - 10) < 1e-8, 'a whole volley keeps the established damage')
+    fighter.raise()
+    scene.proveriPogotke([post], { x: cover.x, y: cover.y })
+    assert.equal(body.dead, true, 'all three use the same clickable firing window')
+    view.update(frontSoldier.fallTime / 2)
+    assert.ok(view.fallen > 0 && view.fallen < 1, 'the prepared fall sinks behind the cover')
+    body.update(frontSoldier.fallTime)
+    scene.podizi(0)
+    assert.notEqual(post.body, body)
+    assert.equal(post.art, art)
+    assert.equal(post.view, view)
+    assert.equal(post.cover, cover)
+    assert.equal(post.view.view.art, art)
+    assert.equal(post.body.kind.weapon.firearm, art.firearm)
+  }
+})
+
 test('neretva owns separate covers, keeps its shot window and replaces the whole formation together', async t => {
   const { default: Neretva } = await import('/scenes/neretva/Main.js')
   const scene = new Neretva()
@@ -173,8 +220,9 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   scene.init()
   scene.clear = () => {}
   t.after(() => scene.end())
-  const { chetnikRiflemanViews } = await import('/core/actor/soldiers/cetnikArt.js')
-  const factions = () => new Set(scene.sveSvabe.map(({ art }) => art === chetnikRiflemanViews.front ? 'cetnici' : 'nemci'))
+  const { chetnikRiflemanViews, chetnikAssaultViews, chetnikGunnerViews } = await import('/core/actor/soldiers/cetnikArt.js')
+  const chetnikArts = [chetnikRiflemanViews.front, chetnikAssaultViews.front, chetnikGunnerViews.front]
+  const factions = () => new Set(scene.sveSvabe.map(({ art }) => chetnikArts.includes(art) ? 'cetnici' : 'nemci'))
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
   assert.ok(scene.background.image.src.endsWith('/neretva-zima/nemci.webp'))

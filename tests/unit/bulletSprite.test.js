@@ -32,6 +32,35 @@ test('a round points the way it moves on the screen, as a camera following its s
   assert.ok(Math.abs(sprite.angle - Math.PI / 4) < 1e-9, 'a round fired again starts anew')
 })
 
+test('the shared MG34 view plays one real burst per five rounds, rests and stays silent after death', async t => {
+  const { default: MachineGunner, machineGun } = await import('/core/gameplay/bodies/soldiers/MachineGunner.js')
+  const { default: MachineGunnerSprite } = await import('/core/actor/soldiers/MachineGunnerSprite.js')
+  const { topProjection } = await import('/core/actor/projection.js')
+  const { gunSound } = await import('/core/actor/gunSounds.js')
+  const clock = { now: 0 }
+  const body = new MachineGunner({ clock })
+  const view = new MachineGunnerSprite(body, { projection: topProjection({ pxPerMeter: 40 }) })
+  assert.equal(view.shotSound.file, gunSound('mg34').shot)
+  const play = t.mock.method(view.shotSound, 'play', () => {})
+  for (let burst = 1; burst <= 2; burst++) {
+    clock.now += machineGun.pause + 1
+    for (let round = 0; round < machineGun.burst; round++) {
+      clock.now += machineGun.reload + .001
+      assert.equal(body.shoot(), true)
+      view.update(.01)
+      assert.equal(play.mock.callCount(), burst)
+    }
+    assert.equal(body.shoot(), false, 'the real gun rests between bursts')
+    view.update(.01)
+    assert.equal(play.mock.callCount(), burst)
+  }
+  body.takeHit(1000)
+  clock.now += 10
+  assert.equal(body.shoot(), false)
+  view.update(.01)
+  assert.equal(play.mock.callCount(), 2)
+})
+
 test('Krupanj gives real machine-gun rounds a visible tracer while the default picture and projectile physics stay intact', async() => {
   const { default: MachineGunner } = await import('/core/gameplay/bodies/soldiers/MachineGunner.js')
   const { default: MachineGunnerSprite } = await import('/core/actor/soldiers/MachineGunnerSprite.js')

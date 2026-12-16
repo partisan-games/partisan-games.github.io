@@ -32,16 +32,18 @@ export default class VoiceBudget {
   }
 
   /**
-   * Gain added to an on-screen source so that, next to the player, it is never quieter than `screenMix.nearLevel`;
-   * a steady source only needs to reach `screenMix.floorLevel` where it is. `mixOffset` (dB) then tunes the sound.
+   * Gain added to an on-screen source to meet its profile's floor; next to the player it keeps `screenMix.span` dB
+   * of distance headroom. A steady source only reaches the floor where it is. `mixOffset` (dB) tunes the sound.
    */
   makeup(voice) {
     const offset = 10 ** (voice.mixOffset / 20)
     const sample = voice.spatialState
     if (!sample?.screen) return offset
+    const floorLevel = 10 ** (voice.profile.screenFloorDb / 20)
+    const nearLevel = floorLevel * 10 ** (screenMix.span / 20)
     const fullLevel = this.level(voice.session, voice.profile, voice.volume * voice.variationVolume, 1) * voice.loudness
-    const floor = screenMakeup(fullLevel, screenMix.floorLevel * 10 ** (sample.distanceRatio * screenMix.span / 20))
-    const raised = voice.steady ? floor : screenMakeup(fullLevel)
+    const floor = screenMakeup(fullLevel, floorLevel * 10 ** (sample.distanceRatio * screenMix.span / 20))
+    const raised = voice.steady ? floor : screenMakeup(fullLevel, nearLevel)
     // The offset tunes a sound within the mix, but never takes it below the audibility floor where it is.
     return Math.max(raised * offset, floor)
   }

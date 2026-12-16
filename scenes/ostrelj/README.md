@@ -13,7 +13,7 @@ Scena je [partizanska železnica](#partizanska-železnica-19411944) oko Drvara i
 - **Kamera** su oči borca koji kasni: stoji ispred lokomotive, desno od nje, kao na fotografiji prve partizanske lokomotive, pa ide uz nju i penje se na prednji kraj perona, do drugova koji počinju ukrcavanje na platforme odmah iza nje. Tu staje i okreće se za vozom koji odlazi, a masa maše; posle nekoliko desetina metara slika prelazi na njega za topom na zadnjoj platformi, okrenutim napred levo.
 - **Uvod i zadatak.** Prozor sa zadatkom dolazi na kraju uvoda, preko tog pogleda iz voza, a posle njega borba počinje odmah, bez poruke (vlasnik); ko je uvod jednom odgledao do kraja može ga posle preskočiti dugmetom, i posle zatvaranja stranice, jer se to pamti u pregledaču (vlasnik).
 
-Raspored, vožnja i kamera su u [sceni](Main.js) ([fotografije](../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)).
+Raspored je u [postavkama](settings.js), teren i stanica u [world.js](world.js), kamera uvoda u [StationFilm.js](StationFilm.js), a vožnja u [sceni](Main.js) ([fotografije](../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)).
 
 **Igra:** kad se borci ukrcaju, počinje nivo: voz vozi sam, a igrač ga brani iz prvog lica.
 
@@ -61,4 +61,4 @@ Izvori i lokalna kopija članka su u [bazi teme](../../docs/references/ww2-yu/pa
 
 - Pre Starta (`npm run load-size`): 11,0 MB na disku, 7,4 MB preko mreže sa gzip-om. Mera se kreće od 9,1 do 11,8 MB, jer scena nasumično bira likove.
 - Kadar na telefonu (mobile-check ili probe sa `--touch`, bez senki): 86.000–98.000 trouglova u borbi; jele 41.000, voz sa borcima 39.000.
-- Na računaru, sa senkama, scena je crtala oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000. Voz zato više ne baca senku, nego leži na mekoj tamnoj mrlji od dva trougla ([Main.js](Main.js), `shadowPatch`), što je ušteda od 65.000 trouglova u senci (vlasnik).
+- Na računaru, sa senkama, scena je crtala oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000. Voz zato više ne baca senku, nego leži na mekoj tamnoj mrlji od dva trougla ([world.js](world.js), `shadowPatch`), što je ušteda od 65.000 trouglova u senci (vlasnik).

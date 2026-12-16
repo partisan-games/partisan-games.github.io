@@ -4,7 +4,10 @@ import { readFile } from 'node:fs/promises'
 import { Box3, ImageBitmapLoader, Ray, Texture, TextureLoader, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
-import OstreljScene, { ostrelj } from '/scenes/ostrelj/Main.js'
+import OstreljScene from '/scenes/ostrelj/Main.js'
+import { ostrelj } from '/scenes/ostrelj/settings.js'
+import { platform as stationPlatform } from '/scenes/ostrelj/world.js'
+import StationFilm from '/scenes/ostrelj/StationFilm.js'
 
 /** Real train geometry, with real boarding bodies; the decorative seats and character meshes are unnecessary here. */
 async function station(t) {
@@ -23,12 +26,15 @@ async function station(t) {
   const train = new Train(ostrelj.train)
   const scene = Object.assign(Object.create(OstreljScene.prototype), {
     train, cars: [...train.mesh.children], time: 0, fighting: false,
-    fighter: ({ x, z, groundAt }) => new Character({ x, z, groundAt, size: { height: 1.8, width: .55, length: .55 } }),
-    seat() {},
+    fighters: {
+      make: ({ x, z, groundAt }) => new Character({ x, z, groundAt, size: { height: 1.8, width: .55, length: .55 } }),
+      seat() {},
+    },
   })
   scene.trainMiddle = new Box3().setFromObject(train.mesh).getCenter(new Vector3()).z
   scene.placeTrain(0)
-  const platform = scene.platform()
+  const { mesh: platform, onPlatform } = stationPlatform(scene.floorHeight())
+  scene.onPlatform = onPlatform
   platform.updateMatrixWorld(true)
   scene.boardRiders()
   return { scene, platform }
@@ -55,10 +61,11 @@ test('all boarding starts, people, cargo and the last camera stop stay on the sh
   assert.equal(scene.onPlatform(x, z), floor)
   assert.ok(y - floor > 1.3 && y - floor < 2, 'the last shot is a standing view from the platform')
 
+  const film = new StationFilm(scene)
   // Follow the actual boarding controller with physical character updates, through the gap to both flatcars.
   for (let frame = 0; frame < 30 * 35 && scene.boarders.some(b => !b.aboard); frame++) {
     scene.time += 1 / 30
-    scene.walkBoarders()
+    film.walkBoarders()
     for (const { body } of scene.boarders) body.update(1 / 30)
   }
   assert.ok(scene.boarders.every(b => b.aboard), 'every rider must reach a place aboard')

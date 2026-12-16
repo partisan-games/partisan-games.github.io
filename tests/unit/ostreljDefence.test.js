@@ -1,7 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { creekAt, defence, gradeAt, menOf, nextSpeed, stretchAt } from '/scenes/ostrelj/defence.js'
-import OstreljScene, { ostrelj } from '/scenes/ostrelj/Main.js'
+import OstreljScene from '/scenes/ostrelj/Main.js'
+import Ambushes from '/scenes/ostrelj/Ambushes.js'
+import { ostrelj } from '/scenes/ostrelj/settings.js'
 
 const dt = 1 / 30
 
@@ -79,8 +81,8 @@ test('the line climbs steadily up the plateau and runs on at its height', () => 
 /** The station's part of the scene, the train standing at the water, its enemies stood in by bodies. */
 function station() {
   const scene = Object.assign(Object.create(OstreljScene.prototype), { speed: 0, travel: defence.water.at - .5,
-    station: { next: 0, lull: 0, enemies: [] }, tree: { done: true }, learned: { fight: new Map() }, calls: [], ui: { showMessage: () => {} }, engage: () => {} })
-  scene.enemyAt = (man, at) => ({ man, at, body: { alive: true } })
+    tree: { done: true }, fighters: { learned: { fight: new Map() } }, ui: { showMessage: () => {} } })
+  scene.ambushes = Object.assign(new Ambushes(scene), { enemyAt: (man, at) => ({ man, at, body: { alive: true } }), engage: () => {} })
   return scene
 }
 
@@ -88,19 +90,19 @@ test('the train holds at the water until it is watered and every wave of the sta
   const scene = station()
   const { water, station: { waves, lull } } = defence
   const hold = seconds => {
-    for (let t = 0; t < seconds; t += dt) scene.holdStation(dt)
+    for (let t = 0; t < seconds; t += dt) scene.ambushes.holdStation(dt)
   }
   hold(water.seconds + 1)
-  assert.equal(scene.watered, true)
-  assert.equal(scene.station.next, 1, 'the first wave came as it stood, and the next waits for it to fall')
+  assert.equal(scene.ambushes.watered, true)
+  assert.equal(scene.ambushes.station.next, 1, 'the first wave came as it stood, and the next waits for it to fall')
   assert.ok(scene.stops().includes(water.at))
   for (let wave = 1; wave <= waves.length; wave++) {
-    for (const { body } of scene.station.enemies) body.alive = false
+    for (const { body } of scene.ambushes.station.enemies) body.alive = false
     hold(lull - .5)
     if (wave < waves.length) {
-      assert.equal(scene.station.next, wave, 'the next wave waits out the lull')
+      assert.equal(scene.ambushes.station.next, wave, 'the next wave waits out the lull')
       hold(1)
-      assert.equal(scene.station.next, wave + 1)
+      assert.equal(scene.ambushes.station.next, wave + 1)
     }
   }
   assert.equal(scene.stops().includes(water.at), false, 'it leaves once all have fallen')

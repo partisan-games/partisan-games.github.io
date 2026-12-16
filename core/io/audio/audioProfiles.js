@@ -32,6 +32,7 @@ const fixedPitchGroups = new Set(['speech', 'music', 'ui'])
 
 const defaults = {
   group: 'effects', trim: 1, panWidth: 1,
+  screenFloorDb: audibleFrom + 1,
   nearCutoff: 18000, farCutoff: 1800,
   doppler: false, soundSpeed: 34.3, minRate: .9, maxRate: 1.1,
   pitchRange: [1, 1], volumeRange: [1, 1],
@@ -41,7 +42,8 @@ const defaults = {
 
 const definitions = {
   effects: {},
-  rifle: { nearDistance: 1, fadeStart: 18, maxDistance: 25, pitchRange: [.98, 1.02], volumeRange: [.95, 1], maxVoices: 6 },
+  rifle: { nearDistance: 1, fadeStart: 18, maxDistance: 25, pitchRange: [.98, 1.02], volumeRange: [.95, 1], maxVoices: 6,
+    screenFloorDb: -30, panWidth: .7, farCutoff: 3500 },
   // fire from as far as one sees on an open, hazy field, muffled with distance
   distantFire: { nearDistance: 25, fadeStart: 120, maxDistance: 170, farCutoff: 1500, pitchRange: [.98, 1.02],
     volumeRange: [.95, 1], maxVoices: 6 },
@@ -70,6 +72,7 @@ const range = (min, max) => value => Array.isArray(value) && value.length === 2
 
 const profileRules = {
   trim: between(0, 2),
+  screenFloorDb: between(-60, 0),
   panWidth: between(0, 1),
   nearCutoff: between(20, 20000),
   farCutoff: between(20, 20000),

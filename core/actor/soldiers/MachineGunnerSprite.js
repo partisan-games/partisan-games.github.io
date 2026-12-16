@@ -3,17 +3,17 @@ import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import art from './machineGunnerArt.js'
 import atlasFrame from '../atlasFrame.js'
-import { gunSounds } from '/core/actor/gunSounds.js'
+import { gunSounds, playGunfire } from '/core/actor/gunSounds.js'
 
 /**
  * How a machine gunner looks and sounds from above: lying behind his gun, which he turns where he aims about its
- * pivot, working it on each shot, and falling dead. His picture points the gun left from its bottom right, the pivot.
+ * pivot, working it on each shot, its burst's recording playing once for the rounds it holds, and falling dead. His picture points the gun left from its bottom right, the pivot.
  * It only reads the body.
  */
 export default class MachineGunnerSprite extends BodySprite {
   constructor(body, { projection, camera, roundArt = { scale: .4 } }) {
     super(body, art.src, { projection, camera, z: -1 })
-    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.burst.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound)
     this.sinceShot = art.fireDuration
     this.shotsSeen = body.shotsFired
@@ -32,7 +32,7 @@ export default class MachineGunnerSprite extends BodySprite {
     this.sinceShot = Math.min(art.fireDuration, this.sinceShot + dt)
     if (body.shotsFired > this.shotsSeen) {
       this.sinceShot = 0
-      this.shotSound.play()
+      playGunfire(this.shotSound, this.shotsSeen, body.shotsFired, gunSounds.burst.reports)
     }
     this.shotsSeen = body.shotsFired
     this.syncViews(body.bullets.projectiles, round => new BulletSprite(round, this.projection, this.roundArt))

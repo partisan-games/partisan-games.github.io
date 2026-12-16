@@ -965,6 +965,33 @@ test('every 2D source on screen is raised into the audible range and a source of
   assert.equal(outside.virtual, true, 'off screen is not heard')
 })
 
+test('gunfire stays clearly audible at either screen edge in both scenes, without hard panning or boosting ambience', async t => {
+  const { engine, context } = fixture()
+  t.after(() => engine.dispose())
+  await engine.unlock()
+  context.decodeAudioData = async() => decoded(1, .01)
+  const profile = resolveAudioProfile('rifle')
+  for (const sign of [-1, 1]) {
+    const player = { position: { x: sign * 960, y: 540 } }
+    const scene = engine.createSession({ getListener: () => player, coordinates: {
+      dimensions: 2, unitsPerAudioUnit: 100,
+      getViewport: () => ({ min: { x: -960, y: 0 }, max: { x: 960, y: 1080 } }),
+    } })
+    scene.setState('running')
+    const spatial = { position: { x: -sign * 960, y: 540 } }
+    const shot = scene.createPlayback('rifle.ogg', { profile: 'rifle', spatial })
+    await shot.play()
+    const level = 20 * Math.log10(engine.budget.audibility(shot))
+    assert.ok(level >= -30.001, 'even the far gunshot is clearly above the -45 dBFS admission threshold')
+    assert.ok(Math.abs(shot.processing.values.pan) <= .7)
+    assert.equal(Math.sign(shot.processing.values.pan), -sign, 'direction is retained on both sides')
+    assert.equal(shot.virtual, false)
+    scene.dispose()
+  }
+  assert.equal(profile.screenFloorDb, -30)
+  assert.ok(Math.abs(resolveAudioProfile('engine').screenFloorDb - 20 * Math.log10(screenMix.floorLevel)) < 1e-9)
+})
+
 test('a steady quiet sound beside the player is raised only to the audibility floor, not to the on-screen near level', async t => {
   const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`)
   const { engine, context } = fixture()

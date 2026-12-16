@@ -11,7 +11,7 @@ import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import OpeningView from '/core/actor/OpeningView.js'
 import ViewerFighter from '/core/gameplay/controllers/ViewerFighter.js'
 import { germanTrenchViews } from '/core/actor/soldiers/frontStandingArt.js'
-import { chetnikRiflemanViews } from '/core/actor/soldiers/cetnikArt.js'
+import { chetnikRiflemanViews, chetnikAssaultViews, chetnikGunnerViews } from '/core/actor/soldiers/cetnikArt.js'
 import { advanceGunnerViews } from '/core/actor/advanceArt.js'
 import Cover from '/core/objects/Cover.js'
 import { sideProjection } from '/core/actor/projection.js'
@@ -62,13 +62,16 @@ const trench = { lip: 14, feet: 118 }
  * hits, each felt, instead of a steady drain from those left standing (owner's decision).
  */
 const rifleVolley = { rounds: 2, harm: 5 }
-const volleys = { kar98k: rifleVolley, mauserM24: rifleVolley, mp40: { rounds: 24, harm: .2 } }
+const volleys = { kar98k: rifleVolley, mauserM24: rifleVolley, mp40: { rounds: 24, harm: .2 },
+  zb26: { rounds: 5, harm: 2 } }
 /**
  * Every `gunners`-th German along a row carries an MP 40 and fires bursts, the rest fire rifles (owner's decision); the
- * gunner is the advancing infantry's MP 40 man, the Chetnik the rifleman of his catalogue story.
+ * gunner is the advancing infantry's MP 40 man. Chetniks share their prepared catalogue art; a five-round ZB burst
+ * deals the same total damage as the riflemen's two rounds.
  */
 const gunners = 3
-const arts = { rifleman: germanTrenchViews.front, gunner: advanceGunnerViews.front, chetnik: chetnikRiflemanViews.front }
+const arts = { rifleman: germanTrenchViews.front, gunner: advanceGunnerViews.front }
+const chetnikArts = [chetnikRiflemanViews.front, chetnikAssaultViews.front, chetnikRiflemanViews.front, chetnikGunnerViews.front]
 /**
  * The chance per second that a hidden soldier of the far and the near row rises: the Chetniks, routed after the
  * crossing, half as often as the Germans (owner's decision); `calm` is how many seconds pass before the first rises.
@@ -188,7 +191,7 @@ export default class NeretvaScene extends Scene2D {
       if (i) x += steps[i - 1] * unit
       const along = x / width
       const at = { x, y: ground + (dug.bow * 4 * along * (1 - along) + dug.rise * (random() * 2 - 1)) * scale }
-      const art = faction === 'cetnici' ? arts.chetnik : i % gunners === 1 ? arts.gunner : arts.rifleman
+      const art = faction === 'cetnici' ? chetnikArts[i % chetnikArts.length] : i % gunners === 1 ? arts.gunner : arts.rifleman
       const post = { art, projection: figures, feet: { x: at.x, y: at.y + trench.feet * scale } }
       this.soldier(post)
       post.view = new OpeningView(new SideSoldierSprite(post.body, { art, projection: figures }),

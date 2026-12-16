@@ -143,11 +143,10 @@ export async function play({ tactic }) {
   })
   await scene.init()
   scene.session.start()
-  scene.skipButton = { remove() {} }
-  scene.skipFilm()
+  scene.film.skip()
   let time = 0
   // the train runs on to the fight, where the picture ends at the gun
-  for (; !scene.flakView && time < limit; time += dt) {
+  for (; !scene.post.view && time < limit; time += dt) {
     scene.session.update(dt)
     scene.update(dt, time)
     await nextTurn()

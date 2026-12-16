@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ostrelj, workerFacesOf } from '/scenes/ostrelj/Main.js'
+import { workerFacesOf } from '/scenes/ostrelj/men.js'
+import { ostrelj } from '/scenes/ostrelj/settings.js'
 import { prisonerFaces } from '/core3d/actor/derived/ww2/Prisoner.js'
 
 test('the men of the station in the worker\'s clothes wear all of his faces before one comes again', () => {

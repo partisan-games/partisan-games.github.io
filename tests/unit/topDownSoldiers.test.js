@@ -223,6 +223,25 @@ test('a machine gunner\'s rounds leave from the muzzle of his drawn gun, whichev
   }
 })
 
+test('a machine gunner\'s burst sounds as one recording of a burst, not a report for each round', async() => {
+  const { createPageElements } = await import('./helpers/dom.js')
+  createPageElements()
+  const { default: MachineGunnerSprite } = await import('/core/actor/soldiers/MachineGunnerSprite.js')
+  const { gunSounds } = await import('/core/actor/gunSounds.js')
+  const { machineGun } = await import('/core/gameplay/bodies/soldiers/MachineGunner.js')
+  const { topProjection } = await import('/core/actor/projection.js')
+  const gunner = new MachineGunner({ x: 5, z: 5, clock: new GameClock() })
+  const view = new MachineGunnerSprite(gunner, { projection: topProjection({ pxPerMeter: 40 }), camera: { x: 0, y: 0 } })
+  assert.equal(view.shotSound.file ?? view.shotSound.src ?? gunSounds.burst.shot, gunSounds.burst.shot)
+  let played = 0
+  view.shotSound.play = () => played++
+  for (let round = 0; round < machineGun.burst * 2; round++) {
+    gunner.shotsFired++
+    view.update(0)
+  }
+  assert.equal(played, 2, 'one recording a burst')
+})
+
 test('the house bunker gunner keeps his size in metres and lies in its right window, as in the game Bunker', async() => {
   const { createPageElements } = await import('./helpers/dom.js')
   createPageElements()

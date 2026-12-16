@@ -7,7 +7,7 @@ import ShoreDestruction from './ShoreDestruction.js'
 import { nest } from '/core/gameplay/bodies/artillery/ShoreMachineGun.js'
 import { bodyImage } from '../wreckView.js'
 import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
-import { gunSounds } from '/core/actor/gunSounds.js'
+import { gunSounds, playGunfire } from '/core/actor/gunSounds.js'
 
 /** How far the gun is drawn from its mount to its muzzle, in pixels, before it is scaled to its length. */
 const gunDrawn = art.gun.muzzle[0] - art.gun.anchor.x
@@ -27,7 +27,7 @@ export default class ShoreMachineGunSprite extends BodySprite {
     this.destruction = new ShoreDestruction()
     this.front = { position: { z: -2 }, render: ctx => this.renderDestruction(ctx) }
     this.children.push(this.front)
-    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.burst.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.fireSound = new Sound('fire.mp3', { volume: .4, loop: true, profile: 'fire', spatial: { getPosition: () => this.position } })
     this.explosionSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound, this.fireSound, this.explosionSound)
@@ -52,7 +52,7 @@ export default class ShoreMachineGunSprite extends BodySprite {
   update(dt) {
     super.update(dt)
     const { body, seen } = this
-    if (body.shotsFired > seen.shots) this.shotSound.play()
+    playGunfire(this.shotSound, seen.shots, body.shotsFired, nest.burst)
     if (seen.alive && body.dead) {
       this.explosionSound.play()
       this.destruction.clear()

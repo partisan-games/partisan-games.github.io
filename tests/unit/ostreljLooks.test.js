@@ -2,7 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { lookBook } from '/core3d/actor/looks/lookBook.js'
 import { AnimationClip } from 'three'
-import OstreljScene, { figureOf, later, ostrelj, poses } from '/scenes/ostrelj/Main.js'
+import Fighters from '/scenes/ostrelj/Fighters.js'
+import { figureOf, later } from '/scenes/ostrelj/men.js'
+import { ostrelj, poses } from '/scenes/ostrelj/settings.js'
 
 // two may wear the same, as there are so many of them (owner)
 test('every man at Oštrelj wears a look of his character in the look book', () => {
@@ -21,9 +23,9 @@ test('a man at Oštrelj makes his gesture, and salutes, for as long as its clip 
     const model = { anim: { actions: {}, addAction(state, clip) {
       this.actions[state] = clip
     } } }
-    const scene = Object.assign(Object.create(OstreljScene.prototype), { models: new Map([[body, model]]),
+    const fighters = Object.assign(new Fighters({}), { models: new Map([[body, model]]),
       figures: new Map([[body, 'smedja']]), learned: { farewell: new Map([['smedja', loaded]]) } })
-    scene.teach(body, 'farewell')
+    fighters.teach(body, 'farewell')
     assert.equal(body.actions.salute, 2.5, pose)
     if (gesture) assert.equal(model.anim.actions.special.name, gesture, pose)
     if (gesture) assert.equal(body.actions.special, 2.5, pose)

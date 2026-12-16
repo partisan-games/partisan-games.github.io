@@ -30,3 +30,9 @@ const byType = {
 
 /** The sounds of `firearm`, a key of `weaponStatistics`. */
 export const gunSound = firearm => byType[weaponStatistics[firearm].type]
+
+/** Play once on crossing a recorded report/burst boundary, including a skipped view update. */
+export function playGunfire(sound, previous, shots, reports = 1) {
+  if (!sound || shots <= previous) return
+  if (Math.floor((shots - 1) / reports) > Math.floor((previous - 1) / reports)) sound.play()
+}

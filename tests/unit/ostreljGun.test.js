@@ -9,7 +9,13 @@ import { firearmOf } from '/core/gameplay/Firearm.js'
 import Flakvierling from '/core/gameplay/Flakvierling.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import { defence, menOf } from '/scenes/ostrelj/defence.js'
-import { figureOf, later, lineZ, ostrelj, poses } from '/scenes/ostrelj/Main.js'
+import { figureOf, later } from '/scenes/ostrelj/men.js'
+import { lineZ, ostrelj, poses } from '/scenes/ostrelj/settings.js'
+import { landHeight } from '/scenes/ostrelj/world.js'
+import StationFilm from '/scenes/ostrelj/StationFilm.js'
+import Ambushes from '/scenes/ostrelj/Ambushes.js'
+import FlakPost from '/scenes/ostrelj/FlakPost.js'
+import Fighters from '/scenes/ostrelj/Fighters.js'
 import { clipLengths } from '/core3d/actor/characters/CharacterModel.js'
 import { flakSeat } from '/core3d/actor/flak/FlakGunner.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
@@ -36,27 +42,31 @@ async function gunScene(t) {
   const train = new Train(ostrelj.train)
   const scene = Object.assign(Object.create(OstreljScene.prototype),
     { train, cars: [...train.mesh.children], shotBlocks: [], targets: [], tree: { done: true },
-      relief: { data: new Float32Array(4), width: 2, depth: 2 }, inHaze: () => true,
+      heightAt: landHeight({ data: new Float32Array(4), width: 2, depth: 2 }), inHaze: () => true,
       // silent, with no page to play on
       sounds: new TrainSounds({ emit: () => {}, rail: 12 }), birds: { stop() {} } })
   // as the level does it: the train at its home, and the smoke joins its group before the gun
+  scene.film = new StationFilm(scene)
+  scene.ambushes = new Ambushes(scene)
+  scene.fighters = new Fighters(scene)
   scene.trainMiddle = new THREE.Box3().setFromObject(train.mesh).getCenter(new THREE.Vector3()).z
   scene.placeTrain(0)
   scene.addSmoke()
-  scene.mountGun()
-  scene.placePlayer()
+  scene.blockCars()
+  scene.post = new FlakPost(scene)
+  scene.player = scene.post.player
   return scene
 }
 
 test('the gun on the last flat wagon fires past the cars ahead and fells the miner the train stops for', async t => {
   const scene = await gunScene(t)
   const last = new THREE.Box3().setFromObject(scene.cars[ostrelj.train.lastIndexOf('narrow-flatcar')])
-  assert.ok(scene.gun.position.z > last.min.z && scene.gun.position.z < last.max.z, 'on the last flat wagon')
+  assert.ok(scene.post.gun.position.z > last.min.z && scene.post.gun.position.z < last.max.z, 'on the last flat wagon')
 
   const { player } = scene
   // a round fired 6° down to the side is not stopped by the train, but by the ground
   Object.assign(player, { yaw: 0, pitch: -Math.PI / 30 })
-  scene.atGun()
+  scene.post.follow()
   const { eye, aim } = player
   const reach = scene.obstacleAt(eye, aim, 100)
   const end = { x: eye.x + aim.x * reach, y: eye.y + aim.y * reach, z: eye.z + aim.z * reach }
@@ -72,13 +82,13 @@ test('the gun on the last flat wagon fires past the cars ahead and fells the min
     const { x, y, z } = player.eye
     player.yaw = Math.atan2(z - chest.z, chest.x - x)
     player.pitch = Math.atan2(chest.y - y, Math.hypot(chest.x - x, chest.z - z))
-    scene.atGun()
+    scene.post.follow()
   }
   const trigger = new TriggerKeys(player, { attack: true }, new Flakvierling())
   for (let t = 0; t < 1 && miner.alive; t += dt) {
     trigger.update(dt)
     player.update(dt)
-    scene.atGun()
+    scene.post.follow()
   }
   assert.equal(miner.alive, false)
 })
@@ -128,8 +138,8 @@ test('a rider crouched on a flat wagon fells an exposed enemy 80 metres off the 
   const rider = new Character({ x: -.45, z: flat.z, groundAt: () => floor, gun: firearmOf('mauserM24'), actions: { attack: .5 },
     crouch: true })
   const model = { anim: { weapon: {}, actions: {} } }
-  Object.assign(scene, { boarders: [{ body: rider, man: { look: 'strelac' } }], models: new Map([[rider, model]]),
-    crouches: new Map(), world: { controllers: [] }, enemies: [], woodBlocks: [] })
+  Object.assign(scene, { boarders: [{ body: rider, man: { look: 'strelac' } }], world: { controllers: [] }, enemies: [], woodBlocks: [] })
+  scene.fighters.models.set(rider, model)
   Object.defineProperty(scene, 'controllers', { get: () => scene.world.controllers })
   scene.armRiders()
   scene.placeTrain(500)
@@ -151,19 +161,20 @@ test('a skipped picture ends on the next frame, the train under way, the start s
   const scene = await gunScene(t)
   let shown = 0
   const watcher = { attack() {} }, added = []
-  Object.assign(scene, { boarders: [], time: 0, learned: { farewell: new Map() }, skipButton: { remove() {} }, gameLoop: { pause() {} },
-    ui: { renderStartScreen: () => shown++ }, crowd: [], escort: [], watcher, models: new Map([[watcher, {}]]),
+  Object.assign(scene.fighters, { learned: { farewell: new Map() }, models: new Map([[watcher, {}]]) })
+  Object.assign(scene, { boarders: [], time: 0, gameLoop: { pause() {} },
+    ui: { renderStartScreen: () => shown++ }, crowd: [], escort: [], watcher,
     camera: new THREE.PerspectiveCamera(), session: { scope: { add() {} } }, add: (...items) => added.push(...items) })
-  scene.skipFilm()
+  scene.film.skip()
   scene.move(1 / 30)
   assert.equal(shown, 1)
   assert.ok(scene.travel > ostrelj.camera.cut)
   assert.ok(!scene.fighting, 'the fight waits for Start')
   // the camera is the gunner's eyes on the running train, turned the way the fight begins, his own gun before him
-  assert.ok(scene.camera.position.distanceTo(scene.eye) < .01, 'at the gun')
+  assert.ok(scene.camera.position.distanceTo(scene.post.eye) < .01, 'at the gun')
   const ahead = scene.camera.getWorldDirection(new THREE.Vector3())
   assert.ok(ahead.dot(new THREE.Vector3(Math.cos(ostrelj.gun.yaw), 0, -Math.sin(ostrelj.gun.yaw))) > .99, 'the way of the fight')
-  assert.ok(added.includes(scene.flakView) && !scene.gun.visible)
+  assert.ok(added.includes(scene.post.view) && !scene.post.gun.visible)
 })
 
 test('the gunner aims by the ring sight of the gun, with no second sight drawn over it', async t => {
@@ -200,9 +211,10 @@ test('as the train sets out, everyone staying at the station salutes it, each at
   const armed = man('stand', gun)
   const crowd = [man('sit'), armed, man('salute'), man('lie')]
   const farewell = later.farewell.clips.map(state => new THREE.AnimationClip(state, 2, []))
-  Object.assign(scene, { boarders: [], time: 0, learned: { farewell: new Map([['smedja', farewell]]) }, station: { next: 0, enemies: [] },
-    scene: new THREE.Scene(), models, figures, crowd: crowd.slice(0, 2), escort: [crowd[2]], watcher: crowd[3] })
-  crowd.forEach(body => scene.teach(body, 'farewell'))
+  Object.assign(scene.fighters, { learned: { farewell: new Map([['smedja', farewell]]) }, models, figures })
+  Object.assign(scene, { boarders: [], time: 0, station: { next: 0, enemies: [] },
+    scene: new THREE.Scene(), crowd: crowd.slice(0, 2), escort: [crowd[2]], watcher: crowd[3] })
+  crowd.forEach(body => scene.fighters.teach(body, 'farewell'))
   scene.move(dt)
   assert.ok(crowd.every(body => !body.swing), 'not before it leaves')
   // the first draws late salutes, the rest early times and varied paces, as would put a gesture before a salute

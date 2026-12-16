@@ -5,6 +5,7 @@ import GrenadeSprite from '../projectiles/GrenadeSprite.js'
 import MuzzleFlash, { flashWidths } from '../effects/MuzzleFlash.js'
 import FallingBlood from '../effects/FallingBlood.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import { playGunfire } from '/core/actor/gunSounds.js'
 
 /** Metres between two footsteps. */
 const stepEvery = .8
@@ -113,8 +114,7 @@ export default class SideSoldierSprite extends BodySprite {
       groundX: this.x + this.way * this.width * .2, width: this.width, height: this.height })
     if (body.shotsFired > seen.shots) {
       this.sinceShot = 0
-      // a burst's recording holds several reports
-      if ((body.shotsFired - 1) % (this.art.shotsPerSound ?? 1) === 0) this.shotSound?.play()
+      playGunfire(this.shotSound, seen.shots, body.shotsFired, this.art.shotsPerSound)
       if (this.flash) this.startFlash()
     }
     Object.assign(seen, { shots: body.shotsFired, hits: body.hitsTaken, alive: body.alive })

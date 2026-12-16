@@ -9,7 +9,7 @@ import atlasFrame from '../atlasFrame.js'
 import { actorArt } from '../reinforcementArt.js'
 import { houseBunkerPicture } from '/core/objects/Bunker.js'
 import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
-import { gunSounds } from '/core/actor/gunSounds.js'
+import { gunSounds, playGunfire } from '/core/actor/gunSounds.js'
 
 /** How long the house's gunner lies, gun and all, in metres, as Za Trst draws him. */
 export const gunnerLength = 2.079
@@ -77,7 +77,7 @@ export default class BunkerSprite extends BodySprite {
     this.damagedBelow = .7
     this.gunner = kind === 'house' ? new WindowGunner(projection.length(gunnerLength) / gunnerArt.width, this) : null
     if (this.gunner) this.children.push(this.gunner.hitReaction)
-    this.gunSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.gunSound = new Sound(gunSounds.burst.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.gunSound)
     this.shotsSeen = body.shotsFired
     this.children.push(new LaunchFlashes(this, [body.bullets]))
@@ -87,7 +87,7 @@ export default class BunkerSprite extends BodySprite {
     super.update(dt)
     const { body } = this
     const fired = body.shotsFired > this.shotsSeen
-    if (fired) this.gunSound.play()
+    playGunfire(this.gunSound, this.shotsSeen, body.shotsFired, gunSounds.burst.reports)
     this.shotsSeen = body.shotsFired
     this.gunner?.update(dt, { fired, dead: body.dead })
     this.syncViews(body.bullets.projectiles, round => {

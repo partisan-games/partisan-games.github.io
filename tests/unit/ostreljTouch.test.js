@@ -11,12 +11,14 @@ test('on a touch screen a short tap fires at the gun without movement controls',
   const pulls = []
   const scene = Object.assign(Object.create(OstreljScene.prototype), {
     player: new Character({ x: 0, z: 0 }),
-    firearm: {
-      reach: 1000,
-      damage: 50,
-      pull: pulled => {
-        pulls.push(pulled)
-        return false
+    post: {
+      firearm: {
+        reach: 1000,
+        damage: 50,
+        pull: pulled => {
+          pulls.push(pulled)
+          return false
+        },
       },
     },
     world: { controllers: [] }, scene: new THREE.Scene(), boarders: [], aboard: {}, armRiders() {},
