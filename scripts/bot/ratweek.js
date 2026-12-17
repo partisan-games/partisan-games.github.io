@@ -98,7 +98,7 @@ export async function play({ tactic }) {
   let outcome = null
   const scene = Object.assign(made(), {
     session: new GameSession(), world: new World(), scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(),
-    ui: { ended: false, showMessage() {}, clearIntro() {} }, sceneAudio: { output: { preload() {} }, emit() {} },
+    ui: { ended: false, showMessage() {}, clearGoal() {} }, sceneAudio: { output: { preload() {} }, emit() {} },
     gameLoop: { start() {} }, syncSounds() {}, focusCanvas() {}, lockPointer() {},
   })
   Object.assign(scene, {

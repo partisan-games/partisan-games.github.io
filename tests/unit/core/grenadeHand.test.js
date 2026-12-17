@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Character from '/core/gameplay/bodies/characters/Character.js'
+import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import GrenadeHand, { grenades, tossGrenade } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Grenadier, { grenadier } from '/core/gameplay/controllers/Grenadier.js'
 
@@ -33,6 +34,33 @@ test('a thrown stick grenade leaves the hand at its release, lands ahead the way
   play(stickGrenade.fuse - stickGrenade.flight)
   assert.equal(bursts.length, 1, `bursts ${stickGrenade.fuse} s after the throw`)
   assert.ok(bursts[0].x > stickGrenade.distance, 'where it rolled to')
+})
+
+test('a fallen paratrooper cancels his throw only while the grenade is still in his hand', () => {
+  for (const released of [false, true]) {
+    const body = new FrontSoldier({ groundAt: () => 0, throwsGrenades: true })
+    const target = { x: 15, z: 0, alive: true }
+    let bursts = 0
+    const hand = new GrenadeHand(body, { onBurst: () => {
+      bursts++
+    } })
+    hand.throwAt(target)
+    assert.equal(body.throwGrenade(target, 3), true)
+    assert.equal(body.exposed, true)
+    const advance = seconds => {
+      for (let i = 0; i < Math.round(seconds * 30); i++) {
+        body.update(1 / 30)
+        hand.update()
+        hand.grenade.update(1 / 30)
+      }
+    }
+    advance(released ? 2 : 1)
+    assert.equal(hand.grenade.active, released)
+    body.takeHit(body.health.maximum)
+    advance(6)
+    assert.equal(bursts, released ? 1 : 0)
+    assert.equal(body.state, 'dead')
+  }
 })
 
 test('one throw lets one grenade go, and none while the last still flies', () => {

@@ -5,6 +5,8 @@ import { createMoon, hemLight } from '/core3d/light.js'
 import { groundTexture } from '/core3d/helpers.js'
 import { fpsControls } from '/ui/Controls.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import { audioPoint } from '/core/io/audio/audio3d.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { icons, iconImages } from '/core/io/icons.js'
 import { assets, isTouchScreen } from '/config.js'
@@ -38,7 +40,6 @@ import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Barricade.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
-import AimAssist from '/core/gameplay/controllers/AimAssist.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import { heldWeapons } from '/core3d/actor/FPSRenderer.js'
@@ -64,7 +65,7 @@ import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import Streets from '/core/gameplay/Streets.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
 import Searchlights from './Searchlights.js'
-import fighterStartScreen, { fighters } from './startScreen.js'
+import fighterStartScreen, { fighters, weapons } from './startScreen.js'
 
 const text = texts.rajlovac
 
@@ -225,17 +226,34 @@ export default class FpsAirportScene extends Scene3D {
       controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [keys.special.label]: uiTexts.controls.grenade },
       reportText: text.report,
       controlModeChoice: fpsControlChoice(),
-      customStartScreen: classes => fighterStartScreen(classes, { intro: text.intro, startText: this.ui.startButtonText,
-        controlModeChoice: this.controlModeChoice, chosen: this.fighter }),
+      customStartScreen: classes => fighterStartScreen(classes, { goal: text.goal,
+        controlModeChoice: this.controlModeChoice && { ...this.controlModeChoice, default: this.controlMode },
+        chosen: this.fighter }),
     })
     /** Whose hands and weapon the first-person view shows, as chosen on the start screen (owner). */
     this.fighter = fighters[0]
+    /** The gun the player carries, as chosen on the start screen (owner). */
+    this.weapon = 'mp40'
     this.siren = { sounds: [new Sound('air-raid-siren.mp3', { profile: 'ambience' })] }
     this.audioChildren.push(this.siren)
   }
 
   handleClick(e) {
-    if (this.ui.screen === 'start' && e.target.name === 'fighter') this.fighter = e.target.value
+    if (this.ui.screen !== 'start') return
+    if (e.target.name === 'fighter') this.fighter = e.target.value
+    if (e.target.matches?.('#start-screen input[type="image"]') && e.target.id in weapons) this.play(e.target.id)
+  }
+
+  /** The player takes up the gun chosen on the start screen, if he is already made; `init` arms him otherwise. */
+  async prepare(choice) {
+    if (choice in weapons) this.weapon = choice
+    if (this.player) this.arm()
+  }
+
+  /** The player carries the chosen gun: its rate, magazine and reach, and its shot. */
+  arm() {
+    this.player.gun = firearmOf(weapons[this.weapon])
+    this.playerModel.attackSound = this.playerShots[this.weapon]
   }
 
   async init() {
@@ -265,18 +283,22 @@ export default class FpsAirportScene extends Scene3D {
         special: `<img src="${assets.images}${iconImages.molotov}" alt="Molotovljev koktel" width="40" height="40">` } },
       ...this.controlMode && { mode: this.controlMode } })
     this.controlInput = this.playerInput
-    this.player = new Character({ ...playerStart, size: { ...manSize }, gun: firearmOf(mp40.firearm), jumping: 'fly', health: playerHealth,
+    this.player = new Character({ ...playerStart, size: { ...manSize }, jumping: 'fly', health: playerHealth,
       actions: { attack: .3, throw: 1.6 }, strikeHeight: .82, crouch: true, targets: this.guards, ...world })
     this.player.face({ x: 0, z: playerStart.z })
     this.touchLook = new TouchLook(this.player, { onTap: () => this.playerInput.queueTapAttack() })
     if (this.controlMode) this.setControlMode(this.controlMode)
     const mouseLook = new MouseLook(this.player)
-    this.controllers.push(new CharacterKeys(this.player, this.playerInput), mouseLook, this.touchLook,
-      new AimAssist(this.player, { off: () => mouseLook.aiming }))
-    const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: mp40.attackSound })
+    this.controllers.push(new CharacterKeys(this.player, this.playerInput), mouseLook, this.touchLook)
+    const playerModel = this.playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }) })
+    // the shot of each gun he may carry, his own, as he hears it; the one he carries is chosen at the start
+    const shot = file => new Sound(file, { profile: 'rifle', spatial: audioPoint(playerModel) })
+    this.playerShots = { mp40: shot(mp40.attackSound), rifle: shot(gunSounds.rifle.own) }
+    playerModel.sounds.push(...Object.values(this.playerShots))
+    this.arm()
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera,
-      weaponSrc: () => `${assets.images}${heldWeapons[this.fighter].mp40}` }))
+      weaponSrc: () => `${assets.images}${heldWeapons[this.fighter][this.weapon]}` }))
     this.molotovs = molotovCount
     this.exitOpen = false
     this.alarmed = false

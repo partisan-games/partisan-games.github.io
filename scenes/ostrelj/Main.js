@@ -87,7 +87,7 @@ const sunFrom = new THREE.Vector3(-30, 40, 30)
 
 export default class OstreljScene extends Scene3D {
   constructor() {
-    super({ canvasBackground: morning.sky, usePointerLock: true, intro: messages.intro, reportText: messages.report,
+    super({ canvasBackground: morning.sky, usePointerLock: true, goal: messages.goal, reportText: messages.report,
       controlKeys: { [`${attackLabels.Space} or ${attackLabels.pointer}`]: uiTexts.controls.shoot }, controlModeChoice: fpsControlChoice() })
   }
 

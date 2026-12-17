@@ -61,7 +61,7 @@ export default class VisScene extends Scene2D {
   constructor() {
     super({
       controlKeys: onePlayerControls,
-      intro: text.intro,
+      goal: text.goal,
       reportText: text.report,
       customStartScreen,
       view: arena,

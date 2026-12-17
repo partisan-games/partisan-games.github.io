@@ -31,7 +31,7 @@ const pekoInsignia = [
  * his head as the commander's cap is on Tito's, the same figure, his modelled cap taken off (owner, 2026-12-06).
  */
 export const pekoCap = accessory('kapa', 'Kapa', partisanCapModels, mesh =>
-  wearPartisanCap(mesh, { ...commanderCapSeat, look: mesh.userData.capLook ?? 'peko', shift: { size: .97, up: -.095, forward: .012 } }))
+  wearPartisanCap(mesh, { ...commanderCapSeat, look: mesh.userData.capLook ?? 'peko', shift: { size: .912, up: -.107, forward: .014 } }))
 /** The dress of `dressOf` the choices, without his modelled cap, and his cap in `capLook` over it. */
 const pekoCapped = (dressOf, capLook) => choices => {
   const dress = dressOf(choices)

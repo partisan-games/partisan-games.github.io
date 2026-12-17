@@ -1,6 +1,7 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -10,7 +11,8 @@ const animDict = {
   crouch: 'Crouching Idle',
   crouchAttack: 'Fire Rifle Crouch',
   hit: 'Hit Reaction',
-  dead: 'Dying',
+  dead: falls.standing,
+  crouchDead: falls.crouched,
 }
 
 const meshModel = { file: 'resistance-fighter/model.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 }

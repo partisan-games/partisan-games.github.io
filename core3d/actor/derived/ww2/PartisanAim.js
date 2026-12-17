@@ -1,5 +1,6 @@
 import { berthier } from '/core3d/actor/weaponModels.js'
 import { partisanModel, partisanTraits } from './Partisan.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 export const animDict = {
   idle: 'Rifle Aiming Idle',
@@ -7,7 +8,7 @@ export const animDict = {
   run: 'Rifle Run Aim',
   jump: 'Jump Forward',
   attack: 'Firing Rifle',
-  dead: 'Dying',
+  dead: falls.standing,
 }
 
 const meshModel = { ...partisanModel, animDict }

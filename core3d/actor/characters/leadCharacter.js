@@ -13,10 +13,11 @@ export default function leadCharacter(scene, description, { input, view, ...opti
 
 /**
  * Puts a made character a player leads into `scene`: led by keys from an `Input` made with `input`, heard from where
- * it stands, and seen through the scene's camera chasing it, with `view` as the chase's options.
+ * it stands, and seen through the scene's camera chasing it, with `view` as the chase's options. Seen from behind, it
+ * turns on A and D.
  */
 export function lead(scene, { body, model }, { input = {}, view = {} } = {}) {
-  const keys = new CharacterKeys(body, new Input(input))
+  const keys = new CharacterKeys(body, new Input({ sidesTurn: true, ...input }))
   const chase = new CharacterChase(body, model, { camera: scene.camera, ...view })
   scene.controllers.push(keys)
   scene.audioPlayer = () => model

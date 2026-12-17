@@ -31,11 +31,11 @@ export default class HeatedFirearm extends Firearm {
     return this.reloading ? super.readiness : 1
   }
 
-  pull(held, dt) {
+  pull(held, dt, canFire = true) {
     this.heat = Math.max(0, this.heat - this.cooling * dt)
     if (this.overheated && this.heat <= this.resume) this.overheated = false
     // too hot, it still reloads but does not fire
-    if (!super.pull(held && !this.overheated, dt)) return false
+    if (!super.pull(held, dt, canFire && !this.overheated)) return false
     this.heat += this.heatOfShot
     if (this.heat >= 1) {
       this.heat = 1

@@ -63,7 +63,7 @@ test('keys walk, run, turn and side-step a character, jump it and swing the atta
   play(.5, [keys], [body])
   assert.ok(body.z > .5, 'its right is +z')
   Object.assign(input, { strafeRight: false, turnLeft: true, run: true })
-  play(.5, [keys], [body])
+  play(1, [keys], [body])
   assert.ok(body.yaw > .5)
   Object.assign(input, { turnLeft: false, run: false, attack2: true })
   keys.update(1 / 30)
@@ -159,7 +159,7 @@ test('a fighter turns to the nearest living candidate, and to the next when its 
   assert.equal(ai.target, tank, 'a fallen target is replaced at once')
 })
 
-test('held turn keys aim slowly at first, for a fine aim, and faster the longer they are held', () => {
+test('a short press of a turn key moves the aim finely, and holding it turns faster', () => {
   const input = { turnLeft: true }
   const body = new Character()
   const keys = new WalkKeys(body, input)
@@ -172,11 +172,11 @@ test('held turn keys aim slowly at first, for a fine aim, and faster the longer 
   for (let i = 0; i < 20; i++) keys.update(1 / 30)
   const later = turnOver()
   assert.ok(first > 0)
-  assert.ok(later > first * 2.5, `${later} after holding, ${first} at first`)
+  assert.ok(later > first * 4, `${later} after holding, ${first} at first`)
   input.turnLeft = false
   keys.update(1 / 30)
   input.turnLeft = true
-  assert.ok(Math.abs(turnOver() - first) < 1e-9, 'let go, it starts slowly again')
+  assert.ok(Math.abs(turnOver() - first) < 1e-9, 'let go, it starts finely again')
 })
 
 test('the look keys raise and lower a character\'s aim within its range', () => {

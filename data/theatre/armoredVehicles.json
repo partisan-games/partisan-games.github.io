@@ -60,14 +60,6 @@
       "sources": "[Dodele S37](https://wardrawings.be/WW2/Files/1-Vehicles/Axis/2-Italy/09-LightVehicles/Fiat-S.37/File/S.37.htm), [Tank Encyclopedia](https://tanks-encyclopedia.com/renault-adr-blindato/), [BK 0267](https://bandenkampf.blogspot.com/2017/09/bk0267.html), [BK 0334](https://bandenkampf.blogspot.com/2018/05/bk0334.html), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
-      "name": "Humber LRC",
-      "category": "armoredCar",
-      "country": "Britanija",
-      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/humber-lrc"],
-      "statistics": ["humber-lrc"]
-    },
-    {
       "name": "M3A1 Scout Car",
       "category": "armoredCar",
       "country": "SAD",
@@ -78,14 +70,6 @@
       "sources": "[Aleksandar Radić, Arsenal 15](https://www.odbrana.mod.gov.rs/arsenal/15/060%20Odbrana%20Arsenal%2015.pdf#page=27), [Tanks Encyclopedia](https://www.tanks-encyclopedia.com/ww2/yugoslavia/light-tank-m3a3-with-7-5-cm-pak-40), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm)"
     },
     {
-      "name": "M5A1 Half-track",
-      "category": "halfTrack",
-      "country": "SAD",
-      "models": ["3d/m5a1-polugusenicno"],
-      "statistics": ["m5a1-half-track"],
-      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu."
-    },
-    {
       "name": "Panhard 178 (P 204(f))",
       "category": "armoredCar",
       "country": "Francuska",
@@ -94,16 +78,6 @@
       "sources": "[Forum der Wehrmacht](https://www.forum-der-wehrmacht.de/index.php?postID=165250&thread/17524-polizei-panzer-kompanie-11/), po Regenbergu, *Panzerfahrzeuge und Panzereinheiten der OrPo 1936–1945*, str. 126–127, [Dimitrijević, str. 45](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=45), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
       "models": ["3d/panhard-178"],
       "statistics": ["panhard-178"]
-    },
-    {
-      "name": "Sd.Kfz. 7/2",
-      "category": "halfTrack",
-      "country": "Nemačka",
-      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; osnovni Sd.Kfz. 7 su partizani zarobljavali, a dobijala ga je i Bugarska 1941–1944; model je u katalogu.",
-      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._7)",
-      "models": ["3d/sd-kfz-7-2"],
-      "statistics": ["sdkfz-7"],
-      "outOfWar": true
     },
     {
       "name": "Sd.Kfz. 222",
@@ -146,16 +120,6 @@
       "sources": "[BK 0027](https://bandenkampf.blogspot.com/2015/08/bk0027.html), [BK 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html), [BK 0134](https://bandenkampf.blogspot.com/2016/02/bk0134.html)",
       "models": ["3d/sd-kfz-233"],
       "statistics": ["sdkfz-233"]
-    },
-    {
-      "name": "Sd.Kfz. 234/2 Puma",
-      "category": "armoredCar",
-      "country": "Nemačka",
-      "whereWhen": "Nije potvrđena na jugoslovenskom ratištu; imala ju je i 1. SS oklopna divizija, koja se početkom 1945. borila u Mađarskoj; model je u katalogu.",
-      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._234)",
-      "models": ["3d/puma"],
-      "statistics": ["sdkfz-234-puma"],
-      "outOfWar": true
     },
     {
       "name": "Sd.Kfz. 234/3",

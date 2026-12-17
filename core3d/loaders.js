@@ -282,7 +282,7 @@ export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(cli
  */
 export async function loadMotions(names, prefix = '') {
   const loader = await gltfLoader()
-  const uniques = Array.from(new Set(Array.isArray(names) ? names : Object.values(names)))
+  const uniques = Array.from(new Set((Array.isArray(names) ? names : Object.values(names)).flat()))
   return Promise.all(uniques.map(async name => {
     const { animations: [clip] } = await loader.loadAsync(`${assets.models}${prefix}${name}.glb`)
     return Object.assign(clip, { name })
@@ -422,7 +422,7 @@ export const loadModel = async param => {
         params.file = prefix + file
         if (animDict) {
           // the body and its motions download together; the clips are fitted to the body once both are in
-          const [mesh, animations] = await Promise.all([loadFbx({ ...params, animations: [] }), sharedClips(params, Object.values(animDict))])
+          const [mesh, animations] = await Promise.all([loadFbx({ ...params, animations: [] }), sharedClips(params, Object.values(animDict).flat())])
           mesh.userData.animations = animations
           return fitHips(mesh, animations, params.motionHips)
         }

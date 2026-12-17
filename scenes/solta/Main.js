@@ -53,7 +53,7 @@ export default class CamacScene extends Scene2D {
   constructor({ stage = 0 } = {}) {
     super({
       controlKeys: { ...baseControls, [keys.down.label]: '', [attackLabels.Space]: uiTexts.controls.shoot, [keys.attack2.label]: uiTexts.controls.rocket },
-      intro: text.intro,
+      goal: text.goal,
       reportText: text.report,
       // a window 1920 px wide shows the channel as before, at its natural size
       view: { width: 1920, height: channel.height },

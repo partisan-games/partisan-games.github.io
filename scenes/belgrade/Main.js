@@ -70,7 +70,7 @@ export default class OtpisaniScene extends Scene2D {
   constructor() {
     super({
       controlKeys: { [attackLabels.pointer]: uiTexts.controls.shoot, [attackLabels.rightPointer]: uiTexts.controls.grenade },
-      intro: text.intro,
+      goal: text.goal,
       reportText: text.report,
     })
     document.addEventListener('auxclick', this.handleAuxClick)

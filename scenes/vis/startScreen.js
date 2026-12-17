@@ -13,7 +13,7 @@ export const planes = ['spitfire', 'hurricane', 'breguet', 'yak'].map(fighterBom
  */
 const startScreen = ({ container }) => /* html */`
   <div class="central-screen flex-column ${container}" id="start-screen">
-    <p>${text.intro}</p>
+    <p>${text.goal}</p>
     ${hasMouse ? /* html */`<fieldset class="mode-choice">
       <label><input type="radio" name="players" value="1" checked> 1 player</label>
       <label><input type="radio" name="players" value="2"> 2 players</label>

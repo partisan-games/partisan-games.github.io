@@ -607,12 +607,9 @@ GLB_COLOURS = {
     'assets/models/tank/l6-40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': from_afar(ITALIAN_GREY_GREEN)},
     'assets/models/tank/nimrod/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'gun': from_afar(HUNGARIAN_GREEN), 'track': TRACK},
     'assets/models/tank/m7-priest/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
-    'assets/models/tank/m5a1-stuart/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/tank/sherman-firefly/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
-    'assets/models/vehicle/armored-car/humber-lrc/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
     'assets/models/vehicle/armored-car/m3a1-scout-car/model.glb': {
         'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER, 'seat-leather': SCOUT_SEAT_LEATHER},
-    'assets/models/vehicle/armored-car/m5a1-half-track/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'tyre': RUBBER, 'track': TRACK},
     'assets/models/vehicle/armored-car/universal-carrier/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/weapon/cannon/m1-155mm-howitzer/model.glb': {'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
     'assets/models/weapon/cannon/m5-3-inch/model.glb': {'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
@@ -652,8 +649,6 @@ GLB_COLOURS = {
     'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-234-3/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-234-4/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
-    # the Puma's wheels are the 234/4's (scripts/glb-wheel-reuse.mjs); its hull and turret keep the picture, bare they take the pool's paint
-    'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': {'tyre': RUBBER},
     'assets/models/vehicle/armored-car/sdkfz-247/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/steyr-adgz/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-250-7/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
@@ -679,8 +674,6 @@ GLB_COLOURS = {
     # the Panzer IV G from print STLs, in Dunkelgrau (owner): its tracks and
     # running gear steel
     'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'belt': TRACK},
-    # the downloaded Luchs, its belts steel as its tracks
-    'assets/models/tank/panzer-ii-luchs/model.glb': {'belt': TRACK},
     # the Panzerjäger-Triebwagen 51 from a print STL, in Dunkelgrau with steel bogies
     'assets/models/vehicle/train/panzerjaeger-triebwagen-51/model.glb': {'paint': from_afar(GREY), 'steel': TRACK, 'shade': from_afar([.75 * c for c in GREY])},
     # the Soviet armoured wagon with guns, in 4BO with steel bogies
@@ -864,9 +857,8 @@ BARE_COLOURS = {
 
 
 # GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
-MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1'],
-             # the B-25's painted parts, matt as the tanks' paint (owner)
-             'assets/models/aircraft/north-american-b-25-mitchell/light.glb': [
+# the B-25's painted parts, matt as the tanks' paint (owner)
+MATTE_GLB = {'assets/models/aircraft/north-american-b-25-mitchell/light.glb': [
                  'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',
                  'Line13-FACES', 'Line15-FACES', 'NOS-FACES', 'S_22-FACES', 'Flat'],
              'assets/models/aircraft/dornier-do-17/model.glb': [*DO17_PICTURED, 'Line01-FACES']}

@@ -87,7 +87,7 @@ const armyBackgrounds = {
 
 export default class NeretvaScene extends Scene2D {
   constructor() {
-    super({ intro: text.intro, showControls: false, reportText: text.report, view, phoneView })
+    super({ goal: text.goal, showControls: false, reportText: text.report, view, phoneView })
   }
 
   init() {

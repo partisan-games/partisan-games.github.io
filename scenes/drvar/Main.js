@@ -1,6 +1,12 @@
 import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
+import { grenadier } from '/core/gameplay/controllers/Grenadier.js'
+import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
+import blast from '/core/gameplay/blast.js'
+import { hits } from '/core/gameplay/durability.js'
+import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
+import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
 import * as THREE from 'three'
-import config, { isTouchScreen } from '/config.js'
+import config, { assets, isTouchScreen } from '/config.js'
 import Scene3D from '/core/Scene3D.js'
 import { hemLight, dirLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
@@ -32,7 +38,7 @@ import { yardCrouch } from './yardCover.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
-import { requestModels } from '/core3d/assets/models.js'
+import { loadedModel, requestModel, requestModels } from '/core3d/assets/models.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { Smoke } from '/core3d/Particles.js'
 import { createRockPile, rockMaterial } from '/core3d/geometry/rocks.js'
@@ -42,7 +48,6 @@ import { createTexture } from '/core3d/helpers.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
-import AimAssist from '/core/gameplay/controllers/AimAssist.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
@@ -53,8 +58,13 @@ import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
+import { dressPixelArt as dressVlado, popVlado } from '/core3d/actor/derived/ww2/PopVlado.js'
 import { facesOf, figureOf } from '/core3d/actor/looks/lookBook.js'
-import { gunSounds } from '/core/actor/gunSounds.js'
+import { gunSounds, playGunfire } from '/core/actor/gunSounds.js'
+import Sound from '/core/io/audio/SoundSource.js'
+import { audioPoint } from '/core/io/audio/audio3d.js'
+import { mp40 } from '/core3d/actor/weaponModels.js'
+import { pictureChoiceScreen } from '/ui/UI.js'
 
 /** The German rifleman in each of his faces of the look book, given in turn. */
 const riflemanDresses = facesOf('germanRifleman').map(({ dress }) => dress)
@@ -76,7 +86,7 @@ const messages = texts.drvar
  * `inside` metres from its middle, each looking out over it the way of his `yaw`: the player at the east wall, the
  * machine gunner beside him, the others along the other sides.
  */
-const yard = { length: 24, width: 20, wall: { height: 1.1, thickness: .6, spacing: 2 }, gate: 3, inside: .55 }
+const yard = { length: 24, width: 20, wall: { height: 1.1, thickness: .6 }, gate: 3, inside: .55 }
 
 const reliefStart = -31
 const westApproach = { min: { x: reliefStart - columnDepth - 1, z: -3 }, max: { x: -13, z: 3 } }
@@ -90,6 +100,11 @@ const reliefLine = -18
 const covers = { count: 26, width: [2, 4], height: [1, 1.6], near: 20, far: 75, reach: 40, behind: 1 }
 /** The metres a German on foot fires from: farther off he is a speck on the screen, so he comes closer first. */
 const fireRange = 50
+const stronghold = { x: 0, z: 0 }
+const firingRings = [covers.near, 30, 40]
+const positionsPerRing = 24
+/** Allow time to react between throws even when several drops reach the yard together. */
+const grenadePause = 22
 /** The height a man up from cover sees and is seen from, in metres. */
 const eyeHeight = 1.5
 const strikeHeight = .82
@@ -99,6 +114,11 @@ const comradeInset = yard.inside + .75
  * where the table has no range), each hit dealing the damage of its type of gun.
  */
 const drvarGun = key => firearmOf(key, { reach: 300 })
+
+const mauser = { firearm: resistanceFighter.firearm, model: resistanceFighter.twoHandedWeapon }
+const submachineGun = { firearm: mp40.firearm, model: mp40, shortHold: true }
+const machineGun = { firearm: sovietPartisan.firearm, model: sovietPartisan.twoHandedWeapon }
+const startingWeapons = [mauser, submachineGun]
 
 /**
  * `objects` that never move, as the rubble heaps and the strewn barrels, one mesh for each material within each square
@@ -112,7 +132,7 @@ const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y
   size: { length: max.x - min.x, height, width: max.z - min.z } })
 
 /**
- * The clips the yard's men play from the start: none of them walks, and no woman throws, as the yard has no grenades.
+ * The clips the yard's defenders play from the start: none of them walks or throws grenades.
  * They are hit and fall only once a German fights on foot, so those clips load after the start, with him (owner).
  */
 const yardClips = ['idle', 'run', 'attack', 'crouch', 'crouchAttack']
@@ -123,6 +143,7 @@ const inYard = new Map([sovietPartisan, resistanceFighter, partisanLowpoly, milk
 const yardFigure = figure => inYard.get(figure)
 const yardFigures = [...inYard.values()]
 const yardWomen = [milka, danica]
+const playerFigure = withClips(popVlado.description, []).model
 
 const reliefLeaders = [
   { figure: yardFigure(resistanceFighter), look: figureOf('worker', 'vuna') },
@@ -159,16 +180,37 @@ const postAt = ({ x, z }, inset = yard.inside) => ({
 export default class DrvarScene extends Scene3D {
   constructor() {
     super({ usePointerLock: true, controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak },
-      intro: messages.intro, reportText: messages.report, controlModeChoice: fpsControlChoice() })
+      goal: messages.goal, reportText: messages.report, controlModeChoice: fpsControlChoice(),
+      customStartScreen: classes => pictureChoiceScreen(classes, {
+        title: messages.weaponChoice, goal: messages.goal, layout: 'tank-select',
+        controlModeChoice: this.controlModeChoice && { ...this.controlModeChoice, default: this.controlMode },
+        choices: startingWeapons.map(({ firearm }) => ({
+          id: firearm, name: messages.weapons[firearm], image: `${assets.images}scenes/drvar/${firearm}.webp`,
+        })),
+      }),
+    })
+  }
+
+  handleClick({ target }) {
+    if (this.ui.screen === 'start' && target.matches?.('#start-screen input[type="image"]')
+      && startingWeapons.some(({ firearm }) => firearm === target.id)) this.play(target.id)
+  }
+
+  async prepare(choice) {
+    const weapon = startingWeapons.find(({ firearm }) => firearm === choice) ?? mauser
+    if (weapon === this.weapon) return
+    await requestModels([weapon.model])
+    if (this.session.active) this.equipWeapon(weapon)
   }
 
   async init() {
     const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture]
-    const [textures] = await Promise.all([
+    const [textures, , aimClip] = await Promise.all([
       Promise.all(pictures.map(loadPixelArt)).then(loaded => new Map(pictures.map((src, i) => [src, loaded[i]]))),
       // what the Germans on foot bring loads after it (`loadOnFoot`)
       requestModels([...modelsOf(yardFigures), ...wornModels(yardWomen), ...churchModels, ...sandbagsModels, ...ju52Models, ...townHouseModels, ...warTraceModels,
-        ...drvarPropModels, ...treeModels]),
+        ...drvarPropModels, ...treeModels, grenadeModels.stick]),
+      requestModel(playerFigure).then(() => requestClip(playerFigure, 'Rifle Aiming Idle')),
     ])
     // a newer start ended this scene while its pictures loaded: they are its alone, so it frees them
     if (!this.session.active) return textures.forEach(texture => texture.dispose())
@@ -225,10 +267,11 @@ export default class DrvarScene extends Scene3D {
         return { mesh, box: blockOf({ min, max, base: min.y, height: max.y - min.y }) }
       })]
     this.ruinRay = new THREE.Raycaster()
-    this.coverSpots = [...this.placeCovers(), ...this.wallCovers()]
+    this.coverSpots = this.placeCovers()
+    this.openSpots = this.openFiringPositions()
     /** The ways of the Germans on foot round the houses and the churchyard. */
     this.streets = new Streets([...this.footprints, yardBlock])
-    this.placePlayer(churchBox, yardTrunks)
+    this.placePlayer(churchBox, yardTrunks, aimClip)
     this.outfits = new Map()
     /** The yard's men, each `{ body, model }`, who learn to be hit and fall as their clips come. */
     this.fallers = []
@@ -250,13 +293,14 @@ export default class DrvarScene extends Scene3D {
     this.addMesh(this.corpses.mesh)
     this.session.scope.add(() => this.corpses.end())
     this.wave = 0
+    this.nextGrenadeAt = 0
   }
 
   /**
    * The player at his post by the east wall. He walks about the yard to hold another wall, kept inside it by its walls,
    * out of the `church` `Box3` and off his living comrades; the stronghold is surrounded, so he never leaves it.
    */
-  placePlayer(church, trunks) {
+  placePlayer(church, trunks, aimClip) {
     const size = { ...manSize }
     const inside = { x: yard.length / 2 - yard.wall.thickness / 2 - size.length / 2, z: yard.width / 2 - yard.wall.thickness / 2 - size.width / 2 }
     const isBlocked = (from, direction, distance) => {
@@ -274,15 +318,20 @@ export default class DrvarScene extends Scene3D {
     this.controlInput = input
     this.touchLook = new TouchLook(this.player, { onTap: () => input.queueTapAttack() })
     if (this.controlMode) this.setControlMode(this.controlMode)
-    this.trigger = new TriggerKeys(this.player, input, new Firearm(drvarGun(resistanceFighter.firearm)))
-    this.weaponView = new WeaponView(this.player, () => this.trigger.firearm, {
-      rifle: resistanceFighter.twoHandedWeapon, machineGun: sovietPartisan.twoHandedWeapon,
+    this.weapon = mauser
+    this.trigger = new TriggerKeys(this.player, input, new Firearm(drvarGun(mauser.firearm)))
+    this.weaponView = new WeaponView(this.player, () => this.trigger.firearm, mauser, {
+      figure: loadedModel(playerFigure), clip: aimClip, dress: dressVlado,
     })
     this.session.scope.add(() => this.disposeScene(this.weaponView.overlay.scene))
     const mouseLook = new MouseLook(this.player)
-    this.controllers.push(new WalkKeys(this.player, input), mouseLook, this.touchLook,
-      new AimAssist(this.player, { off: () => mouseLook.aiming }), this.trigger)
-    const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: gunSounds.rifle.shot })
+    this.controllers.push(new WalkKeys(this.player, input), mouseLook, this.touchLook, this.trigger)
+    const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }) })
+    const spatial = audioPoint(playerModel)
+    this.singleShot = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial })
+    this.burstShot = new Sound(gunSounds.burst.shot, { profile: 'rifle', spatial })
+    playerModel.sounds.push(this.singleShot, this.burstShot)
+    this.shotsHeard = this.shotsAtEquip = this.player.shotsFired
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera, weaponSrc: null, behind: 0,
       readiness: () => this.trigger.firearm.readiness }))
@@ -325,9 +374,11 @@ export default class DrvarScene extends Scene3D {
     const figures = [...inYard]
     // the clip of each move by the name the whole figure gives it, fitted to the figure of the yard, which has loaded
     const clipsOf = ([whole, figure]) => Promise.all(clipsOnFoot.map(state => requestClip(figure.model, whole.model.animDict[state])))
-    this.onFootLoad = Promise.all([requestModels([...coverSoldierModels]), Promise.all(figures.map(clipsOf))])
-      .then(([, clips]) => {
+    const enemyClips = requestModels([...coverSoldierModels]).then(() => requestClip(coverSoldiers.german.model, 'Toss Grenade'))
+    this.onFootLoad = Promise.all([enemyClips, Promise.all(figures.map(clipsOf))])
+      .then(([throwClip, clips]) => {
         if (!this.session.active) return
+        this.throwClip = throwClip
         this.onFoot = new Map(figures.map(([, figure], i) => [figure, clips[i]]))
         this.fallers.forEach(faller => this.teachFalling(faller))
       }, () => {
@@ -373,22 +424,13 @@ export default class DrvarScene extends Scene3D {
     return [...blocks, sandbags.mesh]
   }
 
-  /**
-   * The outer face of the churchyard wall as cover, a spot every `wall.spacing` metres along it and none at the
-   * gate, each facing out of the yard.
-   */
-  wallCovers() {
-    const { length, width, gate, wall } = yard
-    const spots = []
-    const along = (span, place) => {
-      for (let at = -span / 2 + wall.spacing / 2; at < span / 2; at += wall.spacing) spots.push(place(at))
-    }
-    along(length, x => ({ x, z: -width / 2, out: { x: 0, z: -1 } }))
-    along(length, x => ({ x, z: width / 2, out: { x: 0, z: 1 } }))
-    along(width, z => ({ x: length / 2, z, out: { x: 1, z: 0 } }))
-    along(width, z => ({ x: -length / 2, z, out: { x: -1, z: 0 } }))
-    return spots.filter(spot => spot.x > -length / 2 || Math.abs(spot.z) > gate / 2)
-      .map(spot => ({ ...spot, height: wall.height, taken: false }))
+  /** Alternate firing positions clear of buildings and the river, outside the churchyard's immediate approach. */
+  openFiringPositions() {
+    return firingRings.flatMap(radius => Array.from({ length: positionsPerRing }, (_, index) => {
+      const angle = index * Math.PI * 2 / positionsPerRing
+      return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, taken: false }
+    })).filter(({ x, z }) => !this.houseAt(x, z, 1) && !(
+      x > riverBanks.min.x && x < riverBanks.max.x && z > riverBanks.min.z && z < riverBanks.max.z))
   }
 
   /** Spreads the rubble heaps all round the stronghold; each covers as high as it is. */
@@ -528,9 +570,11 @@ export default class DrvarScene extends Scene3D {
   }
 
   sendVee(wave, pass) {
-    for (const transport of formationFor(wave, pass)) {
+    for (const [index, transport] of formationFor(wave, pass).entries()) {
       const body = new Transport({ ...transport, groundAt })
       body.sent = 0
+      // Only the second jumper of the lead aircraft carries a grenade.
+      body.bomberJump = index === 0 ? 2 : null
       const view = new Ju52(body)
       this.planes.push(body)
       this.views.set(body, view)
@@ -567,6 +611,7 @@ export default class DrvarScene extends Scene3D {
         plane.sent++
         const body = new Parachutist({ x: plane.x, y: plane.y - 3, z: plane.z, groundAt,
           drift: { x: -wind, z: THREE.MathUtils.randFloatSpread(wind) } })
+        body.carriesGrenade = plane.sent === plane.bomberJump
         const view = new ParachutistSprite(body, { texture: this.textures.get(parachutistArt.picture),
           collapseTexture: this.textures.get(parachuteCollapseArt.picture), landingTexture: this.textures.get(parachutistLandingArt.picture) })
         this.enemies.push(body)
@@ -601,20 +646,52 @@ export default class DrvarScene extends Scene3D {
       this.add(soldier, view)
       if (body.dead) continue
       const { burst, rise } = waves[this.wave]
-      this.controllers.push(new CoverFighter(soldier, { targets: this.partisans, range: fireRange, burst, rise,
-        sees: this.canOpenFire, clearShot: this.clearEnemyShot }))
-      const inSight = spot => this.sees({ x: spot.x, y: groundAt(spot.x, spot.z) + eyeHeight, z: spot.z },
-        standingEye(this.player))
-      const place = fightingPlace(soldier, { spots: this.coverSpots, target: this.player, range: fireRange, reach: covers.reach,
-        behind: covers.behind, inSight, onReserve: spot => {
-          soldier.coverSpot = spot
+      const rifleman = new CoverFighter(soldier, { targets: this.partisans, range: fireRange, burst, rise,
+        sees: this.canOpenFire, clearShot: this.clearEnemyShot })
+      soldier.carriesGrenade = body.carriesGrenade
+      if (soldier.carriesGrenade) this.controllers.push({ update: dt => {
+        if (!this.tryGrenade(soldier, view)) rifleman.update(dt)
+      } })
+      else this.controllers.push(rifleman)
+      const range = soldier.carriesGrenade ? grenades.stick.distance : fireRange
+      const place = fightingPlace(soldier, { spots: this.coverSpots, openSpots: this.openSpots, target: stronghold,
+        range, reach: covers.reach, behind: covers.behind, canFireFrom: this.hasFiringPosition,
+        onReserve: spot => {
+          soldier.firingSpot = spot
         } })
       if (!place) continue
-      const goal = place.cover ? place : this.besideHouse(place.x, place.z)
-      const route = this.streets.route(soldier, goal)
-      if (route) soldier.moveTo(goal, route)
-      else this.releaseCover(soldier)
+      const route = this.streets.route(soldier, place)
+      if (route) soldier.moveTo(place, route)
+      else this.releaseFiringSpot(soldier)
     }
+  }
+
+  /** A bomber has one throw. A fallen bomber never transfers it to another soldier. */
+  tryGrenade(soldier, view) {
+    if (!soldier.carriesGrenade || !soldier.alive || soldier.state !== 'idle' || this.session.clock.now < this.nextGrenadeAt) return false
+    const distance = target => Math.hypot(target.x - soldier.x, target.z - soldier.z)
+    const target = this.partisans.filter(body => body.alive && distance(body) <= grenades.stick.distance && distance(body) >= grenadier.near
+      && this.clearEnemyShot(soldier, { eye: standingEye(body) })).sort((a, b) => distance(a) - distance(b))[0]
+    if (!target || !soldier.throwGrenade(target, this.throwClip.duration)) return false
+
+    soldier.carriesGrenade = false
+    this.nextGrenadeAt = this.session.clock.now + grenadePause
+    view.anim.addAction('throw', this.throwClip)
+    const hand = new GrenadeHand(soldier, {
+      onBurst: point => this.grenadeBurst(point, soldier),
+      isBlocked: (from, direction, distance) => this.obstacleAt(from, direction, distance) < distance,
+    })
+    hand.throwAt(target)
+    this.add(hand, hand.grenade, new GrenadeModel(hand.grenade), new GrenadeInHand(hand, view.model, grenadeModels.stick))
+    this.ui.showMessage(messages.grenadeWarning)
+    return true
+  }
+
+  grenadeBurst(point, thrower) {
+    const origin = { ...point, y: point.y + .15 }
+    const targets = [...this.partisans, ...this.enemies].filter(body => Math.abs(body.y - point.y) <= hits.grenade.radius)
+    for (const { body, damage } of blast(point, targets, 'grenade'))
+      if (this.sees(origin, body)) body.takeHit(damage, thrower)
   }
 
   canOpenFire = (from, to) => {
@@ -630,25 +707,44 @@ export default class DrvarScene extends Scene3D {
   clearEnemyShot = (from, to) =>
     this.sees({ x: from.x, y: groundAt(from.x, from.z) + eyeHeight, z: from.z }, to.eye)
 
-  releaseCover(soldier) {
-    if (!soldier.coverSpot) return
-    soldier.coverSpot.taken = false
-    soldier.coverSpot = null
+  hasFiringPosition = ({ x, z }) => {
+    if (Math.hypot(x, z) < covers.near - .001 || this.houseAt(x, z, .6)) return false
+    const from = { x, y: groundAt(x, z) + eyeHeight, z }
+    return this.partisans.some(partisan => partisan.alive && Math.hypot(x - partisan.x, z - partisan.z) <= fireRange
+      && this.sees(from, standingEye(partisan)))
+  }
+
+  releaseFiringSpot(soldier) {
+    if (!soldier.firingSpot) return
+    soldier.firingSpot.taken = false
+    soldier.firingSpot = null
+  }
+
+  equipWeapon(weapon) {
+    this.weaponView.equip(weapon)
+    this.trigger.equip(new Firearm(drvarGun(weapon.firearm)))
+    this.weapon = weapon
+    this.shotsHeard = this.shotsAtEquip = this.player.shotsFired
   }
 
   /** Hand over the gun only if its defender has fallen. */
   takeMachineGun() {
     const [gunner] = this.comrades
-    if (!gunner.dead || this.trigger.firearm.automatic) return
-    this.trigger.equip(new Firearm(drvarGun(sovietPartisan.firearm)))
+    if (!gunner.dead || this.weapon === machineGun) return
+    this.equipWeapon(machineGun)
     this.ui.showMessage(messages.machineGun)
   }
 
   update(dt, t) {
     super.update(dt, t)
+    const shots = this.player.shotsFired
+    const { automatic } = this.trigger.firearm
+    playGunfire(automatic ? this.burstShot : this.singleShot, this.shotsHeard - this.shotsAtEquip,
+      shots - this.shotsAtEquip, automatic ? gunSounds.burst.reports : 1)
+    this.shotsHeard = shots
     this.reliefColumn?.update(dt)
     for (const enemy of this.enemies)
-      if (enemy.dead && enemy.coverSpot) this.releaseCover(enemy)
+      if (enemy.dead) this.releaseFiringSpot(enemy)
     this.dropJumpers()
     this.landJumpers()
     for (const view of this.landedCanopies)
@@ -661,7 +757,7 @@ export default class DrvarScene extends Scene3D {
     this.layDead()
     this.targets.length = 0
     this.targets.push(...this.enemies.filter(enemy => enemy.alive && enemy.exposed !== false))
-    if (this.player.dead) return this.lose(messages.defeat)
+    if (this.player.dead) return this.lose(messages.fallen)
     if (this.session.state !== 'running') return
     if (this.comrades[0].dead) this.takeMachineGun()
     this.weaponView?.update(dt)

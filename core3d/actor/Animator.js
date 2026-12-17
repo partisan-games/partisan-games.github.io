@@ -85,7 +85,10 @@ export default class Animator {
   setupMixer(animations, animDict) {
     this.mixer = new THREE.AnimationMixer(getMesh(this.mesh))
     for (const state in animDict) {
-      const clip = animations.find(anim => anim.name === animDict[state])
+      // of several clips, as falls, this one plays one chosen for it alone
+      const names = [animDict[state]].flat()
+      const name = names[Math.floor(Math.random() * names.length)]
+      const clip = animations.find(anim => anim.name === name)
       this.addAction(state, clip)
     }
     if (!animDict.run && animDict.walk)

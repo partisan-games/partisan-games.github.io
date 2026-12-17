@@ -10,7 +10,7 @@ export const vehicles = { tank: 'Tank', plane: 'Plane' }
  */
 const startScreen = ({ container }) => /* html */`
   <div class="central-screen flex-column ${container}" id="start-screen">
-    <p>${texts.trieste.intro}</p>
+    <p>${texts.trieste.goal}</p>
     ${hasMouse ? /* html */`<fieldset class="mode-choice">
       <label><input type="radio" name="players" value="1" checked> 1 player</label>
       <label><input type="radio" name="players" value="2"> 2 players</label>

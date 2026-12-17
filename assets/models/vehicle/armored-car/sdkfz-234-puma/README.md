@@ -1,5 +1,0 @@
-# Sd.Kfz. 234/2 Puma
-
-[model.glb](model.glb) je vlasnikov `armored_car_puma.glb`, nemački osmotočkaš sa topom 5 cm, u kamuflaži *Dunkelgelb* i sa krstom na kupoli. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/armored-car-puma-622bb6c40e1a44a3856e1b3bba4447e1). U igri je meren po stvarnoj dužini i širini, 6,80 × 2,33 m. U katalogu je zasebna stavka „Puma” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima.
-
-Točak je [wheel.glb](wheel.glb), točak Sd.Kfz. 234/4 ([glb-wheel-reuse.mjs](../../../../../scripts/glb-wheel-reuse.mjs)); rezervni na zadnjoj ploči je nepokretan deo trupa. Točkovi su čvorovi `wheel-*` ([skript](../../../../../scripts/glb-wheels.py)); upravljaju dve prednje osovine. Kupola i cev su čvorovi `turret` i `gun` ([skript](../../../../../scripts/glb-turret.py)); cev se podiže od −10° do +20° ([izvor](https://www.tanks-encyclopedia.com/ww2/nazi_germany/sd-kfz-234_puma.php), jedini izvor). Materijal trupa ima hrapavost 0,9 ([paint-vehicles.py](../../../../../scripts/paint-vehicles.py), `MATTE_GLB`), da siv trup bez teksture ne sija.

@@ -42,7 +42,7 @@ export async function play({ tactic: { spread } }) {
   const sound = { play() {}, stop() {} }
   const scene = Object.assign(made(), {
     session: new GameSession(), world: new World(), canvas: canvas2d,
-    ui: { ended: false, outro: null, showMessage() {}, clearIntro() {}, showScreen() {}, hideScreen() {},
+    ui: { ended: false, outro: null, showMessage() {}, clearGoal() {}, showScreen() {}, hideScreen() {},
       messageElement: { replaceChildren() {} }, turnSound: sound, victorySound: sound, sounds: [] },
     keyboard: { isDown: () => false, reset() {} },
     sceneAudio: { output: { preload() {} }, emit() {} }, syncSounds() {}, gameLoop: { start() {} }, focusCanvas() {},

@@ -2,8 +2,9 @@ import { mg42 } from '/core3d/actor/weaponModels.js'
 import { waffenSSField } from '/core/actor/soldiers/uniforms.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
-const animDict = { hit: 'Hit Reaction', dead: 'Crouch Death' }
+const animDict = { hit: 'Hit Reaction', dead: falls.crouched }
 
 /**
  * The SS gunner as a body, carrying and firing as whatever he holds; his legs are longer than those of the figure the

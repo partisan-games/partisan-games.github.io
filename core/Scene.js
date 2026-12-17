@@ -18,7 +18,7 @@ const canvasOwners = new WeakMap()
 
 export default class Scene {
   constructor({
-    usePointerLock, controlKeys, intro, reportText, customStartScreen, startButtonText, showControls, uiStyle,
+    usePointerLock, controlKeys, goal, reportText, customStartScreen, startButtonText, showControls, uiStyle,
     controlModeChoice, canvas, disableEvents = false,
   } = {}) {
     this.canUsePointerLock = Boolean(usePointerLock)
@@ -29,7 +29,7 @@ export default class Scene {
     this.session = new GameSession()
     this.gameLoop = new GameLoop(this.loop, { maxFps: isHandheld ? HANDHELD_FPS : Infinity })
     this.ui = new UI(this, {
-      reportText, intro, customStartScreen, startButtonText, showControls, controlKeys, uiStyle, controlModeChoice,
+      reportText, goal, customStartScreen, startButtonText, showControls, controlKeys, uiStyle, controlModeChoice,
       ...disableEvents ? {} : { onStart: () => this.play(), onContinue: () => this.unpause() },
     })
     this.world = new World()
@@ -127,7 +127,7 @@ export default class Scene {
   }
 
   get hasStartScreen() {
-    return Boolean(this.ui.intro || this.ui.customStartScreen)
+    return Boolean(this.ui.goal || this.ui.customStartScreen)
   }
 
   setControlMode(mode) {
@@ -225,7 +225,7 @@ export default class Scene {
     this.gameLoop.start()
     this.session.start()
     this.syncSounds()
-    this.ui.clearIntro()
+    this.ui.clearGoal()
     if (this.canUsePointerLock && this.controlMode === 'screen') this.ui.showTouchShootHint(uiTexts.shootHint)
     this.focusCanvas()
     if (!this.starting) this.lockPointer()

@@ -55,8 +55,6 @@ export default class Firearm {
     this.rounds = kind.magazine
     this.wait = 0
     this.held = false
-    /** A pull of a gun that fires once a pull, waiting to fire as soon as the bolt is worked. */
-    this.pulled = false
   }
 
   get reloading() {
@@ -70,19 +68,17 @@ export default class Firearm {
   }
 
   /**
-   * Whether it fires now, with its trigger `held` or not this frame: at once if it is ready, or else a pull fires the
-   * moment it is ready again.
+   * Whether it fires this frame. A rifle requires a fresh press when ready. An automatic keeps firing while held.
+   * Track the trigger even when `canFire` is false so an earlier press cannot become a new one.
    */
-  pull(held, dt) {
+  pull(held, dt, canFire = true) {
     this.wait -= dt
-    if (held && !this.held) this.pulled = true
+    const firing = canFire && held && (this.automatic || !this.held)
     this.held = held
     if (this.reloading && this.wait <= 0) this.rounds = this.magazine
-    const firing = this.automatic ? held : this.pulled
     // the time a shot is late carries over to the next, so its rate keeps to `repeat` at any frame rate
     if (!firing) this.wait = Math.max(0, this.wait)
     if (!firing || this.wait > 0) return false
-    this.pulled = false
     this.rounds--
     this.wait += this.reloading ? this.reload : this.repeat
     return true

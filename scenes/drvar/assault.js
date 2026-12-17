@@ -2,13 +2,13 @@ const flightStart = 340
 export const wind = 1.5
 export const reliefAt = 3 * 60
 
-// Each pass describes the centre of the drop before wind carries the canopies west.
+// Each pass gives its drop centre before the wind and can specify the load of the lead, left and right aircraft.
 export const waves = [
   { start: 0, height: 83, zone: 132, fireLimit: 3, rise: .07, burst: 1.35, passes: [
-    { at: 0, x: 53, z: -10, side: -1 },
-    { at: 12, x: 39, z: 22, side: 1 },
-    { at: 25, x: 65, z: -26, side: -1 },
-    { at: 41, x: 47, z: 16, side: 1 },
+    { at: 0, x: 53, z: -10, side: -1, load: [4, 5, 5] },
+    { at: 12, x: 39, z: 22, side: 1, load: [5, 4, 4] },
+    { at: 25, x: 65, z: -26, side: -1, load: [4, 5, 5] },
+    { at: 41, x: 47, z: 16, side: 1, load: [5, 4, 4] },
   ] },
   { start: 80, height: 68, zone: 68, fireLimit: 4, rise: .105, burst: 1.5, passes: [
     { at: 0, x: -37, z: -24, side: -1 },
@@ -26,11 +26,11 @@ export const waves = [
   ] },
 ]
 
-export function formationFor(wave, { x, z, side }) {
-  return [{ across: 0, back: 0 }, { across: -22, back: 21 }, { across: 22, back: 21 }].map(({ across, back }) => {
+export function formationFor(wave, { x, z, side, load = [3, 3, 3] }) {
+  return [{ across: 0, back: 0 }, { across: -22, back: 21 }, { across: 22, back: 21 }].map(({ across, back }, index) => {
     const start = flightStart + back
     return {
-      x: x + across, y: wave.height, z: z + side * start, yaw: side * Math.PI / 2, jumpers: 3,
+      x: x + across, y: wave.height, z: z + side * start, yaw: side * Math.PI / 2, jumpers: load[index],
       drop: { from: start - wave.zone / 2, to: start + wave.zone / 2 },
     }
   })

@@ -85,10 +85,6 @@ WHEELS = {
     'assets/models/vehicle/armored-car/sdkfz-232-8rad/model.glb': {'at': [20.35, 7.35, -7.25, -20.25], 'radius': 4.353,
                                                                    'across': (5.7, 8.5), 'centre': 4.36, 'reach': 4.5, 'front': '-x',
                                                                    'steered': ['front', 'middle-1']},
-    # a SketchUp model of one material whose wheels are the 234/4's (`glb-wheel-reuse.mjs`): the tyre its own material, the hub
-    # caps of the picture's; the gun points to +y. The real car steered all eight wheels (Wikipedia, Sd.Kfz. 234); the two front axles steer
-    'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': {'material': 'tyre', 'caps': True, 'cap_faces': 200, 'front': '+y',
-                                                                   'steered': ['front', 'middle-1']},
     # a half-track: only the two front tyres rest on the ground; the rubber on the road wheels inside the belts
     # (`glb-belts.py`) is higher and is left. The front is -y, as its nose turns to -z in the game
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'material': 'tyre', 'caps': True, 'front': '-y', 'steered': ['front']},

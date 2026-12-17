@@ -3,7 +3,7 @@ import { texts } from '/scenes/texts.js'
 const escape = value => String(value).replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char])
 
 /** The report before the start and the task, which matter most to the owner, stand out (owner, 2026-11-28). */
-const main = ['report', 'intro']
+const main = ['report', 'goal']
 
 /** A text made while playing shows as its template, what the game fills in marked `${…}`. */
 const shown = (value, classes) => {

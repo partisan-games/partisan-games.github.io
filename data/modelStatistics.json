@@ -261,24 +261,6 @@
     "note": "Izvor daje brzinu porodice osmotočkaša, bez motora i posade samog 233; napravljeno ih je 119, od decembra 1942. do oktobra 1943. Split: [Bandenkampf 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html). Snaga iz infoboksa Vikipedije, [Schwerer Panzerspähwagen](https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen). Masa 8,58 t: [Panzerworld](https://panzerworld.com/sd-kfz-233).",
     "powerHp": 153
   },
-  "sdkfz-234-puma": {
-    "name": "Sd.Kfz. 234/2 Puma",
-    "description": "Nemačka oklopna kola; upotreba na jugoslovenskom ratištu nije potvrđena.",
-    "group": "armoredCar",
-    "massKg": 11740,
-    "speedKmh": 80,
-    "powerHp": 210,
-    "armorMm": [
-      30,
-      8
-    ],
-    "armament": "50 mm KwK 39/1, MG 42",
-    "crew": "4",
-    "structure": "armored",
-    "basis": "234/2 variant",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._234",
-    "note": "Sd.Kfz. 234/2 ušao je u službu krajem 1943; pronađeni pregledi jedinica ne potvrđuju ga u Jugoslaviji ([Weaponsystems](https://weaponsystems.net/system/361-Sd.Kfz.%20234/2%20Puma))."
-  },
   "csaba-39m": {
     "name": "39M Csaba",
     "description": "Mađarska oklopna kola; učestvovala su u napadu na Jugoslaviju u aprilu 1941.",
@@ -1240,43 +1222,6 @@
     "powerHp": 1676,
     "note": "Snaga iz infoboksa Vikipedije, [Focke-Wulf Fw 190](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190)."
   },
-  "hs-129": {
-    "size": {
-      "length": 9.75,
-      "height": 3.25,
-      "width": 14.2
-    },
-    "sizeSource": "https://en.wikipedia.org/wiki/Henschel_Hs_129",
-    "name": "Henschel Hs 129 B-2",
-    "description": "Nemački jurišnik; izvori ga na jugoslovenskom ratištu ne navode.",
-    "group": "aircraft",
-    "unladenMassKg": 4020,
-    "speedKmh": 407,
-    "powerHp": 700,
-    "engines": 2,
-    "armament": "2 × 7,92 mm MG 17, 2 × 20 mm MG 151/20; 300 kg bombi",
-    "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Henschel_Hs_129",
-    "variant": "B-2",
-    "forwardGuns": [
-      {
-        "gun": "mg17",
-        "count": 2,
-        "place": "sa strana trupa",
-        "rounds": 500,
-        "estimated": true
-      },
-      {
-        "gun": "mg151",
-        "count": 2,
-        "place": "sa strana trupa",
-        "rounds": 125,
-        "estimated": true
-      }
-    ],
-    "bombLoad": "4 × SC 50",
-    "armamentSource": "https://en.wikipedia.org/wiki/Henschel_Hs_129"
-  },
   "he-70": {
     "size": {
       "length": 11.7,
@@ -1933,22 +1878,6 @@
     "armament": "2 cm KwK 30 ili 38, 7,92 mm MG 34",
     "crew": "3"
   },
-  "panzer-ii-luchs": {
-    "name": "Panzerkampfwagen II Ausf. L „Luchs”",
-    "description": "Nemački izviđački laki tenk sa topom od 2 cm, izrađen u 100 primeraka 1943–1944; nije potvrđen u Jugoslaviji, nego u izviđačkim bataljonima 4. i 9. oklopne divizije, na Istočnom frontu i u Francuskoj 1944.",
-    "group": "tank",
-    "source": "https://en.wikipedia.org/wiki/Luchs_(tank)",
-    "note": "Masa, snaga, brzina, naoružanje i posada iz infoboksa Vikipedije, [Luchs](https://en.wikipedia.org/wiki/Luchs_(tank)); oklop iz [Panzer II](https://en.wikipedia.org/wiki/Panzer_II).",
-    "speedKmh": 60,
-    "massKg": 11800,
-    "powerHp": 180,
-    "armorMm": [
-      30,
-      20
-    ],
-    "armament": "2 cm KwK 38, 7,92 mm MG 34",
-    "crew": "4"
-  },
   "panzer-iii": {
     "name": "Panzerkampfwagen III",
     "description": "Nemački srednji tenk; nemačke oklopne divizije koristile su ga u napadu na Jugoslaviju 1941.",
@@ -2602,18 +2531,6 @@
     "structure": "tank",
     "source": "https://en.wikipedia.org/wiki/Sherman_Firefly"
   },
-  "m5a1-stuart": {
-    "name": "M5A1 Stuart",
-    "description": "Američki laki tenk; služio je u Italiji, a u Jugoslaviji nije potvrđen.",
-    "group": "tank",
-    "massKg": 15200,
-    "speedKmh": 58,
-    "powerHp": 220,
-    "armament": "37 mm M6",
-    "crew": "4",
-    "structure": "tank",
-    "source": "https://en.wikipedia.org/wiki/M3_Stuart"
-  },
   "nimrod": {
     "name": "40M Nimród",
     "description": "Mađarski samohodni protivavionski top Bofors 40 mm, korišćen i kao lovac tenkova; mađarska vojska ga je koristila na svojoj teritoriji, uz jugoslovensko ratište.",
@@ -2637,16 +2554,6 @@
     "crew": "3",
     "structure": "armored",
     "source": "https://en.wikipedia.org/wiki/Universal_Carrier"
-  },
-  "m5a1-half-track": {
-    "name": "M5A1 Half-track",
-    "description": "Američki polugusenični transporter sa mitraljezom .50; u Jugoslaviji nije potvrđen.",
-    "group": "halfTrack",
-    "massKg": 8006,
-    "speedKmh": 72,
-    "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/M3_half-track",
-    "note": "Procena (nema podatka u izvorima): masa i brzina kao M3, čija je M5A1 inačica (infoboks: 17.650 lb, 72 km/h)."
   },
   "m3a1-scout-car": {
     "name": "M3A1 Scout Car",
@@ -2677,17 +2584,6 @@
     "structure": "armored",
     "source": "https://en.wikipedia.org/wiki/M7_Priest",
     "note": "Snaga: infoboks daje 400 ili 340 KS za dva motora, ne kaže koji je koji; uzeto je 400. Top se diže do 35°."
-  },
-  "humber-lrc": {
-    "name": "Humber LRC",
-    "description": "Britanski laki izviđački oklopni automobil; služio je u Italiji, a u Jugoslaviji nije potvrđen.",
-    "group": "armoredCar",
-    "massKg": 3170,
-    "speedKmh": 121,
-    "armament": "Boys protivtenkovska puška, Bren",
-    "crew": "3",
-    "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/Humber_Light_Reconnaissance_Car"
   },
   "opel-maultier": {
     "country": "Nemačka",
@@ -2926,60 +2822,6 @@
     "group": "gun",
     "caliberMm": 7.62,
     "source": "https://en.wikipedia.org/wiki/PM_M1910"
-  },
-  "panther": {
-    "name": "Panther",
-    "description": "Nemački srednji tenk; nije bio u Jugoslaviji, nego na Istočnom frontu, u Italiji i Francuskoj.",
-    "group": "tank",
-    "massKg": 44800,
-    "speedKmh": 46,
-    "powerHp": 690,
-    "armorMm": [
-      80,
-      50
-    ],
-    "armament": "75 mm KwK 42 L/70",
-    "crew": "5",
-    "structure": "tank",
-    "basis": "combat weight",
-    "source": "https://en.wikipedia.org/wiki/Panther_tank",
-    "note": "Wikipedija ne razdvaja Ausf. A od ostalih; brzina 46 km/h je za kasnije inačice (55 km/h za rane). Spominje Istočni front, Francusku, Ardene i Varšavski ustanak, a Jugoslaviju ne."
-  },
-  "sdkfz-7": {
-    "name": "Sd.Kfz. 7/2",
-    "description": "Nemački polugusenični vučni tegljač sa protivavionskim topom 37 mm; njegova upotreba u Jugoslaviji nije potvrđena.",
-    "group": "halfTrack",
-    "massKg": 11530,
-    "speedKmh": 50,
-    "powerHp": 133,
-    "armorMm": [
-      8,
-      8
-    ],
-    "armament": "37 mm Flak 36",
-    "crew": "1 + 11",
-    "structure": "armored",
-    "basis": "osnovni Sd.Kfz. 7; inačica 7/2 nije posebno navedena",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._7",
-    "note": "Oklop od 8 mm imaju kabina i poklopac motora na mnogim primercima."
-  },
-  "t-70": {
-    "name": "T-70",
-    "description": "Sovjetski laki tenk; nije bio u Jugoslaviji, nego na sovjetskom frontu od 1942.",
-    "group": "tank",
-    "massKg": 9200,
-    "speedKmh": 45,
-    "powerHp": 140,
-    "engines": 2,
-    "armorMm": [
-      35,
-      15
-    ],
-    "armament": "45 mm, 7,62 mm DT",
-    "crew": "2",
-    "structure": "tank",
-    "basis": "model 1942, dva motora GAZ-202",
-    "source": "https://en.wikipedia.org/wiki/T-70"
   },
   "me-262": {
     "size": {

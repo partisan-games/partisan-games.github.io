@@ -5,6 +5,8 @@
 import * as THREE from 'three'
 import sharp from 'sharp'
 import GameSession from '/core/runtime/GameSession.js'
+import { standingEye } from '/core/gameplay/controllers/Defender.js'
+import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import World from '/core/World.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
@@ -34,8 +36,9 @@ const reaction = .5, swing = 2, onTarget = .02
 const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a))
 const apart = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
-/** How near his target, in radians, a player who `ducks` rises from behind the wall to fire. */
+/** How near his aim and how close to his next shot the cautious player rises. */
 const rise = .3
+const riseBeforeShot = .25
 
 /**
  * Picks the first of the enemies in his sight by `order`, swings his look onto its eye and fires; keeps his target
@@ -43,11 +46,13 @@ const rise = .3
  */
 const shooter = (order, ducks = false) => (scene, trigger, aims) => {
   const { player, targets } = scene
+  const { firearm } = scene.trigger
+  const held = trigger.attack
   trigger.attack = false
   if (player.dead) return
   const eyeOf = enemy => enemy.eye ?? { x: enemy.x, y: enemy.y, z: enemy.z }
   // he looks over the wall standing
-  const standing = { ...player.eye, y: player.eye.y + (player.crouched ? player.size.height * .4 : 0) }
+  const standing = standingEye(player)
   const inSight = enemy => apart(enemy, player) <= player.reach && scene.sees(standing, eyeOf(enemy))
   if (!targets.includes(aims.target) || !inSight(aims.target)) {
     aims.target = targets.filter(inSight).sort((a, b) => order(a, b) || apart(a, player) - apart(b, player))[0]
@@ -56,14 +61,16 @@ const shooter = (order, ducks = false) => (scene, trigger, aims) => {
   const { target } = aims
   player.crouched = ducks
   if (!target || (aims.seen -= dt) > 0) return
-  const to = eyeOf(target), { x, y, z } = player.eye
-  const yaw = turn(player.yaw, Math.atan2(to.x - x, to.z - z))
+  const to = eyeOf(target), { x, y, z } = standing
+  const yaw = turn(player.yaw, Math.atan2(z - to.z, to.x - x))
   const pitch = Math.atan2(to.y - y, Math.hypot(to.x - x, to.z - z)) - player.pitch
   const step = swing * dt
   player.yaw += THREE.MathUtils.clamp(yaw, -step, step)
   player.pitch += THREE.MathUtils.clamp(pitch, -step, step)
-  player.crouched = ducks && Math.hypot(yaw, pitch) > rise
-  trigger.attack = Math.hypot(yaw, pitch) < onTarget
+  const error = Math.hypot(yaw, pitch)
+  player.crouched = ducks && (error > rise || firearm.wait > riseBeforeShot)
+  trigger.attack = error < onTarget && !player.crouched && player.heightSettled
+    && (firearm.automatic || (!held && firearm.readiness === 1))
 }
 
 const firing = enemy => enemy.state === 'aim' || enemy.state === 'attack'
@@ -75,6 +82,10 @@ export const tactics = {
   nearest: shooter(anyone),
   /** A careful player's: fires first at the Germans who fire at the yard, and keeps down while he is not aiming. */
   shooters: shooter(shootersFirst, true),
+  /** Control run: he stays at the post, crouched and without firing. */
+  hold(scene) {
+    scene.player.crouched = true
+  },
 }
 
 /**
@@ -96,7 +107,7 @@ export async function play({ tactic }) {
   let outcome = null
   const scene = Object.assign(made(), {
     session: new GameSession(), world: new World(), scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(),
-    ui: { ended: false, showMessage() {}, clearIntro() {} }, sceneAudio: { output: { preload() {} }, emit() {} },
+    ui: { ended: false, showMessage() {}, clearGoal() {} }, sceneAudio: { output: { preload() {} }, emit() {} },
     gameLoop: { start() {} }, syncSounds() {}, focusCanvas() {}, lockPointer() {},
   })
   const meshes = children => children.filter(child => child.mesh).map(child => child.mesh)
@@ -148,6 +159,8 @@ export async function play({ tactic }) {
     health: scene.player.health.current / scene.player.health.maximum,
     comrades: scene.comrades.filter(comrade => comrade.alive).length,
     felled: scene.enemies.filter(enemy => enemy.dead).length, wave: scene.wave + 1,
+    shots: scene.player.shotsFired,
+    grenades: scene.world.objects.filter(part => part instanceof GrenadeHand && (part.grenade.active || part.grenade.bursts > 0)).length,
   }
   scene.session.finish()
   scene.world.end()

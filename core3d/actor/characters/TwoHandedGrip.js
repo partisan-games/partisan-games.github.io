@@ -34,7 +34,12 @@ export default class TwoHandedGrip {
     prop.position.sub(grip)
     this.held.add(prop)
     this.muzzle = new THREE.Object3D()
-    this.muzzle.position.copy(anchor(mount.tip)).sub(grip)
+    const tip = anchor(mount.tip)
+    this.muzzle.position.copy(tip).sub(grip)
+    if (mount.boreFrom) {
+      const bore = tip.sub(anchor(mount.boreFrom)).normalize()
+      this.muzzle.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), bore)
+    }
     this.held.add(this.muzzle)
     this.rifle.add(this.held)
     this.figure = figure

@@ -125,15 +125,6 @@ TURRETS = {
         'turret': [{'z': (.42, None)}], 'gun nodes': ['Gun_Material.001_0'],
         'ring': .4, 'trunnion': (0, -.8, .6), 'elevation': (-10, 20),
     },
-    # the downloaded Luchs, its turret, mantlet and guns parts of their own; the 2 cm KwK 38 lays from -9.5 to +20
-    # degrees (Wikipedia, 2 cm KwK 30)
-    'assets/models/tank/panzer-ii-luchs/model.glb': {
-        'turret nodes': ['turret.001_panzer-ii-lynx-turret_4_0', 'extra_tower-optiona_panzer-ii-lynx-extras_5_0',
-                         'hatch.001_panzer-ii-lynx-turret_4_0'],
-        'gun nodes': ['mount.001_panzer-ii-lynx-turret_4_0', 'weapon.001_panzer-ii-lynx-turret_4_0',
-                      'weapon2.001_panzer-ii-lynx-turret_4_0'],
-        'ring': 1.6, 'trunnion': (1.0, 0, 1.78), 'elevation': (-9.5, 20),
-    },
     'assets/models/tank/panzer-ii-lowpoly/model.glb': {
         'turret nodes': ['Object_10', 'Object_12'], 'gun nodes': ['Object_6', 'Object_8'],
         'ring': 2.4, 'trunnion': (1.6, .35, 2.75), 'elevation': (-9.5, 20),
@@ -187,14 +178,6 @@ TURRETS = {
         'gun': [{'y': (None, -6), 'z': (21, None)}],
         'ring': 20.5, 'trunnion': (0, -6, 22.8), 'elevation': (-5, 20),
     },
-    # the M5A1; its 37 mm M6 in the M44 mount lays from -10 to +20 degrees (afvdatabase.com, Light Tank M5 Stuart)
-    'assets/models/tank/m5a1-stuart/model.glb': {
-        # the turret and its gun alone, not the hull roof ahead of the turret
-        'turret': [{'z': (18.7, None), 'y': (-12, 9)}, {'y': (-15.5, -12), 'z': (17, None), 'x': (-6, 6)},
-                   {'y': (None, -15), 'z': (17.5, None), 'x': (-2, 2)}],
-        'gun': [{'y': (-15.5, -12), 'z': (17, None), 'x': (-6, 6)}, {'y': (None, -15), 'z': (17.5, None), 'x': (-2, 2)}],
-        'ring': 18.5, 'trunnion': (0, -12, 18.9), 'elevation': (-10, 20),
-    },
     'assets/models/tank/m13-40/model.glb': {
         'turret nodes': ['Object_3'], 'gun nodes': ['Object_4'],
         'ring': .065, 'axis': (-.0025, -.003), 'trunnion': (-.0025, -.033, .075), 'elevation': (-10, 20),
@@ -212,13 +195,6 @@ TURRETS = {
         'turret': [{'z': (.6, None)}],
         'gun': [{'y': (None, -.95), 'z': (.6, None)}],
         'ring': .58, 'trunnion': (.4, -.9, .84), 'elevation': (-10, 20),
-    },
-    # the Sd.Kfz. 234/2 Puma, its front along +y: the hexagonal turret above the deck, and the 5 cm KwK 39/1 with its
-    # mantlet; the gun lays from -10 to +20 degrees (tanks-encyclopedia.com, Sd.Kfz. 234 Puma)
-    'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': {
-        'turret': [{'z': (9.6, None), 'x': (-84.7, -68.2), 'y': (-2, 16.3)}, {'y': (16.3, None), 'z': (9.3, None), 'x': (-79, -73.8)}],
-        'gun': [{'y': (16.3, None), 'z': (9.3, None), 'x': (-79, -73.8)}],
-        'ring': 9.4, 'axis': (-76.4, 7), 'trunnion': (-76.4, 16.6, 11.4), 'elevation': (-10, 20),
     },
     # the Lancia 1ZM, its front along +y: a round turret with two machine guns that lie side by side, both in one gun.
     # No source gives their laying, so it is an estimate, as of the machine-gun mounts of the other armoured cars

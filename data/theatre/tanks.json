@@ -106,14 +106,6 @@
       "statistics": ["m3a3-stuart-pak40", "m3a3-stuart-flak"]
     },
     {
-      "name": "M5A1 Stuart",
-      "category": "tank",
-      "country": "SAD",
-      "models": ["3d/m5a1-stuart"],
-      "statistics": ["m5a1-stuart"],
-      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu."
-    },
-    {
       "name": "Howitzer Motor Carriage M7",
       "category": "tank",
       "country": "SAD",
@@ -158,15 +150,6 @@
       "sources": "[Ödön Harkai, str. 160](https://hdi.uni-nke.hu/document/hdi-uni-nke-hu/harka_odon_ertekezes.pdf#page=160), [Mađarski vojnoistorijski muzej](https://militaria.hu/digitalis-hadtortenelem-hadtorteneti-oktatasi-csomagok-iskolak-szamara/masodik-vilaghaboru-tortenete/masodik-vilaghaboru-tortenete-a-katona/nimrod)",
       "models": ["3d/nimrod"],
       "statistics": ["nimrod"]
-    },
-    {
-      "name": "Panther",
-      "category": "tank",
-      "country": "Nemačka",
-      "whereWhen": "Borbena upotreba u nemačkim jedinicama na jugoslovenskom ratištu nije potvrđena. Monografija beleži Panther u plenu JA i fotografiju napuštenog Ausf. G kraj pruge na prostoru Srem–Bačka 1945.",
-      "sources": "[Dimitrijević, str. 50](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=50)",
-            "statistics": ["panther"],
-      "outOfWar": true
     },
     {
       "name": "Panzerkampfwagen 35(t)",
@@ -375,25 +358,6 @@
       "models": ["3d/t-34-85", "3d/t-34-85-zis-s-53"],
       "defaultModel": "3d/t-34-85",
       "statistics": ["t-34-85", "t-34-85-zis-s-53"]
-    },
-    {
-      "name": "Panzer II Luchs",
-      "category": "tank",
-      "country": "Nemačka",
-      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/panzer-ii-luchs"],
-      "statistics": ["panzer-ii-luchs"],
-      "outOfWar": true
-    },
-    {
-      "name": "T-70",
-      "category": "tank",
-      "country": "SSSR",
-      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu, ali je bio u službi do 1948; model je u katalogu.",
-      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/T-70)",
-      "models": ["3d/t-70"],
-      "statistics": ["t-70"],
-      "outOfWar": true
     },
     {
       "name": "35M Ansaldo",

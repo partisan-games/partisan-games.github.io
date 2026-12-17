@@ -3,6 +3,7 @@ import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 export { partisanOutfits } from './sutjeskaLook.js'
 
@@ -19,7 +20,8 @@ export const animDict = {
   crouch: 'Crouching Idle',
   crouchAttack: 'Fire Rifle Crouch',
   hit: 'Hit Reaction',
-  dead: 'Dying',
+  dead: falls.standing,
+  crouchDead: falls.crouched,
 }
 
 export const partisanModel = { file: 'partisan/model.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }

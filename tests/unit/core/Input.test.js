@@ -132,6 +132,18 @@ test('first-person screen arrows strafe while keyboard arrows still turn', t => 
   document.dispatchEvent(new KeyboardEvent('keyup', { code: 'ArrowLeft', bubbles: true }))
 })
 
+test('A and D turn a body seen from behind instead of stepping it aside', t => {
+  const input = new Input({ useKeyboard: true, sidesTurn: true })
+  t.after(() => input.end())
+
+  for (const [code, turn, strafe] of [['KeyA', 'turnLeft', 'strafeLeft'], ['KeyD', 'turnRight', 'strafeRight']]) {
+    document.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
+    assert.equal(input[turn], true)
+    assert.equal(input[strafe], false)
+    document.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }))
+  }
+})
+
 test('a first-person screen tap queues one shot and is ignored in mouse mode', t => {
   const input = new Input({ ...inputLayouts.firstPerson, useJoystick: false, mode: 'screen' })
   t.after(() => input.end())

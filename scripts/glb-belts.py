@@ -29,7 +29,7 @@ LINKS = {
     'panzer-i': 99,  # lonesentry.com
     'jagdpanzer-38t': 96,  # Hetzer, armorama.com forum after a published source
     **dict.fromkeys(('m4a1-sherman', 'm4a3-sherman', 'sherman-76-lowpoly', 'sherman-firefly'), 79),  # VVSS
-    **dict.fromkeys(('m3a3-stuart-flak', 'm3a3-stuart-pak40', 'm5a1-stuart'), 66),  # T36E6 (onthewaymodels.com)
+    **dict.fromkeys(('m3a3-stuart-flak', 'm3a3-stuart-pak40'), 66),  # T36E6 (onthewaymodels.com)
     'su-100': 72,
     'renault-r35': 125,  # 70 mm links (worldwarphotos.info, Renault R40 article)
     'somua-s35': 103,  # 105 mm links of the later vehicles (tanks-encyclopedia.com)
@@ -52,7 +52,6 @@ LINKS = {
     # estimates, as no count was found: the length round the track over a link the size of its kind's
     'semovente-m42': 110, 'm13-40': 110,  # half of a kit's 220 links for the M13/40 family
     'panzer-ii-lowpoly': 108,
-    'panzer-ii-luchs': 92,  # estimate: about 11 m round the track over a link of about 12 cm
     'l3': 80, 'tk3': 80, 'l6-40': 84, 'semovente-l40': 84, 'toldi': 94, 'nimrod': 104, 'zrinyi-ii': 100,
 }
 # materials of the tracks where they are not `track`: pictures of tracks in models made elsewhere; or, where the tracks
@@ -71,7 +70,6 @@ TRACKS = {
     'sherman-v': {'across': (.79, 9), 'up': (-1, .75)},
     'panzer-III-detailed': {'across': (1, 9), 'up': (-2, -.15)},
     'isu-122': {'across': (1.15, 9), 'up': (-2, .2)},
-    'panzer-ii-luchs': {'materials': {'panzer-ii-lynx-tracks_2'}, 'convex': True},
     'panzer-iv-h': {'materials': {'Treads1Mtl'}, 'convex': True},
     'm13-40': {'materials': {'Material__805'}, 'convex': True},
     'panzer-35t': {'materials': {'Color_M08'}, 'convex': True, 'up': (-1, 30)},

@@ -8,8 +8,8 @@ Sve igre, po načinu upravljanja. Tasteri su u [keys](../core/io/keys.js), raspo
 
 | Način | Igra | Akter | Kretanje | Nišan | Paljba | Druga radnja |
 |---|---|---|---|---|---|---|
-| Hoda i nišani | Crveni krst, Drvar, Rajlovac | vojnik, prvo lice | W/S hod, A/D u stranu, CapsLock trk, levi Shift čučanje, E skok | strelice, miš sa zaključanim pokazivačem, prevlačenje prstom; [pomoć pri nišanu](../core/gameplay/controllers/AimAssist.js) dok miš miruje | Space, levi taster miša, kratak dodir | F uzima oružje (Crveni krst), Enter granata (Rajlovac) |
-| | Bihać, Avatar | lik, treće lice | isto | strelice; kamera iza leđa | Space | — |
+| Hoda i nišani | Crveni krst, Drvar, Rajlovac | vojnik, prvo lice | W/S hod, A/D u stranu, CapsLock trk, levi Shift čučanje, E skok | strelice, miš sa zaključanim pokazivačem, prevlačenje prstom; nišan se ne pomera sam (vlasnik) | Space, levi taster miša, kratak dodir | F uzima oružje (Crveni krst), Enter granata (Rajlovac) |
+| | Bihać, Avatar | lik, treće lice | W/S hod, A/D okreću lik, CapsLock trk, E skok | strelice; kamera iza leđa | Space | — |
 | Vozi i nišani | Kraljevo | tenk | W/S gas, A/D volan | ←→ kupola; kamera gleda kuda i cev | Space: drži i pusti | — |
 | | Jablanica | top | — | A/D i ←→ okreću, W/S i ↑↓ cev | Space ili taster miša: drži i pusti | — |
 | Vozi bez nišana | Dalmacija | oklopni automobil | strelice ili WASD | — | — | Space koči |
@@ -31,7 +31,7 @@ Nemačko napredovanje nema igrača; to je prikaz bitke.
 - **Tačpad** je isključen dok se drže tasteri, pa nišan pri kretanju ide na strelice; igre sa pokazivačem rade na tačpadu, jer se tada ne drži nijedan taster.
 - **Drži i pusti** za domet je isti obrazac u Kraljevu, Jablanici, Krupnju, Sremskom frontu, Trstu i Ustanku.
 - **Na dodiru** levi palac vozi prstenom koji nastaje gde dodirne levu polovinu ekrana i trči na njegovoj ivici; desno su dugmad, a čučanje je prekidač. Prevlačenje desnom polovinom okreće pogled vojnika iz prvog lica, kupolu tenka u Kraljevu i pogled oko vozila u Dalmaciji; vojnik puca i dugmetom iznad prstena, da nišani dok puca.
-- **Odluke vlasnika:** nišan se nikad ne zaključava na metu, nema podešavanja brzine okretanja i ose Y, nego jedna razumna brzina za sve, a stanje punjenja prikazuje traka u igri, ne dugme.
+- **Odluke vlasnika:** nišan se nikad ne zaključava na metu, nema podešavanja brzine okretanja i ose Y, nego jedna razumna brzina za sve; kratak pritisak strelice pomera nišan fino, a držanje ga ubrzava do pune brzine ([KeyTurn](../core/gameplay/controllers/KeyTurn.js)), a stanje punjenja prikazuje traka u igri, ne dugme.
 - **Otvorene ideje:** gamepad; promena tastera; strelice kao zamena za pokazivač u Beogradu, Neretvi i Oštrelju; naginjanje telefona za avion, kao u War Thunder Mobile; automatska paljba kad je meta u nišanu, kao u Call of Duty Mobile.
 
 ## Prakse iz drugih igara i smernica

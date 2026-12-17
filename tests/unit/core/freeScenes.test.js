@@ -25,7 +25,7 @@ test('a tour with an intro starts and replays without consulting an empty or una
     }
   }
   for (let i = 0; i < 2; i++) {
-    const scene = new FreeScene({ canvas: document.createElement('canvas'), intro: 'Start', disableEvents: true })
+    const scene = new FreeScene({ canvas: document.createElement('canvas'), goal: 'Start', disableEvents: true })
     scene.session.ready()
     scene.ui.renderStartScreen()
     assert.equal(document.querySelector('#start').disabled, false)
@@ -48,7 +48,7 @@ test('2D and 3D games retain token pricing; an empty wallet cannot start them', 
   t.mock.method(admission, 'remaining', () => left)
   assert.equal(Scene.prototype.free, false)
   assert.equal(Scene3D.prototype.free, false)
-  const paid = new Scene({ canvas: document.createElement('canvas'), intro: 'Start', disableEvents: true })
+  const paid = new Scene({ canvas: document.createElement('canvas'), goal: 'Start', disableEvents: true })
   paid.session.ready()
   paid.ui.renderStartScreen()
   assert.equal(document.querySelectorAll('.price').length, 1)
@@ -60,7 +60,7 @@ test('2D and 3D games retain token pricing; an empty wallet cannot start them', 
   assert.equal(document.querySelector('#play-again').disabled, false)
   paid.end()
   left = 0
-  const empty = new Scene({ canvas: document.createElement('canvas'), intro: 'Start', disableEvents: true })
+  const empty = new Scene({ canvas: document.createElement('canvas'), goal: 'Start', disableEvents: true })
   empty.session.ready()
   empty.ui.renderStartScreen()
   assert.equal(document.querySelector('#start').disabled, true)
@@ -76,7 +76,7 @@ function paidGame(prepare = async() => {}) {
       return prepare(choice)
     }
   }
-  const scene = new PaidScene({ canvas: document.createElement('canvas'), intro: 'Start', disableEvents: true })
+  const scene = new PaidScene({ canvas: document.createElement('canvas'), goal: 'Start', disableEvents: true })
   scene.session.ready()
   scene.ui.renderStartScreen()
   return scene

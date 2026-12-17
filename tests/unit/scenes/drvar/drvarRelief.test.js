@@ -22,12 +22,14 @@ test('Drvar advances with game time and wins when the Ličani reach the churchya
   } }
   const session = new GameSession()
   const scene = Object.assign(Object.create(DrvarScene.prototype), {
-    session, wave: 0, onFoot: new Map(), enemies: [{ alive: true }], targets: [], planes: [], soldierViews: new Set(), landedCanopies: new Set(), player: { dead: false },
+    session, wave: 0, onFoot: new Map(), enemies: [{ alive: true }], targets: [], planes: [], soldierViews: new Set(), landedCanopies: new Set(), player: { dead: false, shotsFired: 0 },
     gameLoop: { start() {} },
-    ui: { clearIntro() {}, showMessage() {} },
+    ui: { clearGoal() {}, showMessage() {} },
     world: { update() {} },
     comrades: [gunner],
-    trigger: { firearm: { automatic: false }, equip(firearm) {
+    weapon: { firearm: 'mp40' },
+    weaponView: { equip() {}, update() {} },
+    trigger: { firearm: { automatic: true }, equip(firearm) {
       weapons.push(firearm)
       this.firearm = firearm
     } },
@@ -69,6 +71,7 @@ test('Drvar advances with game time and wins when the Ličani reach the churchya
   step(0)
   assert.equal(weapons.length, 1)
   assert.equal(weapons[0].automatic, true)
+  assert.equal(scene.weapon.firearm, 'mg42')
 
   step(72)
   assert.deepEqual(sent, [0, 1])
@@ -94,6 +97,10 @@ test('the first drop spreads across town, the second concentrates west, and the 
   assert.ok(first.zone > second.zone)
   assert.ok(third.fireLimit > second.fireLimit && second.fireLimit > first.fireLimit)
   assert.ok(third.passes.length > Math.max(first.passes.length, second.passes.length))
+  const jumpersPerPass = wave => wave.passes.map(pass =>
+    formationFor(wave, pass).reduce((total, plane) => total + plane.jumpers, 0))
+  assert.deepEqual(jumpersPerPass(first), [14, 13, 14, 13])
+  assert.ok([second, third].every(wave => jumpersPerPass(wave).every(count => count === 9)))
   assert.ok(third.start + third.passes.at(-1).at > 180)
   for (const pass of first.passes) assert.ok(formationFor(first, pass).every(plane => plane.x > 0))
   for (const pass of second.passes) assert.ok(formationFor(second, pass).every(plane => plane.x < 0))

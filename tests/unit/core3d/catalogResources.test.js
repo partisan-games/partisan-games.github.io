@@ -15,6 +15,7 @@ import { motionClip, motionFilesFromDisk } from '../helpers/motions.js'
 import { dressedAs } from '/core3d/actor/looks/lookBook.js'
 import ResourceScope from '/core/runtime/ResourceScope.js'
 import { giveMaps, takeMaps } from '/catalog/untextured.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 /** The first choice of each list of `story`'s looks, as the catalogue makes it before any is chosen. */
 const firstChoices = story => Object.fromEntries((story.lookOptions ?? []).map(({ id, choices }) => [id, choices[0].value]))
@@ -1206,10 +1207,10 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
   stage.setLook(base.value)
   assert.equal(skin.material, originalMaterials)
   cleanups.forEach(cleanup => cleanup())
-  for (const [state, name] of Object.entries({ walk: 'Rifle Walk', run: 'Rifle Run', attack: 'Firing Rifle', dead: 'Dying' })) {
+  for (const [state, names] of Object.entries({ walk: 'Rifle Walk', run: 'Rifle Run', attack: 'Firing Rifle', dead: falls.standing })) {
     const action = actions[state]
     const clip = action.getClip()
-    assert.equal(clip.name, name)
+    assert.ok([names].flat().includes(clip.name), `${state}: ${clip.name}`)
     action.reset().play()
     mixer.update(0)
     view.mesh.updateMatrixWorld(true)

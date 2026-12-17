@@ -2,6 +2,7 @@ import { flameGun } from '/core3d/actor/weaponModels.js'
 import { waffenSSField } from '/core/actor/soldiers/uniforms.js'
 import { gunner } from './GermanMachineGunner.js'
 import { gunSound } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 const animDict = {
   idle: 'Machine Gun Idle',
@@ -10,7 +11,7 @@ const animDict = {
   attack: 'Crouch Rapid Fire',
   attack2: 'Machine Gun Idle',
   hit: 'Hit Reaction',
-  dead: 'Crouch Death',
+  dead: falls.crouched,
 }
 
 /** The SS gunner's figure. */

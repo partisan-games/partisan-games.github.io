@@ -111,7 +111,7 @@ export default class FranjoKluzScene extends Scene2D {
   constructor({ manager } = {}) {
     super({
       controlKeys: potezControls,
-      intro: text.intro,
+      goal: text.goal,
       view,
       phoneView,
       reportText: text.report,

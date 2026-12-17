@@ -314,8 +314,8 @@ test('the scene moves its session clock only while the game runs, and ends the s
 test('a game ended late, after the next one began, leaves the next game its screen, canvas, results and timers', () => {
   installFakeFrames()
   const canvas = document.createElement('canvas')
-  const old = new Scene({ canvas, intro: 'old' })
-  const next = new Scene({ canvas, intro: 'next' })
+  const old = new Scene({ canvas, goal: 'old' })
+  const next = new Scene({ canvas, goal: 'next' })
   next.sceneUI = () => '<b>next score</b>'
   next.ui.renderStartScreen()
   next.ui.render(0)
@@ -518,7 +518,7 @@ test('play requests pointer lock before asynchronous preparation and does not re
       return true
     }
   }
-  const scene = new FreeScene({ canvas: document.createElement('canvas'), usePointerLock: true, intro: 'Start' })
+  const scene = new FreeScene({ canvas: document.createElement('canvas'), usePointerLock: true, goal: 'Start' })
   t.after(() => scene.end())
   let finishPreparation
   scene.prepare = () => new Promise(resolve => {

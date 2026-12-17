@@ -11,7 +11,7 @@ import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
 import { firstKickOf, isBurst } from './burstClip.js'
 
 /** The clips played once and held at their end; every other clip loops. */
-const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw', 'jump', 'hit', 'dead']
+const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw', 'jump', 'hit', 'dead', 'crouchDead']
 const swings = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
@@ -238,7 +238,8 @@ export default class CharacterModel {
   chooseClip() {
     const { body, actions } = this
     const has = name => name in actions
-    if (body.dead) return 'dead'
+    // one killed crouched falls from his knees, if he has such a fall
+    if (body.dead) return this.clip === 'crouchDead' || body.crouched && has('crouchDead') ? 'crouchDead' : 'dead'
     if (body.hurt > 0 && has('hit')) return 'hit'
     if (body.state === 'attack' && body.swing) {
       const { kind } = body.swing
@@ -306,7 +307,8 @@ export default class CharacterModel {
   showDeath(dt) {
     const { body, mesh, deathPose } = this
     if (deathPose === 'intact') return
-    if (!this.actions.dead) {
+    const fall = this.actions[this.clip === 'crouchDead' ? 'crouchDead' : 'dead']
+    if (!fall) {
       const t = Math.min(body.stateTime / .9, 1)
       const ease = smoothstep(t)
       const airborne = body.altitude && body.feet > body.supportHeight + .01
@@ -323,7 +325,7 @@ export default class CharacterModel {
       const offset = this.bounds.isEmpty() ? 0 : aboveGround
         ? Math.max(0, body.supportHeight - this.bounds.min.y) : body.feet - this.bounds.min.y
       mesh.position.y += offset
-      if (this.actions.dead?.paused || (!this.actions.dead && body.stateTime >= .9 && this.settled === 1))
+      if (fall?.paused || (!fall && body.stateTime >= .9 && this.settled === 1))
         this.finalOffset = offset
     } else mesh.position.y += this.finalOffset
   }

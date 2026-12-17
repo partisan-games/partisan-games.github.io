@@ -202,7 +202,7 @@ export async function play({ tactic: { mission, fly } }) {
   continueWithMission(mission)
   let outcome = null
   const scene = Object.assign(made(), {
-    session: new GameSession(), world: new World(), ui: { ended: false, outro: null, showMessage() {}, clearIntro() {} },
+    session: new GameSession(), world: new World(), ui: { ended: false, outro: null, showMessage() {}, clearGoal() {} },
     sceneAudio: { output: { preload() {} }, emit() {} }, syncSounds() {}, gameLoop: { start() {} }, focusCanvas() {},
     lockPointer() {}, cameraX: 0, cameraY: 0, audioChildren: [],
     victory: text => {

@@ -1,4 +1,5 @@
-import { capped, figure } from './partisanFigure.js'
+import { mp40 } from '/core3d/actor/weaponModels.js'
+import { capped, degree, figure, holding } from './partisanFigure.js'
 import untintedPixelDress from '/core3d/actor/characters/untintedPixelDress.js'
 
 // the materials whose textures carry his clothes and the blanket on his pack
@@ -13,12 +14,14 @@ export const pixelArtMaps = {
   'mat_5-winston_hair.jpg': 'winston/winston-hair-art.webp',
 }
 /** He is shown in his pixel art, sharp and in the colours of its pictures, untinted by the materials (owner). */
-const dressPixelArt = untintedPixelDress(pixelArtMaps)
+export const dressPixelArt = untintedPixelDress(pixelArtMaps)
 
-const hiker = figure('winston', 1.8, {
+const hiker = holding(figure('winston', 1.8, {
   'maslinasta-bluza': { name: 'Maslinasta bluza i braon pantalone',
     materials: { [body]: 'maslinasta-bluza-3.jpg', [pack]: 'maslinasta-bluza-0.jpg' } },
-})
+}), [
+  [mp40, { along: .155, up: .024, pitch: 1 * degree, yaw: -4 * degree }],
+])
 
 const seat = { look: 'pop-vlado', shift: { size: .82, forward: .032, aside: .002 } }
 

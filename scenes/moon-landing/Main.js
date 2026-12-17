@@ -55,7 +55,7 @@ export default class MoonLandingScene extends Scene3D {
       toon: true,
       controlKeys: text.controls,
       reportText: text.report,
-      intro: text.intro,
+      goal: text.goal,
       startButtonText: 'Start',
       uiStyle: 'white',
       canvasBackground: skyGradients.night,

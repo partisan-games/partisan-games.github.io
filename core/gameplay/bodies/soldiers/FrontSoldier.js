@@ -83,6 +83,13 @@ const states = {
   dead: { enter: stop },
 }
 
+const throwState = {
+  enter: stop,
+  update: soldier => {
+    if (soldier.stateTime >= soldier.throwDuration) soldier.setState('idle')
+  },
+}
+
 /**
  * A soldier on foot of the 3D games seen from the front, facing right (yaw 0) or left (yaw π); each game sets him going
  * and gives his numbers. The 2D games seen from the front fight a `SideSoldier` with `ViewerFighter`. Set to `move` he
@@ -96,8 +103,8 @@ const states = {
 export default class FrontSoldier extends Body {
   constructor({ speed = frontSoldier.speed, size = frontSoldier.size, aimTime = frontSoldier.aimTime, firearm = null,
     shotInterval = firearm ? firearmOf(firearm).repeat : frontSoldier.shotInterval,
-    damage = firearm ? firearmOf(firearm).damage : hits.rifle.damage, groundAt = null, ...rest } = {}) {
-    super({ size, ...rest, states })
+    damage = firearm ? firearmOf(firearm).damage : hits.rifle.damage, groundAt = null, throwsGrenades = false, ...rest } = {}) {
+    super({ size, ...rest, states: throwsGrenades ? { ...states, throw: throwState } : states })
     Object.assign(this, { speed, aimTime, shotInterval, damage, groundAt })
     if (groundAt) this.y = groundAt(this.x, this.z) + size.height / 2
     this.goal = null
@@ -136,7 +143,25 @@ export default class FrontSoldier extends Body {
   }
 
   ceaseFire() {
-    if (this.standing) this.setState('idle')
+    if (this.state === 'aim' || this.state === 'attack') this.setState('idle')
+  }
+
+  throwGrenade(target, duration) {
+    if (!this.alive || this.state !== 'idle' || !this.states.includes('throw')) return false
+    this.target = target
+    this.yaw = Math.atan2(this.z - target.z, target.x - this.x)
+    this.throwDuration = duration
+    this.setState('throw')
+    return true
+  }
+
+  /** The throw as GrenadeHand reads it while the soldier is still holding or releasing the grenade. */
+  get swing() {
+    return this.state === 'throw' ? { kind: 'throw', time: this.stateTime, length: this.throwDuration } : null
+  }
+
+  get feet() {
+    return this.y - this.size.height / 2
   }
 
   update(dt) {
@@ -144,9 +169,9 @@ export default class FrontSoldier extends Body {
     if (this.groundAt) this.y = this.groundAt(this.x, this.z) + this.size.height / 2
   }
 
-  /** Whether he is up to aim or fire, out of his trench or cover. */
+  /** Whether he is up to aim, fire or throw, out of his trench or cover. */
   get standing() {
-    return this.state === 'aim' || this.state === 'attack'
+    return this.state === 'aim' || this.state === 'attack' || this.state === 'throw'
   }
 
   /** Whether a shot can reach him: always in the open, behind cover too low for him and while he is up to fire. */

@@ -2,6 +2,7 @@ import { rifle } from '/core3d/actor/weaponModels.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import shapeSavoBlouse from './savoBlouse.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -13,7 +14,8 @@ const animDict = {
   crouch: 'Crouching Idle',
   crouchAttack: 'Fire Rifle Crouch',
   hit: 'Hit Reaction',
-  dead: 'Dying',
+  dead: falls.standing,
+  crouchDead: falls.crouched,
 }
 
 const meshModel = { file: 'partisan-lowpoly/model.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 }

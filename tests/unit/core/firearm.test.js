@@ -42,19 +42,35 @@ test('a shot in battle hits a man at 30 m about every other time, at 100 m rarel
   assert.ok(hits(200) < .025, `${hits(200).toFixed(3)} at 200 m`)
 })
 
-test('a rifle pulled before its bolt is worked fires the moment it can, not a click later', () => {
-  const gun = new Firearm(rifle)
-  assert.equal(gun.pull(true, dt), true, 'the first click fires at once')
-  gun.pull(false, dt)
-  assert.equal(gun.pull(true, dt), false, 'a click a moment later waits for the bolt')
-  let fired = 0, waited = 0
-  while (!fired && waited < 10) {
-    if (gun.pull(false, dt)) fired++
-    waited += dt
+test('a rifle needs a new press after cycling its bolt or reloading', () => {
+  for (const magazine of [rifle.magazine, 1]) {
+    const gun = new Firearm({ ...rifle, magazine })
+    assert.equal(gun.pull(true, 0), true)
+    gun.pull(false, dt)
+    assert.equal(gun.pull(true, dt), false, 'the press comes too early')
+    assert.equal(gun.pull(true, gun.reloading ? gun.reload : gun.repeat), false, 'holding the early press does not fire')
+    assert.equal(gun.readiness, 1)
+    assert.equal(gun.pull(false, dt), false, 'releasing does not fire')
+    assert.equal(gun.pull(true, dt), true, 'a fresh press fires')
   }
-  assert.equal(fired, 1, 'without another click')
-  // two frames of the bolt passed before the wait was counted: the click and the release
-  assert.ok(Math.abs(waited + 2 * dt - rifle.repeat) < dt, `after its ${rifle.repeat} s, not ${(waited + 2 * dt).toFixed(2)} s`)
+})
+
+test('holding fire through a blocked rifle attack does not start a shot when the player recovers', () => {
+  let attacks = 0
+  const body = { swing: true, attack: () => {
+    attacks++
+  } }
+  const input = { attack: true }
+  const keys = new TriggerKeys(body, input, new Firearm(rifle))
+  keys.update(dt)
+  body.swing = false
+  keys.update(dt)
+  assert.equal(attacks, 0)
+  input.attack = false
+  keys.update(dt)
+  input.attack = true
+  keys.update(dt)
+  assert.equal(attacks, 1)
 })
 
 test('a machine gun fires while held, then reloads its empty magazine', () => {

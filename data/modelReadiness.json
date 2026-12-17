@@ -456,13 +456,6 @@
         "enemyReady": true
       }
     ],
-    "m5a1-stuart": [
-      {
-        "file": "tank/m5a1-stuart/model.glb",
-        "triangles": 15381,
-        "enemyReady": true
-      }
-    ],
     "m7-priest": [
       {
         "file": "tank/m7-priest/model.glb",
@@ -718,7 +711,7 @@
     "ab-41": [
       {
         "file": "vehicle/armored-car/ab-41/german-dunkelgrau-retopo.glb",
-        "triangles": 11213,
+        "triangles": 5077,
         "enemyReady": true
       }
     ],
@@ -732,7 +725,7 @@
     "ba-20": [
       {
         "file": "vehicle/armored-car/ba-20/model.glb",
-        "triangles": 16625,
+        "triangles": 5741,
         "enemyReady": true
       }
     ],
@@ -750,24 +743,10 @@
         "enemyReady": true
       }
     ],
-    "humber-lrc": [
-      {
-        "file": "vehicle/armored-car/humber-lrc/model.glb",
-        "triangles": 23940,
-        "enemyReady": true
-      }
-    ],
     "m3a1-scout-car": [
       {
         "file": "vehicle/armored-car/m3a1-scout-car/model.glb",
         "triangles": 17769,
-        "enemyReady": true
-      }
-    ],
-    "m5a1-half-track": [
-      {
-        "file": "vehicle/armored-car/m5a1-half-track/model.glb",
-        "triangles": 10282,
         "enemyReady": true
       }
     ],

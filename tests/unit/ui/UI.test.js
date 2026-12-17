@@ -5,7 +5,7 @@ import { createPageElements } from '../helpers/dom.js'
 import GameClock from '/core/runtime/GameClock.js'
 import ResourceScope from '/core/runtime/ResourceScope.js'
 
-let UI, startScreen
+let UI, startScreen, pictureChoiceScreen
 const fakeScene = { sceneUI: () => '' }
 
 /** A scene whose game time the test moves on: what a message waits on. */
@@ -16,7 +16,7 @@ function timedScene() {
 
 before(async() => {
   createPageElements()
-  ;({ default: UI, startScreen } = await import('/ui/UI.js'))
+  ;({ default: UI, startScreen, pictureChoiceScreen } = await import('/ui/UI.js'))
 })
 
 test('start, pause and end screens never add a full screen button', () => {
@@ -43,13 +43,23 @@ test('the start screen on a computer points to the browser full screen, which Es
 })
 
 test('a game\'s own choices stand on the standard start screen, above its Start button', t => {
-  const ui = new UI(fakeScene, { customStartScreen: classes => startScreen(classes, { intro: 'Go', startText: 'Start',
+  const ui = new UI(fakeScene, { customStartScreen: classes => startScreen(classes, { goal: 'Go', startText: 'Start',
     choices: '<fieldset id="own"><input type="radio" name="own" value="a"></fieldset>' }) })
   t.after(() => ui.end())
   ui.renderStartScreen()
   const own = document.querySelector('#start-screen #own')
   assert.ok(own, 'the choice is shown')
   assert.ok(own.compareDocumentPosition(document.querySelector('#start')) & Node.DOCUMENT_POSITION_FOLLOWING)
+})
+
+test('a game\'s own choices stand above the pictures of a picture choice screen', t => {
+  const ui = new UI(fakeScene, { customStartScreen: classes => pictureChoiceScreen(classes, { title: 'Pick',
+    options: '<fieldset id="own"></fieldset>', choices: [{ id: 'gun', name: 'Gun', image: 'gun.webp' }] }) })
+  t.after(() => ui.end())
+  ui.renderStartScreen()
+  const own = document.querySelector('#start-screen #own')
+  assert.ok(own, 'the choice is shown')
+  assert.ok(own.compareDocumentPosition(document.querySelector('#gun')) & Node.DOCUMENT_POSITION_FOLLOWING)
 })
 
 test('a supported game can offer mouse or screen controls on its start screen', t => {
@@ -219,6 +229,26 @@ test('a message stays up through a pause, which stops game time', t => {
   assert.equal(ui.messageElement.textContent, '')
 })
 
+test('the report sound button silences its typing and the next report remembers it', async t => {
+  const { default: Report } = await import('/ui/Report.js')
+  const { saveSetting } = await import('/ui/settings.js')
+  t.after(() => saveSetting('reportMuted', false))
+  const container = document.createElement('div')
+  document.body.appendChild(container)
+  t.after(() => container.remove())
+  saveSetting('reportMuted', false)
+  const first = new Report({ text: 'Orders', container })
+  let stopped = 0
+  first.audio.stop = () => stopped++
+  container.querySelector('.report-sound').click()
+  first.stop()
+  assert.equal(stopped, 2) // once by the button, once at the end of the typing
+  const next = new Report({ text: 'Orders', container })
+  next.stop()
+  assert.equal(next.audio.autoplay, false)
+  assert.equal(next.muted, true)
+})
+
 test('a stopped report cannot insert itself into a replacement start screen', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const { default: Report } = await import('/ui/Report.js')
@@ -283,7 +313,7 @@ test('saved settings survive a reload, and broken or missing values keep the def
 })
 
 test('the start screen only starts, the top button of every later screen goes back to the main menu, and the pause ends with Continue', () => {
-  const ui = new UI(fakeScene, { intro: 'Reach the forest', onStart() {}, onContinue() {} })
+  const ui = new UI(fakeScene, { goal: 'Reach the forest', onStart() {}, onContinue() {} })
   const modal = document.getElementById('modal')
   for (const [show, last] of [
     [() => ui.showPauseScreen(), 'continue'],

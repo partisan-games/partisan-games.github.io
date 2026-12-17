@@ -19,7 +19,7 @@ const themes = Object.entries(styleClasses).map(([key, classes]) => ({ name: sty
 
 /** Every window the games show, as each theme draws it; the windows come from the games' own code. */
 const windows = [
-  ['Početak', classes => startScreen(classes, { intro: 'Reach the Island of Vis', startText: 'Start mission' })],
+  ['Početak', classes => startScreen(classes, { goal: 'Reach the Island of Vis', startText: 'Start mission' })],
   ['Izbor režima (Tenkići)', tankStart],
   ['Izbor režima (Ustanak)', uprisingStart],
   ['Izbor aviona (Vis)', visStart],

@@ -25,8 +25,11 @@ const walkControls = {
   [keys.lookDown.label]: action.down,
 }
 
+/** A body seen from behind turns on A and D too, as `leadCharacter` leads it. */
 export const avatarControls = {
   ...walkControls,
+  [keys.strafeLeft.label]: action.left,
+  [keys.strafeRight.label]: action.right,
   [keys.run.label]: action.run,
   [keys.jump.label]: action.jump,
 }

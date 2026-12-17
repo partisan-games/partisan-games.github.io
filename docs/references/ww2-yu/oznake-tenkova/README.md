@@ -14,6 +14,14 @@ Bojan B. Dimitrijević, *Oklopne jedinice Jugoslovenske narodne armije 1945–19
 
 Ključne reči: Beutepanzer, Hotchkiss H39, Balkenkreuz, broj 334, Srbija 1941. Fotografija pokazuje mali krst na gornjem boku i broj na kupoli, bez francuske zastave. Prikazuje H39, ne potvrđuje tačan H35 ni njegov broj; nijansa boje se ne može utvrditi iz crno-bele kopije. Uzor je za generičku nemačku teksturu postojećeg H35; broj i jedinica nisu preuzeti.
 
+### Odmorište tenkova i kamiona
+
+[Bundesarchiv Bild 101I-169-0915-24](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-169-0915-24,_Jugoslawien,_Rastplatz_deutscher_LKW_und_Panzer_H39.jpg), Heber (PK 690), Jugoslavija, 1941, iz iste serije kao snimak iznad. [Lokalna kopija](h39-s35-odmoriste-1941.jpg), 795 × 508, bez izmene. Licenca: [CC BY-SA 3.0 Germany](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en); atribucija: Bundesarchiv, Bild 101I-169-0915-24 / Heber / CC-BY-SA 3.0.
+
+Ključne reči: Beutepanzer, Hotchkiss H39, Somua S35, Panzerkampfwagen 38H 735(f), odmorište, Prinz Eugen. Arhivski opis: „Rastplatz deutscher Truppen mit Lastwagen und Panzern, u.a. erbeutete französische Panzer Hotchkiss H-39 der deutschen Wehrmacht, Aufstellung im Quarré”. Na slici je desetak H39 u četvorouglu oko šatora, pet kamiona sa ceradom, polje kukuruza visokog kao kasnim letom, reka sa mostom i varoš sa džamijom, bez imena mesta u opisu. Krstovi i brojevi se na ovoj veličini ne vide.
+
+Jedinica nije utvrđena. Commons i [Wikipedija](https://en.wikipedia.org/wiki/7th_SS_Volunteer_Mountain_Division_Prinz_Eugen) sliku pripisuju 7. tenkovskom bataljonu divizije Prinz Eugen, uz S35 koji je samo korisnik Commonsa označio. Arhiv, međutim, navodi Wehrmacht i 1941, a divizija je osnovana 1942, pa pripisivanje ostaje nepotvrđeno do arhivskog izvora o jedinici. Potvrđuje nemačke H39 u Jugoslaviji 1941, a S35 samo po toj oznaci; ne potvrđuje oznake vozila.
+
 Za ustanički izgled merodavne su [fotografije zaplenjenog tenka u Srbiji](../ustanicki-tenk/README.md): jednobojan, zaprljan oklop bez jasnih oznaka. Nisu dokaz za dodavanje petokrake, nove zastave ili taktičkog broja.
 
 Za oba izgleda primenjuje se ista jednobojna Dunkelgrau RAL 7021 osnova iz [projektne baze boja](../nemacke-uniforme/istrazivanje.md), standardna za nemačka oklopna vozila do februara 1943. Ekranska približna vrednost #2E3234 nije merenje farbe sa fotografije. Ustanički izgled zadržava nemačku boju i dobija petokraku na jednom i srpsku trobojku (crveno, plavo, belo), bez grba, na drugom boku, po izričitom zahtevu vlasnika; fotografije ne potvrđuju te oznake, pa su one projektni izbor.

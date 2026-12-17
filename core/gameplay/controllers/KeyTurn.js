@@ -1,10 +1,10 @@
 /**
- * How fast a held key turns an aim, in radians a second: it starts at `slow` of the full `yaw` and `pitch` rates, for
- * a fine aim, and reaches them after the key has been held `ramp` seconds.
+ * How fast a held key turns an aim, in radians a second: it starts at `slow` of the full `yaw` and `pitch` rates, so a
+ * short press moves the aim finely (owner), and reaches them after the key has been held `ramp` seconds.
  */
-export const keyTurn = { yaw: Math.PI, pitch: Math.PI / 3, slow: 1 / 3, ramp: .4 }
+export const keyTurn = { yaw: Math.PI / 2, pitch: Math.PI / 3, slow: 1 / 6, ramp: .5 }
 
-/** Turns an aim from held keys, slowly at first and faster the longer they are held. */
+/** Turns an aim from held keys, finely at first and faster the longer they are held. */
 export default class KeyTurn {
   constructor({ yaw = keyTurn.yaw, pitch = keyTurn.pitch } = {}) {
     this.rates = { yaw, pitch }

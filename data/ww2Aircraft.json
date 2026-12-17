@@ -395,32 +395,6 @@
       }
     ]
   },
-  "hs-129": {
-    "name": "Henschel Hs 129",
-    "file": "aircraft/henschel-hs-129/model.glb",
-    "size": 4.225,
-    "noseDeg": 90,
-    "physical": "hs-129",
-    "bombs": 4,
-    "guns": [
-      {
-        "gun": "mg17",
-        "rounds": 500,
-        "at": [
-          { "ahead": 1.66, "up": 1.02, "side": -0.35 },
-          { "ahead": 1.66, "up": 1.02, "side": 0.35 }
-        ]
-      },
-      {
-        "gun": "mg151",
-        "rounds": 125,
-        "at": [
-          { "ahead": 1.6, "up": 0.78, "side": -0.35 },
-          { "ahead": 1.6, "up": 0.78, "side": 0.35 }
-        ]
-      }
-    ]
-  },
   "he-111": {
     "name": "Heinkel He 111",
     "file": "aircraft/heinkel-he-111-h6/model.glb",

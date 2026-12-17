@@ -3,6 +3,7 @@ import { germanMountain } from '/core/actor/soldiers/uniforms.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 const animDict = {
   idle: 'Rifle Aiming Idle',
@@ -15,7 +16,8 @@ const animDict = {
   hit: 'Rifle Hit Flinch',
   // as he waits behind cover in Drvar
   crouch: 'Crouching Idle',
-  dead: 'Rifle Death',
+  dead: falls.standing,
+  crouchDead: falls.crouched,
 }
 
 const file = { file: 'german-soldier/model.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }

@@ -1,4 +1,6 @@
 import Sound from '/core/io/audio/SoundSource.js'
+import { readSetting, saveSetting } from './settings.js'
+import { uiTexts } from './texts.js'
 
 const css = /* css */`
   @font-face {
@@ -29,6 +31,7 @@ const css = /* css */`
        grow with it, so a line holds as many words on every screen */
     width: 100%;
     container-type: inline-size;
+    position: relative;
 
     & p {
       color: #333;
@@ -45,6 +48,21 @@ const css = /* css */`
     & .report-word {
       display: inline-block;
       white-space: nowrap;
+    }
+
+    /* the typing sound on and off, in the paper's top right corner, out of the way of its text */
+    & .report-sound {
+      position: absolute;
+      top: 4%;
+      right: 4%;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 2px;
+      font-size: max(16px, 5cqw);
+      line-height: 1;
+      cursor: pointer;
+      opacity: .7;
     }
   }
 
@@ -78,6 +96,9 @@ function createHtml(container) {
   div.appendChild(p)
   return p
 }
+
+/** The saved choice of the player to hear no typing of the reports, in every game (owner). */
+const mutedKey = 'reportMuted'
 
 /** The most characters of a report: a longer one stretches its paper down and the start screen grows too tall (owner). */
 export const maxReportLength = 188
@@ -115,13 +136,34 @@ export default class Report {
 
     if (!style.isConnected) document.head.appendChild(style)
 
-    this.audio = new Sound('typing.mp3', { stream: true, profile: 'ui', beforeStart: true, autoplay: true })
+    this.muted = readSetting(mutedKey) === true
+    this.audio = new Sound('typing.mp3', { stream: true, profile: 'ui', beforeStart: true, autoplay: !this.muted })
     this.sounds = [this.audio]
+    this.soundButton = document.createElement('button')
+    this.soundButton.className = 'report-sound'
+    this.soundButton.addEventListener('click', this.toggleSound)
+    this.p.before(this.soundButton)
+    this.showSound()
     this.init()
+  }
+
+  showSound() {
+    this.soundButton.textContent = this.muted ? '🔇' : '🔊'
+    this.soundButton.title = this.muted ? uiTexts.reportSoundOn : uiTexts.reportSoundOff
+    this.soundButton.setAttribute('aria-label', this.soundButton.title)
+  }
+
+  toggleSound = () => {
+    this.muted = !this.muted
+    saveSetting(mutedKey, this.muted)
+    this.showSound()
+    if (this.muted) this.audio.stop()
+    else if (this.typing) this.audio.play()
   }
 
   init() {
     if (this.intervalId) return
+    this.typing = true
     this.intervalId = setInterval(this.typeNext, 80)
     // The scene attaches the optional typing track; no media is created outside its audio session.
   }
@@ -136,6 +178,7 @@ export default class Report {
   }
 
   stop() {
+    this.typing = false
     this.audio.stop()
     clearInterval(this.intervalId)
   }

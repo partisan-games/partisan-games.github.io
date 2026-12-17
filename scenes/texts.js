@@ -29,14 +29,14 @@ export const texts = {
   },
   krupanj: {
     report: 'Krupanj, September 1941\n\nInsurgents besiege the German garrison in Krupanj. Young bombers led by Žikica Jovanović Španac attack it at night.',
-    intro: 'Bring Žikica Jovanović Španac to the German bunker!',
+    goal: 'Bring Žikica Jovanović Španac to the German bunker!',
     victory: 'The enemy bunker has been destroyed!',
     fallen: 'You fell gloriously.',
     timeUp: 'Your time is up.',
   },
   kraljevo: {
     report: 'Kraljevo, October 1941\n\nPartisans and Chetniks besiege the German garrison in Kraljevo. Two captured tanks join the final assault.',
-    intro: 'Break through the German defence to the town centre. Protect your comrades at all costs.',
+    goal: 'Break through the German defences to Kraljevo. Your comrades must survive.',
     victory: 'You broke through to the town centre.',
     comradesFallen: 'Your comrades have fallen. The tank cannot liberate the town alone.',
     tankDestroyed: 'Your tank is destroyed. Kraljevo remains occupied.',
@@ -45,13 +45,13 @@ export const texts = {
   },
   'crveni-krst': {
     report: 'Crveni Krst camp, Niš, 12 February 1942\n\nThe prisoners have planned their breakout. You have overpowered a guard and taken his rifle. Find a way out.',
-    intro: 'Find a way out.',
+    goal: 'Find a way out.',
     victory: (killed, enemies) => `You found a way out and kill ${killed} of ${enemies} enemies`,
     defeat: 'You are dead.',
   },
   'franjo-kluz': {
     report: 'Prijedor, 23 May 1942\n\nThe partisans are fighting on Kozara. Your task is to seize an NDH plane and join them.',
-    intro: 'Break through the enemy to the partisan airfield.',
+    goal: 'Break through the enemy to the partisan airfield.',
     missions: [
       { intro: 'Break through the enemy and join the partisans!', outro: 'You joined the partisans! Your plane gets the red star.' },
       { intro: 'Destroy the enemy and land on the airfield!', outro: 'Stukas are coming for the airfield! Sirens wail.' },
@@ -69,7 +69,7 @@ export const texts = {
   },
   jablanica: {
     report: 'Jablanica, February 1943\n\nItalian troops hold the old Austrian barracks above the Neretva. The partisan guns are ready to open fire.',
-    intro: 'Shell the Italian fort until its garrison surrenders.',
+    goal: 'Shell the Italian fort until its garrison surrenders.',
     victoryTitle: 'Bravo!',
     surrendered: 'The garrison has surrendered.',
     defeated: 'The garrison has been defeated.',
@@ -77,7 +77,7 @@ export const texts = {
   },
   neretva: {
     report: 'Neretva, March 1943\n\nThe partisan main force is trapped on the Neretva with four thousand wounded. Your task is to cover their evacuation.',
-    intro: 'Hold the enemy at all costs until the wounded are safe.',
+    goal: 'Hold the enemy at all costs until the wounded are safe.',
     positionHeld: 'Position held. Our forces are crossing the Neretva.',
     chetniksNext: 'Chetniks are next',
     victory: 'You defended the position; the wounded have been saved.',
@@ -86,8 +86,9 @@ export const texts = {
   },
   rajlovac: {
     report: 'Near Sarajevo, August 1943\n\nThe German planes that sow death among our fighters are stationed at Rajlovac Airfield.\n\nEnter the airfield and destroy all enemy aircraft.',
-    intro: 'Destroy all enemy aircraft.',
+    goal: 'Destroy all enemy aircraft.',
     fighter: { legend: 'Fighter', male: 'Male', female: 'Female' },
+    weapon: { legend: 'Choose your weapon', mp40: 'MP40', rifle: 'Mauser M24' },
     victory: 'All enemy planes were destroyed.',
     withdraw: 'Withdraw to the maize by the road!',
     aircraftLeft: 'Aircraft left',
@@ -96,20 +97,23 @@ export const texts = {
   },
   drvar: {
     report: 'Drvar, 25 May 1944\n\nGerman paratroopers descend on Drvar to capture the Partisan leader.\n\nHold the churchyard until reinforcements from the 6th Lika Division come.',
-    intro: '<ul><li>Hold the churchyard until the Lika brigade arrives</li><li>Shoot the paratroopers before they reach cover</li></ul>',
+    goal: 'Hold the churchyard until the Lika brigade arrives.',
+    weaponChoice: 'Choose your weapon',
+    weapons: { mauserM24: 'Mauser M24', mp40: 'MP40' },
     machineGun: 'Take his machine gun',
+    grenadeWarning: 'Grenade! Move!',
     firstWave: 'First drop incoming over the town.',
     secondWave: 'Second drop near Šobića glavica. Watch the west!',
     relief: 'The Lika brigade is approaching from the west!',
     victoryTitle: 'Stigli su Ličani!',
     victory: 'The 3rd Brigade of the 6th Lika Division has reached you. You held the churchyard.',
-    defeat: 'The position has fallen.',
+    fallen: 'You fell gloriously.',
     approaching: 'Ličani are approaching',
     holdUntilRelief: time => `Hold until relief · ${time}`,
   },
   solta: {
     report: 'Vis, May 1944\n\nPartisan boats strike the Germans on the islands. Your task is to land troops on Šolta.',
-    intro: 'Strike at night and return safely to base.',
+    goal: 'Strike at night and return safely to base.',
     stageDone: (stage, stages) => `Stage ${stage} of ${stages} complete`,
     stageStart: (stage, name) => `Stage ${stage}: ${name}`,
     victory: 'Mission accomplished. The assault on Šolta succeeded and your troops have returned safely to Vis.',
@@ -131,7 +135,7 @@ export const texts = {
   },
   vis: {
     report: 'Adriatic Sea, 1944\n\nThe partisan squadron moves to Vis. Your task is to deliver a new Allied fighter from Italy.',
-    intro: 'Reach the Island of Vis',
+    goal: 'Reach the Island of Vis',
     sirens: 'Sirens! The enemy is attacking the base!',
     victory: 'You have successfully reached the island of Vis.',
     chooseAircraft: 'Choose your aircraft',
@@ -139,11 +143,11 @@ export const texts = {
   },
   belgrade: {
     report: 'Belgrade, October 1944\n\nPartisans and the Red Army fight to liberate the city. Your task is to strike the Germans from behind their lines.',
-    intro: 'Kill all the occupiers!',
+    goal: 'Kill all the occupiers!',
   },
   trieste: {
     report: 'Istria, April 1945\n\nThe Yugoslav Fourth Army races the Allies to Trieste. Your task is to lead the tanks into the city first.',
-    intro: 'Break through the enemy positions, shoot down the planes and reach the end of the road.',
+    goal: 'Break through the enemy to Trieste.',
     defeat: 'You are dead. Mission failed.',
     victory: 'The breakthrough succeeded. You reached the end of the road.',
     chooseVehicle: 'Choose your vehicle',
@@ -153,7 +157,7 @@ export const texts = {
     // the name board on the station cabin
     stationSign: 'OŠTRELJ',
     report: 'Bosnian Krajina, autumn 1942\n\nThe Partisan train leaves Oštrelj with fighters for the front at Bihać, through enemy lines. Defend it from the captured anti-aircraft gun on the last wagon.',
-    intro: 'Shoot the enemy by the line before he hits the train. Fire in short bursts, or the barrels overheat.',
+    goal: 'Shoot the enemy along the railway before he hits the train.',
     defeat: 'You are dead. Mission failed.',
     comradesLost: 'All your comrades on the train have fallen. Mission failed.',
     // how many of the riders reached the front, and how many enemies fell on the way
@@ -163,14 +167,14 @@ export const texts = {
     fireFrom: { left: 'Left!', right: 'Right!', behind: 'Behind us!' },
     overheated: 'The gun has overheated. Pause between bursts!',
     loaderDown: 'Your loader has fallen. You change the magazines alone.',
-    miner: 'A miner by the line! Shoot him, or the train stops.',
+    miner: 'A miner on the railway! Shoot him, or the train stops.',
     tree: 'A felled tree on the line! Cover your comrades while they push it off.',
     water: 'The train stops for water. Hold the enemy back!',
     plane: 'An enemy plane! Shoot it down before it strafes the train.',
   },
   bihac: {
     report: 'Bihać, November 1942\n\nThe liberated town awaits delegates from all over Yugoslavia. Where they meet is kept secret.',
-    intro: 'Bihać, 1942. Find the hall where the Anti-Fascist Council of Yugoslavia meets. Ask the comrades in town, beginning with the sentry.',
+    goal: 'Find the hall where the Anti-Fascist Council of Yugoslavia meets.',
     // the boards by the doors, and the slogan above the stage of the hall
     signs: { committee: 'NARODNI ODBOR', tito: 'VRHOVNI ŠTAB' },
     hallSlogan: 'SMRT FAŠIZMU – SLOBODA NARODU!',
@@ -198,7 +202,7 @@ export const texts = {
   },
   'moon-landing': {
     report: 'Yugoslav space programme\n\nAs the first Yugoslav cosmonaut, you must land your module on the space station.',
-    intro: 'Land on the platform gently',
+    goal: 'Land on the platform gently',
     controls: { '← or A': 'thrust left', '→ or D': 'thrust right', '↓ or S': 'thrust down', '↑ or W': '' },
     score: 'Score',
     fuel: 'Fuel left',

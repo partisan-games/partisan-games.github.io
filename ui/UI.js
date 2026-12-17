@@ -49,16 +49,42 @@ export function markPaid(screen, left) {
 }
 
 /** The window a game starts with: its one-sentence task, the game's own `choices` if it has any, and the Start button. */
-export const startScreen = ({ container, button }, { intro, startText, controlModeChoice, choices = '' }) => /* html */`
+/** The most characters a game's goal on the start screen has (owner). */
+export const maxGoalLength = 80
+
+const controlModes = choice => choice ? /* html */`<fieldset class="mode-choice" aria-label="${choice.legend}">
+  <label><input type="radio" name="controlMode" value="mouse" ${choice.default === 'mouse' ? 'checked' : ''}> ${choice.mouse}</label>
+  <label><input type="radio" name="controlMode" value="screen" ${choice.default === 'screen' ? 'checked' : ''}> ${choice.screen}</label>
+</fieldset>` : ''
+
+export const startScreen = ({ container, button }, { goal, startText, controlModeChoice, choices = '' }) => /* html */`
   <div class="central-screen flex-column ${container}" id="start-screen">
-    <p>${intro}</p>
+    <p>${goal}</p>
     ${choices}
-    ${controlModeChoice ? /* html */`<fieldset class="mode-choice" aria-label="${controlModeChoice.legend}">
-      <label><input type="radio" name="controlMode" value="mouse" ${controlModeChoice.default === 'mouse' ? 'checked' : ''}> ${controlModeChoice.mouse}</label>
-      <label><input type="radio" name="controlMode" value="screen" ${controlModeChoice.default === 'screen' ? 'checked' : ''}> ${controlModeChoice.screen}</label>
-    </fieldset>` : ''}
+    ${controlModes(controlModeChoice)}
     <button class="${button}" id="start" data-paid><span class="icon">${icons.start}</span> ${startText}</button>
     ${isTouchScreen ? '' : /* html */`<p class="key-hint">${uiTexts.fullScreenHint}</p>`}
+  </div>
+`
+
+/**
+ * A start screen where selecting a picture starts the game with that choice; a game's own other choices, markup in
+ * `options`, stand above the pictures.
+ */
+export const pictureChoiceScreen = ({ container }, { title, goal, choices, options = '', controlModeChoice, layout = '' }) => /* html */`
+  <div class="central-screen flex-column ${container}" id="start-screen">
+    ${goal ? `<p>${goal}</p>` : ''}
+    <h2>${title}</h2>
+    ${options}
+    ${controlModes(controlModeChoice)}
+    <div class="game-screen-select aircraft-select ${layout}">
+      ${choices.map(({ id, name, image, alt = name }) => /* html */`
+        <label data-paid>
+          <input type="image" id="${id}" src="${image}" alt="${alt}">
+          <span>${name}</span>
+        </label>
+      `).join('')}
+    </div>
   </div>
 `
 
@@ -143,7 +169,7 @@ const erase = (element, ui) => {
 
 export default class UI {
   constructor(scene, {
-    intro = '',
+    goal = '',
     showControls = !isTouchScreen,
     // a touch screen has no Esc, so it gets a button that does the same
     showPauseButton = isTouchScreen,
@@ -161,7 +187,7 @@ export default class UI {
     this.turnSound = new Sound('fire-swoosh.mp3', { volume: .2, profile: 'ui' })
     this.victorySound = new Sound('fairy-arcade-sparkle.mp3', { volume: .5, profile: 'ui', afterFinish: true })
     this.sounds = [this.turnSound, this.victorySound]
-    this.intro = intro
+    this.goal = goal
     this.startButtonText = startButtonText
     this.reportText = reportText
     this.controlModeChoice = controlModeChoice
@@ -268,9 +294,9 @@ export default class UI {
     this.hideScreen()
   }
 
-  clearIntro() {
+  clearGoal() {
     if (this.ended) return
-    this.intro = ''
+    this.goal = ''
     this.hideScreen()
     if (this.report) this.report.stop()
   }
@@ -344,7 +370,7 @@ export default class UI {
   startScreen() {
     const classes = currentStyleClasses()
     if (this.customStartScreen) return this.customStartScreen(classes)
-    return startScreen(classes, { intro: this.intro, startText: this.startButtonText,
+    return startScreen(classes, { goal: this.goal, startText: this.startButtonText,
       controlModeChoice: this.controlModeChoice })
   }
 

@@ -18,3 +18,13 @@ Model je prilagođen postojećoj osnovi: kratka bluza, kožni opasač i čizme, 
 - [Kolašin 1943](peko-kolasin-1943.jpg), [Commons](https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_u_Kola%C5%A1inu_1943.jpg): Peko razgovara sa delegatima prvog zasedanja ZAVNO Crne Gore i Boke, nepoznat fotograf, znaci.net. Commons navodi javno dobro prema izvoru, bez detaljnijeg licencnog obrazloženja. Jasnije pokazuje prelaz od korena preko hrpta do donje strane nosa, položaj usana i odnos brade prema nosu.
 
 Ovi raniji snimci korišćeni su samo za doradu lica. Uniforma modela ostaje prikaz iz 1944. Geometrija je približena vidljivoj silueti, bez tvrdnje o tačno izmerenim anatomskim dimenzijama iz fotografije.
+
+## Oružje
+
+Pisani izvori koji imenuju Pekovo lično oružje nisu nađeni (Vikipedija, BBC na srpskom, *Danas* o sećanjima *Za Beograd*, pretraga 2026-12). Fotografije iz [kategorije na Commons-u](https://commons.wikimedia.org/wiki/Category:Peko_Dap%C4%8Devi%C4%87) pokazuju samo vrstu:
+
+- [Govor Italijanima, septembar 1943](https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_speaking_to_Italians,_September_1943.jpg): pištolj u tamnoj futroli na opasaču, spreda desno, uz kaiš preko grudi. Marka se ni na punoj rezoluciji ne razaznaje.
+- [Pivska planina, maj 1943](https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_i_Mitar_Baki%C4%87,_Pivska_Planina,_maja_1943.jpg): na konju, sa puškom o ramenu, kao i Mitar Bakić pored njega.
+- Ostali snimci (Bosna 1942, Mrkonjić 1942, Kolašin 1944, Vilića Guma 1943) pokazuju kaiš preko grudi bez jasno vidljivog oružja.
+
+Pištolj u futroli je, prema tome, potvrđen, a marka nije; ako je model zatreba, približava se iz pištolja čestih kod partizanskih komandanata, uz napomenu da je približena.

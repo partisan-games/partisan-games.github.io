@@ -21,7 +21,8 @@ test('the SS officer keeps his soles on the ground in each of his clips, made on
   await requestModels(officer.models)
   const { model } = makeCharacter(officer.description)
   const { actions, mixer } = model.anim
-  for (const [name, action] of Object.entries(actions)) {
+  // a fall is laid on the ground by its model as it plays (`showDeath`), whichever was chosen for him
+  for (const [name, action] of Object.entries(actions).filter(([name]) => !['dead', 'crouchDead'].includes(name))) {
     mixer.stopAllAction()
     action.reset().play()
     const clip = action.getClip()

@@ -3,8 +3,9 @@ import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import dressNikoletina from './nikoletinaLook.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
-const animDict = { hit: 'Hit Reaction', dead: 'Dying' }
+const animDict = { hit: 'Hit Reaction', dead: falls.standing }
 
 /** His model as the other men's, 1.8 m before any pose. */
 export const sovietPartisanModel = { file: 'soviet-partisan/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI,

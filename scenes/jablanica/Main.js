@@ -70,7 +70,7 @@ const way = (more, less) => (more ? 1 : 0) - (less ? 1 : 0)
 export default class CannonScene extends Scene3D {
   constructor() {
     super({
-      intro: text.intro,
+      goal: text.goal,
       reportText: text.report,
       canvasBackground: 'linear-gradient(#8499a5, #c7d1d6 70%, #d8dede)',
       controlKeys,

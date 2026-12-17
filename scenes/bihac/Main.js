@@ -120,7 +120,7 @@ const errandPeople = {
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
     super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Space]: uiTexts.controls.shoot },
-      reportText: text.report, intro: text.intro })
+      reportText: text.report, goal: text.goal })
   }
 
   async init() {

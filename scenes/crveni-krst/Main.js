@@ -26,7 +26,6 @@ import { icons } from '/core/io/icons.js'
 import { isTouchScreen } from '/config.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
-import AimAssist from '/core/gameplay/controllers/AimAssist.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import CampWeapons, { takeWeapon } from './CampWeapons.js'
@@ -70,7 +69,7 @@ export default class FpsBaseScene extends Scene3D {
     super({
       usePointerLock: true,
       controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [takeWeapon.label]: uiTexts.controls.takeWeapon },
-      intro: text.intro,
+      goal: text.goal,
       reportText: text.report,
       controlModeChoice: fpsControlChoice(),
     })
@@ -104,8 +103,7 @@ export default class FpsBaseScene extends Scene3D {
     this.touchLook = new TouchLook(this.player, { onTap: () => input.queueTapAttack() })
     if (this.controlMode) this.setControlMode(this.controlMode)
     const mouseLook = new MouseLook(this.player)
-    this.controllers.push(new CharacterKeys(this.player, input), mouseLook, this.touchLook,
-      new AimAssist(this.player, { off: () => mouseLook.aiming }))
+    this.controllers.push(new CharacterKeys(this.player, input), mouseLook, this.touchLook)
     const playerModel = new PrisonerFootsteps(this.player, { mesh: createPlayerBox({ visible: false }), impactAt, ground: footing })
     this.audioPlayer = () => playerModel
     this.handView = new OverlayView(new PerspectiveCamera(88, this.camera.aspect, .10, 20))

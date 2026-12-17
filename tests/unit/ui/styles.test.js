@@ -14,7 +14,7 @@ const classesOf = element => element.className.replace(/\bpaid\b/, '').replace(/
 
 /** Reads the classes that a scene of this style puts on its screen, score, and controls. */
 function renderedClasses(uiStyle) {
-  const scene = new Scene({ canvas: document.createElement('canvas'), uiStyle, intro: 'x', showControls: true })
+  const scene = new Scene({ canvas: document.createElement('canvas'), uiStyle, goal: 'x', showControls: true })
   scene.ui.renderStartScreen()
   const screen = document.querySelector('#start-screen')
   const score = new DOMParser().parseFromString(scene.ui.scoreUI(), 'text/html').body.firstElementChild
@@ -60,7 +60,7 @@ test('the style picked in Settings wins over the style of every game, is kept, a
 
 test('a style picked while a screen is open restyles it at once, and an ended scene no longer listens', async() => {
   const { chooseUiStyle } = await import('/ui/styles.js')
-  const scene = new Scene({ canvas: document.createElement('canvas'), intro: 'x', uiStyle: 'white' })
+  const scene = new Scene({ canvas: document.createElement('canvas'), goal: 'x', uiStyle: 'white' })
   try {
     scene.ui.renderStartScreen()
     chooseUiStyle('ww2')

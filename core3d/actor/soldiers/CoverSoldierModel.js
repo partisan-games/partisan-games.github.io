@@ -14,11 +14,12 @@ import { description as chetnikGunner } from '/core3d/actor/derived/ww2/ChetnikS
 import { mg34, rifle as rifleModel } from '/core3d/actor/weaponModels.js'
 import TracerRounds from '/core3d/actor/TracerRounds.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 /** The clips of a rifleman fighting from cover, the same for each who does, as Drvar's view of him plays them. */
 const animDict = { run: 'Rifle Run', crouch: 'Crouching Idle', aim: 'Rifle Aiming Idle', attack: 'Firing Rifle',
   // a short flinch, his rifle kept aimed, as he fights on
-  hit: 'Rifle Hit Flinch', dead: 'Dying' }
+  hit: 'Rifle Hit Flinch', dead: falls.standing, crouchDead: falls.crouched }
 /** The clips of a machine gunner in his nest: he rises to fire from the hip over his cover. */
 const gunnerClips = { ...animDict, crouch: 'Crouching Idle', aim: 'Machine Gun Idle', attack: 'Machine Gun Burst',
   hit: 'Hit Reaction' }
@@ -96,7 +97,9 @@ export default class CoverSoldierModel {
   /** The clip of what the body does now. */
   get chosenClip() {
     const { state, inCover } = this.body
-    if (state === 'dead') return 'dead'
+    // one killed crouched in his cover falls from his knees
+    if (state === 'dead') return this.clip === 'crouch' || this.clip === 'crouchDead' ? 'crouchDead' : 'dead'
+    if (state === 'throw') return 'throw'
     if (this.flinching > 0) return 'hit'
     if (state === 'move') return 'run'
     if (state === 'attack') return 'attack'
@@ -107,7 +110,7 @@ export default class CoverSoldierModel {
   get facing() {
     const { body } = this
     if (body.state === 'move' && body.goal) return body.waypoint
-    if ((body.state === 'aim' || body.state === 'attack') && body.target) return body.target
+    if (body.standing && body.target) return body.target
     return this.front
   }
 
@@ -117,7 +120,8 @@ export default class CoverSoldierModel {
     const previous = actions[this.clip], action = actions[name]
     this.clip = name
     action.reset()
-    action.setLoop(name === 'dead' ? LoopOnce : LoopRepeat, Infinity)
+    action.setLoop(name === 'dead' || name === 'crouchDead' || name === 'throw' ? LoopOnce : LoopRepeat, Infinity)
+    this.anim.grip?.holdLeft(name === 'throw')
     action.clampWhenFinished = true
     if (unhurried.includes(name)) action.time = this.phase * action.getClip().duration
     if (previous) action.crossFadeFrom(previous, fade)
@@ -183,7 +187,7 @@ export default class CoverSoldierModel {
   }
 
   get lying() {
-    return this.clip === 'dead' && !this.anim.actions.dead.isRunning()
+    return ['dead', 'crouchDead'].includes(this.clip) && !this.anim.actions[this.clip].isRunning()
   }
 
   animate(dt) {

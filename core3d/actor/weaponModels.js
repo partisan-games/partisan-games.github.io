@@ -3,8 +3,8 @@ import { gunSound, gunSounds } from '/core/actor/gunSounds.js'
 /**
  * The 3D models of the guns a character holds, each turned so its muzzle points along +z, with how it is held:
  * `hold.length` is its real length in metres, and `grip` (between the thumb and index of the firing hand), `fore`
- * (the same of the other hand) and `tip` (its muzzle) are points as fractions [x, y, z] of its bounding box. Any
- * character holds any of them by these points alone (`TwoHandedGrip`), so a gun fits every character without
+ * (the same of the other hand) and `tip` (its muzzle) are points as fractions [x, y, z] of its bounding box.
+ * `boreFrom` is a second point inside the barrel when its measured axis is angled away from +z. Any character holds any of them by these points alone (`TwoHandedGrip`), so a gun fits every character without
  * adjustments of its own; a character's copy may add `hold.shift`, the gun moved in its hands (`TwoHandedGrip.shift`).
  * `carries` lists the holds of `clipHands` whose clips fit it; a gun carried otherwise than a rifle brings its `clips`,
  * which take the place of those of whoever holds it, a state of none (null) taken from him, and the `firearm` and `attackSound` it fires by (`armedWith`),
@@ -23,7 +23,8 @@ const machineGun = { carries: ['machineGun', 'longGun'], attackSound: gunSounds.
   crouchAttack: 'Crouch Rapid Fire' } }
 
 export const rifle = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI, carries: longGun,
-  hold: { length: 1.04, grip: [.68, .33, .22], fore: [.70, .60, .40], tip: [.13, .78, 1] } }
+  hold: { length: 1.04, grip: [.68, .33, .22], fore: [.70, .60, .40],
+    tip: [.3693, .8335, 1], boreFrom: [.4202, .8335, .9] } }
 
 export const berthier = { file: 'weapon/rifle-berthier/model.fbx', scale: .6, angle: Math.PI, carries: longGun, firearm: 'berthier',
   attackSound: gunSound('berthier').shot,
@@ -35,7 +36,7 @@ export const mosinNagant = { file: 'weapon/mosin-nagant/model.glb', scale: 1, an
   firearm: 'mosinNagant', attackSound: gunSound('mosinNagant').shot, hold: { length: 1.232, grip: [.78, .52, .22], fore: [.78, .70, .48], tip: [.78, .83, 1] } }
 
 export const mg42 = { file: 'weapon/mg-42/lowpoly.fbx', scale: 1.4, ...machineGun, firearm: 'mg42',
-  hold: { length: 1.19, grip: [.50, .545, .233], fore: [.51, .707, .47], tip: [.50, .76, 1] } }
+  hold: { length: 1.19, grip: [.50, .545, .233], fore: [.51, .707, .47], tip: [.5021, .7615, 1] } }
 
 export const mg34 = { file: 'weapon/mg-34/model.glb', scale: 1, angle: Math.PI / 2, ...machineGun, firearm: 'mg34',
   hold: { length: 1.22, grip: [.52, .44, .205], fore: [.52, .60, .46], tip: [.52, .66, 1] } }
@@ -43,7 +44,7 @@ export const mg34 = { file: 'weapon/mg-34/model.glb', scale: 1, angle: Math.PI /
 // Mixamo has no clips of a submachine gun: it is carried as a rifle and fires bursts (owner, 2026-12-02)
 export const mp40 = { file: 'weapon/machine-gun/model.fbx', scale: .01, carries: longGun, firearm: 'mp40',
   attackSound: gunSounds.burst.shot,
-  hold: { length: .66, grip: [.50, .66, .36], fore: [.50, .80, .60], tip: [.50, .88, 1] } }
+  hold: { length: .66, grip: [.50, .66, .36], fore: [.50, .80, .60], tip: [.5, .8769, 1] } }
 
 // Mk II: the right hand on the wrist of its skeleton stock, the left on its perforated barrel sleeve
 export const sten = { file: 'weapon/sten-mk2/model.glb', scale: .264, angle: -Math.PI / 2, carries: longGun, firearm: 'sten',

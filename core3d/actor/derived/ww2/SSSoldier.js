@@ -3,6 +3,7 @@ import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanPixelOf,
   from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { waffenSSGreatcoat, waffenSSGreatcoatCamouflage, waffenSSSnow } from '/core/actor/soldiers/uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 const animDict = {
   idle: 'Rifle Aiming Idle',
   walk: 'Rifle Walk',
@@ -11,7 +12,7 @@ const animDict = {
   crouchAttack: 'Fire Rifle Crouch',
   // a short flinch, his rifle kept aimed, as he fights on (owner, 2026-12-02)
   hit: 'Rifle Hit Flinch',
-  dead: 'Death Crouching Headshot Front',
+  dead: falls.crouched,
 }
 
 const meshModel = { file: 'nazi/model.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI, size: 1.8 }

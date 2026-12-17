@@ -613,3 +613,17 @@ test('the arrows to the exit lead round the bunkers, not through their walls', a
   }
   assert.deepEqual(game.escapeRoute({ x: -150, z: 85 }), [{ x: -150, z: 85 }, way], 'in the open the way runs straight')
 })
+
+test('the gun chosen on the start screen is the one the player fires, with its own shot', async() => {
+  const { default: RajlovacScene } = await import('/scenes/rajlovac/Main.js')
+  const shots = { mp40: {}, rifle: {} }
+  const game = Object.assign(Object.create(RajlovacScene.prototype), {
+    ui: { screen: 'start' }, weapon: 'mp40', player: new Character({}), playerModel: {}, playerShots: shots,
+  })
+  await game.prepare('rifle')
+  assert.equal(game.player.gun.automatic, false, 'a rifle fires once a pull')
+  assert.equal(game.playerModel.attackSound, shots.rifle)
+  await game.prepare('mp40')
+  assert.equal(game.player.gun.automatic, true)
+  assert.equal(game.playerModel.attackSound, shots.mp40)
+})

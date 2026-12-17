@@ -12,7 +12,8 @@ const up = new Vector3(0, 1, 0)
  * distance over its radius (`radius` in its extras, in the model's units) about its `axle`, which `scripts/glb-wheels.py`
  * signs so that driving forward rolls it forward. The steered wheels turn as the front wheels of a car do, by the angle at
  * which the wheelbase, the distance from the steered axles to the others, follows the curve the vehicle drives, up to
- * `maxSteer`. `readPose` gives the vehicle's `x`, `z` and `yaw` (and `dead`), as for the belts of a tank. Null when the model has no
+ * `maxSteer`. Opposite-steering rear axles carry `steerFactor: -1` and use half the wheelbase when both axles steer.
+ * `readPose` gives the vehicle's `x`, `z` and `yaw` (and `dead`), as for the belts of a tank. Null when the model has no
  * wheels. Tracked wheels declare `trackSide: 'left' | 'right'` in extras; `halfGauge`, in world metres, gives each wheel
  * the same signed turning distance as its belt. Wheels without `trackSide` retain the centreline distance.
  */
@@ -39,9 +40,15 @@ export default function wheelMotion(mesh, readPose, { halfGauge = 0 } = {}) {
     const belt = mesh.getObjectByName(name)
     if (belt) fixed.push(new Box3().setFromObject(belt, true).getCenter(new Vector3()))
   }
-  const wheelbase = steers.length && fixed.length
-    ? middleOf(steers.map(part => part.getWorldPosition(new Vector3()))).distanceTo(middleOf(fixed))
-    : 0
+  const steerPlaces = parts => middleOf(parts.map(part => part.getWorldPosition(new Vector3())))
+  let wheelbase = 0
+  if (steers.length && fixed.length) wheelbase = steerPlaces(steers).distanceTo(middleOf(fixed))
+  else {
+    // When both axles steer in opposite directions, each follows the arc from the middle of the wheelbase.
+    const front = steers.filter(part => (part.userData.steerFactor ?? 1) > 0)
+    const rear = steers.filter(part => part.userData.steerFactor < 0)
+    if (front.length && rear.length) wheelbase = steerPlaces(front).distanceTo(steerPlaces(rear)) / 2
+  }
   const turned = new Quaternion()
   let { x, z, yaw } = readPose()
   let steer = 0
@@ -60,7 +67,7 @@ export default function wheelMotion(mesh, readPose, { halfGauge = 0 } = {}) {
       }
       // turning on the spot has no curve to follow, so the wheels keep their angle
       if (Math.abs(ahead) > 1e-6) steer = MathUtils.clamp(Math.atan(wheelbase * turn / ahead), -maxSteer, maxSteer)
-      for (const part of steers) part.quaternion.copy(turned.setFromAxisAngle(up, steer))
+      for (const part of steers) part.quaternion.copy(turned.setFromAxisAngle(up, steer * (part.userData.steerFactor ?? 1)))
     },
     dispose() {
       for (const { part } of rolling) part.quaternion.identity()

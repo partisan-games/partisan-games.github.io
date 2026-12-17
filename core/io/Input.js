@@ -13,7 +13,7 @@ const keyChanges = { document: ['keydown', 'keyup', 'visibilitychange', 'game-in
 class Input {
   constructor({
     useKeyboard = hasMouse, useJoystick = isTouchScreen, arrows, buttonDict, attackKey, touchPressesPointer, mode,
-    screenArrowsStrafe = false, tapToAttack = false, toggleRun = false, arrowPad = false, leftFire = false,
+    screenArrowsStrafe = false, sidesTurn = false, tapToAttack = false, toggleRun = false, arrowPad = false, leftFire = false,
   } = {}) {
     if (mode !== undefined && !['mouse', 'screen'].includes(mode)) throw new Error(`Unknown input mode: ${mode}`)
     if (mode === 'mouse' && !useKeyboard) throw new Error('Mouse controls require a keyboard input.')
@@ -25,6 +25,7 @@ class Input {
     if (this.keyboard && mode !== 'screen') this.listenKeys('addEventListener')
     this.mode = mode ?? null
     this.screenArrowsStrafe = screenArrowsStrafe
+    this.sidesTurn = sidesTurn
     this.tapToAttack = tapToAttack
     this.tapAttackPending = false
     if (tapToAttack) {
@@ -94,13 +95,16 @@ class Input {
     return this.keyboard?.back || this.screen?.down
   }
 
-  /** The arrows turn and raise the aim of a body that aims; the screen's arrows turn it unless they strafe. */
+  /**
+   * The arrows turn and raise the aim of a body that aims; the screen's arrows turn it unless they strafe. A body seen
+   * from behind (`sidesTurn`) turns on A and D too, as it has no aim to keep while it steps aside.
+   */
   get turnLeft() {
-    return this.keyboard?.turnLeft || (!this.screenArrowsStrafe && this.screen?.left)
+    return this.keyboard?.turnLeft || (this.sidesTurn && this.keyboard?.strafeLeft) || (!this.screenArrowsStrafe && this.screen?.left)
   }
 
   get turnRight() {
-    return this.keyboard?.turnRight || (!this.screenArrowsStrafe && this.screen?.right)
+    return this.keyboard?.turnRight || (this.sidesTurn && this.keyboard?.strafeRight) || (!this.screenArrowsStrafe && this.screen?.right)
   }
 
   get lookUp() {
@@ -112,12 +116,12 @@ class Input {
   }
 
   get strafeLeft() {
-    return this.keyboard?.strafeLeft || this.screen?.strafeLeft
+    return (!this.sidesTurn && this.keyboard?.strafeLeft) || this.screen?.strafeLeft
       || (this.screenArrowsStrafe && this.screen?.left)
   }
 
   get strafeRight() {
-    return this.keyboard?.strafeRight || this.screen?.strafeRight
+    return (!this.sidesTurn && this.keyboard?.strafeRight) || this.screen?.strafeRight
       || (this.screenArrowsStrafe && this.screen?.right)
   }
 

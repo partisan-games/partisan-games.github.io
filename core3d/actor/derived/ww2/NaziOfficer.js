@@ -6,6 +6,7 @@ import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { motionHips } from '/core3d/loaders.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 // he walks with his pistol raised
 const animDict = {
@@ -13,7 +14,7 @@ const animDict = {
   walk: 'Pistol Walk',
   special: 'Yelling',
   hit: 'Hit Reaction Pistol',
-  dead: 'Standing React Death Backward',
+  dead: falls.standing,
 }
 
 // the shared clips fitted to his hips, which stand higher than those of the rig they were made on

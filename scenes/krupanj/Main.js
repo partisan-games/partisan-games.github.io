@@ -43,7 +43,7 @@ const pxPerMeter = 40
 
 export default class BunkerScene extends Scene2D {
   constructor() {
-    super({ intro: text.intro,
+    super({ goal: text.goal,
       reportText: text.report,
       view, phoneView,
       controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.grenade } })

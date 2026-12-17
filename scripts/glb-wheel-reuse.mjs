@@ -21,7 +21,7 @@
  * own middle so that its outer face looks along `outward`, with its middle at `centre`: the hull's triangles inside the
  * cylinder about the axis through `centre` along `outward`, of `radius`, between `from` and `to` along it, give way to it.
  * `donor` names another model of the same frame and materials whose source wheel is taken instead, when none of the
- * model's own wheels is good. `fit` is for a donor of another size and axes (the Puma's, from the 234/4): `scale`, `axes`
+ * model's own wheels is good. `fit` is for a donor of another size and axes: `scale`, `axes`
  * (for each axis of this model, `[axis of the donor, sign]`; a turn, so the wheel is not mirrored), `materials` (the donor's
  * material name -> this model's, for the hub, whose `uv` is a point of this model's picture of the colour of the paint),
  * `file` (a lighter copy of the donor wheel, one node, decimated by `glb-decimate.py` tyre and hub apart, read instead of the donor model),
@@ -57,16 +57,6 @@ const SPECS = {
   },
   'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {
     axle: 0, up: 1, forward: 2, mirror: 0, pieces: 'nodes', source: 'wheel-front-right', nodes: ['wheel-front-left', 'wheel-front-right']
-  },
-  'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': {
-    // the spare on the rear plate leans, its outer face looking down and back
-    spares: [{ centre: [-76.69, -26.8, -0.98], outward: [0, -0.754, -0.657], radius: 5.3, from: -2.2, to: 2.2 }],
-    axle: 0, up: 2, forward: 1, mirror: -76.4, centre: -2.6, radius: 5.1, inner: 7.6, outer: 11.6,
-    forwards: [-18.75, -5.9, 7.75, 20.45], source: [-1, -18.75], pieces: 'component',
-    // the same chassis as the 234/4, whose wheel is twice the size here, its axle x, up y, front -z (this model: up z, front +y);
-    // the hub takes the picture's tan at the hub of the old wheel
-    donor: 'assets/models/vehicle/armored-car/sdkfz-234-4/model.glb',
-    fit: { file: 'assets/models/vehicle/armored-car/sdkfz-234-puma/wheel.glb', scale: .5, axes: [[0, 1], [2, -1], [1, 1]], node: 'wheel-rear-left', materials: { paint: '01_-_Default1' }, uv: [0.9375, 0.1758], added: ['tyre'] }
   },
   // the BA-20 of Night Sky Miniatures (1:56, mm): its print wheels, 5000 triangles each, give way to the BA-64's low poly
   // wheel (wheel.glb, cut from it with the tyre outside a radius of 6.7 as `tyre`), the same 7.00-16 tyre, scaled from

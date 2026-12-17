@@ -1,7 +1,9 @@
+import { falls } from '/core3d/actor/characters/falls.js'
+
 const animDict = {
   idle: 'Warrior Idle',
   walk: 'Walk',
-  dead: 'Dying',
+  dead: falls.standing,
 }
 
 /* MODEL DESCRIPTION: the scene awaits requestModels(models) before construction. */

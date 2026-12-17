@@ -44,7 +44,7 @@ export async function play({ tactic: { vehicle, player } }) {
   let outcome = null
   const scene = Object.assign(made(), {
     session: new GameSession(), world: new World(),
-    ui: { ended: false, showMessage() {}, clearIntro() {} },
+    ui: { ended: false, showMessage() {}, clearGoal() {} },
     sceneAudio: { output: { preload() {} }, emit() {} }, syncSounds() {}, gameLoop: { start() {} }, focusCanvas() {},
     lockPointer() {}, cameraX: 0, cameraY: 0, keyboard: { pressed: {} },
     victory: text => {

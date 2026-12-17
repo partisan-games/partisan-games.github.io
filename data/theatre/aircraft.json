@@ -313,14 +313,6 @@
       "sources": "[Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [BK 0137](https://bandenkampf.blogspot.com/2016/02/bk0137.html), [Lazarević, str. 56](https://znaci.org/00001/239_2.pdf), [Pejčić](https://znaci.org/00001/115_9.pdf), [Vazduhoplovstvo u strategiji NOR, str. 80](https://znaci.org/00003/741.pdf)"
     },
     {
-      "name": "Henschel Hs 129 B-2",
-      "country": "Nemačka",
-      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; izveštaj Grupe vazduhoplovnih divizija iz aprila 1945. pominje malo njih na zagrebačkim aerodromima ([Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf)). Model je u katalogu.",
-      "models": ["3d/henschel-hs-129"],
-      "statistics": ["hs-129"],
-      "outOfWar": true
-    },
-    {
       "name": "Hawker Hurricane",
       "country": "Britanija, licenca u Zemunu",
       "armies": ["Kraljevina", "partizani", "Britanci"],

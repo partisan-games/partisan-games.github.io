@@ -1,5 +1,6 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -8,7 +9,7 @@ const animDict = {
   // jump: 'Jump Forward',
   // special: 'Toss Grenade',
   hit: 'Hit Reaction',
-  dead: 'Dying',
+  dead: falls.standing,
 }
 
 const meshModel = { file: 'soldier/model.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/' }

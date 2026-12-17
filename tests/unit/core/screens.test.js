@@ -12,7 +12,7 @@ before(async() => {
 
 const modal = () => document.getElementById('modal')
 const message = () => document.querySelector('div.message')
-const createScene = () => new Scene({ canvas: document.createElement('canvas'), intro: 'Reach the forest' })
+const createScene = () => new Scene({ canvas: document.createElement('canvas'), goal: 'Reach the forest' })
 
 test('the scene UI drawn every frame leaves the central screen alone', () => {
   const frames = installFakeFrames()

@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { Vector3 } from 'three'
+import { Box3, Vector3 } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
-import { requestModels } from '/core3d/assets/models.js'
+import { loadedModel, requestModels } from '/core3d/assets/models.js'
+import { requestClip } from '/core3d/actor/characters/laterClips.js'
+import withClips from '/core3d/actor/characters/withClips.js'
+import { motionFilesFromDisk } from '../helpers/motions.js'
 import { description as rifle } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as machineGun } from '/core3d/actor/derived/ww2/SovietPartisan.js'
+import { popVlado } from '/core3d/actor/derived/ww2/PopVlado.js'
+import { mp40 } from '/core3d/actor/weaponModels.js'
 import WeaponView from '/core3d/actor/WeaponView.js'
 
 function visibleShape(model, camera) {
@@ -14,9 +19,9 @@ function visibleShape(model, camera) {
   const point = new Vector3()
   model.traverse(part => {
     if (!part.isMesh) return
-    assert.ok(!part.isSkinnedMesh, 'the view contains only the weapon model')
-    const { position } = part.geometry.attributes
-    for (let i = 0; i < position.count; i++) {
+    const { index, attributes: { position } } = part.geometry
+    const verticesInUse = new Set(index?.array ?? Array.from({ length: position.count }, (_, i) => i))
+    for (const i of verticesInUse) {
       part.getVertexPosition(i, point).applyMatrix4(part.matrixWorld)
       if (point.z >= -camera.near) continue
       point.project(camera)
@@ -33,11 +38,18 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
-  const descriptions = { rifle: rifle.twoHandedWeapon, machineGun: machineGun.twoHandedWeapon }
-  await requestModels(Object.values(descriptions))
+  const weapons = [
+    { firearm: 'mauserM24', model: rifle.twoHandedWeapon, sections: [[.3698, .8335, .999], [.4202, .8335, .9]] },
+    { firearm: 'mp40', model: mp40, shortHold: true, sections: [[.5, .8769, .999], [.5, .8769, .9]] },
+    { firearm: 'mg42', model: machineGun.twoHandedWeapon, sections: [[.5021, .7615, .999], [.5021, .7615, .9]] },
+  ]
+  motionFilesFromDisk(t)
+  const { model: figure } = withClips(popVlado.description, [])
+  await requestModels([figure, ...weapons.map(({ model }) => model)])
+  const clip = await requestClip(figure, 'Rifle Aiming Idle')
   const player = { shotsFired: 0, vx: 0, vz: 0 }
-  let firearm = new Firearm(firearmOf('mauserM24'))
-  const view = new WeaponView(player, () => firearm, descriptions)
+  let firearm = new Firearm(firearmOf(weapons[0].firearm))
+  const view = new WeaponView(player, () => firearm, weapons[0], { figure: loadedModel(figure), clip })
   const renderer = {
     autoClear: true,
     info: { autoReset: true },
@@ -55,17 +67,36 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
     const projected = view.pose.position.clone().addScaledVector(bore, distance).project(view.overlay.camera)
     assert.ok(Math.hypot(projected.x, projected.y) < 1e-6, 'the bore points toward the centre of the crosshair')
   }
-  for (const [kind, settings] of [['rifle', firearmOf('mauserM24')], ['machineGun', firearmOf('mg42')]]) {
-    firearm = new Firearm(settings)
+  for (const weapon of [...weapons, weapons[0]]) {
+    firearm = new Firearm(firearmOf(weapon.firearm))
+    view.equip(weapon)
     view.update(0)
-    const model = view.models[kind]
-    assert.equal(model.visible, true)
-    assert.equal(Object.values(view.models).filter(mesh => mesh.visible).length, 1)
+    const grip = view.models.get(weapon.model)
+    const { min, max } = new Box3().setFromObject(loadedModel(weapon.model))
+    const size = max.clone().sub(min)
+    const gripAnchor = new Vector3().fromArray(weapon.model.hold.grip)
+    const barrelPoints = weapon.sections.map(section => new Vector3().fromArray(section).sub(gripAnchor).multiply(size))
+    assert.equal(grip.rifle.parent, grip.right)
+    assert.equal(grip.rifle.visible, true)
+    assert.equal([...view.models.values()].filter(({ rifle }) => rifle.visible).length, 1)
     for (const aspect of [16 / 9, .55]) {
       view.render(renderer, aspect)
-      const { top, vertices } = visibleShape(model, view.overlay.camera)
-      assert.ok(vertices > 60, `${vertices} visible vertices for ${kind}`)
-      assert.ok(top > -.86 && top < -.5, `only the barrel tip fits at the bottom for ${kind}: ${top}`)
+      const { top, vertices } = visibleShape(grip.rifle, view.overlay.camera)
+      assert.ok(vertices > 60, `${vertices} visible vertices for ${weapon.firearm}`)
+      assert.ok(top < 0, `the weapon stays below the reticle for ${weapon.firearm}: ${top}`)
+      const muzzle = grip.muzzle.getWorldPosition(new Vector3())
+      assert.ok(muzzle.distanceTo(view.pose.position) < 1e-6, 'the weapon frame is anchored at the model muzzle')
+      const bore = new Vector3(0, 0, 1).transformDirection(grip.muzzle.matrixWorld)
+      assert.ok(bore.dot(view.direction) > .99999, 'the model barrel points forward through the crosshair')
+      const [front, rear] = barrelPoints.map(point => grip.held.localToWorld(point.clone()))
+      const centerline = front.clone().sub(rear)
+      const intersection = front.addScaledVector(centerline, (-12 - front.z) / centerline.z).project(view.overlay.camera)
+      assert.ok(Math.hypot(intersection.x, intersection.y) < .003, `the real barrel points at the reticle for ${weapon.firearm}`)
+      let armVertices = 0
+      view.figure.traverse(part => {
+        if (part.isSkinnedMesh) armVertices += visibleShape(part, view.overlay.camera).vertices
+      })
+      assert.ok(armVertices > 0, `the original skinned arms are visible for ${weapon.firearm}`)
       assertAim()
     }
   }

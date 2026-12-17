@@ -31,7 +31,6 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 ## TODO
 See [PLAN](docs/PLAN.md).c
 
-- poboljšati sistem pucanja i projektila, posebno tenkova.
 - poboljšati kontrolu letenja aviona. napraviti probni 3d nivo sa potez 25, sa klasičnim letenjem kao world of warplanes.
 - nacrtaj savi detaljnu texturu
 - dodaj izbor partizana za neke nivoe
