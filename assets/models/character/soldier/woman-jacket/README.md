@@ -4,4 +4,4 @@
 
 Varijacije: maslinasti sako sa braon ili tamnim pantalonama (`braon-pantalone-2.jpg`, `maslinasti-sako-2.jpg`).
 
-U katalogu: Vojnici › Partizani › Danica; u igri još nije.
+Istu mrežu od 6.634 trougla koriste [katalog](../../../../../pages/catalog.html#3d/danica) i igre, uključujući [Drvar](../../../../../scenes/drvar/Main.js). Pri smanjenju su zaštićeni lice, šake, obuća, UV šavovi i pregibi odeće oko pojasa i kolena.

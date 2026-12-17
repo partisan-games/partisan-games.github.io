@@ -180,9 +180,6 @@
   "models/props/sandbags/sandbags.glb": {
    "sandbags": "models/props/sandbags/art-source/sandbags-sandbags.webp"
   },
-  "models/railway/bridge/model.glb": {
-   "23f3b5db-daa9-40fd-b8d5-4390b2ec83a6": "models/railway/bridge/art-source/23f3b5db-daa9-40fd-b8d5-4390b2ec83a6.webp"
-  },
   "models/railway/narrow-track/model.glb": {
    "Metal": "models/railway/narrow-track/art-source/metal.webp",
    "Wood": "models/railway/narrow-track/art-source/wood.webp"

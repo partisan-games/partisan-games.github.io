@@ -25,7 +25,7 @@
     "beaufighter": [
       {
         "file": "aircraft/bristol-beaufighter/light.glb",
-        "triangles": 8438,
+        "triangles": 7268,
         "enemyReady": true
       }
     ],
