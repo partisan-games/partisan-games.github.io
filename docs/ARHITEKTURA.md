@@ -11,13 +11,18 @@ Odgovornosti, ugovori i bitna ograničenja zajedničkog 2D/3D engine-a. Otvoreni
 | [Gameplay](../core/gameplay/) | Pravila aktera, zdravlja i oružja, nezavisna od DOM-a, slike i scene. |
 | [Sudari](../core/collision/) | Geometrija i prvi dodir duž putanje. |
 | [IO](../core/io/) | Ulaz, platno i viewport, zvuk i adapteri ka pregledaču. |
-| [Osnova igre](../core/) | `Scene`, `Scene2D`, `Scene3D`, `World` i `GameLoop`: život scene, petlja i svet njenih objekata. |
+| [Osnova igre](../core/) | `Scene`, `Scene2D`, `Scene3D`, `World` i `GameLoop`: život scene, petlja i svet njenih objekata. `Scene3D` je ovde jer zavisi samo od Three.js i osnove; 3D akteri i modeli su u `core3d`, koji gradi na njoj. |
 | [2D prikaz](../core/actor/) | Sprite objekti, animacije, efekti i prikaz tela na platnu. |
 | [3D osnova](../core3d/) | Modeli, animacije, prikaz i fizički adapteri. |
 | [UI](../ui/) | Meniji, komande i prikaz stanja igre. |
-| [Scene](../scenes/) | Sastavljanje nivoa, ulaz, protivnici, bodovanje i uslovi ishoda. |
+| [Scene](../scenes/) | Sastavljanje nivoa, ulaz, protivnici, bodovanje i uslovi ishoda; svaka igra u svom folderu, ulaz je njen `Main.js`, a koren drži ulaz početne strane [main.js](../scenes/main.js), [SceneManager](../scenes/SceneManager.js) i ono što dele sve igre (tekstovi, izbor kontrola). |
+| [Katalog](../catalog/) | Vlasnikov pregled blokova biblioteke jedan po jedan ([KATALOG](KATALOG.md)); ulaz je [main.js](../catalog/main.js), priče su u `catalog/stories/`, panel u [panel.js](../catalog/panel.js). Uvozi zajednički kod, nikad igru. |
+| [Stranice](../pages/) | Samostalne pomoćne stranice (enciklopedija, pozadine, tekstovi, UI): svaka je svoj HTML ulaz i čita zajednički kod i podatke, a [pregled UI-ja](../pages/ui.js) i startne ekrane igara; igre ih ne uvoze. |
+| [Resursi](../assets/) | Slike, modeli i zvukovi, po vrsti; putanje daje `config.assets`, pravila izrade [ART](ART.md) i [OBRADA-3D](OBRADA-3D.md). |
+| [Alati](../scripts/) | Komande iz `package.json`, priprema resursa za više modela i botovi igara (`scripts/bot/`); ne učitavaju se u igri. |
+| [Testovi](../tests/) | Unit testovi po folderu koda koji proveravaju i smoke specifikacije ([TESTING](TESTING.md)). |
 
-Smer zavisnosti od nižeg ka višem je `runtime` → `gameplay/collision` → `io` → `ui` → `core` → `core3d` → `scenes`; dozvoljene uvoze štiti [lint](../eslint.config.mjs). Čista pravila ne zavise od prikaza, a 2D osnova ne zavisi od 3D koda. Engine koristi zajedničku stranicu i jednu aktivnu igru; prenosivost na proizvoljan HTML nije cilj.
+Smer zavisnosti od nižeg ka višem je `runtime` → `gameplay/collision` → `io` → `ui` → `core` → `core3d` → `scenes`; dozvoljene uvoze štiti [lint](../eslint.config.mjs). Igra ne uvozi drugu igru, a zajednički kod i katalog ne uvoze ni ne učitavaju igru; [pravilo](../scripts/eslint-game-boundaries.js) igru modula određuje po razrešenoj putanji, za uvoz, ponovni izvoz i `import()` sa putanjom poznatom pri lintovanju. Ono što dele dve igre ide u zajednički folder. Runtime ne uvozi listu igara. Čista pravila ne zavise od prikaza, a 2D osnova ne zavisi od 3D koda. Engine koristi zajedničku stranicu i jednu aktivnu igru; prenosivost na proizvoljan HTML nije cilj.
 
 Opšta komponenta ostaje u zajedničkom kodu i kada ima samo jednog korisnika. U sceni ostaju pravila konkretne igre. Prednost imaju mali saradnici sa uskim zavisnostima i poznatim ugovorom; zajedničku apstrakciju ne uvoditi na osnovu prividne sličnosti.
 

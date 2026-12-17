@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Streets from '/scenes/drvar/Streets.js'
+import Streets from '/core/gameplay/Streets.js'
 
 const house = { min: { x: -2, z: -5 }, max: { x: 2, z: 5 } }
 

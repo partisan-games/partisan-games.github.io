@@ -1,4 +1,5 @@
 import globals from 'globals'
+import gameBoundaries from './scripts/eslint-game-boundaries.js'
 
 const lookBookOnly = 'A character in a game is a look of the look book: choose it by name with figureOf of /core3d/actor/looks/lookBook.js.'
 /** The raw figures of the partisans, `names` of their looks' module, which only the look book dresses. */
@@ -160,7 +161,14 @@ export default [{
     }],
   },
 }, {
-  files: ['core/**/*.js', 'core3d/**/*.js', 'scenes/**/*.js'],
+  // which game a module belongs to is told by its resolved path, which no import pattern sees
+  files: ['core/**/*.js', 'core3d/**/*.js', 'ui/**/*.js', 'catalog/**/*.js', 'scenes/**/*.js'],
+  plugins: { project: { rules: { 'game-boundaries': gameBoundaries } } },
+  rules: {
+    'project/game-boundaries': 'error',
+  },
+}, {
+  files: ['core/**/*.js', 'core3d/**/*.js'],
   rules: {
     'no-restricted-syntax': ['error', ...gameTimeOnly],
   },
@@ -170,8 +178,8 @@ export default [{
   rules: {
     'no-restricted-imports': ['error', {
       patterns: [{
-        regex: '(^|/)(core3d|scenes)/',
-        message: 'core is the 2D and shared base: it does not import 3D code or games.',
+        regex: '(^|/)core3d/',
+        message: 'core is the 2D and shared base: it does not import 3D code.',
       }],
     }],
   },
@@ -180,8 +188,8 @@ export default [{
   rules: {
     'no-restricted-imports': ['error', {
       patterns: [{
-        regex: '(^|/)(ui|core3d|scenes)/',
-        message: 'core/io sits below the UI and the engine: it does not import ui, 3D code or games.',
+        regex: '(^|/)(ui|core3d)/',
+        message: 'core/io sits below the UI and the engine: it does not import ui or 3D code.',
       }],
     }],
   },
@@ -190,18 +198,8 @@ export default [{
   rules: {
     'no-restricted-imports': ['error', {
       patterns: [{
-        regex: '(^|/)(core3d|scenes)/|(^|/)core/(?!io/)',
-        message: 'ui sits below the engine: it imports only core/io, not scenes, 3D code or games.',
-      }],
-    }],
-  },
-}, {
-  files: ['core3d/**/*.js'],
-  rules: {
-    'no-restricted-imports': ['error', {
-      patterns: [{
-        regex: '(^|/)scenes/',
-        message: 'core3d is shared by every 3D game: it does not import games.',
+        regex: '(^|/)core3d/|(^|/)core/(?!io/)',
+        message: 'ui sits below the engine: it imports only core/io, not 3D code.',
       }],
     }],
   },
@@ -210,10 +208,6 @@ export default [{
   files: ['catalog/**/*.js'],
   rules: {
     'no-restricted-imports': ['error', {
-      patterns: [{
-        regex: '(^|/)scenes/',
-        message: 'A story shows a block of the library: it does not import games; move what it needs next to the block.',
-      }],
       paths: rawFigures(['variants', 'resistanceFighterModel', 'lowpoly', 'riflemanModel', 'infantryModels']),
     }],
   },
@@ -238,8 +232,8 @@ export default [{
         message: 'core/gameplay, core/runtime and core/collision import only each other and data, by relative path: no games, page, rendering or io.',
       }, {
         // a relative path must not climb out of the three pure folders either
-        regex: '^\.\.?/(.*/)?((io|actor|objects|utils|ui|core3d|scenes|libs|config)(/|\.js$)|(Scene|Scene2D|Scene3D|Renderer2D|World|GameLoop|PausePolicy|constants|Vector)\.js$)',
-        message: 'core/gameplay, core/runtime and core/collision import only each other: no io, actors, rendering, scenes or page.',
+        regex: '^\.\.?/(.*/)?((io|actor|objects|utils|ui|core3d|scenes|libs|config|games)(/|\.js$)|(Scene|Scene2D|Scene3D|Renderer2D|World|GameLoop|PausePolicy|constants|Vector)\.js$)',
+        message: 'core/gameplay, core/runtime and core/collision import only each other: no io, actors, rendering, games or page.',
       }],
     }],
     'no-restricted-globals': ['error', ...['window', 'document', 'screen', 'Image', 'localStorage'].map(name => ({

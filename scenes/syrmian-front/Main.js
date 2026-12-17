@@ -1,6 +1,7 @@
 import { viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
-import BattleBackground, { battlefields } from './BattleBackground.js'
+import BattleBackground from '/core/objects/BattleBackground.js'
+import { battlefields } from './battlefields.js'
 import { healthBar, powerBar } from '/ui/components.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import Controls, { tankLeftControls, tankRightControls } from '/ui/Controls.js'

@@ -99,7 +99,7 @@ Za Sremski front i Batinu važi ranije potvrđen jesenji/prolećni niz. Grahovo,
 
 ### Najava bojišta
 
-Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju mesto i proveren period na engleskom, u postojećem prostoru za poruke; Uprising in Montenegro je spaja sa najavom prvog poteza. Tekst je u [BattleBackground](../scenes/syrmian-front/BattleBackground.js), a provera perioda ispod prethodi svakoj izmeni. Najava prati vreme igre i miruje u pauzi. Izbor pejzaža ne tvrdi da se na tom mestu vodio prikazani dvoboj.
+Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju mesto i proveren period na engleskom, u postojećem prostoru za poruke; Uprising in Montenegro je spaja sa najavom prvog poteza. Tekst je u podacima mesta [Ustanka](../scenes/uprising/Battlefield.js) i [Sremskog fronta](../scenes/syrmian-front/battlefields.js), a provera perioda ispod prethodi svakoj izmeni. Najava prati vreme igre i miruje u pauzi. Izbor pejzaža ne tvrdi da se na tom mestu vodio prikazani dvoboj.
 
 
 [Ministarstvo odbrane](https://www.mod.gov.rs/lat/10820/proboj-sremskog-fronta-10820) potvrđuje Sremski front od 21. oktobra 1944. i proboj 12. aprila 1945, pa najave navode oktobar 1944. odnosno april 1945. [SABA RH](https://sabh.hr/spomen-na-batinsku-bitku/) datira Batinsku operaciju u 11–29. novembar 1944; najava navodi mesec, bez tvrdnje da scena prikazuje određeni dan.

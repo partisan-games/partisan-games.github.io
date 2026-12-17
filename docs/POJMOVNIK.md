@@ -81,7 +81,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Besplatno, TRY | Scena koja se gleda, ne igra: geter `free` u [Scene](../core/Scene.js) | [Naslovna](UI.md#naslovna-i-novčići) |
 | Džep, žetoni | [Arcade](../ui/Arcade.js): novčanik i naplata partije | [Naslovna](UI.md#naslovna-i-novčići) |
 | Kartica | Ormarić igre na naslovnoj (`.arcade-cabinet`), sa naslovom „Godina: Naslov” | [Naslovna](UI.md#naslovna-i-novčići) |
-| Najava bojišta | Kratak natpis mesta i perioda na početku runde ([BattleBackground](../scenes/syrmian-front/BattleBackground.js)) | Ustanak, Tenkići |
+| Najava bojišta | Kratak natpis mesta i perioda na početku runde (`label` u podacima mesta [Ustanka](../scenes/uprising/Battlefield.js) i [Sremskog fronta](../scenes/syrmian-front/battlefields.js)) | Ustanak, Tenkići |
 | Uvod | Početni prozor igre, kratko vojno naređenje | [Prozori](UI.md#prozori) |
 | **AKTERI I PREDMETI IGARA** | | |
 | Avionče | [FighterBomber](../core/gameplay/bodies/aircraft/FighterBomber.js) | Vis |

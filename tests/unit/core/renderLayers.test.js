@@ -1,9 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import renderBatina from '/scenes/syrmian-front/renderLayers.js'
+import renderBatina from '/core/objects/renderLayers.js'
 
-const layout = JSON.parse(readFileSync(new URL('../../../../assets/images/background/batina-1944/layout.json', import.meta.url), 'utf8'))
+const layout = JSON.parse(readFileSync(new URL('../../../assets/images/background/batina-1944/layout.json', import.meta.url), 'utf8'))
 const images = { base: 'base', clouds: 'clouds', actors: 'actors' }
 function render(time, options) {
   const calls = []

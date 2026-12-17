@@ -6,10 +6,11 @@ Komande, pravila pisanja testova i granice onoga što provere dokazuju. Izvršav
 
 | Komanda | Obuhvat |
 |---|---|
-| `npx eslint <putanje>` | Ciljana provera bez automatskih ispravki. `npm run lint` koristi `--fix` i može izmeniti kod. |
+| `npx eslint <putanje>` | Ciljana provera bez automatskih ispravki. |
+| `npm run lint:check` | Ceo lint bez ispravki, pada i na upozorenje; tako ga pokreće CI. `npm run lint` je isto sa `--fix` i može izmeniti kod. |
 | `node --import ./tests/unit/setup/register.js --test <test>` | Ciljana Node provera. |
 | `npm test` | Cela unit serija. |
-| `npm run check` | Importi i izvezena imena, literalne putanje resursa, scene kartica, slaganje kartica na početnoj sa [games.js](../games.js), datirani zapisi u pravilima, linkovi u Markdown fajlovima na nepostojeći fajl ili naslov i GLB modeli iste geometrije (boja je izgled sa `materials`, ne kopija). |
+| `npm run check` | Importi i izvezena imena, import mapa svake strane ista kao u `index.html` (iz nje čita i resolver testova), literalne putanje resursa, scene kartica, slaganje kartica na početnoj sa [games.js](../games.js), datirani zapisi u pravilima, linkovi u Markdown fajlovima na nepostojeći fajl ili naslov i GLB modeli iste geometrije (boja je izgled sa `materials`, ne kopija). |
 | `npm run verify` | Lint sa ispravkama, unit serija, provera projekta i smoke; pred komit kad ga vlasnik traži ([DOCS](DOCS.md#rad-agenata)). |
 | `npm run smoke` | Chromium specifikacije iz [tests/smoke](../tests/smoke/). |
 | `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon, `--size=390x844` njegov ekran, `--slow=1600` sporu vezu u kilobitima u sekundi. |

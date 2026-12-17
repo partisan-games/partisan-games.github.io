@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { importMapDifferences, importMapOf, mapped } from './importMap.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const sourceDirs = ['core', 'core3d', 'scenes', 'ui', 'pages', 'catalog']
@@ -20,12 +21,11 @@ const listFiles = dir => readdirSync(dir).flatMap(name => {
 })
 
 const indexHtml = readFileSync(join(root, 'index.html'), 'utf8')
-const importMap = JSON.parse(indexHtml.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports
+const importMap = importMapOf(indexHtml)
 
 function resolveImport(specifier, fromFile) {
-  if (importMap[specifier]) return join(root, importMap[specifier])
-  const prefix = Object.keys(importMap).find(key => key.endsWith('/') && specifier.startsWith(key))
-  if (prefix) return join(root, importMap[prefix], specifier.slice(prefix.length))
+  const path = mapped(specifier, importMap)
+  if (path) return join(root, path)
   if (specifier.startsWith('/')) return join(root, specifier)
   if (specifier.startsWith('.')) return resolve(dirname(fromFile), specifier)
   return null
@@ -136,8 +136,11 @@ function reachedBare(file, seen = new Set()) {
 const htmlPages = ['index.html', ...readdirSync(join(root, 'pages')).filter(name => name.endsWith('.html')).map(name => `pages/${name}`)]
 for (const page of htmlPages) {
   const html = readFileSync(join(root, page), 'utf8')
-  const map = html.match(/<script type="importmap">([\s\S]*?)<\/script>/)
-  const names = map ? Object.keys(JSON.parse(map[1]).imports).map(name => name.replace(/\/$/, '')) : []
+  const map = importMapOf(html)
+  // every page's import map is the home page's, which the tests' resolver also reads
+  for (const difference of map ? importMapDifferences(importMap, map) : [])
+    report(join(root, page), 1, `import map ${difference} as in index.html`)
+  const names = map ? Object.keys(map).map(name => name.replace(/\/$/, '')) : []
   const modules = [
     ...[...html.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map(([, src]) => join(root, src)),
     ...[...html.matchAll(importPattern)].map(([, specifier]) => resolveImport(specifier, join(root, page))),

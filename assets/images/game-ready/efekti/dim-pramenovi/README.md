@@ -1,6 +1,6 @@
 # Pramenovi dima
 
-Nacrtan ciklus jednog nepravilnog pramena dima, generisan ugrađenim imagegen alatom po tekstualnom zahtevu i pripremljen u četiri sive boje sa providnom pozadinom. Katalog prikazuje klip, a [prikaz bojišta](../../../../../scenes/syrmian-front/BattleBackground.js) koristi ga za žarišta Ustanka i Sremskog fronta. Vetar i pomeranje pripadaju prikazu igre, a ovaj atlas daje nacrtane faze.
+Nacrtan ciklus jednog nepravilnog pramena dima, generisan ugrađenim imagegen alatom po tekstualnom zahtevu i pripremljen u četiri sive boje sa providnom pozadinom. Katalog prikazuje klip, a [prikaz bojišta](../../../../../core/objects/BattleBackground.js) koristi ga za žarišta Ustanka i Sremskog fronta. Vetar i pomeranje pripadaju prikazu igre, a ovaj atlas daje nacrtane faze.
 
 ## Zahtevi generatoru
 

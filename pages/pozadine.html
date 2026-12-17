@@ -71,8 +71,8 @@
     }
 
     /**
-     * Animated backgrounds: a folder of layers (base.png, clouds.png, actors.png and layout.json) that the game's
-     * renderLayers composes.
+     * Animated backgrounds: a folder of layers (base.png, clouds.png, actors.png and layout.json) that renderLayers
+     * composes.
      */
     const animatedBackgrounds = [
       { layers: '/assets/images/background/batina-1944/' },
@@ -87,7 +87,7 @@
 
     async function animated({ layers: folder }) {
       const [{ default: render }, layout, base, clouds, actors] = await Promise.all([
-        import('/scenes/syrmian-front/renderLayers.js'), fetch(`${folder}layout.json`).then(response => response.json()),
+        import('/core/objects/renderLayers.js'), fetch(`${folder}layout.json`).then(response => response.json()),
         load(`${folder}base.png`), load(`${folder}clouds.png`), load(`${folder}actors.png`),
       ])
       const figure = document.createElement('figure')

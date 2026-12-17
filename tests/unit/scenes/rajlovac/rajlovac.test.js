@@ -13,6 +13,7 @@ import { createPageElements } from '../../helpers/dom.js'
 import seesAtEyeHeight from '/scenes/rajlovac/seesAtEyeHeight.js'
 import Comrade from '/scenes/rajlovac/Comrade.js'
 import Sortie from '/scenes/rajlovac/Sortie.js'
+import Searchlights from '/scenes/rajlovac/Searchlights.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import { texts } from '/scenes/texts.js'
 
@@ -52,7 +53,6 @@ async function mission(t) {
     aircraftBodiesByInstance: new Map(),
     aircraftBoundsByBody: new Map(),
     raycaster: new Raycaster(),
-    searchlights: [],
     molotovs: 34,
     aimedAircraftBody: null,
     exitOpen: false,
@@ -241,9 +241,10 @@ test('the first gunshot sounds the siren, turns the searchlights to it and sends
   const { game, siren } = await mission(t)
   const guard = new Character({ x: 90, reach: 120, actions: { attack: .3 }, targets: [game.player] })
   const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
-  const light = { position: new Vector3(30, 8, 0), target: { position: new Vector3() }, intensity: 0 }
   game.guardControllers.push(controller)
-  game.searchlights = [{ light, phase: 0, aim: { x: -30, z: 0 } }]
+  game.searchlights = new Searchlights(game.scene)
+  game.searchlights.add({ x: 30, z: 0 }, 8, 0)
+  const [{ light }] = game.searchlights.all
   game.updateSearchlights(1, 1 / 30)
   assert.equal(light.intensity, 0, 'searchlights remain off before the alarm')
 
@@ -310,10 +311,12 @@ test('a searchlight lights a partisan for the guards until a shot breaks its lam
   const { game } = await mission(t)
   const guard = new Character({ x: 90, reach: 120, actions: { attack: .3 }, targets: [game.player] })
   const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
-  const light = { position: new Vector3(30, 8, 0), target: { position: new Vector3(60, 0, 0) }, intensity: 2400, distance: 135,
-    angle: Math.PI / 8, visible: true }
   game.guardControllers.push(controller)
-  game.searchlights = [{ light, phase: 0, aim: { x: 60, z: 0 }, broken: false }]
+  game.searchlights = new Searchlights(game.scene)
+  game.searchlights.add({ x: 30, z: 0 }, 8, 0)
+  const [{ light }] = game.searchlights.all
+  light.intensity = 2400
+  light.target.position.set(60, 0, 0)
   game.alarmed = true
   Object.assign(game.player, { x: 60, z: 0 })
   game.updateGuards()

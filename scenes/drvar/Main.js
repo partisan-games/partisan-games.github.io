@@ -23,7 +23,7 @@ import { createCave, createTerrain, createUnac, craterPlots, craters, groundAt, 
 import { formationFor, reliefAt, waves, wind } from './assault.js'
 import placeWarTraces, { models as warTraceModels } from './warTraces.js'
 import { openingPost, placeRuins, placeTrees, ridgeTrees, treeModels } from './scenery.js'
-import Streets from './Streets.js'
+import Streets from '/core/gameplay/Streets.js'
 import ReliefColumn, { columnDepth } from './ReliefColumn.js'
 import WeaponView from '/core3d/actor/WeaponView.js'
 import { keys } from '/core/io/keys.js'

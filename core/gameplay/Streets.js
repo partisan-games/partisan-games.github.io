@@ -26,8 +26,9 @@ const inside = (point, { min, max }) =>
 const length = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
 /**
- * The ways of men on foot round the `blocks` of a town, as its houses, each `{ min: { x, z }, max: { x, z } }`: they
- * keep `margin` metres off every wall and turn only at the corners of that margin.
+ * The ways of men on foot round `blocks` that stand in them, as a town's houses or a field's hangars, each
+ * `{ min: { x, z }, max: { x, z } }`: they keep `margin` metres off every wall and turn only at the corners of that
+ * margin.
  */
 export default class Streets {
   constructor(blocks, margin = .6) {

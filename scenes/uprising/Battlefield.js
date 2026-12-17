@@ -1,11 +1,43 @@
-import BattleBackground, { battlefields } from '/scenes/syrmian-front/BattleBackground.js'
+import BattleBackground, { burning } from '/core/objects/BattleBackground.js'
 import imageReady from '/core/io/imageReady.js'
 import { viewport } from '/core/io/canvas2d.js'
 import GroundLayer from './GroundLayer.js'
 
 export const landscapeFilter = 'saturate(125%) brightness(106%) contrast(104%)'
 
-/** The places of the 1941 uprising on Sava Kovačević's path, one for each round (owner's decision). */
+/** The places of the 1941 uprising on Sava Kovačević's path, one for each round (owner's decision), for BattleBackground. */
+export const places = {
+  grahovo: {
+    label: 'Grahovo, 1941',
+    src: 'background/ustanak-mirno/grahovo.webp', width: 768, height: 512, ground: 852 / 1024,
+    paintedSmoke: true, preserveAspect: true,
+    props: [{ id: 'italian-fallen-side', x: 557, y: 753, scale: .41, flip: true }],
+    ...burning(220, 387, .25, .6, 1.6),
+  },
+  vilusi: {
+    label: 'Vilusi, 1941',
+    src: 'background/ustanak-mirno/vilusi.webp', width: 768, height: 512, ground: 854 / 1024,
+    paintedSmoke: true, preserveAspect: true,
+    props: [
+      { id: 'italian-fallen-side', x: 881, y: 772, scale: .42 },
+      { id: 'blood-patch', x: 600, y: 828, scale: .35 },
+      { id: 'partisan-fallen-prone', x: 611, y: 824, scale: .5, flip: true },
+    ],
+    ...burning(1320, 522, .25, 2.2, 2.9),
+  },
+  niksic: {
+    label: 'Nikšić area, 1941',
+    src: 'background/ustanak-mirno/niksic.webp', width: 768, height: 512, ground: 798 / 1024,
+    paintedSmoke: true, preserveAspect: true,
+    props: [
+      { id: 'partisan-fallen-prone', x: 472, y: 754, scale: .46 },
+      { id: 'italian-fallen-side', x: 876, y: 767, scale: .43 },
+    ],
+    ...burning(260, 475, .25, 4.1, 4.4),
+  },
+}
+
+/** The order the rounds are fought in. */
 export const placeOrder = ['grahovo', 'vilusi', 'niksic']
 
 /** The background of each round, with the front layer of earth that shells cut into. */
@@ -29,7 +61,7 @@ export default class Battlefield {
 
   /** The place of round `index` in the sequence, made the first time it is asked for. */
   placeAt(index) {
-    this.places[index] ??= new BattleBackground(this.canvas, battlefields[placeOrder[index]],
+    this.places[index] ??= new BattleBackground(this.canvas, places[placeOrder[index]],
       { groundY: this.groundY, pictureFilter: landscapeFilter })
     return this.places[index]
   }

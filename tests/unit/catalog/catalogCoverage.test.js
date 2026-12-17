@@ -45,7 +45,7 @@ const folders = {
     'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'Flyby.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
     'WindEffects.js', 'ShellMarkers.js',
   ],
-  'scenes/syrmian-front': ['Main.js', 'startScreen.js', 'BattleBackground.js', 'renderLayers.js'],
+  'scenes/syrmian-front': ['Main.js', 'startScreen.js', 'battlefields.js'],
   'scenes/vis': [
     'Main.js', 'startScreen.js', 'settings.js', 'levels.js', 'paths.js', 'formations.js', 'Waves.js', 'Baza.js',
     'Oblak.js', 'PokretnaPozadina.js', 'Pokretno.js', 'PowerUps.js',

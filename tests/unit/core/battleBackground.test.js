@@ -1,14 +1,16 @@
 import { test, before, mock } from 'node:test'
 import assert from 'node:assert/strict'
-import { createPageElements } from '../../helpers/dom.js'
+import { createPageElements } from '../helpers/dom.js'
 
-let BattleBackground, battlefields
+let BattleBackground, battlefields, places
 
 before(async() => {
   createPageElements()
   // happy-dom has no 2D canvas
   mock.method(HTMLCanvasElement.prototype, 'getContext', () => ({}))
-  ;({ default: BattleBackground, battlefields } = await import('/scenes/syrmian-front/BattleBackground.js'))
+  ;({ default: BattleBackground } = await import('/core/objects/BattleBackground.js'))
+  ;({ battlefields } = await import('/scenes/syrmian-front/battlefields.js'))
+  ;({ places } = await import('/scenes/uprising/Battlefield.js'))
 })
 
 test('smoke over the ruined city follows the signed wind', () => {
@@ -16,7 +18,7 @@ test('smoke over the ruined city follows the signed wind', () => {
   const ctx = { beginPath() {}, moveTo() {}, arc(x) {
     positions.push(x)
   }, fill() {} }
-  const city = new BattleBackground({ getContext: () => ctx })
+  const city = new BattleBackground({ getContext: () => ctx }, battlefields.city)
   city.crtez = ctx
   const profile = { x: 520, y: 241, faza: 2.7, broj: 4, trajanje: 16, speed: 18, vetar: 2, sirenje: 4, vijuganje: 5, seme: 1, nijansa: 36 }
   city.gustiDim(2, profile, 12)
@@ -30,7 +32,7 @@ test('smoke over the ruined city follows the signed wind', () => {
 })
 
 test('the city burns on its own time, and its fire is heard only while it is shown', () => {
-  const city = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) })
+  const city = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) }, battlefields.city)
   const playing = []
   city.fireSound.setPlaying = value => playing.push(value)
   city.update(.5)
@@ -42,7 +44,7 @@ test('the city burns on its own time, and its fire is heard only while it is sho
 
 test('the city draws nothing until its picture has loaded', () => {
   const drawn = []
-  const city = new BattleBackground({ width: 800, height: 600, getContext: () => ({ drawImage: () => drawn.push(1) }) })
+  const city = new BattleBackground({ width: 800, height: 600, getContext: () => ({ drawImage: () => drawn.push(1) }) }, battlefields.city)
   city.render()
   assert.equal(drawn.length, 0)
 })
@@ -140,7 +142,7 @@ test('optional props are awaited and composed afresh without changing the source
     clearRect: () => calls.push('clear'), drawImage: image => calls.push(image),
   }))
   const props = [{ id: 'partisan-fallen-prone', x: 700, y: 780 }]
-  const background = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) }, { ...battlefields.grahovo, paintedSmoke: false, props })
+  const background = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) }, { ...places.grahovo, paintedSmoke: false, props })
   const { default: Scene } = await import('/core/Scene2D.js')
   let ready = false
   const waiting = Scene.prototype.imagesLoaded.call({ children: [], background }).then(() => {
@@ -174,13 +176,13 @@ test('portrait scenery preserves its proportions and maps effects onto the same 
   viewport.required = null
   const draws = []
   const background = new BattleBackground({ getContext: () => ({ drawImage: (...args) => draws.push(args) }) },
-    { ...battlefields.grahovo, props: [], paintedSmoke: false }, { groundY: 600 })
+    { ...places.grahovo, props: [], paintedSmoke: false }, { groundY: 600 })
   background.drawOnGround('picture', 1536, 1024)
   const [, , , sourceWidth, sourceHeight, left, , width, height] = draws[0]
   assert.ok(left < 0, 'portrait crops the sides rather than making tall narrow houses')
   assert.ok(Math.abs(width / sourceWidth - height / sourceHeight) < 1e-9)
-  assert.equal(background.toCanvas(384, 512 * battlefields.grahovo.ground).x, 195)
-  assert.equal(background.toCanvas(384, 512 * battlefields.grahovo.ground).y, 600)
+  assert.equal(background.toCanvas(384, 512 * places.grahovo.ground).x, 195)
+  assert.equal(background.toCanvas(384, 512 * places.grahovo.ground).y, 600)
   Object.assign(canvas2d, { width: 844, height: 390 })
   background.sceneGroundY = 200
   draws.length = 0
@@ -194,10 +196,10 @@ test('portrait scenery preserves its proportions and maps effects onto the same 
 test('painted smoke keeps its frame at a fixed scene time and follows signed wind without drawing circles', () => {
   const draws = []
   const background = new BattleBackground({ getContext: () => ({ drawImage: (...args) => draws.push(args) }) },
-    { ...battlefields.grahovo, props: [] })
+    { ...places.grahovo, props: [] })
   background.crtez = { drawImage: (...args) => draws.push(args) }
   Object.defineProperties(background.smokeImage, { complete: { value: true }, naturalWidth: { value: 1024 } })
-  const profile = battlefields.grahovo.stuboviDima[0]
+  const profile = places.grahovo.stuboviDima[0]
   background.gustiDim(2, profile, 12)
   const right = draws.splice(0)
   background.gustiDim(2, profile, 12)

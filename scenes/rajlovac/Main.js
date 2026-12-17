@@ -1,5 +1,5 @@
 import Scene3D from '/core/Scene3D.js'
-import { Box3, DoubleSide, Fog, Group, Line3, MathUtils, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, PointLight, Raycaster, RingGeometry, Shape, ShapeGeometry, SpotLight, Vector3 } from 'three'
+import { Box3, DoubleSide, Fog, Group, MathUtils, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, PointLight, Raycaster, RingGeometry, Shape, ShapeGeometry, Vector3 } from 'three'
 import { skyGradients } from '/core/constants.js'
 import { createMoon, hemLight } from '/core3d/light.js'
 import { groundTexture } from '/core3d/helpers.js'
@@ -60,8 +60,9 @@ import { instancedCopies } from '/core3d/assets/instancedCopies.js'
 import { wearMarkings } from '/core3d/markings.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
-import Streets from '/scenes/drvar/Streets.js'
+import Streets from '/core/gameplay/Streets.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
+import Searchlights from './Searchlights.js'
 import fighterStartScreen, { fighters } from './startScreen.js'
 
 const text = texts.rajlovac
@@ -203,33 +204,6 @@ const comradeLooks = [
   { figure: danica.description, models: danica.models },
 ].map(({ figure, look, models = [] }) => ({ look, models,
   description: withClips(withGrenades(figure, 'molotov'), [...fighterClips, 'throw']) }))
-/** How near a shot must pass a searchlight's lamp to break it, in metres: the lamp with its housing. */
-const lampRadius = .7
-
-/**
- * A searchlight `height` metres over `x`, `z`, dark until the alarm; `phase` keeps its sweep out of step with another's.
- * On a watchtower its lamp `housing`, the Crveni krst tower's (owner), turns after the beam and glows while it burns.
- */
-function searchlight(scene, { x, z }, height, phase, housing = null) {
-  const light = new SpotLight(0xffe6c3, 0, 135, Math.PI / 8, .7, 2)
-  light.position.set(x, height, z)
-  light.castShadow = false
-  scene.add(light, light.target)
-  return { light, phase, aim: { x: x - 60, z }, broken: false, housing }
-}
-
-/** A tower's lamp turned to where its beam falls, glowing while the beam burns; the tower stands unturned. */
-function turnHousing({ light, housing }) {
-  if (!housing) return
-  const on = light.visible && light.intensity > 0
-  housing.lenses.forEach(lens => {
-    lens.emissiveIntensity = on ? 1 : 0
-  })
-  if (!on) return
-  const { position, target } = light
-  const dx = target.position.x - position.x, dz = target.position.z - position.z
-  housing.aims.forEach(aim => aim.rotation.set(Math.atan2(position.y - target.position.y, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0, 'YXZ'))
-}
 
 function haystackLight(scene, body) {
   const light = new PointLight(0xff9a4a, 0, difficulty.fireLightRadius * 2, 2)
@@ -354,8 +328,9 @@ export default class FpsAirportScene extends Scene3D {
     const bunker = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' })
     const bunkers = bunkerPosts.map((post, i) => standing(i ? bunker.clone(true) : bunker, post, -Math.PI / 2))
     this.bunkerFloors = worldQueries(bunkers)
-    this.searchlights = [...towers.map((tower, i) => searchlight(this.scene, lampAt(tower), lampAt(tower).y, i * Math.PI, tower)),
-      ...bunkerPosts.map((post, i) => searchlight(this.scene, post, 3.5, Math.PI / 2 + i * Math.PI))]
+    this.searchlights = new Searchlights(this.scene)
+    towers.forEach((tower, i) => this.searchlights.add(lampAt(tower), lampAt(tower).y, i * Math.PI, tower))
+    bunkerPosts.forEach((post, i) => this.searchlights.add(post, 3.5, Math.PI / 2 + i * Math.PI))
 
     this.haystackFires = haystackPositions.map(([x, z]) => {
       const mesh = loadedModel(rurals.haystack.model), size = modelSize(mesh)
@@ -648,51 +623,17 @@ export default class FpsAirportScene extends Scene3D {
     }
   }
 
-  /** A shot of the player that hits no one breaks a searchlight whose lamp it passes, as Todorović's men broke two. */
+  /** A shot of the player that hits no one breaks a searchlight whose lamp it passes. */
   breakLamps() {
     const { player } = this
     if (player.shotsFired === this.lampShotsSeen) return
     this.lampShotsSeen = player.shotsFired
-    const { strike } = player
-    if (!strike || strike.target) return
-    const line = new Line3(new Vector3(strike.from.x, strike.from.y, strike.from.z), new Vector3(strike.to.x, strike.to.y, strike.to.z))
-    const nearest = new Vector3()
-    for (const searchlight of this.searchlights || []) {
-      const { light } = searchlight
-      if (searchlight.broken || line.closestPointToPoint(light.position, true, nearest).distanceTo(light.position) > lampRadius) continue
-      searchlight.broken = true
-      light.intensity = 0
-      light.visible = false
-      turnHousing(searchlight)
-    }
+    if (player.strike && !player.strike.target) this.searchlights?.breakOn(player.strike)
   }
 
-  /** Whether `body` stands in the beam of a searchlight that burns. */
-  inBeam(body) {
-    const offset = new Vector3(), direction = new Vector3()
-    return (this.searchlights || []).some(({ light, broken }) => {
-      if (broken || !light.intensity) return false
-      offset.set(body.x, body.y ?? 1, body.z).sub(light.position)
-      direction.copy(light.target.position).sub(light.position).normalize()
-      return offset.length() < light.distance && direction.dot(offset.normalize()) >= Math.cos(light.angle)
-    })
-  }
-
-  /** After the alarm each man swings his beam over to where the last shot came from, searching around it by hand. */
+  /** After the alarm the searchlights search round where the last shot came from. */
   updateSearchlights(now, dt = 0) {
-    if (!this.alarmed) return
-    for (const searchlight of this.searchlights || []) {
-      if (searchlight.broken) continue
-      const { light, phase, aim } = searchlight
-      const goal = this.lastShot ?? { x: light.position.x - 60, z: light.position.z }
-      const step = Math.min(1, dt * .8)
-      aim.x += (goal.x - aim.x) * step
-      aim.z += (goal.z - aim.z) * step
-      const search = 8 + 6 * Math.sin(now * .37 + phase)
-      light.target.position.set(aim.x + Math.cos(now * .6 + phase) * search, 0, aim.z + Math.sin(now * .45 + phase) * search)
-      light.intensity = 2400
-      turnHousing(searchlight)
-    }
+    if (this.alarmed) this.searchlights?.sweep(now, dt, this.lastShot)
   }
 
   /**
@@ -702,7 +643,7 @@ export default class FpsAirportScene extends Scene3D {
   updateGuards() {
     if (!this.alarmed) return
     const away = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
-    const lit = body => this.inBeam(body) || (this.haystackFires || []).some(fire => fire.growth > 0 && away(body, fire.body) <= difficulty.fireLightRadius * fire.growth)
+    const lit = body => this.searchlights?.lights(body) || (this.haystackFires || []).some(fire => fire.growth > 0 && away(body, fire.body) <= difficulty.fireLightRadius * fire.growth)
     const partisans = (this.guardTargets || [this.player]).filter(body => body.alive)
     for (const controller of this.guardControllers || []) {
       const target = partisans.reduce((nearest, body) =>
