@@ -69,7 +69,6 @@ export default class CamacScene extends Scene2D {
     this.camera = new BoatCamera()
     /** The enemies in play, which the boat's gun hits, and those in play with their views and controllers. */
     this.targets = []
-    this.enlisted = []
     this.startX = this.camera.screenX(viewport.width, 0)
     this.player = new Boat({ x: this.startX / pxPerMeter, z: viewport.height / 2 / pxPerMeter, startX: this.startX / pxPerMeter,
       clock: this.session.clock, targets: this.targets, canFire: () => this.running && this.onScreen(this.player),
@@ -91,7 +90,7 @@ export default class CamacScene extends Scene2D {
   /** The boat sets out again from the start of the current stage, along its coast, against its enemies. */
   startStage() {
     const stage = stages[this.stage]
-    for (const enemy of [...this.enlisted]) this.discharge(enemy)
+    for (const enemy of [...this.enlisted.keys()]) this.discharge(enemy)
     this.remove(...this.stageScenery)
     Object.assign(this.player, { x: this.startX / pxPerMeter, z: viewport.height / 2 / pxPerMeter, vx: 0, vz: 0, yaw: 0 })
     this.camera = new BoatCamera()
@@ -142,23 +141,10 @@ export default class CamacScene extends Scene2D {
     return x + half >= this.cameraX && x - half <= this.cameraX + viewport.width && y + half >= 0 && y - half <= viewport.height
   }
 
-  /** Puts an enemy in play: `{ body, view }`, with its `controllers`. */
-  enlist(enemy, controllers) {
-    enemy.controllers = controllers
-    this.enlisted.push(enemy)
-    this.targets.push(enemy.body)
-    this.controllers.push(...controllers)
-    this.add(enemy.body, enemy.view)
-  }
-
-  /** Takes an enemy out of play. */
+  /** Takes an enemy out of play, and the hits it took with it. */
   discharge(enemy) {
     this.hitsSeen.delete(enemy.body)
-    this.enlisted.splice(this.enlisted.indexOf(enemy), 1)
-    this.targets.splice(this.targets.indexOf(enemy.body), 1)
-    const kept = this.controllers.filter(controller => !enemy.controllers.includes(controller))
-    this.controllers.splice(0, this.controllers.length, ...kept)
-    this.remove(enemy.body, enemy.view)
+    super.discharge(enemy)
   }
 
   /** Each hit splashes on the water or kicks up the bank where it lands. */

@@ -2,7 +2,7 @@ import { DataTexture, MathUtils, MeshStandardMaterial, RepeatWrapping, SRGBColor
 import { pixelate } from '/core3d/assets/pixelArt.js'
 import * as partNames from '/core3d/assets/partNames.js'
 
-// The two continuous belts in the Renault's hull (scripts/renault-ft-glb.mjs). Wheels and suspension keep their original UVs.
+// The two continuous belts in the Renault's hull. Wheels and suspension keep their original UVs.
 const tracks = [
   { start: 492, count: 270, across: [-86.72, -52.51], side: -1 },
   { start: 1314, count: 270, across: [55.14, 89.35], side: 1 },

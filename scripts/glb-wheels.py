@@ -93,7 +93,7 @@ WHEELS = {
     # (`glb-belts.py`) is higher and is left. The front is -y, as its nose turns to -z in the game
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'material': 'tyre', 'caps': True, 'front': '-y', 'steered': ['front']},
     'assets/models/vehicle/armored-car/sdkfz-251-lowpoly/model.glb': {'material': 'VT_Sdkfz251_tire', 'front': '-y', 'steered': ['front']},
-    # Proleterka (`scripts/build-proleterka.py`): four coupled axles of wheels of .425 m, the front +y; the coupling rods
+    # Proleterka: four coupled axles of wheels of .425 m, the front +y; the coupling rods
     # (the two engines' pairs of axles) reach out beyond the wheel rims, the crank pins at their ends sit in the wheels
     # the armoured BR 57 (an STL in millimetres of a print): five axles of wheels of 9.6 units, 20.7 units apart, the chimney toward -y.
     # The side armour hides all but the lowest 7.7 units of the wheels, so only the wheels are cut and turned; the coupling rods

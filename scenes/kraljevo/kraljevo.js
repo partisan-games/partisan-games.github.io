@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import groundPicture from './groundPicture.js'
+import { groundTexture } from '/core3d/helpers.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
 import Church, { models as churchModels } from '/core3d/actor/buildings/Church.js'
@@ -222,7 +222,7 @@ export function layKraljevo(physics, addSpot) {
   // each surface a little above the one it lies on, so that the two do not flicker where they overlap; its picture
   // `look` repeats every `look.metres` along both sides of its `size`
   const flat = (geometry, { file, color, metres }, size, x, z, y) => {
-    const map = groundPicture(file)
+    const map = groundTexture({ file })
     map.repeat.set(size.x / metres, size.z / metres)
     const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, color }))
     mesh.rotation.x = -Math.PI / 2

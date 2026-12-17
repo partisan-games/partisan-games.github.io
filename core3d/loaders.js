@@ -26,7 +26,7 @@ const createGroup = model => {
 /**
  * Paints anew the materials of `model` that `materials` names, so one file serves several looks: each gets its `color`
  * (linear, as glTF writes it) and its `map`, a picture under the models folder drawn on the UVs and sampling of the
- * picture it replaces, sharp when `pixelated`.
+ * picture it replaces, sharp when `pixelated`; `channel` may select a separate UV layout for the new picture.
  */
 async function repaint(model, materials) {
   const pictures = new Map()
@@ -38,11 +38,12 @@ async function repaint(model, materials) {
   model.traverse(child => child.isMesh && [child.material].flat()
     .forEach(material => Object.hasOwn(materials, material.name) && named.add(material)))
   await Promise.all([...named].map(async material => {
-    const { color, map, pixelated } = materials[material.name]
+    const { color, map, pixelated, channel } = materials[material.name]
     if (color) material.color.setRGB(...color)
     if (!map) return
     const painted = material.map.clone()
     painted.source = (await picture(map)).source
+    if (channel !== undefined) painted.channel = channel
     painted.needsUpdate = true
     if (pixelated) pixelate(painted)
     material.map = painted

@@ -39,7 +39,7 @@ const bossRoute = speed => {
 
 /**
  * Sends the waves of a level into the scene at their times and takes out the planes that are gone. Each plane is
- * `{ type, body, view, flight, gunner }`. When a formation is shot down to the last plane, it calls
+ * `{ type, body, view, flight, gunner, controllers }`. When a formation is shot down to the last plane, it calls
  * `onFormationDown` with where that plane fell, in pixels. The scene gives the `projection`, the `pilots` they fire
  * at, each aiming at the nearest living one, and `canFire(body)`; against two pilots the enemy is tougher.
  */
@@ -85,11 +85,7 @@ export default class Waves {
     const planes = wave.enemy === 'boss' ? [this.plane('boss', bossRoute(settings.enemies.boss.speed))] : this.formation(wave)
     if (planes.length > 1) this.formations.push({ planes, lastAlive: planes[0] })
     this.enemies.push(...planes)
-    for (const plane of planes) {
-      this.scene.targets.push(plane.body)
-      this.scene.controllers.push(plane.flight, plane.gunner)
-      this.scene.add(plane.body, plane.view)
-    }
+    for (const plane of planes) this.scene.enlist(plane, this.scene.targets)
   }
 
   formation({ enemy = 'fighter', formation, count, path, x, y, side }) {
@@ -115,7 +111,8 @@ export default class Waves {
     const view = new AttackPlaneSprite(body, { src, projection: this.projection, roundArt: aircraftRoundArt.enemy })
     const position = t => this.projection.toWorld(path(t))
     const flight = new PathFlight(body, { position, delay })
-    return { type, body, view, flight, gunner: new Gunner(body, this.nearestPilot(body), { rest: 'move' }), entered: false }
+    const gunner = new Gunner(body, this.nearestPilot(body), { rest: 'move' })
+    return { type, body, view, flight, gunner, controllers: [flight, gunner], entered: false }
   }
 
   /** A formation is down when none of its planes flies; the one alive in the last frame fell last. */
@@ -144,12 +141,7 @@ export default class Waves {
   removeGone() {
     const gone = this.enemies.filter(plane => this.isGone(plane))
     if (!gone.length) return
-    for (const plane of gone) {
-      this.scene.remove(plane.body, plane.view)
-      this.scene.targets.splice(this.scene.targets.indexOf(plane.body), 1)
-      const kept = this.scene.controllers.filter(controller => controller !== plane.flight && controller !== plane.gunner)
-      this.scene.controllers.splice(0, this.scene.controllers.length, ...kept)
-    }
+    for (const plane of gone) this.scene.discharge(plane)
     this.enemies = this.enemies.filter(plane => !gone.includes(plane))
   }
 }

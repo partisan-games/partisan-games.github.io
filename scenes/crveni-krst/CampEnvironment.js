@@ -1,5 +1,6 @@
 import { BoxGeometry, Group, InstancedMesh, Line3, Matrix4, MeshBasicMaterial, Sphere, Vector3 } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
 import CampProp, { campModels } from '/core3d/actor/buildings/CampProp.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import Sandbags, { models as sandbagModels } from '/core3d/actor/buildings/Sandbags.js'
@@ -24,7 +25,7 @@ export default class CampEnvironment {
     this.props = []
     this.walkSolids = []
     this.opaqueSolids = []
-    const batches = new Map(), surfaces = new Map(), boxes = [], posts = new Set()
+    const fences = new Map(), boxes = [], posts = new Set()
     const place = (kind, x, z, angle = 0, scaleX = 1, source = loadedModel(campModels[kind])) => {
       if (kind === 'storehouse' || kind === 'timber-screen') {
         // Existing bullet decals need an ordinary mesh's world matrix, not an instance matrix.
@@ -36,19 +37,10 @@ export default class CampEnvironment {
         this.opaqueSolids.push(mesh)
         return
       }
-      source.updateMatrixWorld(true)
       const placement = new Matrix4().makeRotationY(angle).scale({ x: scaleX, y: 1, z: 1 })
       placement.setPosition(x, 0, z)
-      source.traverse(part => {
-        if (!part.isMesh) return
-        if (!surfaces.has(part.material)) {
-          const material = part.material.clone()
-          surfaces.set(part.material, material)
-        }
-        const key = `${part.geometry.uuid} ${Math.round(x / fenceTile)} ${Math.round(z / fenceTile)}`
-        if (!batches.has(key)) batches.set(key, { geometry: part.geometry, material: surfaces.get(part.material), transforms: [], shadow: part.castShadow })
-        batches.get(key).transforms.push(placement.clone().multiply(part.matrixWorld))
-      })
+      if (!fences.has(source)) fences.set(source, [])
+      fences.get(source).push(placement)
     }
     const post = (x, z) => {
       const key = `${x.toFixed(3)},${z.toFixed(3)}`
@@ -74,14 +66,21 @@ export default class CampEnvironment {
     }
     place('storehouse', layout.storehouse.x, layout.storehouse.z)
     boxes.push({ ...layout.storehouse, height: 7.3, angle: 0 })
-    for (const batch of batches.values()) {
-      const mesh = new InstancedMesh(batch.geometry, batch.material, batch.transforms.length)
-      batch.transforms.forEach((matrix, index) => mesh.setMatrixAt(index, matrix))
-      mesh.castShadow = batch.shadow
-      mesh.receiveShadow = true
-      mesh.instanceMatrix.needsUpdate = true
-      mesh.name = 'CampFence'
-      this.mesh.add(mesh)
+    // the scene frees its own copies of the materials, never those of the loaded models
+    const surfaces = new Map()
+    const ownSurface = material => {
+      if (!surfaces.has(material)) surfaces.set(material, material.clone())
+      return surfaces.get(material)
+    }
+    for (const [source, placements] of fences) {
+      const model = source.clone()
+      model.traverse(part => {
+        if (part.isMesh) part.material = ownSurface(part.material)
+      })
+      for (const mesh of [...instancedCopies(model, placements, { tile: fenceTile, receiveShadow: true }).children]) {
+        mesh.name = 'CampFence'
+        this.mesh.add(mesh)
+      }
     }
     const collision = new InstancedMesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial(), boxes.length)
     boxes.forEach(({ x, z, length, height, angle, depth = .24 }, index) => {

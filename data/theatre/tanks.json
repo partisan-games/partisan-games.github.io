@@ -20,14 +20,6 @@
       "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/), [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu), [BK 0115](https://bandenkampf.blogspot.com/2015/12/bk0115.html), [BK 0448](https://bandenkampf.blogspot.com/2019/10/bk0448.html), [BK 0210](https://bandenkampf.blogspot.com/2017/03/bk0210.html), [BK 0399](https://bandenkampf.blogspot.com/2018/12/bk0399.html), [BK 0444](https://bandenkampf.blogspot.com/2019/08/bk0444.html), [Dimitrijević, str. 455](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455)"
     },
     {
-      "name": "IS-2",
-      "category": "tank",
-      "country": "SSSR",
-      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/is-2-lowpoly"],
-      "statistics": ["is-2"]
-    },
-    {
       "name": "ISU-122",
       "category": "casemate",
       "country": "SSSR",

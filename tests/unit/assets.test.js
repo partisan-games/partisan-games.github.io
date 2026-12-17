@@ -228,7 +228,7 @@ test('a look that paints a model anew changes only the materials it names, each 
     return new THREE.Texture()
   })
   await loaders.loadGlb({ file: 'tank/t/model.glb', materials: {
-    hull: { map: 'tank/t/camo.webp', pixelated: true }, wheel: { map: 'tank/t/camo.webp' }, trim: { color: [.34, .236, .103] } } })
+    hull: { map: 'tank/t/camo.webp', pixelated: true, channel: 1 }, wheel: { map: 'tank/t/camo.webp' }, trim: { color: [.34, .236, .103] } } })
   assert.deepEqual(pictures, ['/assets/models/tank/t/camo.webp'], 'a picture two materials share loads once')
   const { hull, wheel, track, trim } = materials
   assert.notEqual(hull.map, own)
@@ -236,6 +236,9 @@ test('a look that paints a model anew changes only the materials it names, each 
   assert.equal(hull.map.flipY, false)
   assert.equal(hull.map.colorSpace, THREE.SRGBColorSpace)
   assert.equal(hull.map.magFilter, THREE.NearestFilter)
+  assert.equal(hull.map.channel, 1, 'the new picture can use its own UV layout')
+  assert.equal(wheel.map.channel, 0, 'unspecified UV layouts keep the original channel')
+  assert.equal(own.channel, 0, 'the original picture remains unchanged')
   assert.equal(wheel.map.magFilter, THREE.LinearFilter)
   assert.equal(track.map, own)
   assert.deepEqual(trim.color.toArray(), [.34, .236, .103])

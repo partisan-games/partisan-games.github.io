@@ -1,6 +1,7 @@
-import { BufferGeometry, Float32BufferAttribute, LinearFilter, LinearMipmapLinearFilter, MathUtils, Mesh, MeshLambertMaterial, SRGBColorSpace } from 'three'
-import { createTexture } from '/core3d/helpers.js'
+import { BufferGeometry, Float32BufferAttribute, MathUtils, Mesh, MeshLambertMaterial } from 'three'
+import { groundTexture } from '/core3d/helpers.js'
 import { createHillyTerrain } from '/core3d/ground.js'
+import { meadowCover } from '/core/utils/noise.js'
 
 /*
  * The ground after the map "Napad na aerodrom Rajlovac" of the Geographic Institute of the JNA
@@ -35,26 +36,10 @@ function distanceToLine(x, z, line) {
   return nearest
 }
 
-function patch(x, z, kind) {
-  const [a, b, c] = [[.071, .023, .089], [.053, .061, .043]][kind]
-  const wave = Math.sin(x * a + z * b + kind * 2.3) + Math.sin(z * c - x * .037 + 1.7 + kind)
-    + .6 * Math.sin((x - z * kind) * .19)
-  return MathUtils.clamp((wave - (kind ? .9 : .4)) / 1.2, 0, 1)
-}
-
-function groundPicture(file) {
-  const texture = createTexture({ file, repeat: 100 })
-  texture.colorSpace = SRGBColorSpace
-  texture.magFilter = LinearFilter
-  texture.minFilter = LinearMipmapLinearFilter
-  texture.anisotropy = 8
-  return texture
-}
-
 /** Broad worn patches break up the repeated meadow without another ground mesh or draw. */
 function groundCover(material) {
-  material.map = groundPicture('terrain/meadow.jpg')
-  const soil = groundPicture('terrain/dirt.jpg')
+  material.map = groundTexture({ file: 'terrain/meadow.jpg', repeat: 100 })
+  const soil = groundTexture({ file: 'terrain/dirt.jpg', repeat: 100 })
   material.onBeforeCompile = shader => {
     shader.uniforms.soilMap = { value: soil }
     shader.vertexShader = shader.vertexShader
@@ -77,8 +62,8 @@ function tintGroundCover(ground) {
   const { position, color } = ground.geometry.attributes
   for (let i = 0; i < position.count; i++) {
     const x = position.getX(i), z = position.getZ(i)
-    const dry = MathUtils.smoothstep(patch(x, z, 0) + .1, .3, .7)
-    const bare = MathUtils.smoothstep(patch(x, z, 1) + .1, .3, .7)
+    const dry = MathUtils.smoothstep(meadowCover(x, z, 0) + .1, .3, .7)
+    const bare = MathUtils.smoothstep(meadowCover(x, z, 1) + .1, .3, .7)
     const offset = i * 3
     color.array[offset] *= 1 - .15 * bare
     color.array[offset + 1] *= 1 - .05 * dry - .22 * bare

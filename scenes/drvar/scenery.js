@@ -1,6 +1,7 @@
-import { Box3, Color, InstancedMesh, Matrix4, Object3D } from 'three'
+import { Box3, Color, Object3D } from 'three'
 import DrvarProp from '/core3d/actor/buildings/DrvarProp.js'
 import Tree, { trees } from '/core3d/actor/nature/Tree.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
 import { overlap } from './town.js'
 import { groundAt } from './terrain.js'
 
@@ -63,7 +64,6 @@ export function placeTrees(taken, church) {
 /** Distant slopes share one batch for each part of the tree. */
 export function ridgeTrees() {
   const source = new Tree('broadleaf').mesh
-  source.updateMatrixWorld(true)
   const transforms = [], colors = []
   const site = new Object3D()
   const plant = (x, z, index) => {
@@ -78,16 +78,5 @@ export function ridgeTrees() {
   }
   for (let i = 0; i < 23; i++) plant(-173 + (i % 6) * 12 + 3 * Math.sin(i), 10 + Math.floor(i / 6) * 12, i)
   for (let i = 0; i < 13; i++) plant(155 + (i % 4) * 11 + 3 * Math.cos(i), -160 + Math.floor(i / 4) * 18, i + 23)
-  const meshes = [], matrix = new Matrix4()
-  source.traverse(part => {
-    if (!part.isMesh) return
-    const batch = new InstancedMesh(part.geometry, part.material, transforms.length)
-    transforms.forEach((transform, i) => {
-      batch.setMatrixAt(i, matrix.multiplyMatrices(transform, part.matrixWorld))
-      batch.setColorAt(i, colors[i])
-    })
-    batch.computeBoundingSphere()
-    meshes.push(batch)
-  })
-  return meshes
+  return instancedCopies(source, transforms, { colors, castShadow: false }).children
 }

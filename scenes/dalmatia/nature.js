@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { createStoneWall } from '/core3d/geometry/stoneWall.js'
 import { loadedModel } from '/core3d/assets/models.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
+import { heightfield } from '/core3d/terrain/heightfield.js'
 import { trees } from '/core3d/actor/nature/Tree.js'
 import { seeded } from '/core/utils.js'
 
@@ -304,16 +306,12 @@ const meadow = { cell: 2, above: .06, colours: [0xa2ad92, 0xabb49c, 0xb2baa4, 0x
 export function meadows({ pens, groundAt, material }) {
   const pieces = pens.map(([x, z, side]) => {
     const inner = side - wall.thickness, cells = Math.ceil(inner / meadow.cell)
-    const geometry = new THREE.PlaneGeometry(inner, inner, cells, cells).rotateX(-Math.PI / 2)
-      .translate(x + side / 2, 0, z + side / 2)
-    const { position } = geometry.attributes, colours = []
-    for (let v = 0; v < position.count; v++) {
-      position.setY(v, groundAt(position.getX(v), position.getZ(v)) + meadow.above)
-      colours.push(...meadow.colours[randInt(0, meadow.colours.length - 1)].toArray())
-    }
+    const geometry = heightfield({ width: inner, segments: cells, centre: { x: x + side / 2, z: z + side / 2 },
+      height: (px, pz) => groundAt(px, pz) + meadow.above })
+    const { count } = geometry.attributes.position, colours = []
+    for (let v = 0; v < count; v++) colours.push(...meadow.colours[randInt(0, meadow.colours.length - 1)].toArray())
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
-    geometry.setAttribute('grassCover', new THREE.Float32BufferAttribute(new Float32Array(position.count).fill(1), 1))
-    geometry.computeVertexNormals()
+    geometry.setAttribute('grassCover', new THREE.Float32BufferAttribute(new Float32Array(count).fill(1), 1))
     return geometry
   })
   const mesh = new THREE.Mesh(mergeGeometries(pieces), material ?? new THREE.MeshLambertMaterial({ vertexColors: true }))
@@ -363,7 +361,7 @@ export function groves({ pens, lines, groundAt, clear, roadDistance }) {
     const out = randFloat(...grove.aside) * (Math.random() < .5 ? -1 : 1)
     around((ax + bx) / 2 - (bz - az) / length * out, (az + bz) / 2 + (bx - ax) / length * out)
   }
-  const group = new THREE.Group(), tree = new THREE.Object3D(), matrix = new THREE.Matrix4()
+  const group = new THREE.Group(), tree = new THREE.Object3D()
   group.name = 'KarstGroves'
   const looks = new Map()
   const lookOf = material => {
@@ -371,27 +369,19 @@ export function groves({ pens, lines, groundAt, clear, roadDistance }) {
     return looks.get(material)
   }
   for (const kind of grove.kinds) {
-    const model = loadedModel(trees[kind].model), parts = []
-    model.updateMatrixWorld(true)
+    const model = loadedModel(trees[kind].model).clone()
     model.traverse(part => {
-      if (part.isMesh) parts.push(part)
+      if (part.isMesh) part.material = Array.isArray(part.material) ? part.material.map(lookOf) : lookOf(part.material)
     })
-    for (const part of parts) {
-      const material = Array.isArray(part.material) ? part.material.map(lookOf) : lookOf(part.material)
-      const batch = new THREE.InstancedMesh(part.geometry, material, places[kind].length)
-      places[kind].forEach(({ x, y, z }, i) => {
-        tree.position.set(x, y, z)
-        tree.rotation.y = Math.random() * Math.PI * 2
-        tree.scale.setScalar(randFloat(...grove.size))
-        tree.updateMatrix()
-        batch.setMatrixAt(i, matrix.multiplyMatrices(tree.matrix, part.matrixWorld))
-      })
-      batch.computeBoundingSphere()
-      batch.castShadow = true
-      group.add(batch)
-    }
+    const placements = places[kind].map(({ x, y, z }) => {
+      tree.position.set(x, y, z)
+      tree.rotation.y = Math.random() * Math.PI * 2
+      tree.scale.setScalar(randFloat(...grove.size))
+      tree.updateMatrix()
+      return tree.matrix.clone()
+    })
+    // in patches the camera and the sun can cull separately
+    for (const batch of [...instancedCopies(model, placements, { tile: 128 }).children]) group.add(batch)
   }
-  const patches = group.children.flatMap(growthPatches)
-  group.clear().add(...patches)
   return group
 }

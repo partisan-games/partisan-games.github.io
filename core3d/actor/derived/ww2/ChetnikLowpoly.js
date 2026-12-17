@@ -1,8 +1,7 @@
 import { description as chetnik } from './Chetnik.js'
 
 /**
- * A simple Chetnik rifleman of some eight hundred triangles, made of the simple German one by
- * scripts/build-chetnik-lowpoly.py: his šajkača with the royal cockade, his beard and his grey olive uniform; the
+ * A simple Chetnik rifleman of some eight hundred triangles, made of the simple German one: his šajkača with the royal cockade, his beard and his grey olive uniform; the
  * Chetnik's clips and rifle.
  */
 export const meshModel = { ...chetnik.model, file: 'chetnik-lowpoly/model.fbx' }

@@ -10,7 +10,7 @@ import { motionHips } from '/core3d/loaders.js'
 
 /**
  * A partisan on a model rigged in Mixamo, in `folder` of the soldiers' models, `size` metres tall. The clothes are the
- * model's own, recoloured on its texture by scripts/prepare-partisan-women.py; a look names, for each recoloured
+ * model's own, recoloured on its texture; a look names, for each recoloured
  * material, its texture; `shape` adds to its model. The figure is dressed in its first look, as a game shows it, the
  * catalogue's default.
  */

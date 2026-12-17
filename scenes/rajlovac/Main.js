@@ -1,8 +1,8 @@
 import Scene3D from '/core/Scene3D.js'
-import { Box3, DoubleSide, Fog, Group, InstancedMesh, Line3, LinearFilter, MathUtils, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, PointLight, Raycaster, RingGeometry, Shape, ShapeGeometry, SpotLight, SRGBColorSpace, Vector3 } from 'three'
+import { Box3, DoubleSide, Fog, Group, Line3, MathUtils, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, PointLight, Raycaster, RingGeometry, Shape, ShapeGeometry, SpotLight, Vector3 } from 'three'
 import { skyGradients } from '/core/constants.js'
 import { createMoon, hemLight } from '/core3d/light.js'
-import { createTexture } from '/core3d/helpers.js'
+import { groundTexture } from '/core3d/helpers.js'
 import { fpsControls } from '/ui/Controls.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { currentStyleClasses } from '/ui/styles.js'
@@ -56,6 +56,7 @@ import { toughness } from '/core/gameplay/durability.js'
 import { parkedAircraft, parkedPose } from './aircraftLayout.js'
 import { createRajlovacTerrain } from './terrain.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
 import { wearMarkings } from '/core3d/markings.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
@@ -171,11 +172,8 @@ const aircraftByKind = {
 }
 
 function runwaySurface() {
-  const texture = createTexture({ file: 'terrain/asphalt.jpg' })
+  const texture = groundTexture({ file: 'terrain/asphalt.jpg' })
   texture.repeat.set(2, 22)
-  texture.colorSpace = SRGBColorSpace
-  texture.magFilter = LinearFilter
-  texture.anisotropy = 8
   const material = new MeshBasicMaterial({ map: texture })
   const surface = new Mesh(new PlaneGeometry(runway.width, runway.length).rotateX(-Math.PI / 2), material)
   surface.position.set(runway.x, .025, runway.z)
@@ -553,26 +551,13 @@ export default class FpsAirportScene extends Scene3D {
 
   /** A patch of maize of `field`, its plants in rows, each turned its own way, as one batch of copies. */
   corn({ x, z, width, depth }, heightAt) {
-    const source = loadedModel(rurals.corn.model)
-    const plants = []
+    const placements = []
     for (let dx = -width / 2; dx <= width / 2; dx += cornSpacing.row)
-      for (let dz = -depth / 2; dz <= depth / 2; dz += cornSpacing.plant)
-        plants.push({ x: x + dx + (Math.random() - .5) * .3, z: z + dz + (Math.random() - .5) * .4 })
-    const parts = []
-    source.updateMatrixWorld(true)
-    source.traverse(part => part.isMesh && parts.push(part))
-    const holder = new Group()
-    const matrix = new Matrix4(), turn = new Matrix4()
-    for (const part of parts) {
-      const batch = new InstancedMesh(part.geometry, part.material, plants.length)
-      plants.forEach((plant, i) => {
-        turn.makeRotationY(Math.random() * Math.PI * 2).setPosition(plant.x, heightAt(plant.x, plant.z), plant.z)
-        batch.setMatrixAt(i, matrix.multiplyMatrices(turn, part.matrixWorld))
-      })
-      batch.computeBoundingSphere()
-      holder.add(batch)
-    }
-    return holder
+      for (let dz = -depth / 2; dz <= depth / 2; dz += cornSpacing.plant) {
+        const px = x + dx + (Math.random() - .5) * .3, pz = z + dz + (Math.random() - .5) * .4
+        placements.push(new Matrix4().makeRotationY(Math.random() * Math.PI * 2).setPosition(px, heightAt(px, pz), pz))
+      }
+    return instancedCopies(loadedModel(rurals.corn.model), placements, { castShadow: false })
   }
 
   sceneUI() {

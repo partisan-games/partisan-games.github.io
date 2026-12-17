@@ -23,7 +23,7 @@ const still = { cameraX: 0, cameraY: 0 }
  * Now and then a Ju 87 comes in from a side of the sky and, once within its reach of them, dives on the defenders below
  * the near trenches, at a place along them, and drops its bomb there, `onBomb(point)`, which harms the player as
  * `harmAt(point)` says; a click on it brings it down. `projection` draws the near row; the scene adds and removes the plane,
- * `{ body, view, controller }`.
+ * `{ body, view, controllers }`.
  */
 export default class AirAttack {
   constructor({ scene, projection, onBomb, random = Math.random }) {
@@ -57,9 +57,8 @@ export default class AirAttack {
       groundAt: () => this.defender.y, onImpact: point => this.onBomb(point) })
     const view = new DiveBomberSprite(body, { projection, camera: still })
     const controller = new Bombardier(body, this.aimPoint(), { sees: target => Math.abs(target.x - body.x) <= body.reach })
-    this.plane = { body, view, controller }
-    scene.add(body, view)
-    scene.controllers.push(controller)
+    this.plane = { body, view, controllers: [controller] }
+    scene.enlist(this.plane)
   }
 
   /** Whether a click at screen point `aim` hits the plane, which it brings down. */
@@ -90,8 +89,7 @@ export default class AirAttack {
   clear() {
     const { plane, scene } = this
     if (!plane) return
-    scene.remove(plane.body, plane.view)
-    scene.controllers.splice(scene.controllers.indexOf(plane.controller), 1)
+    scene.discharge(plane)
     this.plane = null
   }
 }

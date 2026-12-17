@@ -18,23 +18,6 @@
       "powerHp": 600
     }
   },
-  "is-2": {
-    "name": "IS-2",
-    "description": "Sovjetski teški tenk; borba u Jugoslaviji mu nije potvrđena.",
-    "group": "tank",
-    "massKg": 46000,
-    "speedKmh": 37,
-    "powerHp": 600,
-    "armorMm": [
-      120,
-      90
-    ],
-    "armament": "122 mm D-25T",
-    "crew": "4",
-    "structure": "tank",
-    "basis": "combat weight",
-    "source": "https://en.wikipedia.org/wiki/IS_tank_family"
-  },
   "m13-40": {
     "name": "Carro armato M13/40",
     "description": "Italijanski srednji tenk; divizija Littorio ga je vodila u Aprilskom ratu kod Rijeke, a JA ga je imala u plenu 1945.",

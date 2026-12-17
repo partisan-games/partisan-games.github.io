@@ -23,7 +23,7 @@ export default class Minefield {
       const body = new SeaMine(this.pending.shift())
       const view = new SeaMineSprite(body, { projection, camera: scene })
       const entry = { body, view }
-      scene.enlist(entry, [])
+      scene.enlist(entry, scene.targets)
       this.mines.push(entry)
     }
     for (const { body } of this.mines) {
@@ -39,8 +39,7 @@ export default class Minefield {
   }
 
   clear() {
-    for (const entry of this.mines)
-      if (this.scene.enlisted.includes(entry)) this.scene.discharge(entry)
+    for (const entry of this.mines) this.scene.discharge(entry)
     this.mines = []
     this.pending = []
   }

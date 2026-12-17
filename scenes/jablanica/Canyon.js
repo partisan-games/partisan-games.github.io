@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { seeded } from '/core/utils.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { createTexture } from '/core3d/helpers.js'
+import { groundTexture } from '/core3d/helpers.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 import limitVisibility from '/core3d/visibility.js'
@@ -25,11 +25,7 @@ export function bankHeight(x, z) {
 }
 
 function material(file, color, repeat = 1) {
-  const map = createTexture({ file, repeat })
-  map.colorSpace = THREE.SRGBColorSpace
-  map.magFilter = THREE.LinearFilter
-  map.minFilter = THREE.LinearMipmapLinearFilter
-  map.anisotropy = 4
+  const map = groundTexture({ file, repeat, anisotropy: 4 })
   const made = new THREE.MeshLambertMaterial({ map, color })
   made.userData.outlineParameters = { visible: false }
   return made
@@ -38,15 +34,7 @@ function material(file, color, repeat = 1) {
 /** Damp earth, river gravel and melting snow share one terrain draw, in world metres. */
 function earthMaterial() {
   const made = material('terrain/rocks.jpg', palette.soil)
-  const soil = createTexture({ file: 'terrain/dirt.jpg' })
-  const gravel = createTexture({ file: 'terrain/sand.jpg' })
-  const snow = createTexture({ file: 'terrain/snow.jpg' })
-  for (const map of [soil, gravel, snow]) {
-    map.colorSpace = THREE.SRGBColorSpace
-    map.magFilter = THREE.LinearFilter
-    map.minFilter = THREE.LinearMipmapLinearFilter
-    map.anisotropy = 4
-  }
+  const [soil, gravel, snow] = ['dirt', 'sand', 'snow'].map(name => groundTexture({ file: `terrain/${name}.jpg`, anisotropy: 4 }))
   made.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, { soilMap: { value: soil }, gravelMap: { value: gravel }, snowMap: { value: snow } })
     shader.vertexShader = shader.vertexShader

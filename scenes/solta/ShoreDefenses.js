@@ -53,9 +53,9 @@ export default class ShoreDefenses {
     body.canFire = () => scene.running && scene.onScreen(body)
     const view = new ShoreMachineGunSprite(body, { projection: scene.projection, camera: scene })
     const marksman = new Marksman(body, this.target, { sees: target => scene.onScreen(target) })
-    const post = { body, view, marksman }
+    const post = { body, view, marksman, controllers: [marksman] }
     this.positions.push(post)
-    scene.enlist(post, [marksman])
+    scene.enlist(post, scene.targets)
     return post
   }
 

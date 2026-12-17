@@ -33,7 +33,10 @@
     "noseDeg": 180,
     "muzzle": [0.01, 1.96, -2.86],
     "looks": [
-      { "id": "dunkelgrau", "name": "Dunkelgrau" },
+      { "id": "pixel", "name": "Pixel art", "materials": {
+        "Material.002": { "map": "tank/panzer-III-detailed/detail.webp", "pixelated": true, "channel": 1 },
+        "belt": { "color": [1, 1, 1], "map": "tank/panzer-III-detailed/links.webp", "pixelated": true }
+      } },
       { "id": "camo", "name": "Kamuflaža", "materials": { "Material.002": { "map": "tank/panzer-III-detailed/camo.webp", "pixelated": true } } }
     ]
   },
@@ -234,18 +237,6 @@
     "noseDeg": 0,
     "muzzle": [-0.324, 1.998, -1.578],
     "sizeNote": "stvarna dužina, 4,53 m"
-  },
-  "is-2-lowpoly": {
-    "name": "IS-2 lowpoly",
-    "kind": "heavyTank",
-    "category": "tank",
-    "paint": "green4BO",
-    "shell": "shell75",
-    "file": "tank/is-2-lowpoly/model.glb",
-    "size": 2.522,
-    "noseDeg": 0,
-    "muzzle": [0.016, 1.904, -4.99],
-    "sizeNote": "srednja razmera stvarne dužine i širine trupa, 6,77 i 3,07 m"
   },
   "t-34-lowpoly": {
     "name": "T-34 lowpoly",

@@ -1,6 +1,9 @@
 import * as THREE from 'three'
+import { groundTexture } from '/core3d/helpers.js'
 import { plantedFirs } from '/core3d/actor/nature/Tree.js'
 import { loadedModel } from '/core3d/assets/models.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
+import { heightfield } from '/core3d/terrain/heightfield.js'
 import TownHouse from '/core3d/actor/buildings/TownHouse.js'
 import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import LineCover from '/core3d/actor/buildings/LineCover.js'
@@ -8,7 +11,7 @@ import Rural from '/core3d/actor/buildings/Rural.js'
 import { narrowTrackModel } from '/core3d/actor/buildings/Railway.js'
 import { texts } from '/scenes/texts.js'
 import { creekAt, cutAt, defence, gradeAt, liftAt, menOf, slopeAt, stretchAt, trackHeight } from './defence.js'
-import forestFloor, { surfaceTexture } from './groundMaterial.js'
+import forestFloor from './groundMaterial.js'
 import { lineZ, ostrelj, travelOf } from './settings.js'
 
 /** A `Box3` as a block that a round may enter. */
@@ -107,38 +110,29 @@ export function ground(heightAt) {
   const { width, cell, piece } = ostrelj.land
   const { from: start, to: end } = ostrelj.firs
   const middle = (start + end) / 2, length = Math.ceil((end - start + 100) / piece) * piece
-  const grass = surfaceTexture({ file: 'terrain/meadow.jpg', repeat: 60 })
+  const grass = groundTexture({ file: 'terrain/meadow.jpg', repeat: 60, anisotropy: 4 })
   // the grass keeps its size down the long line
   grass.repeat.y = 60 * length / width
   const material = forestFloor(grass)
-  const slope = new THREE.Vector3()
   // in square pieces, so the camera skips those beyond the haze, behind it or aside; their normals come from the
   // heights themselves, not from each piece's triangles, so no seam shows where two meet
   for (let near = middle - length / 2; near < middle + length / 2; near += piece)
     for (let left = -width / 2; left < width / 2; left += piece) {
-      const geometry = new THREE.PlaneGeometry(piece, piece, piece / cell, piece / cell)
-        .rotateX(-Math.PI / 2).translate(left + piece / 2, 0, near + piece / 2)
-      const { position, normal, uv } = geometry.attributes
-      for (let i = 0; i < position.count; i++) {
-        const x = position.getX(i), z = position.getZ(i)
-        position.setY(i, heightAt(x, z))
-        slope.set(heightAt(x - cell, z) - heightAt(x + cell, z), 2 * cell,
-          heightAt(x, z - cell) - heightAt(x, z + cell)).normalize()
-        normal.setXYZ(i, slope.x, slope.y, slope.z)
-        uv.setXY(i, x / width + .5, (middle - z) / length + .5)
-      }
+      const geometry = heightfield({ width: piece, segments: piece / cell,
+        centre: { x: left + piece / 2, z: near + piece / 2 }, height: heightAt, step: cell })
+      const { position, uv } = geometry.attributes
+      for (let i = 0; i < position.count; i++)
+        uv.setXY(i, position.getX(i) / width + .5, (middle - position.getZ(i)) / length + .5)
       const meadow = new THREE.Mesh(geometry, material)
       meadow.receiveShadow = true
       group.add(meadow)
     }
-  grass.colorSpace = THREE.SRGBColorSpace
   const { half, from, to } = ostrelj.clearing
   const stones = new THREE.Mesh(new THREE.PlaneGeometry(half * 2, to - from),
-    new THREE.MeshLambertMaterial({ map: surfaceTexture({ file: 'terrain/rocks.jpg', repeat: 6 }), color: 0xb8b4aa }))
+    new THREE.MeshLambertMaterial({ map: groundTexture({ file: 'terrain/rocks.jpg', repeat: 6, anisotropy: 4 }), color: 0xb8b4aa }))
   stones.rotation.x = -Math.PI / 2
   stones.position.set(0, .01, (from + to) / 2)
   stones.receiveShadow = true
-  stones.material.map.colorSpace = THREE.SRGBColorSpace
   group.add(stones)
   return group
 }
@@ -159,8 +153,7 @@ export function bank() {
     position.setXYZ(i, across[column], bankAt(across[column]), row ? to : from)
   }
   geometry.computeVertexNormals()
-  const map = surfaceTexture({ file: 'terrain/rocks.jpg', repeat: 1 })
-  map.colorSpace = THREE.SRGBColorSpace
+  const map = groundTexture({ file: 'terrain/rocks.jpg', repeat: 1, anisotropy: 4 })
   map.repeat.set((top - foot) / 6, (to - from) / 6)
   const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, color: 0x9a9888, side: THREE.DoubleSide,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }))
@@ -173,38 +166,17 @@ export const railLength = () => new THREE.Box3().setFromObject(loadedModel(narro
 
 /** A line of track `x` from the main line, from `from` to `to` along z, its model laid end to end. */
 export function tracks(x, from = ostrelj.track.from, to = ostrelj.track.to) {
-  const piece = loadedModel(narrowTrackModel)
   const length = railLength()
-  const group = new THREE.Group()
-  group.name = 'RailwayTrack'
-  const batches = new Map()
-  for (let z = from + length / 2; z - length / 2 < to; z += length) {
-    const segment = piece.clone(true)
-    // the model runs along x
-    segment.rotation.y = Math.PI / 2
+  // the model runs along x
+  const along = new THREE.Matrix4().makeRotationY(Math.PI / 2)
+  const placements = []
+  for (let z = from + length / 2; z - length / 2 < to; z += length)
     // each piece on its bed, tilted up or down the grade
-    const laid = new THREE.Group().add(segment)
-    laid.position.set(x, trackHeight(travelOf(z)), z)
-    laid.rotation.x = Math.atan(slopeAt(travelOf(z)))
-    laid.updateMatrixWorld(true)
-    segment.traverse(part => {
-      if (!part.isMesh || !part.visible) return
-      const materials = Array.isArray(part.material) ? part.material : [part.material]
-      const key = `${Math.floor(z / ostrelj.firs.piece)} ${part.geometry.uuid} ${materials.map(material => material.uuid).join('/')}`
-      if (!batches.has(key)) batches.set(key, { part, matrices: [] })
-      batches.get(key).matrices.push(part.matrixWorld.clone())
-    })
-  }
-  // Short bands retain frustum culling; identical rail parts share their drawing within each band.
-  for (const { part, matrices } of batches.values()) {
-    const mesh = new THREE.InstancedMesh(part.geometry, part.material, matrices.length)
-    mesh.castShadow = part.castShadow
-    mesh.receiveShadow = part.receiveShadow
-    mesh.renderOrder = part.renderOrder
-    matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix))
-    mesh.computeBoundingSphere()
-    group.add(mesh)
-  }
+    placements.push(new THREE.Matrix4().makeRotationX(Math.atan(slopeAt(travelOf(z))))
+      .setPosition(x, trackHeight(travelOf(z)), z).multiply(along))
+  // short bands keep frustum culling
+  const group = instancedCopies(loadedModel(narrowTrackModel), placements, { tile: ostrelj.firs.piece })
+  group.name = 'RailwayTrack'
   return group
 }
 
@@ -245,8 +217,7 @@ export function forest(heightAt) {
 export function platform(floor) {
   const { edge, out, from, to } = ostrelj.platform
   const onPlatform = (x, z) => x < edge && x > out && z > from && z < to ? floor : 0
-  const map = surfaceTexture({ file: 'terrain/rocks.jpg', repeat: 3 })
-  map.colorSpace = THREE.SRGBColorSpace
+  const map = groundTexture({ file: 'terrain/rocks.jpg', repeat: 3, anisotropy: 4 })
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(edge - out, floor, to - from),
     new THREE.MeshLambertMaterial({ map, color: 0xa8a49a }))
   mesh.position.set((edge + out) / 2, floor / 2, (from + to) / 2)

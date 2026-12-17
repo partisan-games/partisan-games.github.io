@@ -12,6 +12,7 @@ Pravila izrade arta. Poreklo pojedinačnog resursa stoji u README-u uz njega ([s
 - **Odbijena generacija.** Zabeleži pokušaj uz resurs. Za lice najpre primeni pravilo tekstualnog zahteva bez slika ispod; ako je i taj pokušaj odbijen, pređi na sledećeg lika. Ne prekidaj ceo prolaz, ne menjaj prihvaćeni art i ne predstavljaj nedobijenu sliku kao završen posao.
 - <a id="samo-ono-sto-se-ucitava"></a>**Samo ono što se učitava.** `assets` je bazen igre i čuva i ono što još nijedna igra ne koristi; izvori, ulazi i međukoraci pripreme, stare kopije i istorija generisanja brišu se čim je rezultat prihvaćen (vlasnik); README resursa u nekoliko rečenica kaže šta je resurs, gde se koristi, odakle je (izvor, prompt) i commit iz kog se izvor vraća (`git restore --source=<commit> <putanja>`), bez mera, postupaka i istorije rada. Fajl koji drži jedini zapis vrednosti, kao boje uniformi u [uniform_colors.py](../scripts/uniform_colors.py), nije izvor pripreme i ostaje i kad ga koristi samo obrisana priprema. Izvori obrisani prvim čišćenjem su u commitu `3bbb923f` (`git restore --source=3bbb923f assets/images/sources`). `npm run check` odbija folder `assets/images/sources`.
 - **Čuvanje.** Konačni art ide po vrsti opreme u [game-ready](../assets/images/game-ready/), u folder nazvan po sadržaju, bez sufiksa `-reserve`. Slike su lossless WebP sa sačuvanom bojom ispod providnih piksela (`exact`); igra i katalog ih učitavaju direktno.
+- **Samo gotova slika** ([bez smeća i istorije](DOCS.md#bez-smeca)): uz sliku se ne čuvaju zahtevi generatoru, mere ni hashovi izrade.
 - **Prolaz nije kvalitet.** `game-ready`, nov atlas, različiti hashovi i prolaz testova ne dokazuju kvalitet, prirodan pokret ni vlasnikovo prihvatanje.
 
 ## Uniforme
@@ -161,7 +162,7 @@ Oboren bočni avion zadržava oštećenu sliku i posle udara gori na tlu. Udar s
 - **Selektivna boja.** Beograd je prihvaćen uzor crno-bele pozadine sa akterima u boji (vlasnik). Zajednički art aktera zadržava svoje boje. Za Sremski front vlasnik traži nov crtež po tom uzoru: svetle otvorene površine i pažljivo raspoređeni tamni detalji. Pretvaranje postojeće pozadine u boji filterima, bledo posvetljivanje i opšte zatamnjivanje nisu prihvaćena zamena za takav crtež.
 - **Mirne 2D pozadine.** Vis, Šolta i Trst su uzori velikih povezanih površina i retkih naglašenih detalja. Sitna fotografska tekstura trave, kamenja ili lišća ne treba da konkuriše jednostavnijim akterima. Detalje grupisati u jasne oblike, uz slabiji kontrast daljine; mali akteri mogu ostati mali kada se dobro izdvajaju. Jednostavnija pozadina zadržava žive prirodne boje: mirna površina ne znači ispranu paletu, a već prigušen crtež ne zatamnjivati i ne smanjivati mu zasićenost ponovo kroz filter scene.
 - **Metapodaci** čuvaju dimenzije, liniju tla i žarišta u izvornim pikselima; linija tla nije horizont. Pri promeni razmere slike jednako se prevode tlo, efekti i projektili. Pre zamene proveri šta igra računa iz dimenzija slike (npr. početak piste u Franji Kluzu, osa piste na Visu).
-- **Predaja** ima prompt, poreklo i pregled sa jedinicama u 1280×720 i 1024×768; nova kompozicija je zaseban fajl uporediv sa prihvaćenom. Prihvaćena pozadina ostaje PNG, a igra učitava WebP koji pravi [skripta](../scripts/webp-backgrounds.py).
+- **Predaja** ima pregled sa jedinicama u 1280×720 i 1024×768; nova kompozicija je zaseban fajl uporediv sa prihvaćenom. Prihvaćena pozadina ostaje PNG, a igra učitava WebP koji pravi [skripta](../scripts/webp-backgrounds.py).
 
 ### Uklapanje scene
 
@@ -179,7 +180,7 @@ Uzor je početni kadar Drvara; paleta se prilagođava mestu i dobu dana.
 - Magla i domet pogleda postavljaju se zajedno kroz [vidljivost](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle; nebo ili pozadina dobijaju boju magle.
 - Sve ruine su uništene i spaljene u ratu, pa nose garež (vlasnik).
 - Karakteristične jugoslovenske kuće su [Oštećena prizemnica](../assets/models/building/ruins/single-floor-house/README.md) i [Porušena kamena kuća](../assets/models/building/ruins/readme.txt) (vlasnik).
-- Odvojeni modeli dele razmeru materijala u metrima, da se tekstura nastavlja preko delova; nagorelo je tamnije. [Priprema kuće](../scripts/build-drvar-props.py).
+- Odvojeni modeli dele razmeru materijala u metrima, da se tekstura nastavlja preko delova; nagorelo je tamnije.
 - Tlo nije jedna ponovljena slika: prirodna trava se po nepravilnim mrljama pretapa u suvu travu i zemlju, u jednom crtanju, a slike tla se crtaju glatko i oštro pod kosim uglom (`LinearFilter`, `anisotropy`), vezane za metre. [Livada](../scenes/kraljevo/valley.js) · [Drum i kaldrma](../scenes/kraljevo/kraljevo.js)
 - Crne konture (`toon`) ima samo Avatar; parametar `outline` u adresi (`on`, `soft`, `off`) služi za poređenje.
 - Avatar zadržava nasumično rasute sive kocke, konture i tri postojeća izgleda igrača. Viša i odmaknuta kamera gleda unapred, tako da se bolje vide površine za doskok, a igrač ostaje u donjem delu kadra; postojeća slika tla ima glatko filtriranje. [Kadar](../scenes/avatar/Main.js).
@@ -206,5 +207,5 @@ Igre uzimaju ikonice samo preko [icons.js](../core/io/icons.js), iz koordinata [
 3. Omogući radnje u [katalogu](KATALOG.md#stavke-kataloga-i-varijante); poseban HTML/GIF nije zamena. **Posle crtanja svakog novog lica obavezno povezati stvarni izbor lica kroz postojeće mogućnosti kataloga i proveriti da je vidljiv, da učitava novu mapu i da vraća prethodno lice, uz iste uniforme i oznake.** To je Codex-ov deo registracije arta. Upisana putanja, uspešan HTTP odgovor i Blender pregled nisu dokaz da izbor radi u katalogu; dok to nije provereno, ne tvrditi da je povezivanje završeno. Za potrebnu proveru u pregledaču pratiti [dozvole](DOCS.md).
 4. Novo vozilo ili avion dobija stvarne podatke u [STATISTIKE](STATISTIKE.md) i [modelStatistics](../data/modelStatistics.json) i izvedene vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js), da se modeli razlikuju i u igri.
 5. Proveri učitavanje, pokret, oba smera, pauzu, reset i završetak u katalogu i pogođenim nivoima, u granicama važeće dozvole za izvršne provere.
-6. Prompt i poreklo upiši u README resursa, a izvor obriši ([pravilo](#samo-ono-sto-se-ucitava)); vlasniku javi šta je provereno, a šta čeka njegov pregled.
+6. Izvor obriši ([pravilo](#samo-ono-sto-se-ucitava)); vlasniku javi šta je provereno, a šta čeka njegov pregled.
 7. Posle značajne promene igre proveri i po potrebi zameni njene [snimke ekrana](#snimci-ekrana-igara).

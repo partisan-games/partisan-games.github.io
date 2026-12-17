@@ -26,7 +26,7 @@ async function hold(page, key) {
   }
 }
 
-for (const slug of ['hotchkiss-h35', 'is-2-lowpoly', 'renault-ft'])
+for (const slug of ['hotchkiss-h35', 'panzer-iv', 'renault-ft'])
   test(`${slug}: shared tank driving, aiming, firing and wreck controls`, async({ page }) => {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))

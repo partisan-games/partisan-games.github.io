@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 import { plantedFirs } from '/core3d/actor/nature/Tree.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
+import { heightfield } from '/core3d/terrain/heightfield.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import { groundWidth, railway, railwayAt, river, road, seeded } from './route.js'
@@ -91,16 +93,10 @@ function createPortal(u, from, back) {
 /** The ground of `route` from `from` to `to`, `from` at local z 0, painted with its own picture. */
 function createGround(route, from, to) {
   const length = to - from
-  const geometry = new THREE.PlaneGeometry(groundWidth, length, groundWidth / landStep, Math.round(length / landStep))
-  geometry.rotateX(-Math.PI / 2)
-  geometry.translate(0, 0, -length / 2)
+  const geometry = heightfield({ width: groundWidth, depth: length, segments: groundWidth / landStep,
+    depthSegments: Math.round(length / landStep), centre: { x: 0, z: -length / 2 }, height: (x, z) => route.heightAt(x, from - z) })
   const { position, uv } = geometry.attributes
-  for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i), u = from - position.getZ(i)
-    position.setY(i, route.heightAt(x, u))
-    uv.setXY(i, .5 + x / groundWidth, (u - from) / length)
-  }
-  geometry.computeVertexNormals()
+  for (let i = 0; i < position.count; i++) uv.setXY(i, .5 + position.getX(i) / groundWidth, -position.getZ(i) / length)
   const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map: paintGround(route, from, to, groundWidth) }))
   mesh.receiveShadow = true
   return mesh
@@ -164,19 +160,7 @@ function createTracks(route, from, to) {
         new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn), new THREE.Vector3(1, 1, 1)))
     }
 
-  const tracks = new THREE.Group()
-  if (!placements.length) return tracks
-  const model = loadedModel(trackModel)
-  model.updateMatrixWorld(true)
-  model.traverse(part => {
-    if (!part.isMesh) return
-    const instances = new THREE.InstancedMesh(part.geometry, part.material, placements.length)
-    instances.name = part.name
-    placements.forEach((placement, i) => instances.setMatrixAt(i, placement.clone().multiply(part.matrixWorld)))
-    instances.receiveShadow = true
-    tracks.add(instances)
-  })
-  return tracks
+  return instancedCopies(loadedModel(trackModel), placements, { castShadow: false, receiveShadow: true })
 }
 
 /** Fir trees on the slopes, `count` of them, the same each game for the same piece of land; none past its ground, `firReach` metres either side. */

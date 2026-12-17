@@ -597,3 +597,27 @@ test('a touch screen held upright is measured as lying sideways, as it is played
   assert.equal(viewport.width, 1920, 'a screen not played sideways, as a tall window, is measured as it stands')
   assert.ok(viewport.height > 4000)
 })
+
+test('a discharged enemy leaves the world, its controllers and every list it was enlisted in, and only those', t => {
+  const scene = createScene()
+  t.after(() => scene.end())
+  const targets = [], fighters = []
+  const keep = {}
+  scene.controllers.push(keep)
+  const plane = { body: {}, view: {}, controllers: [{}, {}] }
+  const other = { body: {}, view: {}, controllers: [{}] }
+  scene.enlist(plane, targets, fighters)
+  scene.enlist(other, targets)
+  assert.equal(scene.controllers.length, 4)
+
+  scene.discharge(plane)
+
+  assert.deepEqual(targets, [other.body])
+  assert.deepEqual(fighters, [])
+  assert.deepEqual(scene.controllers, [keep, ...other.controllers])
+  assert.ok(!scene.children.includes(plane.body) && !scene.children.includes(plane.view))
+  assert.ok(scene.children.includes(other.body))
+  assert.equal(scene.enlisted.has(plane), false)
+  scene.discharge(plane)
+  assert.deepEqual(targets, [other.body], 'a second discharge changes nothing')
+})

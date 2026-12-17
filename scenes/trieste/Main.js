@@ -386,21 +386,14 @@ export default class ToTriesteScene extends Scene2D {
     hostile.view.position.z = hostile.sort === 'bunker' ? layers.building : layers.unit
     hostile.alive = true
     this.hostiles.push(hostile)
-    this.targets.push(hostile.body)
-    if (hostile.sort === 'plane') this.fighters.push(hostile.body)
-    this.controllers.push(...hostile.controllers)
-    this.add(hostile.body, hostile.view)
+    this.enlist(hostile, this.targets, ...hostile.sort === 'plane' ? [this.fighters] : [])
     return hostile
   }
 
   /** Takes an enemy out of play. */
   despawn(hostile) {
     this.hostiles.splice(this.hostiles.indexOf(hostile), 1)
-    this.targets.splice(this.targets.indexOf(hostile.body), 1)
-    if (this.fighters.includes(hostile.body)) this.fighters.splice(this.fighters.indexOf(hostile.body), 1)
-    const kept = this.controllers.filter(controller => !hostile.controllers.includes(controller))
-    this.controllers.splice(0, this.controllers.length, ...kept)
-    this.remove(hostile.body, hostile.view)
+    this.discharge(hostile)
   }
 
   /** An enemy bomb's burst damages the partisans whose bodies it reaches, while the game runs. */

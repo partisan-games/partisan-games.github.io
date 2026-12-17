@@ -16,7 +16,7 @@ const textures = new Map()
 const dressed = new WeakMap()
 const bared = new WeakMap()
 
-/** `material` of an armband, its picture that of `scripts/prepare-ss-armband.py`. */
+/** `material` of an armband. */
 function armband(material) {
   if (!dressed.has(material))
     dressed.set(material, Object.assign(material.clone(), { map: outfitTexture('nazi/armband.webp', material.map, textures) }))

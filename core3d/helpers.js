@@ -155,4 +155,13 @@ export const createTexture = ({ file, repeat = 1 } = {}) => {
   return texture
 }
 
+/** A picture of the ground in true colours, smooth close up and sharp far off and at a slant, as the eye sees it. */
+export const groundTexture = ({ anisotropy = 8, ...options }) => {
+  const texture = createTexture(options)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.magFilter = THREE.LinearFilter
+  texture.anisotropy = anisotropy
+  return texture
+}
+
 export const sample = arr => arr[Math.floor(Math.random() * arr.length)]

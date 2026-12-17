@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { noise, patches } from './noise.js'
+import { noise, patches } from '/core/utils/noise.js'
 import { road } from './road.js'
 
 const { clamp, smoothstep } = THREE.MathUtils

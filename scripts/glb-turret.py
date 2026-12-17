@@ -138,12 +138,6 @@ TURRETS = {
         'turret nodes': ['Object_10', 'Object_12'], 'gun nodes': ['Object_6', 'Object_8'],
         'ring': 2.4, 'trunnion': (1.6, .35, 2.75), 'elevation': (-9.5, 20),
     },
-    # the IS-2; its 122 mm D-25T lays from -3 to +20 degrees (Zaloga, IS-2 Heavy Tank 1944-73)
-    'assets/models/tank/is-2-lowpoly/model.glb': {
-        'turret': [{'z': (361, None)}],
-        'gun': [{'y': (100, None), 'z': (360, None)}],
-        'ring': 355, 'trunnion': (3, 95, 400), 'elevation': (-3, 20),
-    },
     # the Panzer 38(t); its 3.7 cm KwK 38(t) lays from -10 to +25 degrees (tanks-encyclopedia.com, Panzer 38(t))
     # the crude SketchUp LT vz. 35, its front along -y: the turret everything above the hull roof round the ring, the gun
     # both barrels ahead of the mantlet; the 3.7 cm vz. 34 lays from -10 to +25 degrees (tanks-encyclopedia.com)

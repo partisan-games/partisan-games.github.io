@@ -47,9 +47,9 @@ export default class SBoatEncounter {
     // it steers by the width a window 1920 px wide shows, so a pass lasts as long on every screen
     const raider = new Raider(body, this.target, { viewWidth: () => 1920 / projection.pxPerMeter,
       sees: target => scene.onScreen(target) })
-    this.boat = { body, view, raider, id }
+    this.boat = { body, view, raider, id, controllers: [raider] }
     this.side *= -1
-    scene.enlist(this.boat, [raider])
+    scene.enlist(this.boat, scene.targets)
   }
 
   /** How far along the stage, in pixels, the vessel of `pass` comes. */

@@ -1,21 +1,11 @@
-import { LinearFilter, LinearMipmapLinearFilter, MeshLambertMaterial, SRGBColorSpace } from 'three'
-import { createTexture } from '/core3d/helpers.js'
-
-/** Existing ground pictures stay smooth close up and legible along the railway. */
-export function surfaceTexture(options) {
-  const map = createTexture(options)
-  map.colorSpace = SRGBColorSpace
-  map.magFilter = LinearFilter
-  map.minFilter = LinearMipmapLinearFilter
-  map.anisotropy = 4
-  return map
-}
+import { MeshLambertMaterial } from 'three'
+import { groundTexture } from '/core3d/helpers.js'
 
 /** Grass, worn earth and exposed stone share the terrain mesh; its slope reveals the cuts. */
 export default function forestFloor(map) {
   const material = new MeshLambertMaterial({ map, color: 0xc9cfb4 })
-  const soil = surfaceTexture({ file: 'terrain/dirt.jpg' })
-  const stone = surfaceTexture({ file: 'terrain/rocks.jpg' })
+  const soil = groundTexture({ file: 'terrain/dirt.jpg', anisotropy: 4 })
+  const stone = groundTexture({ file: 'terrain/rocks.jpg', anisotropy: 4 })
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, { soilMap: { value: soil }, stoneMap: { value: stone } })
     shader.vertexShader = shader.vertexShader

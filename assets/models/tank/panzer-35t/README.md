@@ -6,4 +6,3 @@ Na našem ratištu tip su 1944. vodili Bugari; pouzdan izvor o njihovoj boji nij
 
 ## Popravka gusenica
 
-Trake gusenica izvodi [skript](../../../../scripts/glb-panzer-35t-tracks.py) iz zajedničkog obrisa donjih i gornjih grana; polazni obris je u reviziji `a2c05bad`.

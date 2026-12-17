@@ -19,11 +19,11 @@ function textureInfos(property) {
   return [...getters].map(getter => property[getter]()).filter(Boolean)
 }
 
-/** The UV sets the pictures of `material` read, its extensions' included. */
+/** The UV sets its pictures and externally selected looks read. */
 function setsRead(material) {
   if (!material) return new Set()
   const infos = [material, ...material.listExtensions()].flatMap(textureInfos)
-  return new Set(infos.map(info => info.getTexCoord()))
+  return new Set([...infos.map(info => info.getTexCoord()), ...material.getExtras().uvChannels ?? []])
 }
 
 for (const file of process.argv.slice(2)) {

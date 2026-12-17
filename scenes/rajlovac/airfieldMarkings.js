@@ -1,4 +1,5 @@
-import { CanvasTexture, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
+import { CanvasTexture, Mesh, MeshBasicMaterial, SRGBColorSpace } from 'three'
+import { heightfield } from '/core3d/terrain/heightfield.js'
 
 export const runway = { x: 89, z: 0, width: 15, length: 170 }
 
@@ -76,11 +77,5 @@ export default function airfieldMarkings(size, aircraft, heightAt) {
   map.anisotropy = 8
   const material = new MeshBasicMaterial({ map, transparent: true, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
-  const geometry = new PlaneGeometry(size, size, 64, 64).rotateX(-Math.PI / 2)
-  const { position } = geometry.attributes
-  for (let i = 0; i < position.count; i++)
-    position.setY(i, heightAt(position.getX(i), position.getZ(i)) + .06)
-  geometry.computeVertexNormals()
-  geometry.computeBoundingSphere()
-  return new Mesh(geometry, material)
+  return new Mesh(heightfield({ width: size, segments: 64, height: (x, z) => heightAt(x, z) + .06 }), material)
 }

@@ -112,9 +112,9 @@ test('the stages follow each other without a new coin, out of the harbour, to Š
   assert.equal(scene.stage, 1)
   assert.ok(scene.landing, 'the pier of Šolta is ahead')
   scene.stage = 2
-  const before = [...scene.enlisted]
+  const before = [...scene.enlisted.keys()]
   scene.startStage()
-  assert.ok(before.every(enemy => !scene.enlisted.includes(enemy)), 'the enemies of the last stage are gone')
+  assert.ok(before.every(enemy => !scene.enlisted.has(enemy)), 'the enemies of the last stage are gone')
   sail()
   assert.match(scene.ui.outro, /returned safely to Vis/)
 })

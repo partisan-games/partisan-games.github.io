@@ -1,5 +1,6 @@
-import { Color, Group, InstancedMesh, MathUtils, Matrix4, Object3D } from 'three'
+import { Color, MathUtils, Object3D } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
+import { instancedCopies } from '/core3d/assets/instancedCopies.js'
 
 /** Trees of the countryside, each its model at its real `size`, its height in metres; no part of a tree moves. */
 export const trees = {
@@ -41,32 +42,17 @@ export const woodFir = 'lowpoly-fir'
  * part, so a piece of wood is a few draws. Their model is loaded.
  */
 export function plantedFirs(places) {
-  const group = new Group()
-  const tree = new Object3D(), matrix = new Matrix4()
-  const model = loadedModel(trees[woodFir].model)
-  model.updateMatrixWorld(true)
-  const parts = []
-  model.traverse(part => {
-    if (part.isMesh) parts.push(part)
-  })
-  const batches = parts.map(part => {
-    const batch = new InstancedMesh(part.geometry, part.material, places.length)
-    batch.castShadow = true
-    group.add(batch)
-    return batch
-  })
-  const { hue, lightness } = firShades, tint = new Color()
-  places.forEach(({ x, y, z }, i) => {
-    shadeOf(MathUtils.randFloat(...hue), MathUtils.randFloat(...lightness), tint)
-    batches.forEach(batch => batch.setColorAt(i, tint))
+  const tree = new Object3D(), tint = new Color()
+  const { hue, lightness } = firShades
+  const colors = [], placements = places.map(({ x, y, z }) => {
+    colors.push(shadeOf(MathUtils.randFloat(...hue), MathUtils.randFloat(...lightness), tint).clone())
     tree.position.set(x, y, z)
     tree.rotation.y = Math.random() * Math.PI * 2
     tree.scale.setScalar(MathUtils.randFloat(.5, 1.8))
     tree.updateMatrix()
-    parts.forEach((part, k) => batches[k].setMatrixAt(i, matrix.multiplyMatrices(tree.matrix, part.matrixWorld)))
+    return tree.matrix.clone()
   })
-  for (const batch of batches) batch.computeBoundingSphere()
-  return group
+  return instancedCopies(loadedModel(trees[woodFir].model), placements, { colors })
 }
 
 /** What to load; a game awaits requestModels(models) before it plants a tree. */

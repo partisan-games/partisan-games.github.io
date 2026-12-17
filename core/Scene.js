@@ -33,6 +33,8 @@ export default class Scene {
       ...disableEvents ? {} : { onStart: () => this.play(), onContinue: () => this.unpause() },
     })
     this.world = new World()
+    /** The enemies `enlist` put in play, each with the lists its body joined. */
+    this.enlisted = new Map()
     /** The keys held in this game, for the pause and for games whose players share the keyboard; it ends with the game. */
     this.keyboard = new Keyboard()
     this.session.scope.add(() => this.keyboard.end())
@@ -78,6 +80,29 @@ export default class Scene {
   remove(...objects) {
     this.world.remove(...objects)
     this.syncSounds()
+  }
+
+  /**
+   * Puts `piece`, `{ body, view, controllers }`, in play: in the world, its controllers running and its body in each of
+   * `lists`, such as the targets. `discharge` takes it out of all of them, so none is left a target no one sees or a
+   * controller that runs on.
+   */
+  enlist(piece, ...lists) {
+    this.enlisted.set(piece, lists)
+    this.controllers.push(...piece.controllers ?? [])
+    for (const list of lists) list.push(piece.body)
+    this.add(...[piece.body, piece.view].filter(Boolean))
+  }
+
+  /** Takes an enlisted `piece` out of play, out of everything `enlist` put it in. */
+  discharge(piece) {
+    const lists = this.enlisted.get(piece)
+    if (!lists) return
+    this.enlisted.delete(piece)
+    for (const list of lists) if (list.includes(piece.body)) list.splice(list.indexOf(piece.body), 1)
+    const kept = this.controllers.filter(controller => !piece.controllers?.includes(controller))
+    this.controllers.splice(0, this.controllers.length, ...kept)
+    this.remove(piece.body, piece.view)
   }
 
   syncSounds() {

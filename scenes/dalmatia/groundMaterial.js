@@ -1,6 +1,6 @@
-import { LinearFilter, LinearMipmapLinearFilter, MeshLambertMaterial, SRGBColorSpace } from 'three'
-import { createTexture } from '/core3d/helpers.js'
-import { patches } from './noise.js'
+import { MeshLambertMaterial } from 'three'
+import { groundTexture } from '/core3d/helpers.js'
+import { patches } from '/core/utils/noise.js'
 
 /** Grass collects in gentle hollows; the wheel tracks and steep limestone shoulders stay bare. */
 export function grassCover(x, z, up, roadDistance) {
@@ -14,14 +14,7 @@ export function grassCover(x, z, up, roadDistance) {
 
 /** Existing grass and limestone pictures at two scales, in world metres so adjoining terrain tiles share them. */
 export default function groundMaterial() {
-  const [stone, grass] = ['rocks.jpg', 'grass.jpg'].map(file => {
-    const texture = createTexture({ file: `terrain/${file}` })
-    texture.colorSpace = SRGBColorSpace
-    texture.magFilter = LinearFilter
-    texture.minFilter = LinearMipmapLinearFilter
-    texture.anisotropy = 8
-    return texture
-  })
+  const [stone, grass] = ['rocks.jpg', 'grass.jpg'].map(file => groundTexture({ file: `terrain/${file}` }))
   const material = new MeshLambertMaterial({ vertexColors: true })
   material.userData.stoneMap = stone
   material.onBeforeCompile = shader => {

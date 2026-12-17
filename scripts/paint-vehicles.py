@@ -831,7 +831,6 @@ GLB_COLOURS = {
     'assets/models/vehicle/car/willys-mb/model.glb': {'tyre': RUBBER},
     # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with
     # steel tracks and wheels
-    'assets/models/tank/is-2-lowpoly/model.glb': {'paint': from_afar(GREEN_4BO), 'track': TRACK},
     # the Do 17's pictures as they are, not under the grey of its export that dulled them
     'assets/models/aircraft/dornier-do-17/model.glb': {name: [1, 1, 1] for name in DO17_PICTURED},
     # the dry stone walls of the JOD print set (scripts/stl-bake-lowpoly.py), in limestone

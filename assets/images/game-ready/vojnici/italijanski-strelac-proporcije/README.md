@@ -6,7 +6,7 @@ Prazan prostor iznad glave bio je uračunat u visinu tela. Pored toga, bočne kl
 
 `combat-source.png` i `rise-source.png` su generisane dorade postojećeg arta, 16. decembra 2026. Reference: `../italijanski-strelac-sprites.webp`, `../italijanski-strelac-hod.webp` i `../italijanski-strelac-standing.webp` pre ispravke. Pripremu ponavlja `python assets/images/game-ready/vojnici/italijanski-strelac-proporcije/prepare.py`; izlazi su u `test-results/probe/italian-correction/`, a postojeći produkcioni atlasi se ne prepisuju automatski.
 
-Ćelije su 440 × 400 px, korak 448 × 408 px, prozirni rub 4 px. Oslonac je (220, 340); referentna stojeća silueta ide od y=45 do y=340. Borbeni atlas: 4 × 4 kadra, redom klečanje, pucanj, pogodak i pad. Ustajanje menja samo prva četiri kadra prvog reda atlasa kretanja. Generisane poze pripremljene su na mreži 2 × 2 px, paleti izvornika od 48 boja i alfi 0/255. Mere i hashovi su u `registration.json`.
+Ćelije su 440 × 400 px, korak 448 × 408 px, prozirni rub 4 px. Oslonac je (220, 340); referentna stojeća silueta ide od y=45 do y=340. Borbeni atlas: 4 × 4 kadra, redom klečanje, pucanj, pogodak i pad. Ustajanje menja samo prva četiri kadra prvog reda atlasa kretanja. Generisane poze pripremljene su na mreži 2 × 2 px, paleti izvornika od 48 boja i alfi 0/255.
 
 Vizuelno provereno u stvarnom nivou na 1280 × 720: oba klečeća strelca zajedno, ustajanje, hod i preuzimanje minobacača posle pada poslužioca; dodatno pregled u katalogu. To nije vlasnikovo odobrenje niti rezultat automatskih testova.
 

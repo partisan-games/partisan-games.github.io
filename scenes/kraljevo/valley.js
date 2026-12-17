@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import groundPicture from './groundPicture.js'
+import { groundTexture } from '/core3d/helpers.js'
+import { meadowCover } from '/core/utils/noise.js'
 import Tree, { trees } from '/core3d/actor/nature/Tree.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 
@@ -64,17 +65,7 @@ export function hillHeight(x, z) {
 }
 
 function material(file, color, repeat) {
-  return new THREE.MeshLambertMaterial({ map: groundPicture(file, repeat), color })
-}
-
-/**
- * How much of the meadow at `x`, `z` is, for `kind` 0, grass dried by the autumn and, for `kind` 1, bare earth: 0 to 1,
- * in large uneven patches, so the field is not the same all over.
- */
-function patches(x, z, kind) {
-  const [a, b, c] = [[.071, .023, .089], [.053, .061, .043]][kind]
-  const wave = Math.sin(x * a + z * b + kind * 2.3) + Math.sin(z * c - x * .037 + 1.7 + kind) + .6 * Math.sin((x - z * kind) * .19)
-  return THREE.MathUtils.clamp((wave - (kind ? .9 : .4)) / 1.2, 0, 1)
+  return new THREE.MeshLambertMaterial({ map: groundTexture({ file, repeat }), color })
 }
 
 /**
@@ -83,7 +74,7 @@ function patches(x, z, kind) {
  */
 function meadowMaterial() {
   const made = material('terrain/meadow.jpg', 0xd6d8c4, 1)
-  const dry = groundPicture('terrain/suva-trava.jpg'), earth = groundPicture('terrain/dirt.jpg')
+  const dry = groundTexture({ file: 'terrain/suva-trava.jpg' }), earth = groundTexture({ file: 'terrain/dirt.jpg' })
   made.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, { dryMap: { value: dry }, earthMap: { value: earth } })
     shader.vertexShader = shader.vertexShader
@@ -126,7 +117,7 @@ export function buildValleyFloor(physics) {
     const shade = .91 + .23 * normal.getX(i) - .19 * normal.getZ(i)
     colors.push(shade, shade, shade)
     const x = position.getX(i), z = position.getZ(i)
-    cover.push(patches(x, z, 0), patches(x, z, 1))
+    cover.push(meadowCover(x, z, 0), meadowCover(x, z, 1))
   }
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
   geometry.setAttribute('cover', new THREE.Float32BufferAttribute(cover, 2))

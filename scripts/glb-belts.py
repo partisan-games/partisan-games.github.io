@@ -30,7 +30,7 @@ LINKS = {
     'jagdpanzer-38t': 96,  # Hetzer, armorama.com forum after a published source
     **dict.fromkeys(('m4a1-sherman', 'm4a3-sherman', 'sherman-76-lowpoly', 'sherman-firefly'), 79),  # VVSS
     **dict.fromkeys(('m3a3-stuart-flak', 'm3a3-stuart-pak40', 'm5a1-stuart'), 66),  # T36E6 (onthewaymodels.com)
-    'is-2-lowpoly': 86, 'su-100': 72,
+    'su-100': 72,
     'renault-r35': 125,  # 70 mm links (worldwarphotos.info, Renault R40 article)
     'somua-s35': 103,  # 105 mm links of the later vehicles (tanks-encyclopedia.com)
     't-34-85': 72, 't-34-85-zis-s-53': 72,  # the T-34 manual, after an armorama.com review

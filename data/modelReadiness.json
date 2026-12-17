@@ -372,13 +372,6 @@
         "enemyReady": true
       }
     ],
-    "is-2-lowpoly": [
-      {
-        "file": "tank/is-2-lowpoly/model.glb",
-        "triangles": 4888,
-        "enemyReady": true
-      }
-    ],
     "isu-122": [
       {
         "file": "tank/isu-122/model.glb",
@@ -529,7 +522,7 @@
     "panzer-iii": [
       {
         "file": "tank/panzer-III-detailed/model.glb",
-        "triangles": 2289,
+        "triangles": 2321,
         "enemyReady": true
       }
     ],
@@ -662,7 +655,7 @@
     "stug-iv": [
       {
         "file": "tank/stug-iv/model.glb",
-        "triangles": 45023,
+        "triangles": 32238,
         "enemyReady": false
       }
     ],

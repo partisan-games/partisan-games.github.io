@@ -2,7 +2,7 @@
 
 ## Codex: prvenstveno art
 
-- Codex je umetnik projekta: istražuje vizuelne reference, crta i dorađuje slike i teksture, priprema i izvozi art postojećim alatima i čuva njegovo poreklo i metapodatke. Prati [pravila arta](docs/ART.md).
+- Codex je umetnik projekta: istražuje vizuelne reference, crta i dorađuje slike i teksture, priprema i izvozi art postojećim alatima. Prati [pravila arta](docs/ART.md).
 - Codex stavlja nove crteže u katalog: priprema resurse i metapodatke, upisuje putanje, atlase i opise u kataloške podatke i proverava da se art prikazuje. Sme da menja registraciju i podatke neophodne za prikaz kroz postojeće mogućnosti kataloga.
 - Za pominjanje likova korisniku prati [obavezne kataloške linkove](docs/KATALOG.md#pominjanje-likova-u-razgovoru).
 - Codex sme da radi i programsku logiku, skripte, testove, konfiguraciju igre, UI, fiziku i funkcionalnost kataloga, uključujući povezivanje arta sa igrom. Kodiranje je zajednički posao Codexa i Claude-a (vlasnik).

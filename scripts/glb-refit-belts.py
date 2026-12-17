@@ -34,8 +34,9 @@ def offset(ring, gap):
     return np.array(result)
 
 
-def belt_arrays(ring, across, thickness, links):
-    inner = offset(ring, -thickness)
+def belt_arrays(ring, across, thickness, links, inner=None):
+    """Build the strips, optionally using a separately fitted inner contour."""
+    inner = offset(ring, -thickness) if inner is None else np.asarray(inner)
     lengths = np.linalg.norm(np.roll(ring, -1, axis=0) - ring, axis=1)
     run = np.r_[0, np.cumsum(lengths)]
     pitch = run[-1] / links

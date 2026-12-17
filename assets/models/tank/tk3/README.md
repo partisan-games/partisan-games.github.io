@@ -4,4 +4,4 @@
 
 ## Pokretne gusenice
 
-Prednji lukovi traka se spuštaju ispod ruba blatobrana. [Priprema traka](../../../../scripts/glb-tk3-tracks.mjs) koristi model iz `bf7e0c78` kao ulaz.
+Prednji lukovi traka se spuštaju ispod ruba blatobrana.
