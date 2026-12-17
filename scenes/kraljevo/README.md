@@ -6,6 +6,10 @@
 
 **Ishod:** pobeda je kad su tenk i bar jedan živ saborac na trgu, jer tenk sam ne može da drži grad, a gubitak tenka ili svih saboraca poraz; vreme se ne meri.
 
+**Džakovi s peskom:** pri blagom udaru tenk ih gura kao pokretno telo. Jači udar ili više uzastopnih potisaka ruše zaklon. Jačina i smer stvarnog sudara određuju kako se džakovi razlete i slegnu uz spljošteni ostatak. Oboreni zaklon više ne zaustavlja vozila i metke. [Postavljanje zaklona i gaženje](kraljevo.js)
+
+**Nišan:** tenk se vozi na WASD, a strelice levo i desno okreću kupolu brzinom ručnog pogona; granata leti kuda je okrenuta cev, a kamera gleda u istom pravcu ([Tank](../../core3d/physics/Tank.js)).
+
 **Potisak** je napunjena snaga hica, prikazana trakom gore desno: držanje povećava domet, a puštanje opaljuje ako je top spreman. Bljesak kreće sa vrha cevi, granata ostavlja svetleći trag, a eksplozija i šteta nastaju pri dolasku ([logika](../../core3d/physics/TankGun.js), [prikaz](../../core3d/physics/TankGunModel.js)).
 
 **Prizor:** rano jutro sa izmaglicom; nisko toplo sunce prati tenk i na računaru baca senke, a telefon ih ne crta ([jutro](../../core3d/morning.js), deljeno sa Drvarom). Bela magla skriva daljinu i niko ne puca iz nje ([alat](../../core3d/visibility.js)). Dolina ima niske terase uz drum i brda u daljini; lipe su po poljima i šumarcima, vrbe u grupama uz obale, hrastovi na terasama, a poneka lipa bliže frontu je pogođena ([dolina](valley.js)).

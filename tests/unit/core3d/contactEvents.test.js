@@ -38,3 +38,28 @@ test('idle, removed and disposed listeners never enumerate contacts or deliver a
   contacts.clear()
   contacts.update(unused)
 })
+
+test('impact listeners receive the sum of solved horizontal impulses, directed away from the watched body', () => {
+  const contacts = new ContactEvents(body => body.id), seen = []
+  const contact = (distance, impulse, x, z) => ({
+    getDistance: () => distance, getAppliedImpulse: () => impulse,
+    get_m_normalWorldOnB: () => ({ x: () => x, z: () => z }),
+    getPositionWorldOnA: () => point, getPositionWorldOnB: () => point,
+  })
+  const points = [contact(-.01, 20, 0, -1), contact(-.02, 8, -.5, 0), contact(.01, 90, 1, 0)]
+  const solved = {
+    getNumManifolds: () => 1,
+    getManifoldByIndexInternal: () => ({
+      getBody0: () => ({ id: 10 }), getBody1: () => ({ id: 20 }),
+      getNumContacts: () => points.length, getContactPoint: index => points[index],
+    }),
+  }
+  contacts.onImpact({ id: 10 }, (_point, other, impulse) => seen.push([other, impulse]))
+  contacts.onImpact({ id: 20 }, (_point, other, impulse) => seen.push([other, impulse]))
+  contacts.update(solved, false)
+  assert.deepEqual(seen, [])
+  contacts.update(solved)
+  contacts.update(solved)
+  const pair = [[20, { x: 4, z: 20 }], [10, { x: -4, z: -20 }]]
+  assert.deepEqual(seen, [...pair, ...pair])
+})

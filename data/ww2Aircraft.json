@@ -661,6 +661,21 @@
     "size": 3.66,
     "noseDeg": 180,
     "physical": "potez",
+    "history": "Franjo Kluz preleteo je 23. maja 1942. iz Zalužana na Urije kod Prijedora avionom broj 5007. Katalog prikazuje rekonstrukciju sa oznakama NDH i partizanski izgled sa petokrakom na repu po uzoru na Čajavčev Breguet XIX.",
+    "markings": "ndh",
+    "liveries": [
+      {
+        "name": "Maslinastozelena",
+        "materials": {
+          "paint": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/airframe.webp", "pixelated": true },
+          "wingtip": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/airframe.webp", "pixelated": true },
+          "gun": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/hardware.webp", "pixelated": true },
+          "propeller": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/hardware.webp", "pixelated": true },
+          "tyre": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/hardware.webp", "pixelated": true }
+        }
+      },
+      { "name": "Osnovna" }
+    ],
     "bombs": 4,
     "guns": [
       {

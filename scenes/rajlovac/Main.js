@@ -38,6 +38,7 @@ import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Barricade.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
+import AimAssist from '/core/gameplay/controllers/AimAssist.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import { heldWeapons } from '/core3d/actor/FPSRenderer.js'
@@ -269,7 +270,9 @@ export default class FpsAirportScene extends Scene3D {
     this.player.face({ x: 0, z: playerStart.z })
     this.touchLook = new TouchLook(this.player, { onTap: () => this.playerInput.queueTapAttack() })
     if (this.controlMode) this.setControlMode(this.controlMode)
-    this.controllers.push(new CharacterKeys(this.player, this.playerInput), new MouseLook(this.player), this.touchLook)
+    const mouseLook = new MouseLook(this.player)
+    this.controllers.push(new CharacterKeys(this.player, this.playerInput), mouseLook, this.touchLook,
+      new AimAssist(this.player, { off: () => mouseLook.aiming }))
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: mp40.attackSound })
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera,

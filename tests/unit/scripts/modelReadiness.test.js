@@ -20,6 +20,15 @@ test('an enemy needs no turning tracks or wheels, but still its states and what 
   assert.equal(noGun.enemyReady, false, noGun.file)
 })
 
+test('the catalogue and Ratweek use the same Liberator model', async() => {
+  const { description } = await import('/core3d/actor/aircraft/Liberator.js')
+  const liberators = models.filter(model => model.id.startsWith('bombarder-b-24'))
+  assert.deepEqual(liberators.map(model => model.id), ['bombarder-b-24'])
+  const [lowpoly] = liberators
+  assert.equal(lowpoly.file, description.model.file)
+  assert.equal(lowpoly.role, 'player-aircraft')
+})
+
 test('the catalogue filters by the models as they are: npm run models has been run after the last change', () => {
   assert.deepEqual(saved, catalogData(models))
 })

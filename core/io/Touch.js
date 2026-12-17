@@ -1,4 +1,4 @@
-import { hasBlockingUi } from './inputContext.js'
+import { gameplayInputAllowed, hasBlockingUi } from './inputContext.js'
 import { icons } from './icons.js'
 
 const css = /* css */`
@@ -15,12 +15,49 @@ const css = /* css */`
   body:has(#modal > *) :is(.joystick, .button-container) {
     visibility: hidden;
   }
+  /* the ring a thumb drives with: faint at rest in the corner, under the thumb wherever it touches the left half */
   .joystick {
     left: var(--edge);
+    width: calc(var(--touch-size) * 2);
+    height: calc(var(--touch-size) * 2);
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--touch-fill);
+    border: var(--touch-border);
+    outline: var(--touch-outline);
+    opacity: .4;
+    pointer-events: none;
+  }
+  /* the cross of four arrows, kept in reserve for a game that asks for it (owner) */
+  .joystick.arrow-pad {
+    width: auto;
+    height: auto;
+    border: none;
+    outline: none;
+    border-radius: 0;
+    background: none;
+    opacity: 1;
+    pointer-events: auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(2, 1fr);
     gap: 4px;
+  }
+  .joystick.held {
+    opacity: 1;
+    bottom: auto;
+    translate: -50% -50%;
+  }
+  .joystick-knob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--touch-size) * .8);
+    height: calc(var(--touch-size) * .8);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--touch-pressed);
+    border: var(--touch-border);
   }
   .joystick-btn, .game-btn {
     background: var(--touch-fill);
@@ -49,6 +86,17 @@ const css = /* css */`
   .game-btn {
     border-radius: 50%;
   }
+  /* a second fire button over the ring, so the left thumb fires while the right one aims */
+  .game-btn.left-fire {
+    position: fixed;
+    left: calc(var(--edge) + var(--touch-size) * .5);
+    bottom: calc(var(--edge) * 2 + var(--touch-size) * 2);
+    z-index: var(--z-top);
+    touch-action: none;
+  }
+  body:has(#modal > *) .left-fire {
+    visibility: hidden;
+  }
   .joystick-btn .icon-art, .game-btn .icon-art {
     width: 85%;
     height: 85%;
@@ -58,11 +106,11 @@ const css = /* css */`
     right: var(--edge);
     gap: var(--edge);
   }
-  /* beside the arrows, buttons that do not fit in one row wrap into rows above, so the two never overlap */
+  /* beside the ring, buttons that do not fit in one row wrap into rows above, so the two never overlap */
   .joystick ~ .button-container {
     flex-wrap: wrap-reverse;
     justify-content: flex-end;
-    max-width: calc(100vw - var(--edge) * 3 - var(--touch-size) * 3 - 8px);
+    max-width: calc(100vw - var(--edge) * 3 - var(--touch-size) * 2 - 8px);
   }
   /* what stands in the same corner, as the second player's controls, goes above the touch buttons, however many rows they take */
   .button-container ~ .bottom-right {
@@ -70,21 +118,39 @@ const css = /* css */`
   }
 `
 
-const arrowsData = [
-  { key: 'up', row: 1, col: 2 },
-  { key: 'down', row: 2, col: 2 },
-  { key: 'left', row: 2, col: 1 },
-  { key: 'right', row: 2, col: 3 }
-]
+const directions = ['up', 'down', 'left', 'right']
+
+/** Where each arrow of the cross in reserve stands. */
+const arrowPlaces = { up: { row: 1, col: 2 }, down: { row: 2, col: 2 }, left: { row: 2, col: 1 }, right: { row: 2, col: 3 } }
+
+/**
+ * The share of the ring's radius a thumb must push before a way counts as held, and past which it is at the ring's
+ * edge, where a body that can runs.
+ */
+const stickReach = { dead: .3, edge: .95 }
 
 /** The game buttons a touch screen can show, in their order; a game names the icon of each, the jump has its own. */
 const buttonKeys = ['jump', 'run', 'crouch', 'strafeLeft', 'strafeRight', 'attack', 'attack2', 'special']
 const defaultIcons = { jump: icons.jump }
 
 export default class Touch {
-  /** `arrows` are the joystick's arrows a game uses: one it does not use is left out, not shown dead. */
-  constructor({ useJoystick, arrows = arrowsData.map(({ key }) => key), buttonDict, enabled = true, toggleRun = false }) {
+  /**
+   * `arrows` are the ways of the ring a game uses: one it does not use stays off, however the thumb pushes. A game
+   * with `arrowPad` shows the cross of arrows kept in reserve instead of the ring, only the arrows it uses; one with
+   * `leftFire` has a second fire button over the ring.
+   */
+  constructor({ useJoystick, arrows = directions, buttonDict, enabled = true, toggleRun = false, arrowPad = false,
+    leftFire = false }) {
     this.arrows = arrows
+    this.arrowPad = arrowPad
+    this.leftFire = leftFire
+    /**
+     * How far the thumb pushes the ring each way past its dead middle, `x` and `y` from -1 to 1, down and right
+     * positive; null while it is free.
+     */
+    this.stick = null
+    this.stickPush = 0
+    this.stickFinger = null
     this.up = false
     this.down = false
     this.left = false
@@ -112,11 +178,20 @@ export default class Touch {
     window[method]('blur', this.reset)
     document[method]('visibilitychange', this.reset)
     document[method]('game-input-reset', this.reset)
+    if (this.useJoystick && !this.arrowPad) {
+      document[method]('pointerdown', this.stickDown)
+      document[method]('pointermove', this.stickMove)
+      document[method]('pointerup', this.stickUp)
+      document[method]('pointercancel', this.stickUp)
+    }
 
     if (!enabled) {
       this.reset()
       this.joystick?.remove()
       this.joystick = null
+      this.knob = null
+      this.leftFireButton?.remove()
+      this.leftFireButton = null
       this.buttonsResize?.disconnect()
       this.buttonsResize = null
       this.buttonContainer?.remove()
@@ -149,25 +224,90 @@ export default class Touch {
       || this.attack || this.attack2 || this.special
   }
 
+  /** Whether the thumb pushes the ring to its edge, where a body that can runs. */
+  get stickAtEdge() {
+    return Boolean(this.stick && this.stickPush >= stickReach.edge)
+  }
+
   addJoystick() {
     this.joystick = document.createElement('div')
     this.joystick.className = 'joystick'
-
-    arrowsData.filter(({ key }) => this.arrows.includes(key)).forEach(data => this.addArrow(data))
     document.body.appendChild(this.joystick)
+    if (this.arrowPad) {
+      this.joystick.classList.add('arrow-pad')
+      directions.filter(way => this.arrows.includes(way)).forEach(way => this.addArrow(way))
+      return
+    }
+    this.knob = document.createElement('div')
+    this.knob.className = 'joystick-knob'
+    this.joystick.appendChild(this.knob)
+    if (this.leftFire) {
+      this.leftFireButton = document.createElement('button')
+      this.leftFireButton.className = 'game-btn left-fire'
+      this.leftFireButton.innerHTML = icons.shoot
+      this.addBtnEvents(this.leftFireButton, 'attack')
+      document.body.appendChild(this.leftFireButton)
+    }
   }
 
-  addArrow(data) {
+  addArrow(way) {
     const element = document.createElement('button')
     element.className = 'joystick-btn'
-    element.innerHTML = icons[data.key]
-    Object.assign(element.style, {
-      gridRow: data.row,
-      gridColumn: data.col,
-    })
-
-    this.addBtnEvents(element, data.key)
+    element.innerHTML = icons[way]
+    Object.assign(element.style, { gridRow: arrowPlaces[way].row, gridColumn: arrowPlaces[way].col })
+    this.addBtnEvents(element, way)
     this.joystick.appendChild(element)
+  }
+
+  /** The ring's radius in pixels, as it is drawn; a thumb's width where nothing is drawn. */
+  get stickRadius() {
+    return this.joystick?.offsetWidth / 2 || 60
+  }
+
+  /** A finger that touches the left half of the game, where no control stands, takes the ring there. */
+  stickDown = event => {
+    if (!this.enabled || event.pointerType !== 'touch' || this.stickFinger || hasBlockingUi()
+      || event.clientX >= window.innerWidth / 2 || !gameplayInputAllowed(event.target)) return
+    this.stickFinger = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    this.joystick.classList.add('held')
+    Object.assign(this.joystick.style, { left: `${event.clientX}px`, top: `${event.clientY}px` })
+    this.push(0, 0)
+  }
+
+  stickMove = event => {
+    const finger = this.stickFinger
+    if (event.pointerId !== finger?.id) return
+    const radius = this.stickRadius
+    this.push((event.clientX - finger.x) / radius, (event.clientY - finger.y) / radius)
+  }
+
+  stickUp = event => {
+    if (event.pointerId !== this.stickFinger?.id) return
+    this.releaseStick()
+  }
+
+  /** Pushes the ring `x` and `y` of its radius, as far as its edge, and holds the ways that push reaches. */
+  push(pushX, pushY) {
+    const length = Math.hypot(pushX, pushY)
+    const x = length > 1 ? pushX / length : pushX, y = length > 1 ? pushY / length : pushY
+    const past = value => Math.sign(value) * Math.max(0, Math.abs(value) - stickReach.dead) / (1 - stickReach.dead)
+    this.stick = { x: past(x), y: past(y) }
+    this.stickPush = Math.min(1, length)
+    const held = { up: -y, down: y, left: -x, right: x }
+    for (const way of directions) this[way] = this.arrows.includes(way) && held[way] > stickReach.dead
+    // the knob is .8 of the ring's radius across, so 125 % of it reaches the ring's edge
+    this.knob.style.translate = `calc(-50% + ${x * 125}%) calc(-50% + ${y * 125}%)`
+  }
+
+  releaseStick() {
+    this.stickFinger = null
+    this.stick = null
+    this.stickPush = 0
+    for (const way of directions) this[way] = false
+    if (!this.knob) return
+    this.joystick.classList.remove('held')
+    this.joystick.style.left = this.joystick.style.top = ''
+    this.knob.style.translate = ''
   }
 
   addGameButtons(buttonDict) {
@@ -191,12 +331,20 @@ export default class Touch {
     this.buttonContainer.appendChild(element)
   }
 
+  /**
+   * Whether the button of `key` turns its action on and off at each tap: crouching, which a thumb that drives cannot
+   * hold, and running where the game asks.
+   */
+  toggles(key) {
+    return key === 'crouch' || (key === 'run' && this.toggleRun)
+  }
+
   addBtnEvents = (element, key) => {
     const held = new Set()
-    const toggleRun = key === 'run' && this.toggleRun
+    const toggles = this.toggles(key)
     this.presses.set(element, { key, held })
     const update = () => {
-      if (toggleRun) element.classList.toggle('held', this.run)
+      if (toggles) element.classList.toggle('held', this[key])
       else this[key] = [...this.presses.values()].some(item => item.key === key && item.held.size)
     }
     const pointer = (down, e) => {
@@ -207,7 +355,7 @@ export default class Touch {
       if (down) {
         if (held.has(pointerId)) return
         held.add(pointerId)
-        if (toggleRun) this.run = !this.run
+        if (toggles) this[key] = !this[key]
       } else held.delete(pointerId)
       update()
     }
@@ -221,7 +369,7 @@ export default class Touch {
       e.stopPropagation()
       if (held.has(e.code)) return
       held.add(e.code)
-      if (toggleRun) this.run = !this.run
+      if (toggles) this[key] = !this[key]
       update()
     })
     element.addEventListener('keyup', e => {
@@ -241,10 +389,17 @@ export default class Touch {
     element.addEventListener('contextmenu', e => e.preventDefault())
   }
 
-  /** Shows as pressed each button whose key `held(key)` finds held another way, as on the keyboard. */
+  /**
+   * Shows as pressed each button whose key `held(key)` finds held another way, as on the keyboard, and the free ring
+   * pushed the ways held there.
+   */
   showHeld(held) {
     for (const [element, { key }] of this.presses)
-      element.classList.toggle('held', Boolean(held(key) || (key === 'run' && this.toggleRun && this.run)))
+      element.classList.toggle('held', Boolean(held(key) || (this.toggles(key) && this[key])))
+    if (!this.knob || this.stickFinger) return
+    const way = (more, less) => (held(more) ? 1 : 0) - (held(less) ? 1 : 0)
+    const x = way('right', 'left'), y = way('down', 'up')
+    this.knob.style.translate = x || y ? `calc(-50% + ${x * 90}%) calc(-50% + ${y * 90}%)` : ''
   }
 
   /** Tells the corner how tall the buttons are now, as their rows change with the screen width. */
@@ -253,10 +408,11 @@ export default class Touch {
   }
 
   reset = () => {
+    this.releaseStick()
     for (const [element, { key, held }] of this.presses) {
       held.clear()
       this[key] = false
-      if (key === 'run' && this.toggleRun) element.classList.remove('held')
+      if (this.toggles(key)) element.classList.remove('held')
     }
   }
 

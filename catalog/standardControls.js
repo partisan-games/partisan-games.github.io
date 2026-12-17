@@ -9,8 +9,8 @@ const turnSpeed = .7
  * The standard controls of a block that has none of its game's own, so every soldier can be tried by hand (owner,
  * 2026-11-29): a 3D character walks, turns and attacks as `CharacterKeys` lead it; a block seen from the side walks left
  * and right with the arrows if it can, turns its barrel or rifle up and down between its level shot (`straight`) and
- * its raised one (`up`) if it has both, and attacks on the attack key where it points. The screen always shows all four
- * arrows, as a standard joystick (owner, 2026-11-29). The stage runs the controls, and ending them, as the stage's end
+ * its raised one (`up`) if it has both, and attacks on the attack key where it points. A touch screen drives it with the
+ * ring of the left thumb, every way open (owner, 2026-11-29). The stage runs the controls, and ending them, as the stage's end
  * does, takes them off the page. Gives its barrel, or null.
  */
 export default function standardControls(stage, block) {

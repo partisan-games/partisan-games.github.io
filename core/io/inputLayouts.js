@@ -10,9 +10,10 @@ export const inputLayouts = {
   grenadier: { attackKey: 'Space', buttonDict: { attack: icons.grenade } },
   boat: { attackKey: 'Space', buttonDict: { attack: icons.shoot, attack2: icons.rocket } },
   potez: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb }, bombKey: attackLabels.Enter },
-  // A short touch fires; dragging aims. The mouse button fires in mouse mode.
-  firstPerson: { useKeyboard: true, attackKey: 'pointer', touchPressesPointer: false, tapToAttack: true, toggleRun: true,
-    screenArrowsStrafe: true },
+  // A short touch fires, and so does a held button over the ring, while the right thumb drags to aim. Space fires, and
+  // the mouse button too in mouse mode.
+  firstPerson: { useKeyboard: true, attackKey: ['Space', 'pointer'], touchPressesPointer: false, tapToAttack: true, toggleRun: true,
+    leftFire: true, screenArrowsStrafe: true },
   fighterBomber: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb } },
   // a tank or a mortar: the joystick drives it and raises its barrel; letting go of the button fires
   groundGun: { buttonDict: { attack: icons.shoot } },

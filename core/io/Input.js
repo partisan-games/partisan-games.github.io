@@ -13,14 +13,14 @@ const keyChanges = { document: ['keydown', 'keyup', 'visibilitychange', 'game-in
 class Input {
   constructor({
     useKeyboard = hasMouse, useJoystick = isTouchScreen, arrows, buttonDict, attackKey, touchPressesPointer, mode,
-    screenArrowsStrafe = false, tapToAttack = false, toggleRun = false,
+    screenArrowsStrafe = false, tapToAttack = false, toggleRun = false, arrowPad = false, leftFire = false,
   } = {}) {
     if (mode !== undefined && !['mouse', 'screen'].includes(mode)) throw new Error(`Unknown input mode: ${mode}`)
     if (mode === 'mouse' && !useKeyboard) throw new Error('Mouse controls require a keyboard input.')
     if (useKeyboard) this.keyboard = new Keyboard({ attackKey, touchPressesPointer, listen: mode !== 'screen' })
     this.screen = new Touch({
       useJoystick, arrows,
-      buttonDict, enabled: mode !== 'mouse', toggleRun,
+      buttonDict, enabled: mode !== 'mouse', toggleRun, arrowPad, leftFire,
     })
     if (this.keyboard && mode !== 'screen') this.listenKeys('addEventListener')
     this.mode = mode ?? null
@@ -85,6 +85,32 @@ class Input {
     return this.keyboard?.right || (!this.screenArrowsStrafe && this.screen?.right)
   }
 
+  /** Ahead and back of a body that aims: WASD and the screen's up and down, never the keyboard's arrows. */
+  get forward() {
+    return this.keyboard?.forward || this.screen?.up
+  }
+
+  get back() {
+    return this.keyboard?.back || this.screen?.down
+  }
+
+  /** The arrows turn and raise the aim of a body that aims; the screen's arrows turn it unless they strafe. */
+  get turnLeft() {
+    return this.keyboard?.turnLeft || (!this.screenArrowsStrafe && this.screen?.left)
+  }
+
+  get turnRight() {
+    return this.keyboard?.turnRight || (!this.screenArrowsStrafe && this.screen?.right)
+  }
+
+  get lookUp() {
+    return this.keyboard?.lookUp
+  }
+
+  get lookDown() {
+    return this.keyboard?.lookDown
+  }
+
   get strafeLeft() {
     return this.keyboard?.strafeLeft || this.screen?.strafeLeft
       || (this.screenArrowsStrafe && this.screen?.left)
@@ -95,12 +121,22 @@ class Input {
       || (this.screenArrowsStrafe && this.screen?.right)
   }
 
+  /** A thumb that pushes the ring to its edge runs too. */
   get run() {
-    return this.keyboard?.run || this.screen?.run
+    return this.keyboard?.run || this.screen?.run || this.screen?.stickAtEdge
+  }
+
+  /** Where the thumb pushes the ring, `x` and `y` from -1 to 1, down and right positive; null while it is free. */
+  get stick() {
+    return this.screen?.stick ?? null
   }
 
   get jump() {
     return this.keyboard?.jump || this.screen?.jump
+  }
+
+  get brake() {
+    return this.keyboard?.brake || this.screen?.brake
   }
 
   get attack() {

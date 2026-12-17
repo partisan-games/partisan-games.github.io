@@ -38,8 +38,8 @@ export const texts = {
     report: 'Kraljevo, October 1941\n\nPartisans and Chetniks besiege the German garrison in Kraljevo. Two captured tanks join the final assault.',
     intro: 'Break through the German defence to the town centre. Protect your comrades at all costs.',
     victory: 'You broke through to the town centre.',
-    comradesFallen: 'Your comrades have fallen. The tank cannot take the town alone.',
-    tankDestroyed: 'The tank is destroyed. Kraljevo holds.',
+    comradesFallen: 'Your comrades have fallen. The tank cannot liberate the town alone.',
+    tankDestroyed: 'Your tank is destroyed. Kraljevo remains occupied.',
     chooseTank: 'Choose your tank',
     tanks: { hotchkiss: 'Hotchkiss H35', renault: 'Renault R35' },
   },
@@ -108,14 +108,14 @@ export const texts = {
     holdUntilRelief: time => `Hold until relief · ${time}`,
   },
   solta: {
-    report: 'Vis, May 1944\n\nPartisan boats raid the German-held islands. Your task is to land troops on Šolta.',
+    report: 'Vis, May 1944\n\nPartisan boats strike the Germans on the islands. Your task is to land troops on Šolta.',
     intro: 'Strike at night and return safely to base.',
     stageDone: (stage, stages) => `Stage ${stage} of ${stages} complete`,
     stageStart: (stage, name) => `Stage ${stage}: ${name}`,
     victory: 'Mission accomplished. The assault on Šolta succeeded and your troops have returned safely to Vis.',
   },
   ratweek: {
-    report: 'Yugoslavia, September 1944\n\nStop the German retreat from Greece. Destroy bridges, trains and factories. Spare civilian houses.',
+    report: 'Yugoslavia, September 1944\n\nStop the German retreat from Greece. Destroy the bridges, trains and factories the occupiers use. Spare civilian houses.',
     task: goal => `Score ${goal} points by destroying enemy objects.`,
     score: 'Score',
     warCrime: 'No! Destruction of civilian buildings is a war crime.',
@@ -138,7 +138,7 @@ export const texts = {
     pilotChooses: pilot => `Pilot ${pilot}, choose your aircraft`,
   },
   belgrade: {
-    report: 'Belgrade, October 1944\n\nPartisans and the Red Army fight their way into the city. Your task is to strike the Germans from behind their lines.',
+    report: 'Belgrade, October 1944\n\nPartisans and the Red Army fight to liberate the city. Your task is to strike the Germans from behind their lines.',
     intro: 'Kill all the occupiers!',
   },
   trieste: {
@@ -152,7 +152,7 @@ export const texts = {
   ostrelj: {
     // the name board on the station cabin
     stationSign: 'OŠTRELJ',
-    report: 'Bosnian Krajina, autumn 1942\n\nThe Partisan train leaves Oštrelj with fighters for the front at Bihać, through enemy ground. Defend it from the captured anti-aircraft gun on the last wagon.',
+    report: 'Bosnian Krajina, autumn 1942\n\nThe Partisan train leaves Oštrelj with fighters for the front at Bihać, through enemy lines. Defend it from the captured anti-aircraft gun on the last wagon.',
     intro: 'Shoot the enemy by the line before he hits the train. Fire in short bursts, or the barrels overheat.',
     defeat: 'You are dead. Mission failed.',
     comradesLost: 'All your comrades on the train have fallen. Mission failed.',

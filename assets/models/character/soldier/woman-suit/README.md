@@ -4,4 +4,4 @@
 
 Varijacije: maslinasti sako sa teget ili braon pantalonama (`teget-pantalone-4.jpg`, `braon-pantalone-4.jpg`), sa nacrtanim džepovima i dugmadima: [braon](braon-pantalone-4-art.webp), [teget](teget-pantalone-4-art.webp). [Lice i kosa](mira-head.webp) su zajednički, nacrtani prema desnoj partizanki sa uzora. Skripta piše samo JPG varijante, pa ne dira WebP art; promena boje sakoa traži i novi crtež.
 
-U katalogu: Vojnici › Partizani › Mira; u igri još nije.
+Istu mrežu od 5.861 trougla koriste [katalog](../../../../../pages/catalog.html#3d/mira), [Bihać](../../../../../scenes/bihac/Main.js) i [Oštrelj](../../../../../scenes/ostrelj/men.js). Pri smanjenju su zaštićeni lice, šake, obuća i pregibi odeće oko kolena.

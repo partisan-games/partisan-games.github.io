@@ -129,3 +129,23 @@ test('TouchLook removes every document and window listener when it ends', t => {
   new TouchLook({ look() {} }).end()
   assert.equal(added, removed)
 })
+
+test('where the game has a ring, a finger on the left half drives and does not turn the view', t => {
+  const looks = []
+  const look = new TouchLook({ look: (yaw, pitch) => looks.push([yaw, pitch]) })
+  const ring = Object.assign(document.createElement('div'), { className: 'joystick' })
+  document.body.append(ring)
+  t.after(() => {
+    look.end()
+    ring.remove()
+  })
+  pointer('pointerdown', document.body, { x: 100, y: 300 })
+  pointer('pointermove', document.body, { x: 160, y: 300 })
+  pointer('pointerup', document.body, { x: 160, y: 300 })
+  look.update(1 / 30)
+  assert.ok(looks.every(([yaw, pitch]) => !yaw && !pitch), 'the left half drives')
+  pointer('pointerdown', document.body, { x: 900, y: 300, id: 2 })
+  pointer('pointermove', document.body, { x: 960, y: 300, id: 2 })
+  look.update(1 / 30)
+  assert.ok(looks.some(([yaw]) => yaw), 'the right half turns the view')
+})

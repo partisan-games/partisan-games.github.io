@@ -66,9 +66,9 @@ export default class PhysicsWorld {
   }
 
   update(dt) {
-    this.physicsWorld.stepSimulation(dt, this.maxSteps)
+    const steps = this.physicsWorld.stepSimulation(dt, this.maxSteps)
     this.rigidBodies.forEach(updateMesh)
-    this.contacts.update(this.physicsWorld.getDispatcher())
+    this.contacts.update(this.physicsWorld.getDispatcher(), steps > 0)
     this.#afterStep.forEach(follow => follow(dt))
   }
 

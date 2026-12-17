@@ -44,6 +44,15 @@ export function setLift(gun, lift) {
 }
 
 /**
+ * Turns `turret` the way `way` (1 left, -1 right) and raises its `gun`, if it has one, the way `lift` (1 up, -1 down)
+ * for `dt` seconds at their speeds, within the model's `traverse` and `elevation`, as held keys do.
+ */
+export function traverse(turret, gun, way, lift, dt) {
+  setTurn(turret, turret.rotation.y + way * turretSpeed * dt)
+  if (gun) setLift(gun, liftOf(gun) + lift * gunSpeed * dt)
+}
+
+/**
  * Turns `turret` of a model, and raises its `gun`, a child of the turret, toward a point of the world. The turret turns
  * about its upright axis at `turretSpeed`, within the `traverse` of its extras, and the gun rises at `gunSpeed`, within the `elevation` of its extras, so the
  * barrel follows a point that moves, and the muzzle node, a child of the gun, goes where the shots leave from.
@@ -79,6 +88,11 @@ export default function turretAim(turret, gun) {
       const reach = turretSpeed * dt
       setTurn(turret, turret.rotation.y + clamp(turnTo(point), -reach, reach))
       // the gun lifts toward the point from its own pivot, which the turret has just carried round
+      this.liftAt(point, dt)
+    },
+
+    /** Only raises the gun toward `point` for `dt` seconds, the turret left where something else turns it. */
+    liftAt(point, dt) {
       const rise = gunSpeed * dt
       setLift(gun, liftOf(gun) + clamp(liftTo(point), -rise, rise))
     },

@@ -20,6 +20,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 | Likovi 3D | [LIKOVI-3D](LIKOVI-3D.md) | Priprema za Mixamo, dorada rigovanih likova i pokreti koje Mixamo nema. |
 | Optimizacija | [OPTIMIZACIJA](OPTIMIZACIJA.md) | Standard za učitavanje, izvršenje, crtanje i algoritme, sa smernicama za 3D prikaz. |
 | Arhitektura | [ARHITEKTURA](ARHITEKTURA.md) | Odgovornosti zajedničkog engine-a, obrasci i ograničenja. |
+| Kontrole | [KONTROLE](KONTROLE.md) | Kontrole svih igara po vrsti aktera i prakse drugih igara, sa izvorima, kao osnova za njihovo objedinjavanje. |
 | UI | [UI](UI.md) | Odobravanje elemenata i tekstova, prozori, komande, naslovna i novčići. |
 | Provere | [TESTING](TESTING.md) | Komande, pokrivenost i ograničenja provera. |
 | Katalog | [KATALOG](KATALOG.md) | Upotreba kataloga i dodavanje priča za blokove. |

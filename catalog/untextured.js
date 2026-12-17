@@ -43,7 +43,8 @@ function averageOf(map) {
 /**
  * The pictures of the materials under `root` taken off, so that the model is seen bare, in its materials' colours;
  * a material with a colour of its own for that, `userData.bare` in sRGB (the GLB's extras), takes it, as the treads
- * that share the body's picture; a white material, whose picture alone gives it its colour, takes the model's `paint`,
+ * that share the body's picture. A livery that adds a first picture saves the original linear colour as `bareLinear`.
+ * Otherwise, a white material, whose picture alone gives it its colour, takes the model's `paint`,
  * in sRGB, or else the mean colour of its picture.
  * An unlit material, whose shade is painted in its picture, would be a flat blot bare, so its meshes wear a lit one of
  * its colour instead.
@@ -59,8 +60,10 @@ export function takeMaps(root, taken, paint) {
       if (slot.map) {
         taken.set(slot, { map: slot.map, color: slot.color?.clone(), worn: [] })
         const own = slot.userData?.bare
+        const original = slot.userData?.bareLinear
         const colour = own ? new Color().setRGB(...own, SRGBColorSpace)
-          : slot.color?.equals(white) && (paint ? new Color().setRGB(...paint, SRGBColorSpace) : averageOf(slot.map))
+          : original ? new Color().fromArray(original)
+            : slot.color?.equals(white) && (paint ? new Color().setRGB(...paint, SRGBColorSpace) : averageOf(slot.map))
         if (colour) slot.color.copy(colour)
         slot.map = null
         slot.needsUpdate = true

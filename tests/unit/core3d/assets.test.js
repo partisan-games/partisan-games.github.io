@@ -243,3 +243,33 @@ test('a look that paints a model anew changes only the materials it names, each 
   assert.equal(track.map, own)
   assert.deepEqual(trim.color.toArray(), [.34, .236, .103])
 })
+
+test('a new livery on a bare model restores its base colours when the picture is taken off', async t => {
+  const { loadGlb } = await import('/core3d/loaders.js')
+  const { giveMaps, takeMaps } = await import('/catalog/untextured.js')
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+  const { BoxGeometry, Color, Group, Mesh, MeshStandardMaterial, Texture, TextureLoader } = await import('three')
+  const hull = new MeshStandardMaterial({ name: 'hull', color: new Color().setRGB(.17, .15, .06) })
+  const wingtip = new MeshStandardMaterial({ name: 'wingtip', color: new Color().setRGB(.8, .53, .05) })
+  const slots = [hull, wingtip]
+  const baseColours = slots.map(({ color }) => color.toArray())
+  const tint = [1.65, 1.9, 1.6]
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async() => ({
+    scene: new Group().add(new Mesh(new BoxGeometry(), hull), new Mesh(new BoxGeometry(), wingtip)), animations: [],
+  }))
+  t.mock.method(TextureLoader.prototype, 'loadAsync', async() => new Texture())
+  const materials = { hull: { color: tint, map: 'test/livery.webp' }, wingtip: { color: tint, map: 'test/livery.webp' } }
+  const model = await loadGlb({ file: 'test/bare-airframe.glb', materials })
+  const taken = new Map()
+  const maps = slots.map(({ map }) => map)
+  takeMaps(model, taken)
+  slots.forEach(({ map, color }, index) => {
+    assert.equal(map, null)
+    assert.deepEqual(color.toArray(), baseColours[index])
+  })
+  giveMaps(taken)
+  slots.forEach(({ map, color }, index) => {
+    assert.equal(map, maps[index])
+    assert.deepEqual(color.toArray(), tint)
+  })
+})

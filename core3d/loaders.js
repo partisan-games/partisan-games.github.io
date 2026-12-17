@@ -40,6 +40,9 @@ async function repaint(model, materials) {
     .forEach(material => Object.hasOwn(materials, material.name) && named.add(material)))
   await Promise.all([...named].map(async material => {
     const { color, map, pixelated, channel } = materials[material.name]
+    // Keep the original color when a livery adds the material's first map.
+    if (map && !material.map && material.userData.bare === undefined)
+      material.userData.bareLinear = material.color.toArray()
     if (color) material.color.setRGB(...color)
     if (!map) return
     const image = await picture(map)

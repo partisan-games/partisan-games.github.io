@@ -13,26 +13,43 @@ export const baseControls = {
   [keys.down.label]: action.backward,
 }
 
-export const avatarControls = {
-  ...baseControls,
+/** A body that aims walks on WASD and turns and raises its aim on the arrows. */
+const walkControls = {
+  [keys.forward.label]: action.forward,
+  [keys.back.label]: action.backward,
   [keys.strafeLeft.label]: action.strafeLeft,
   [keys.strafeRight.label]: action.strafeRight,
+  [keys.turnLeft.label]: action.left,
+  [keys.turnRight.label]: action.right,
+  [keys.lookUp.label]: action.up,
+  [keys.lookDown.label]: action.down,
+}
+
+export const avatarControls = {
+  ...walkControls,
   [keys.run.label]: action.run,
   [keys.jump.label]: action.jump,
 }
 
 export const fpsControls = {
-  ...baseControls,
-  [keys.strafeLeft.label]: action.strafeLeft,
-  [keys.strafeRight.label]: action.strafeRight,
+  ...walkControls,
   [keys.run.label]: action.run,
-  [attackLabels.pointer]: action.attack,
+  [`${attackLabels.Space} or ${attackLabels.pointer}`]: action.attack,
   [keys.jump.label]: action.jump,
+}
+
+/** A tank drives on WASD and turns its turret on the left and right arrows. */
+export const tankControls = {
+  [keys.forward.label]: action.forward,
+  [keys.back.label]: action.backward,
+  [keys.strafeLeft.label]: action.left,
+  [keys.strafeRight.label]: action.right,
+  [`${keys.turnLeft.label} ${keys.turnRight.label}`]: action.turret,
 }
 
 export const thirdPersonControls = {
   ...avatarControls,
-  [attackLabels.Enter]: action.attack,
+  [attackLabels.Space]: action.attack,
 }
 
 /** What the keys of one of the players who share a keyboard do; `actions` are the ones his game has. */

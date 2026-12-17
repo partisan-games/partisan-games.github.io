@@ -17,7 +17,7 @@ test('the UI page draws every window and HUD element in each theme, with every i
     for (const row of table.querySelectorAll('tbody tr')) assert.equal(row.querySelectorAll('td').length, themes, row.textContent)
   assert.equal(windows.querySelectorAll('.central-screen').length, windows.querySelectorAll('tbody tr').length * themes)
   assert.ok(root.querySelector('.report'), 'the start window has its briefing')
-  assert.equal(root.querySelectorAll('.joystick-btn').length, 4)
+  assert.ok(root.querySelector('.joystick .joystick-knob'), 'the ring a thumb drives with')
   assert.ok(root.querySelector('.arcade-wallet'))
   const shown = [...root.querySelectorAll('.preview-icon')].map(cell => cell.innerHTML)
   assert.deepEqual(shown, Object.values(icons))

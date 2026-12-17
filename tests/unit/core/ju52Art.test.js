@@ -24,6 +24,18 @@ test('the Ju 52 carries its textures and three propellers that turn about shafts
   const { scene } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   let propellers = 0
   scene.traverse(part => {
+    if (part.isMesh && part.material.name === 'engine1_2#base.mtl.001') {
+      const { index, attributes: { uv } } = part.geometry
+      for (let i = 0; i < index.count; i += 3) {
+        const usesRemovedPanel = [0, 1, 2].every(corner => {
+          const vertex = index.getX(i + corner)
+          const u = uv.getX(vertex) * 512
+          const v = uv.getY(vertex) * 512
+          return u > 400 && u < 438 && v > 369 && v < 407
+        })
+        assert.equal(usesRemovedPanel, false, 'the square engine panels must stay removed')
+      }
+    }
     if (!part.isMesh || !part.name.toLowerCase().includes('propeller')) return
     propellers++
     const axle = new THREE.Vector3(...part.userData.axle)
@@ -38,7 +50,7 @@ test('the Ju 52 carries its textures and three propellers that turn about shafts
 test('the catalog transport rotates three shafts and shows damage without spawning other actors', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
-    const texture = new THREE.Texture({ width: 1024, height: 1024 })
+    const texture = new THREE.Texture({ width: 1024, height: 1024, src: url })
     queueMicrotask(() => onLoad?.(texture))
     return texture
   })
@@ -52,12 +64,14 @@ test('the catalog transport rotates three shafts and shows damage without spawni
   })
   const { aircraft3d } = await import('/catalog/stories/drvar.js')
   const { default: Ju52 } = await import('/core3d/actor/aircraft/Ju52.js')
+  const [story] = aircraft3d
+  assert.equal(story.looks[0].name, 'Drvar')
   const scene = new THREE.Scene(), objects = []
   const stage = { addBehind() {}, add(...added) {
     objects.push(...added)
     added.forEach(object => object.mesh && scene.add(object.mesh))
   } }
-  const body = await aircraft3d[0].create(stage)
+  const body = await story.create(stage)
   assert.ok(body instanceof Transport)
   assert.deepEqual(body.states, ['idle', 'move', 'still', 'land', 'dead', 'wreck'])
   const model = objects.find(object => object instanceof Ju52)
@@ -77,6 +91,8 @@ test('the catalog transport rotates three shafts and shows damage without spawni
     const bladeCenter = new THREE.Box3().setFromObject(blade).getCenter(new THREE.Vector3())
     assert.ok(bladeCenter.distanceTo(shafts[i]) < .01, 'the actual blades stay centered on the engine shaft while rotating')
   })
+  const original = story.looks.find(look => look.id === 'original').value
+  await (await import('/core3d/assets/models.js')).requestModels([original])
   const other = new Ju52(body)
   assert.ok(other.propellers.every(pivot => pivot.rotation.x === 0))
   for (let i = 0; i < 120; i++) objects.forEach(object => object.update?.(1 / 30, i / 30))
@@ -95,4 +111,18 @@ test('the catalog transport rotates three shafts and shows damage without spawni
   assert.equal(body.y, body.restHeight, 'the cold wreck lies on the ground at once')
   assert.equal(model.smoke, null, 'and does not smoke')
   assert.deepEqual(model.propellers.map(pivot => pivot.rotation.x), rotations)
+
+  const materialOf = (aircraft, name) => {
+    let material
+    aircraft.mesh.traverse(({ material: slot }) => {
+      if (slot?.name === name) material = slot
+    })
+    assert.ok(material, name)
+    return material
+  }
+  const engine = 'engine1_2#base.mtl.001'
+  const airframe = 'aileron1#base.mtl.001'
+  assert.equal(materialOf(model, engine).transparent, true)
+  assert.equal(materialOf(model, engine).map.image.src, undefined, 'the engine uses its embedded texture')
+  assert.match(materialOf(model, airframe).map.image.src, /ju52\/drvar\/corrugated\.webp$/)
 })

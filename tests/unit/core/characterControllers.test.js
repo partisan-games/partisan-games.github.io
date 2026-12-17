@@ -15,7 +15,7 @@ const play = (seconds, controllers, bodies) => {
 }
 
 test('walking keys walk a shooter whose gun fires on its own trigger, so the attack key does not swing', () => {
-  const input = { up: true, attack: true }
+  const input = { forward: true, attack: true }
   const body = new Character({ actions: { attack: .1 } })
   play(.5, [new WalkKeys(body, input)], [body])
   assert.ok(body.x > .5)
@@ -55,17 +55,17 @@ test('keys walk, run, turn and side-step a character, jump it and swing the atta
   const input = {}
   const body = new Character({ actions: { attack: .5, attack2: .5, jump: .4 } })
   const keys = new CharacterKeys(body, input)
-  input.up = true
+  input.forward = true
   play(.5, [keys], [body])
   assert.equal(body.state, 'move')
   assert.ok(body.x > .5)
-  Object.assign(input, { up: false, strafeRight: true })
+  Object.assign(input, { forward: false, strafeRight: true })
   play(.5, [keys], [body])
   assert.ok(body.z > .5, 'its right is +z')
-  Object.assign(input, { strafeRight: false, left: true, run: true })
+  Object.assign(input, { strafeRight: false, turnLeft: true, run: true })
   play(.5, [keys], [body])
   assert.ok(body.yaw > .5)
-  Object.assign(input, { left: false, run: false, attack2: true })
+  Object.assign(input, { turnLeft: false, run: false, attack2: true })
   keys.update(1 / 30)
   assert.equal(body.swing.kind, 'attack2')
   input.attack2 = false
@@ -157,4 +157,46 @@ test('a fighter turns to the nearest living candidate, and to the next when its 
   comrade.takeHit(1000)
   pick.update(1 / 30)
   assert.equal(ai.target, tank, 'a fallen target is replaced at once')
+})
+
+test('held turn keys aim slowly at first, for a fine aim, and faster the longer they are held', () => {
+  const input = { turnLeft: true }
+  const body = new Character()
+  const keys = new WalkKeys(body, input)
+  const turnOver = () => {
+    const before = body.yaw
+    keys.update(1 / 30)
+    return body.yaw - before
+  }
+  const first = turnOver()
+  for (let i = 0; i < 20; i++) keys.update(1 / 30)
+  const later = turnOver()
+  assert.ok(first > 0)
+  assert.ok(later > first * 2.5, `${later} after holding, ${first} at first`)
+  input.turnLeft = false
+  keys.update(1 / 30)
+  input.turnLeft = true
+  assert.ok(Math.abs(turnOver() - first) < 1e-9, 'let go, it starts slowly again')
+})
+
+test('the look keys raise and lower a character\'s aim within its range', () => {
+  const input = { lookUp: true }
+  const body = new Character()
+  const keys = new WalkKeys(body, input)
+  for (let i = 0; i < 60; i++) keys.update(1 / 30)
+  assert.equal(body.pitch, body.pitchRange.max)
+  Object.assign(input, { lookUp: false, lookDown: true })
+  for (let i = 0; i < 60; i++) keys.update(1 / 30)
+  assert.equal(body.pitch, body.pitchRange.min)
+})
+
+test('a thumb on the ring walks a character as far as it pushes, and steps it aside where the screen strafes', () => {
+  const input = { stick: { x: .5, y: -.5 }, screenArrowsStrafe: true }
+  const body = new Character()
+  const keys = new WalkKeys(body, input)
+  keys.update(1 / 30)
+  assert.deepEqual([body.steering.ahead, body.steering.side], [.5, .5])
+  input.screenArrowsStrafe = false
+  keys.update(1 / 30)
+  assert.equal(body.steering.side, 0, 'where the screen turns, the ring does not step aside')
 })

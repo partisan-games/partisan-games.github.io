@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { Box3, BoxGeometry, Group, ImageBitmapLoader, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, TextureLoader, Vector3 } from 'three'
+import { Box3, BoxGeometry, Group, ImageBitmapLoader, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, Raycaster, TextureLoader, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { armiesOf, layMarkings, wearMarkings, wearOwnMarkings } from '/core3d/markings.js'
 import { choose, takeOffAccessory } from '/core3d/actor/characters/accessories.js'
@@ -87,6 +87,28 @@ test('a pool vehicle drawn from a variant of its model wears the markings placed
     lost.push(...placed)
   }
   assert.deepEqual(lost, [])
+})
+
+test('Potez tail markings lie on the outward face of each side of the rudder', async t => {
+  pictures(t)
+  const file = 'aircraft/potez-25/model.glb'
+  const stars = places[file].partisans.filter(({ mark }) => mark !== 'potez-5007')
+  assert.deepEqual(stars.map(({ mark }) => mark), ['red-star', 'red-star', 'red-star'])
+  const bytes = await readFile(new URL(`../../../${assets.models.slice(1)}${file}`, import.meta.url))
+  const { scene } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  for (const army of ['ndh', 'partisans']) {
+    const laid = wearMarkings(scene, file, army)
+    scene.updateMatrixWorld(true)
+    places[file][army].forEach(({ at, normal, width }, index) => {
+      if (at[2] > -140) return
+      const direction = new Vector3(...normal).normalize()
+      const start = new Vector3(...at).addScaledVector(direction, width)
+      const hits = new Raycaster(start, direction.negate()).intersectObject(scene, true)
+      const surface = hits.find(({ object }) => object.name !== 'Markings')
+      const badge = hits.find(({ object }) => object === laid[index])
+      assert.ok(surface && badge && Math.abs(surface.distance - badge.distance) < .001, `${army} at ${at}`)
+    })
+  }
 })
 
 test('no marking of a tracked vehicle sits down among its tracks, under its fenders', async() => {

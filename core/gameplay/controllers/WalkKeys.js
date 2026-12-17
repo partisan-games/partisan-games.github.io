@@ -1,13 +1,19 @@
+import KeyTurn from './KeyTurn.js'
+
+const way = (more, less) => (more ? 1 : 0) - (less ? 1 : 0)
+
 /**
- * Walks a character from a player's input, which the scene makes: the arrows walk and turn it, run makes it run, the
- * side keys step it aside and jump jumps; a joystick's `screen.forward` walks it too. One that can crouch stays down
- * while crouch is held on the ground and gets up when it is let go (owner, 2026-12-10), down again after a swing
- * stood it up; while the key is free its crouch is left as another set it, as a story's button. Its attacks are another's to lead.
+ * Walks a character from a player's input, which the scene makes: forward and back walk it, the strafe keys step it
+ * aside, the turn and look keys turn and raise its aim as a `KeyTurn` does, run makes it run and jump jumps. One that
+ * can crouch stays down while crouch is held on the ground and gets up when it is let go (owner, 2026-12-10), down
+ * again after a swing stood it up; while the key is free its crouch is left as another set it, as a story's button.
+ * Its attacks are another's to lead.
  */
 export default class WalkKeys {
   constructor(body, input) {
     this.body = body
     this.input = input
+    this.turning = new KeyTurn()
   }
 
   update(dt) {
@@ -19,11 +25,17 @@ export default class WalkKeys {
     if (crouches && held && !body.crouched && !body.airborne && !body.swing) body.crouched = true
     else if (crouches && !held && this.crouchHeld) body.crouched = false
     this.crouchHeld = held
-    const screen = input.screen?.forward
-    const ahead = screen ? -screen : input.up ? 1 : input.down ? -1 : 0
-    const side = (input.strafeRight ? 1 : 0) - (input.strafeLeft ? 1 : 0)
-    const turn = (input.left ? 1 : 0) - (input.right ? 1 : 0)
-    body.steer({ ahead, side, turn, running: Boolean(input.run) })
+    // a thumb on the ring walks it as far as it pushes; across, it steps aside where the screen's arrows strafe
+    const { stick } = input
+    body.steer({
+      ahead: stick ? -stick.y : way(input.forward, input.back),
+      side: stick && input.screenArrowsStrafe ? stick.x : way(input.strafeRight, input.strafeLeft),
+      running: Boolean(input.run),
+    })
+    const turn = this.turning.update(way(input.turnLeft, input.turnRight), way(input.lookUp, input.lookDown), dt)
+    // a body that cannot turn while it swings keeps only its pitch
+    const yaw = body.state === 'attack' && !body.turnWhileAttack ? 0 : turn.yaw
+    if (yaw || turn.pitch) body.look(yaw, turn.pitch)
     if (input.jump) body.jump(dt)
   }
 

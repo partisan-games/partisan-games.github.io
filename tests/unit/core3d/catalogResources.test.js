@@ -14,6 +14,7 @@ import { loadImages } from '../helpers/images.js'
 import { motionClip, motionFilesFromDisk } from '../helpers/motions.js'
 import { dressedAs } from '/core3d/actor/looks/lookBook.js'
 import ResourceScope from '/core/runtime/ResourceScope.js'
+import { giveMaps, takeMaps } from '/catalog/untextured.js'
 
 /** The first choice of each list of `story`'s looks, as the catalogue makes it before any is chosen. */
 const firstChoices = story => Object.fromEntries((story.lookOptions ?? []).map(({ id, choices }) => [id, choices[0].value]))
@@ -143,6 +144,18 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     assert.ok(shader.uniforms['liberator' + name].value.name.endsWith('/' + name.toLowerCase() + '.webp'))
   assert.match(shader.vertexShader, /liberatorProject \* vec4\(position, 1\.0\)/)
   assert.match(shader.fragmentShader, /texture2D\(liberatorDeck, plan\)/)
+  const taken = new Map()
+  takeMaps(mesh, taken)
+  const bare = { ...THREE.ShaderLib.standard, uniforms: {} }
+  wing.material.onBeforeCompile(bare)
+  assert.equal(wing.material.map, null)
+  assert.match(bare.fragmentShader, /#ifdef USE_MAP[\s\S]*?texture2D\(liberatorDeck, plan\)[\s\S]*?#endif/)
+  assert.equal(bare.uniforms.liberatorDeck.value, shader.uniforms.liberatorDeck.value)
+  giveMaps(taken)
+  const restored = { ...THREE.ShaderLib.standard, uniforms: {} }
+  wing.material.onBeforeCompile(restored)
+  assert.equal(restored.uniforms.liberatorDeck.value, shader.uniforms.liberatorDeck.value)
+  assert.equal(restored.fragmentShader, shader.fragmentShader)
   assert.equal(wing.geometry, geometry)
   assert.equal(liberator.body, body)
   assert.equal(liberator.propellers, propellers)

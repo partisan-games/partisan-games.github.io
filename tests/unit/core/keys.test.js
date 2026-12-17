@@ -16,19 +16,27 @@ const codes = [
   'PageUp', 'PageDown', 'ShiftLeft', 'ShiftRight', 'CapsLock', 'Space', 'Enter', 'Escape', 'KeyX', 'ControlLeft',
 ]
 
-// which keys turned each action on before the keys moved to one list
+// which keys turn each action on: a body that does not aim moves on either the arrows or WASD, one that aims moves on
+// WASD and aims on the arrows, and the left thumb fires (owner)
 const recorded = {
   up: ['ArrowUp', 'KeyW'],
   down: ['ArrowDown', 'KeyS'],
   left: ['ArrowLeft', 'KeyA'],
   right: ['ArrowRight', 'KeyD'],
-  strafeLeft: ['KeyQ', 'PageUp'],
-  strafeRight: ['KeyE', 'PageDown'],
+  forward: ['KeyW'],
+  back: ['KeyS'],
+  strafeLeft: ['KeyA'],
+  strafeRight: ['KeyD'],
+  turnLeft: ['ArrowLeft'],
+  turnRight: ['ArrowRight'],
+  lookUp: ['ArrowUp'],
+  lookDown: ['ArrowDown'],
   run: [],
-  jump: ['Space'],
-  attack: ['Enter'],
-  attack2: ['KeyC'],
-  special: ['KeyV'],
+  jump: ['KeyE'],
+  brake: ['Space'],
+  attack: ['Space'],
+  attack2: ['Enter'],
+  special: ['Enter'],
 }
 
 function press(type, code, capsLock = false) {
@@ -61,6 +69,16 @@ test('the attack key can be set per game, the pointer included', t => {
   document.dispatchEvent(new PointerEvent('pointerdown', { button: 0 }))
   assert.equal(keyboard.attack, true)
   document.dispatchEvent(new PointerEvent('pointerup', { button: 0 }))
+})
+
+test('a first-person game fires on Space and on the mouse button alike', t => {
+  const keyboard = new Keyboard({ attackKey: ['Space', 'pointer'] })
+  t.after(() => keyboard.end())
+  assert.deepEqual(keysFor(keyboard, 'attack'), ['Space'])
+  document.dispatchEvent(new PointerEvent('pointerdown', { button: 0 }))
+  assert.equal(keyboard.attack, true)
+  document.dispatchEvent(new PointerEvent('pointerup', { button: 0 }))
+  assert.equal(Boolean(keyboard.attack), false)
 })
 
 test('CapsLock turns running on and off by its lock state, not while it is held', t => {

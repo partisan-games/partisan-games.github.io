@@ -12,6 +12,7 @@ import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Ba
 import WireFence, { models as wireModels } from '/core3d/actor/buildings/WireFence.js'
 import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { assets } from '/config.js'
+import { sandbagScatter } from './sandbagScatter.js'
 
 /**
  * The way into Kraljevo on 31 October 1941, in metres, the tank coming along +z on the road from Čačak: the wire and
@@ -125,6 +126,53 @@ export function shotCover(cover) {
   }
 }
 
+/** A sharp hit or sustained push crushes a wall. A light touch can still move the solid bags. */
+const crushLoad = 120
+const pressureMemory = .38
+
+/** Watch solved contacts and remove crushed bodies between physics steps. */
+export function watchSandbagContacts(physics, tank, bags, cover, removeSpot) {
+  const touched = new Map(), pressure = new Map(), moving = new Set()
+  let scatter
+  physics.contacts.onImpact(tank, (point, other, impulse) => {
+    const bag = bags.get(other)
+    if (!bag) return
+    const previous = touched.get(bag)
+    touched.set(bag, previous ? { point, x: previous.x + impulse.x, z: previous.z + impulse.z } : { point, ...impulse })
+  })
+  const stop = physics.afterStep(dt => {
+    for (const advance of moving) if (advance(dt)) moving.delete(advance)
+    const decay = Math.exp(-dt / pressureMemory)
+    for (const [bag, load] of pressure)
+      if (load * decay < .5) pressure.delete(bag)
+      else pressure.set(bag, load * decay)
+    for (const [bag, impulse] of touched) {
+      const strength = Math.hypot(impulse.x, impulse.z)
+      if (!strength) continue
+      const load = (pressure.get(bag) ?? 0) + strength
+      if (load < crushLoad) {
+        pressure.set(bag, load)
+        continue
+      }
+      pressure.delete(bag)
+      bags.delete(physics.contacts.pointerOf(bag.userData.body))
+      physics.remove(bag)
+      delete bag.userData.body
+      cover.splice(cover.indexOf(bag), 1)
+      removeSpot(bag.position)
+      physics.scene.add(bag)
+      scatter ??= sandbagScatter()
+      moving.add(scatter.start(bag, impulse))
+    }
+    touched.clear()
+  })
+  return () => {
+    physics.contacts.remove(tank)
+    stop()
+    scatter?.dispose()
+  }
+}
+
 /** The farming school: a two-storey public building of the town's kind. */
 const schoolKind = 'european-building'
 /** The court on the square, the town's public building adapted for 1941. */
@@ -172,8 +220,8 @@ export const wreckMass = Math.round(800 * 2.1 / 6.5)
 /**
  * Lays out the way in on `physics`: builds at once what needs no model, the ground and the street's houses, and the
  * German guns, whose models must have loaded, and gives the `pieces` to build as their models arrive
- * ([piecesOnDemand](../../core3d/assets/piecesOnDemand.js)). Solid things are fixed, the sandbags of the barricades
- * loose, for the tank to push. Gives the drawn guns, one for each of `kraljevo.guns`, each with its unseen wreck, for
+ * ([piecesOnDemand](../../core3d/assets/piecesOnDemand.js)). Sandbag walls and barricades are loose and give way to
+ * the tank. Gives the drawn guns, one for each of `kraljevo.guns`, each with its unseen wreck, for
  * the scene to turn and wreck; the `cover` that stops bullets, everything solid but the wire, which grows as pieces are
  * built; and the `wrecks` to end with the game. Each built piece men fight behind passes its cover spot to `addSpot`,
  * as a `Squad` takes them: the bags, the barricades, the wrecks, the felled trees, the pillboxes and the monument.
@@ -182,13 +230,20 @@ export const wreckMass = Math.round(800 * 2.1 / 6.5)
 export function layKraljevo(physics, addSpot) {
   const { scene } = physics
   const { road, fields, camp, scatter, wire, trench, nests, bunker, guns, school, street, barricades, square } = kraljevo
-  const cover = [], wrecks = [], pieces = []
+  const cover = [], wrecks = [], pieces = [], bags = new Map()
   /** Where the cover spots stand before their pieces are built, for the posts to look for theirs. */
   const spotsAt = []
   /** A piece at `at` built by `build` once its `models` have loaded. */
   const piece = (at, models, build) => pieces.push({ at, models, build })
   /** A cover spot at `mesh`, which may move, reaching `radius` out from its middle. */
   const spot = (mesh, radius) => addSpot({ at: mesh.position, radius })
+
+  const looseBags = (mesh, mass, radius) => {
+    physics.add(mesh, mass)
+    cover.push(mesh)
+    spot(mesh, radius)
+    if (physics.contacts) bags.set(physics.contacts.pointerOf(mesh.userData.body), mesh)
+  }
 
   /** A fixed box `size` big at `at`, unseen, for what is drawn by `visual`; a shell that strikes it scars there. */
   const solid = (visual, size, at, turn = 0) => {
@@ -261,9 +316,7 @@ export function layKraljevo(physics, addSpot) {
       mesh.position.x = at.x
       mesh.position.z = at.z
       mesh.rotation.y = turn
-      physics.add(mesh, SandbagWall.mass)
-      cover.push(mesh)
-      spot(mesh, .6)
+      looseBags(mesh, SandbagWall.mass, .6)
     })
   }
   const bag = SandbagWall.width
@@ -370,9 +423,7 @@ export function layKraljevo(physics, addSpot) {
         const { mesh } = new Barricade()
         mesh.position.x = at.x
         mesh.position.z = at.z
-        physics.add(mesh, barricade.mass)
-        cover.push(mesh)
-        spot(mesh, .5)
+        looseBags(mesh, barricade.mass, .5)
       })
     }
 
@@ -488,5 +539,5 @@ export function layKraljevo(physics, addSpot) {
       scene.add(mesh)
     })
   }
-  return { gunVisuals, cover, wrecks, pieces }
+  return { gunVisuals, cover, wrecks, pieces, bags }
 }

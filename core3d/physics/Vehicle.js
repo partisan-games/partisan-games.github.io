@@ -35,9 +35,17 @@ function createWheelMesh(radius, width) {
   return mesh
 }
 
+/** Seconds after the last look round that the camera starts back behind the vehicle, and how fast it goes, a second. */
+const lookBack = { after: .5, rate: 3 }
+
+const upright = new THREE.Vector3(0, 1, 0)
+const turn = new THREE.Quaternion()
+
 /**
- * A physics vehicle the player drives with the arrows. Space brakes it, unless it fires on Space (`attackKey`), as a
- * tank does; then it brakes only by driving back.
+ * A physics vehicle the player drives with the arrows or WASD. Space brakes it, unless it fires (`attackKey`), as a
+ * tank does; then it brakes only by driving back. One that `aims` is driven on WASD and the screen's arrows only, and
+ * leaves the keyboard's arrows to its aim. A finger dragged across the right half of a touch screen looks round it
+ * (`look`), and the camera goes back behind it soon after.
  */
 export default class Vehicle {
   constructor({
@@ -55,6 +63,7 @@ export default class Vehicle {
     quaternion,
     camera,
     attackKey,
+    aims = false,
   }) {
     this.mesh = mesh
     this.sounds = []
@@ -68,8 +77,9 @@ export default class Vehicle {
     this.breakingForce = 0
     this.maxSpeed = maxSpeed
     this.mass = mass
-    this.input = new Input({ attackKey, ...attackKey && { buttonDict: { attack: icons.shoot } } })
-    this.brakesOnSpace = attackKey !== 'Space'
+    this.input = new Input({ attackKey, screenArrowsStrafe: aims, ...attackKey && { buttonDict: { attack: icons.shoot } } })
+    this.aims = aims
+    this.brakes = !attackKey
     const { x, y, z } = getSize(mesh)
     this.width = x
     this.height = y
@@ -78,8 +88,13 @@ export default class Vehicle {
     if (pos) mesh.position.copy(pos)
     if (quaternion) mesh.quaternion.copy(quaternion)
 
+    // the camera follows what stands where the vehicle is, turned about the upright by `viewTurn`
+    this.view = new THREE.Object3D()
+    this.lookYaw = 0
+    this.lookedAgo = 0
+    this.updateView()
     if (camera)
-      this.chaseCamera = new ChaseCamera({ camera, mesh, offset: [0, this.height, -this.depth], lookAt: [0, this.height, this.depth], speed: 4 })
+      this.chaseCamera = new ChaseCamera({ camera, mesh: this.view, offset: [0, this.height, -this.depth], lookAt: [0, this.height, this.depth], speed: 4 })
 
     // body
     this.world = world
@@ -98,6 +113,7 @@ export default class Vehicle {
     // the mesh, the wheels and the camera follow the body once the world has stepped
     this.stopFollowing = world.afterStep(dt => {
       this.updateMeshes()
+      this.updateView()
       this.chaseCamera?.update(dt)
     })
 
@@ -198,18 +214,45 @@ export default class Vehicle {
     this.engineForce = 0.0
   }
 
-  /** Reads the arrows for the next `dt` seconds. */
+  /** How far the camera is turned from the vehicle's nose about the upright, in radians. */
+  get viewTurn() {
+    return this.lookYaw
+  }
+
+  /** Turns the camera `yaw` radians round the vehicle, as far as behind it; the pitch of a drag is left out. */
+  look(yaw) {
+    this.lookYaw = THREE.MathUtils.clamp(this.lookYaw + yaw, -Math.PI, Math.PI)
+    if (yaw) this.lookedAgo = 0
+  }
+
+  /** Puts the view the camera follows on the vehicle, turned by `viewTurn`. */
+  updateView() {
+    const { view, mesh } = this
+    view.position.copy(mesh.position)
+    view.quaternion.copy(mesh.quaternion).premultiply(turn.setFromAxisAngle(upright, this.viewTurn))
+  }
+
+  /** Which way the player drives it: `ahead`, `back`, `left` and `right`, each held or not. */
+  get driving() {
+    const { input } = this
+    return this.aims
+      ? { ahead: input.forward, back: input.back, left: input.strafeLeft, right: input.strafeRight }
+      : { ahead: input.up, back: input.down, left: input.left, right: input.right }
+  }
+
+  /** Reads the driving keys for the next `dt` seconds. */
   handleInput(dt) {
     const { input } = this
-    if (input.up) this.forward()
-    if (input.down) this.backward()
+    const drive = this.driving
+    if (drive.ahead) this.forward()
+    if (drive.back) this.backward()
 
     const limit = THREE.MathUtils.lerp(steering.lock, steering.fast, Math.min(1, Math.abs(this.speed) / steering.speed))
-    const wanted = input.left ? limit : input.right ? -limit : 0
+    const wanted = drive.left ? limit : drive.right ? -limit : 0
     const turn = (wanted ? steering.rate : steering.back) * steering.lock * dt
     this.vehicleSteering += THREE.MathUtils.clamp(wanted - this.vehicleSteering, -turn, turn)
 
-    if (this.brakesOnSpace && input.jump) this.break()
+    if (this.brakes && input.brake) this.break()
   }
 
   updatePhysics() {
@@ -228,6 +271,8 @@ export default class Vehicle {
 
   /** Reads the input and sets the forces for the next step of `dt` seconds; the meshes follow after the step. */
   update(dt) {
+    this.lookedAgo += dt
+    if (this.lookedAgo > lookBack.after) this.lookYaw -= this.lookYaw * Math.min(1, lookBack.rate * dt)
     this.break(.5)
     this.handleInput(dt)
     this.updatePhysics()

@@ -50,8 +50,8 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 Svaka zasebna lakša 3D mreža mora imati svoju dostupnu stavku u katalogu pre nego što je bilo koji nivo koristi (vlasnik). Pravilo važi i za model koji se koristi na svim udaljenostima i za model koji se prikazuje samo izdaleka. Kad lakša mreža potpuno zameni postojeći model u istom fajlu, postojeća stavka mora prikazivati tu mrežu pre uvođenja u nivo.
 
 1. Smesti mrežu po [pravilu za zasebnu stavku](#stavke-kataloga-i-varijante). Definiši model jednom u zajedničkim podacima. Katalog i nivo koriste taj opis i isti fajl.
-2. Dodaj stavku i obnovi indeks komandom `npm run catalog-index`. Nađi adresu komandom `npm run catalog-address -- <naziv>`. Otvori taj link probom i proveri da se prikazuje tačan fajl, uključujući položaj, pokretne delove i oznake koje taj model ima.
-3. Tek posle provere poveži model sa nivoom. Proveri da nivo učitava isti fajl. Za model za daljinu proveri oba prikaza oko praga prelaza. Ako provera ne prođe, model ostaje u katalogu dok se prikaz ili veza ne isprave.
+2. Dodaj stavku i obnovi indeks komandom `npm run catalog-index` kad se menja registracija. Nađi adresu komandom `npm run catalog-address -- <naziv>`. Probom potvrdi učitani fajl, položaj, pokretne delove i oznake. Ako fajl ima zapis u [modelReadiness.json](../data/modelReadiness.json), uskladi broj trouglova sa završnom mrežom zbog kataloških filtera.
+3. Tek posle provere poveži model sa nivoom. Ako se zamenjuje fajl na postojećoj putanji, novu mrežu prvo proveri u katalogu kao sadržaj te putanje u lokalnoj probi. Posle zamene potvrdi da katalog i nivo učitavaju isti završni fajl, i posle izbora vozila ili aviona kada se model tada učitava. Za model za daljinu proveri oba prikaza oko praga prelaza. Ako provera u igri ne prođe, zadrži važeći resurs nivoa. Zasebno registrovan kandidat ostaje u katalogu dok se prikaz ili veza ne isprave.
 
 Primer je [Kukuruz](../pages/catalog.html#3d/kukuruz), čiju mrežu katalog i Rajlovac uzimaju iz [zajedničkog opisa](../core3d/actor/buildings/Rural.js).
 

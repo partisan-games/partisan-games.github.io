@@ -92,6 +92,33 @@ for (const kind of ['hotchkiss', 'renault']) test(`the ${kind} of Kraljevo faces
   const toPoint = point.clone().sub(from).normalize()
   const way = tank.muzzle.sub(from).normalize()
   assert.ok(way.dot(toPoint) > .995, 'the muzzle stands on the line to the point')
+
+  // the player drives on WASD and turns the turret on the arrows; the camera looks the way the gun points
+  const before = tank.gunWay
+  const key = (type, code) => document.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }))
+  const turned = mesh.getObjectByName('turret').rotation.y
+  key('keydown', 'ArrowLeft')
+  assert.deepEqual({ ...tank.driving }, { ahead: false, back: false, left: false, right: false }, 'the arrows do not drive it')
+  tank.update(1, 0)
+  key('keyup', 'ArrowLeft')
+  tank.updateMeshes()
+  tank.updateView()
+  assert.ok(Math.abs(mesh.getObjectByName('turret').rotation.y - turned - turretSpeed) < 1e-9, 'a second turns it as far as the turret turns')
+  const left = before.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), turretSpeed)
+  assert.ok(tank.gunWay.dot(left) > .999, 'the gun turns to the left')
+  const seen = new THREE.Vector3(0, 0, 1).applyQuaternion(tank.view.quaternion).setY(0).normalize()
+  assert.ok(seen.dot(left) > .999, 'the camera looks the way the gun points')
+  key('keydown', 'KeyA')
+  assert.equal(tank.driving.left, true, 'A steers it')
+  key('keyup', 'KeyA')
+
+  // a finger's drag turns the turret as far as it asks, no faster than the turret turns
+  const dragged = mesh.getObjectByName('turret').rotation.y
+  tank.look(-.1, .3)
+  tank.update(.1, 0)
+  assert.ok(Math.abs(mesh.getObjectByName('turret').rotation.y - dragged + turretSpeed * .1) < 1e-9, 'as fast as it turns')
+  tank.update(1, 0)
+  assert.ok(Math.abs(mesh.getObjectByName('turret').rotation.y - dragged + .1) < 1e-9, 'and no farther than asked')
 })
 
 test('a vehicle that fires turns its turret to its shooter\'s target, and stays put with none', async() => {

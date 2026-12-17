@@ -61,14 +61,25 @@ export const soldiers = [
   },
 ]
 
+const { ju52Model } = ju52Module
+const ju52Camouflage = {
+  ...ju52Model,
+  // Engine details retain their embedded atlas; this map covers the opaque airframe.
+  materials: { 'aileron1#base.mtl.001': { map: 'aircraft/ju52/drvar/corrugated.webp', pixelated: true } },
+}
+
 export const aircraft3d = [
   {
     // a transport, compared with the bombers of its size
     id: 'junkers-ju-52-model', name: 'Junkers Ju 52', block: ju52Module, stage: Stage3D,
-    create: async stage => {
-      await requestModels(ju52Module.models)
+    looks: [
+      { id: 'drvar-1944', name: 'Drvar', value: ju52Camouflage },
+      { id: 'original', name: 'Osnovna', value: ju52Model },
+    ],
+    create: async(stage, way, model = ju52Camouflage) => {
+      await requestModels([model])
       const body = new Transport({ y: 20, initial: 'idle' })
-      stage.add(body, new Ju52(body))
+      stage.add(body, new Ju52(body, model))
       flightInPlace(stage, body)
       return body
     },

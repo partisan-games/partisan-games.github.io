@@ -40,6 +40,8 @@ export default class TouchLook {
 
   down = event => {
     if (!this.enabled || event.pointerType !== 'touch' || this.finger || !gameplayInputAllowed(event.target)) return
+    // the left half belongs to the thumb that drives, where the game has a ring for it
+    if (event.clientX < window.innerWidth / 2 && document.querySelector('.joystick')) return
     this.finger = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, elapsed: 0 }
   }
 

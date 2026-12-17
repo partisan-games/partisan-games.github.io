@@ -28,7 +28,7 @@ MODELS = ASSETS / 'models'
 PIXEL_ART = ASSETS.parent / 'data/pixelArt.json'
 # each model: its folder, per material the name of its picture and how many colours it takes, and whether it is a plane
 # models that wear their original by default, the pixel art in pixel-art/ beside it (owner)
-WEAR_ORIGINAL = {'proleterka', 'ju-52'}
+WEAR_ORIGINAL = {'proleterka'}
 SUBJECTS = {
     # the big pictures of the airframe take more colours than the small parts; a white speck's two pixels stay its own
     'do-17': ('aircraft/dornier-do-17', {
@@ -42,9 +42,6 @@ SUBJECTS = {
     }, True),
     'storch': ('aircraft/fieseler-fi-156-storch', {'ger_aricraft_recon_Fi156_M': ('airframe', 16), 'tyre': ('airframe', 16)},
                True),
-    # no markings in its pictures; the outside's picture is one for the airframe and the engines
-    'ju-52': ('aircraft/ju52', {'aileron1#base.mtl.001': ('outside', 28), 'engine1_2#base.mtl.001': ('outside', 28),
-                                'detail1#detail1.mtl.001': ('cabin', 10), 'detail2#detail2.mtl.001': ('detail', 10)}, True),
     'arched-hangar': ('building/airfield/arched-hangar', {'n_metal_0': ('roof', 12), 's_metal_0': ('wall', 12)}, False),
     't2-hangar': ('building/airfield/t2-hangar', {'hangar': ('hangar', 12)}, False),
     'field-shelter': ('building/airfield/field-shelter', {'hangarAlbedo': ('shelter', 10)}, False),

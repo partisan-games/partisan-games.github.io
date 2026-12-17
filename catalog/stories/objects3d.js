@@ -196,6 +196,7 @@ export const aircraft = [
   { id: 'bombarder-b-17-3d', name: 'Boeing B-17 Flying Fortress', block: warplaneModule, stage: Stage3D,
     create: bomber(flyingFortressModule) },
   { id: 'bombarder-b-24-3d', name: 'Consolidated B-24 Liberator', block: warplaneModule, stage: Stage3D,
+    model: liberatorModule.description.model,
     looks: liberatorModule.looks, create: bomber(liberatorModule, liberatorModule.paint) },
   { id: 'bombarder-b-25-3d', name: 'North American B-25 Mitchell', block: warplaneModule, stage: Stage3D,
     looks: mitchellModule.looks, create: bomber(mitchellModule, mitchellModule.paint) },

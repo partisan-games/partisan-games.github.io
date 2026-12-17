@@ -504,8 +504,8 @@
       "name": "Potez 25",
       "country": "Francuska, licenca Ikarus",
       "armies": ["Kraljevina", "NDH", "partizani"],
-      "whereWhen": "Prebeg Kluza partizanima, Kozara 1942; NDH: izviđačke eskadrile; Kluzov Potez dobija mitraljez „šarac”, bombe se bacaju rukom, uništen na zemlji u Lušci Palanci 6. 7. 1942; Kluz zadržava ustaške oznake; pred poslednji let spremljene bombe 2 × 100, 4 × 50 i nekoliko od 2 kg",
-      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz), [Lazarević, str. 41–46](https://znaci.org/00001/239_2.pdf), [Leković, str. 37, 69](https://znaci.org/00001/295.pdf), [Vazduhoplovstvo u NOR, str. 12–16, 23–24](https://znaci.org/00003/719.pdf)",
+      "whereWhen": "Prebeg Kluza partizanima, Kozara 1942; NDH: izviđačke eskadrile; Kluzov Potez dobija mitraljez „šarac”, bombe se bacaju rukom, uništen na zemlji u Lušci Palanci 6. 7. 1942; Kluz isprva zadržava ustaške oznake; pred poslednji let spremljene bombe 2 × 100, 4 × 50 i nekoliko od 2 kg. Kluzov XXV A2 nosio je broj 5007. Likso i Čanak opisuju ga kao maslinastozelen. Naknadni izveštaj o letu nad Dubicom beleži delimično premazan grb na krilima i krug sa petokrakom pri rubu.",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz), [Lazarević, str. 41–46](https://znaci.org/00001/239_2.pdf), [Leković, str. 37, 69](https://znaci.org/00001/295.pdf), [Vazduhoplovstvo u NOR, str. 12–16, 23–24](https://znaci.org/00003/719.pdf), [Likso i Čanak, broj 5007 i boja](https://pdfcoffee.com/hrzuiisvjetskomratu-pdf-free.html), [Leković, str. 51](https://znaci.org/00001/295.pdf#page=47)",
       "models": ["3d/potez-25"],
       "statistics": ["potez"]
     },

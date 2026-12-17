@@ -1,4 +1,62 @@
 {
+ "aircraft/potez-25/model.glb": {
+  "ndh": [
+   { "mark": "ndh", "at": [1.5, 109.8, -155.5], "normal": [1, 0.02, -0.092], "up": [0, 1, 0], "width": 17, "height": 17 },
+   { "mark": "ndh", "at": [-1.5, 109.8, -155.5], "normal": [-1, 0.02, -0.092], "up": [0, 1, 0], "width": 17, "height": 17 },
+   { "mark": "ndh", "at": [211, 136.31, 71], "normal": [0, 1, -0.19], "up": [0, 0.19, 1], "width": 24, "height": 24 },
+   { "mark": "ndh", "at": [-211, 136.31, 71], "normal": [0, 1, -0.19], "up": [0, 0.19, 1], "width": 24, "height": 24 },
+   { "mark": "potez-5007", "at": [13.15, 77, -51], "normal": [1, 0, -0.087], "up": [0, 1, 0], "width": 31, "height": 9 },
+   { "mark": "potez-5007", "at": [-13.15, 77, -51], "normal": [-1, 0, -0.087], "up": [0, 1, 0], "width": 31, "height": 9 }
+  ],
+  "partisans": [
+   { "mark": "red-star", "at": [1.5, 109.8, -155.5], "normal": [1, 0.02, -0.092], "up": [0, 1, 0], "width": 20, "height": 20 },
+   { "mark": "red-star", "at": [-1.5, 109.8, -155.5], "normal": [-1, 0.02, -0.092], "up": [0, 1, 0], "width": 20, "height": 20 },
+   {
+    "mark": "red-star",
+    "at": [169, 52.65, 67],
+    "normal": [0, -1, 0],
+    "up": [0, 0, 1],
+    "width": 22,
+    "height": 22
+   },
+   {
+    "mark": "potez-5007",
+    "at": [13.15, 77, -51],
+    "normal": [1, 0, -0.087],
+    "up": [0, 1, 0],
+    "width": 31,
+    "height": 9
+   },
+   {
+    "mark": "potez-5007",
+    "at": [-13.15, 77, -51],
+    "normal": [-1, 0, -0.087],
+    "up": [0, 1, 0],
+    "width": 31,
+    "height": 9
+   }
+  ]
+ },
+ "vehicle/car/kubelwagen-2/model.glb": {
+  "wehrmacht": [
+   {
+    "mark": "kubelwagen-wh-front",
+    "at": [0, 6.63, 18.27],
+    "normal": [0, 0, 1],
+    "up": [0, 1, 0],
+    "width": 4.1,
+    "height": 0.8
+   },
+   {
+    "mark": "kubelwagen-wh-rear",
+    "at": [2.1, 5.72, -18.19],
+    "normal": [0, 0, -1],
+    "up": [0, 1, 0],
+    "width": 1.45,
+    "height": 1.24
+   }
+  ]
+ },
  "vehicle/armored-car/ab-41/german-dunkelgrau-retopo.glb": {
   "wehrmacht": [
    {

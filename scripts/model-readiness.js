@@ -186,11 +186,13 @@ async function registeredEntries() {
     if (record.guns?.length || record.bombs) requiredStates.push('attack')
     entries.push({ id, ...record, role, states: aircraftStates, requiredStates })
   }
-  // a flown plane outside the pool, under the catalogue's story of its full name
+  // Match standalone flown aircraft to their exact catalogue mesh where specified.
   const pooled = new Set(Object.values(aircraft).map(record => record.file))
   for (const { name, description } of flownPlanes.filter(({ description }) => !pooled.has(description.model.file))) {
-    const story = aircraftStories.find(candidate => candidate.name.endsWith(name))
-    entries.push({ id: story?.id.replace(/-3d$/, '') ?? name, name: story?.name ?? name, file: description.model.file,
+    const { file } = description.model
+    const story = aircraftStories.find(candidate => candidate.model?.file === file)
+      ?? aircraftStories.find(candidate => candidate.name.endsWith(name))
+    entries.push({ id: story?.id.replace(/-3d$/, '') ?? name, name: story?.name ?? name, file,
       role: 'player-aircraft', states: aircraftStates, requiredStates: ['idle', 'move', 'land', 'dead', 'wreck', 'attack'],
       discPropellers: description.discPropellers })
   }

@@ -3,24 +3,35 @@
  * An action is on while any of its key codes is held.
  */
 export const keys = {
+  // a body that does not aim moves on either the arrows or WASD
   up: { codes: ['ArrowUp', 'KeyW'], label: '↑ or W' },
   down: { codes: ['ArrowDown', 'KeyS'], label: '↓ or S' },
   left: { codes: ['ArrowLeft', 'KeyA'], label: '← or A' },
   right: { codes: ['ArrowRight', 'KeyD'], label: '→ or D' },
-  strafeLeft: { codes: ['PageUp', 'KeyQ'], label: 'Q' },
-  strafeRight: { codes: ['PageDown', 'KeyE'], label: 'E' },
+  // one that aims moves on WASD and aims on the arrows, so a laptop needs no mouse (owner)
+  forward: { codes: ['KeyW'], label: 'W' },
+  back: { codes: ['KeyS'], label: 'S' },
+  strafeLeft: { codes: ['KeyA'], label: 'A' },
+  strafeRight: { codes: ['KeyD'], label: 'D' },
+  turnLeft: { codes: ['ArrowLeft'], label: '←' },
+  turnRight: { codes: ['ArrowRight'], label: '→' },
+  lookUp: { codes: ['ArrowUp'], label: '↑' },
+  lookDown: { codes: ['ArrowDown'], label: '↓' },
   // CapsLock runs while its lock is on, read from the key event, so it is not a held code
   run: { codes: [], lock: 'CapsLock', label: 'CapsLock' },
-  jump: { codes: ['Space'], label: 'Space' },
-  attack2: { codes: ['KeyC'], label: 'C' },
+  // Space fires, so the jump is under the left hand (owner)
+  jump: { codes: ['KeyE'], label: 'E' },
+  brake: { codes: ['Space'], label: 'Space' },
+  // the second weapon of every game: a grenade, bomb, rocket or machine gun
+  attack2: { codes: ['Enter'], label: 'Enter' },
+  special: { codes: ['Enter'], label: 'Enter' },
   // held, it keeps the character down (owner, 2026-12-10)
   crouch: { codes: ['ShiftLeft'], label: 'Left Shift' },
-  special: { codes: ['KeyV'], label: 'V' },
   pause: { codes: ['Escape'], label: 'Esc' },
 }
 
 /** Games pick the attack key; 'pointer' is the left mouse button. */
-export const defaultAttackKey = 'Enter'
+export const defaultAttackKey = 'Space'
 export const attackLabels = { Enter: 'Enter', Space: 'Space', pointer: 'Mouse', rightPointer: 'Right click' }
 
 /** Two players share one keyboard in Syrmian Front, Uprising in Montenegro and Partisan Squadron; the left one also aims the Uprising cannon. */

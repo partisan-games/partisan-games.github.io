@@ -221,12 +221,6 @@
   }
  },
  "pixelArt": {
-  "models/aircraft/ju52/model.glb": {
-   "aileron1#base.mtl.001": "models/aircraft/ju52/pixel-art/aileron1-base-mtl-001.webp",
-   "detail1#detail1.mtl.001": "models/aircraft/ju52/pixel-art/detail1-detail1-mtl-001.webp",
-   "detail2#detail2.mtl.001": "models/aircraft/ju52/pixel-art/detail2-detail2-mtl-001.webp",
-   "engine1_2#base.mtl.001": "models/aircraft/ju52/pixel-art/aileron1-base-mtl-001.webp"
-  },
   "models/vehicle/train/proleterka/model.glb": {
    "black": "models/vehicle/train/proleterka/pixel-art/green.webp",
    "glass": "models/vehicle/train/proleterka/pixel-art/green.webp",

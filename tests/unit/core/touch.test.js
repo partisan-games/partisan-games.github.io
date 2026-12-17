@@ -52,15 +52,47 @@ test('when the buttons wrap into more rows, what stands in the corner rises abov
 test('holding a touch button does not open the browser menu', t => {
   const touch = new Touch({ useJoystick: true, buttonDict: { attack: 'attack' } })
   t.after(() => touch.end())
-  for (const button of document.querySelectorAll('.joystick-btn, .game-btn')) {
+  for (const button of document.querySelectorAll('.game-btn')) {
     const longPress = new MouseEvent('contextmenu', { bubbles: true, cancelable: true })
     button.dispatchEvent(longPress)
     assert.ok(longPress.defaultPrevented)
   }
 })
 
-test('the joystick shows only the arrows its game uses', t => {
+test('the ring holds only the ways its game uses', t => {
   const touch = new Touch({ useJoystick: true, arrows: ['down', 'left', 'right'] })
   t.after(() => touch.end())
-  assert.equal(document.querySelectorAll('.joystick-btn').length, 3)
+  const finger = (type, y) => document.body.dispatchEvent(new PointerEvent(type,
+    { bubbles: true, pointerType: 'touch', pointerId: 3, clientX: 100, clientY: 400 + y }))
+  finger('pointerdown', 0)
+  finger('pointermove', -60)
+  assert.equal(touch.up, false)
+  finger('pointermove', 60)
+  assert.equal(touch.down, true)
+  finger('pointerup', 60)
+  assert.equal(touch.down, false)
+})
+
+test('a game may show the cross of arrows kept in reserve instead of the ring, only the arrows it uses', t => {
+  const touch = new Touch({ useJoystick: true, arrowPad: true, arrows: ['down', 'left', 'right'] })
+  t.after(() => touch.end())
+  const arrows = document.querySelectorAll('.joystick-btn')
+  assert.equal(arrows.length, 3)
+  assert.equal(document.querySelector('.joystick-knob'), null)
+  arrows[0].dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }))
+  assert.equal(touch.down, true)
+  arrows[0].dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }))
+  assert.equal(touch.down, false)
+})
+
+test('the fire button over the ring fires as the one on the right does, and goes with the ring', t => {
+  const touch = new Touch({ useJoystick: true, leftFire: true, buttonDict: { attack: 'fire' } })
+  t.after(() => touch.end())
+  const left = document.querySelector('.left-fire')
+  left.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 4 }))
+  assert.equal(touch.attack, true)
+  left.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 4 }))
+  assert.equal(touch.attack, false)
+  touch.end()
+  assert.equal(document.querySelector('.left-fire'), null)
 })

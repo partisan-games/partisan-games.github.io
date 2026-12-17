@@ -6,17 +6,25 @@ import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 
 const press = (element, type) => element.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true }))
 
+/** A thumb that touches the left half of the game and pushes the ring `x` and `y` of its radius, then lets go on `up()`. */
+function thumb(x, y) {
+  const finger = (type, dx = 0, dy = 0) => document.body.dispatchEvent(new PointerEvent(type,
+    { bubbles: true, pointerType: 'touch', pointerId: 7, clientX: 100 + dx, clientY: 400 + dy }))
+  finger('pointerdown')
+  finger('pointermove', x * 60, y * 60)
+  return { up: () => finger('pointerup', x * 60, y * 60) }
+}
+
 test('on a touch screen without a keyboard, a held touch control counts as a pressed key', t => {
   const input = new Input({ useKeyboard: false, useJoystick: true })
   t.after(() => input.end())
-  const down = document.querySelectorAll('.joystick-btn')[1]
 
-  press(down, 'pointerdown')
+  const held = thumb(0, .8)
   assert.equal(input.down, true)
   assert.equal(input.keyPressed, true)
   assert.equal(input.controlsPressed, true)
 
-  press(down, 'pointerup')
+  held.up()
   assert.equal(input.keyPressed, false)
   assert.equal(input.controlsPressed, false)
 })
@@ -41,16 +49,42 @@ test('inputs remove every document and window listener they add', t => {
   assert.equal(active.size, 0)
 })
 
-test('an arrow on the screen looks pressed while its key is held on the keyboard', t => {
+test('the ring on the screen leans the way its key is held on the keyboard', t => {
   const input = new Input({ useKeyboard: true, useJoystick: true })
   t.after(() => input.end())
-  const up = document.querySelectorAll('.joystick-btn')[0]
+  const knob = document.querySelector('.joystick-knob')
   const key = type => document.dispatchEvent(new KeyboardEvent(type, { code: 'ArrowUp', bubbles: true }))
 
   key('keydown')
-  assert.ok(up.classList.contains('held'))
+  assert.match(knob.style.translate, /-50% \+ -90%/)
   key('keyup')
-  assert.ok(!up.classList.contains('held'))
+  assert.equal(knob.style.translate, '')
+})
+
+test('the ring appears under the thumb, holds the ways it is pushed past its middle, and runs at its edge', t => {
+  const input = new Input({ useKeyboard: false, useJoystick: true })
+  t.after(() => input.end())
+  const ring = document.querySelector('.joystick')
+
+  const gentle = thumb(.2, -.5)
+  assert.ok(ring.classList.contains('held'))
+  assert.equal(ring.style.left, '100px')
+  assert.equal(input.up, true)
+  assert.equal(input.right, false, 'a slight push aside is not a way')
+  assert.ok(input.stick.y < 0 && input.stick.y > -1, 'up, as far as it is pushed')
+  assert.ok(!input.run)
+  gentle.up()
+  assert.ok(!ring.classList.contains('held'))
+  assert.equal(input.stick, null)
+
+  const hard = thumb(0, -3)
+  assert.equal(input.stick.y, -1, 'no farther than the edge')
+  assert.ok(input.run, 'pushed to the edge, it runs')
+  hard.up()
+
+  const right = new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch', pointerId: 8, clientX: 900, clientY: 400 })
+  document.body.dispatchEvent(right)
+  assert.ok(!ring.classList.contains('held'), 'the right half is left to aiming')
 })
 
 test('switching between mouse and screen controls changes the live input without replacing it', t => {
@@ -67,10 +101,8 @@ test('switching between mouse and screen controls changes the live input without
   assert.equal(input.screen, screen)
   key('keydown')
   assert.equal(input.up, false, 'the keyboard is inactive in screen mode')
-  const up = document.querySelector('.joystick-btn')
-  press(up, 'pointerdown')
+  thumb(0, -.8)
   assert.equal(input.up, true, 'the screen joystick works in screen mode')
-  press(up, 'pointerup')
 
   input.setMode('mouse')
   assert.equal(input.up, false, 'switching modes releases held screen controls')
@@ -81,21 +113,21 @@ test('switching between mouse and screen controls changes the live input without
 test('first-person screen arrows strafe while keyboard arrows still turn', t => {
   const input = new Input({ ...inputLayouts.firstPerson, useJoystick: true, mode: 'screen' })
   t.after(() => input.end())
-  const [, , left, right] = document.querySelectorAll('.joystick-btn')
 
-  press(left, 'pointerdown')
+  let held = thumb(-.8, 0)
   assert.equal(input.left, false)
+  assert.equal(input.turnLeft, false)
   assert.equal(input.strafeLeft, true)
-  press(left, 'pointerup')
+  held.up()
 
-  press(right, 'pointerdown')
+  held = thumb(.8, 0)
   assert.equal(input.right, false)
   assert.equal(input.strafeRight, true)
-  press(right, 'pointerup')
+  held.up()
 
   input.setMode('mouse')
   document.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowLeft', bubbles: true }))
-  assert.equal(input.left, true)
+  assert.equal(input.turnLeft, true)
   assert.equal(input.strafeLeft, false)
   document.dispatchEvent(new KeyboardEvent('keyup', { code: 'ArrowLeft', bubbles: true }))
 })
@@ -148,7 +180,7 @@ test('screen buttons expose movement, running, crouching and combat without forc
 
   const button = name => [...input.screen.presses]
     .find(([, { key }]) => key === name)?.[0]
-  for (const action of ['jump', 'run', 'crouch']) {
+  for (const action of ['jump', 'run']) {
     const element = button(action)
     assert.ok(element, `${action} has a screen button`)
     press(element, 'pointerdown')
@@ -157,6 +189,13 @@ test('screen buttons expose movement, running, crouching and combat without forc
     press(element, 'pointerup')
     assert.equal(input[action], false, `${action} releases`)
   }
+  const crouch = button('crouch')
+  press(crouch, 'pointerdown')
+  press(crouch, 'pointerup')
+  assert.equal(input.crouch, true, 'a tap crouches, as a thumb that drives cannot hold it')
+  press(crouch, 'pointerdown')
+  press(crouch, 'pointerup')
+  assert.equal(input.crouch, false, 'and another stands up')
   assert.equal(button('attack'), undefined)
   assert.equal(button('strafeLeft'), undefined)
   assert.equal(button('strafeRight'), undefined)

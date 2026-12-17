@@ -198,9 +198,14 @@ test('models that share a factory are separate actors, each with its own address
     assert.deepEqual(resolved.map(({ id }) => id), ids)
     for (const actor of resolved) assert.equal(actor.looks, undefined)
   }
-  const liberator = findStory(kinds, '3d/avioni/consolidated-b-24-liberator')
-  assert.equal(liberator.look.id, 'pixel-art')
-  assert.equal(findStory(kinds, '3d/avioni/consolidated-b-24-liberator/osnovna').look.id, 'original')
+})
+
+test('the Liberator has one catalogue model with two looks', () => {
+  const stories = kinds.flatMap(kind => kind.stories).filter(story => story.id.startsWith('bombarder-b-24'))
+  assert.deepEqual(stories.map(story => story.id), ['bombarder-b-24-3d'])
+  const path = '3d/avioni/consolidated-b-24-liberator'
+  assert.equal(findStory(kinds, path).look.id, 'pixel-art')
+  assert.equal(findStory(kinds, `${path}/osnovna`).look.id, 'original')
 })
 
 test('the worker chooses his weapon apart from his clothes and opens with a rifle', () => {

@@ -18,6 +18,6 @@ export const uiTexts = {
     strafeLeft: 'strafe left', strafeRight: 'strafe right', run: 'run', jump: 'jump', sneak: 'sneak', brake: 'brake',
     attack: 'attack', shoot: 'shoot', machineGun: 'machine gun', bomb: 'bomb', grenade: 'grenade', rocket: 'rocket',
     takeWeapon: 'take weapon', chargeAndFire: 'hold to charge, release to fire',
-    raiseBarrel: 'raise the barrel', lowerBarrel: 'lower the barrel',
+    raiseBarrel: 'raise the barrel', lowerBarrel: 'lower the barrel', turret: 'turn the turret',
   },
 }

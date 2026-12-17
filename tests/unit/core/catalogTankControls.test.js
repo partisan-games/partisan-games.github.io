@@ -32,12 +32,12 @@ test('catalogue tank keys retain MOVE preview, override it in reverse, and stop 
 test('tank controls fire and traverse the turret, stop on destruction and end their input when the look changes', () => {
   const body = new Character({ wreckState: true }), turret = new Group()
   let ended = 0
-  const input = { attack: true, strafeLeft: true, screen: {}, end: () => ended++ }
+  const input = { attack: true, screen: { left: true }, end: () => ended++ }
   const keys = tankKeys(body, input, [[turret]])
   keys.update(.1)
   assert.equal(body.state, 'attack')
   assert.ok(turret.rotation.y > 0)
-  input.strafeLeft = false
+  input.screen.left = false
   input.screen.right = true
   const before = turret.rotation.y
   keys.update(.1)

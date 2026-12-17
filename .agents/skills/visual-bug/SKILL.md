@@ -28,6 +28,8 @@ Uglovi (vlasnik): bez teksture (`click:[data-texture]`), u pokretu (`data-state`
 
 - Kada se pri okretanju kupole „cepa tekstura”, proveri pripadnost trouglova kupoli i trupu, osu ležišta i roditelje oznaka. Snimi početni položaj, okretanje ulevo, udesno i unazad, iz istog kosog pogleda na krov. [Primer Panzer I](../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće) imao je ploče trupa u kupoli i pomerenu osu.
 - Pri poređenju pre i posle izvoza poredi trouglove u prostoru modela zajedno s UV i materijalom. Draco može promeniti redosled temena i ciklično poređati uglove trougla. Toleranciju veži za kvantizaciju izvoza, uz proveru početnog položaja cevi i oznaka.
+- Za likove postavi istu fazu istog klipa i isti izgled na obe mreže. Uporedi lice, šake i pregibe odeće u mirovanju i u pozama koje igra koristi, posebno u hodu i čučnju.
+- Za prekidač teksture sačekaj da varijacija bude spremna, pa proveri sva tri prikaza iz istog kadra. Slika treba da nestane pri isključenju i da se posle ponovnog uključenja vrati isti izgled. Za projektovane teksture prati i [pravilo o uniformama šejdera](../../../docs/OBRADA-3D.md#model-sa-slikom-viđen-bez-nje).
 
 - Uzrok imenuj tačno i ispravi u izvoru (skript, pa ponovo izvoz), ne krpi jedan fajl; zajednički kod dobija test koji bez ispravke pada.
 - Ponovi istu probu i uporedi snimke istog pogleda pre i posle; izmena koja menja nešto netraženo vraća se.

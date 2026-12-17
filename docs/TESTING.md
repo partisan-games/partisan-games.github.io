@@ -74,6 +74,10 @@ Broj šejdera nije mera curenja: deljeni renderer ih čuva i prevodi materijal t
 
 Tasteri u katalogu (kupola, krilca) stižu tek kad je platno u fokusu: pre tastera ide `click:#canvas-3d`, pa `ArrowLeft:2000`; bez toga se ništa ne pomera i greška se ne vidi.
 
+Za poređenje modela drži isti položaj i zum kamere, isti izgled i istu fazu animacije. Zaustavi petlju kataloga i postavi tačno vreme klipa za svaki kadar. Uključi poglede odozgo i odozdo, kao i uobičajene poze iz igre. Za prekidač teksture prvo sačekaj da su slike učitane i da je varijacija spremna. Snimi početni kadar, kadar bez teksture i kadar po ponovnom uključenju. Proveri da je srednji kadar zaista bez teksture i da vraćeni kadar odgovara početnom.
+
+Za potvrdu modela koji koriste katalog i igra prati uspešan odgovor za konkretan resurs. Sama putanja može da ostane ista pri zameni, pa po potrebi poredi sadržaj odgovora sa završnim fajlom. Za model koji se učitava tek posle izbora prvo izaberi odgovarajući avion ili vozilo.
+
 ## Granice provera
 
 - **Izgled** se proverava okom, igranjem, bez obavezne serije screenshot-ova svake teme i ekrana. Prolaz testova, offline kadar i različiti hashovi kadrova ne dokazuju prirodnu animaciju ni vlasnikovo prihvatanje; izdvojen PNG ili GIF nije dokaz igre.

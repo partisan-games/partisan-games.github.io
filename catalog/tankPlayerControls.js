@@ -20,8 +20,8 @@ export function tankKeys(body, input, turrets = []) {
       body.steer({ ahead: held || heldBefore ? ahead : body.state === 'move' ? 1 : 0, turn })
       heldBefore = held
       if (input.attack) body.attack()
-      const traverse = Number(Boolean(key('ArrowLeft') || input.screen?.left || input.strafeLeft))
-        - Number(Boolean(key('ArrowRight') || input.screen?.right || input.strafeRight))
+      const traverse = Number(Boolean(key('ArrowLeft') || input.screen?.left))
+        - Number(Boolean(key('ArrowRight') || input.screen?.right))
       const lift = Number(Boolean(key('ArrowUp') || input.screen?.up)) - Number(Boolean(key('ArrowDown') || input.screen?.down))
       aimTurrets(turrets, traverse, lift, dt)
     },

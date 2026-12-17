@@ -212,3 +212,13 @@ test('the point a view aims at is the ground the charged range lays the shell on
   assert.ok(Math.abs(at.y) < 1e-9, 'laid on the ground')
   assert.ok(Math.abs(at.z - (muzzle.z + 40)) < .1 && Math.abs(at.x - muzzle.x) < 1e-6, 'forty metres ahead of the muzzle')
 })
+
+test('a tank whose turret turns lays its shell the way its gun points, not along its nose', () => {
+  const { gun, tank } = range({ x: 80, z: 80 })
+  gun.groundAt = () => 0
+  gun.power = 40
+  tank.gunWay = new THREE.Vector3(1, 0, 0)
+  const { muzzle } = gun.line
+  const at = gun.aimPoint()
+  assert.ok(Math.abs(at.x - (muzzle.x + 40)) < .1 && Math.abs(at.z - muzzle.z) < 1e-6, 'forty metres to the side of the muzzle')
+})

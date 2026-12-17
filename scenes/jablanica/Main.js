@@ -3,7 +3,7 @@ import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { Snow } from '/core3d/Particles.js'
 import { createMetalBarrel, createSphere } from '/core3d/geometry/index.js'
 import * as THREE from 'three'
-import { aimRate, description as cannon, models as cannonModels } from '/core3d/actor/derived/Cannon.js'
+import { aimRate, traverseRate, description as cannon, models as cannonModels } from '/core3d/actor/derived/Cannon.js'
 import leadCharacter from '/core3d/actor/characters/leadCharacter.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { Ammo, ammoReady } from '/core3d/physics/index.js'
@@ -12,7 +12,8 @@ import { healthBar, powerBar } from '/ui/components.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { requestModels } from '/core3d/assets/models.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
-import { keys } from '/core/io/keys.js'
+import { keys, attackLabels } from '/core/io/keys.js'
+import KeyTurn from '/core/gameplay/controllers/KeyTurn.js'
 import { icons } from '/core/io/icons.js'
 import { bankHeight, buildCanyon } from './Canyon.js'
 import { buildFort } from './Fort.js'
@@ -61,8 +62,10 @@ const controlKeys = {
   [keys.right.label]: uiTexts.controls.right,
   [keys.up.label]: uiTexts.controls.raiseBarrel,
   [keys.down.label]: uiTexts.controls.lowerBarrel,
-  [`Mouse or ${keys.jump.label}`]: uiTexts.controls.shoot,
+  [`${attackLabels.Space} or ${attackLabels.pointer}`]: uiTexts.controls.shoot,
 }
+
+const way = (more, less) => (more ? 1 : 0) - (less ? 1 : 0)
 
 export default class CannonScene extends Scene3D {
   constructor() {
@@ -80,7 +83,9 @@ export default class CannonScene extends Scene3D {
     // stands for Space, held to charge and let go to fire
     // it faces the fort, down -z
     const { body, model, keys, chase } = leadCharacter(this, cannon, { yaw: Math.PI / 2, health: stations.length * memberHealth,
-      input: { useKeyboard: true, buttonDict: { jump: icons.shoot } } })
+      input: { useKeyboard: true, buttonDict: { attack: icons.shoot } } })
+    // the arrows turn the gun and raise the barrel as slowly as WASD does
+    keys.turning = new KeyTurn({ yaw: traverseRate, pitch: aimRate })
     Object.assign(this, { player: body, cannon: model, input: keys.input })
     this.aimCamera = chase.view.chaseCamera
     this.aimCamera.lookAt = [0, cameraAimHeight(body), -16]
@@ -280,12 +285,14 @@ export default class CannonScene extends Scene3D {
   update(dt, t) {
     if (this.surrender.pending) return
     if (this.surrender.ceasefire) this.queuedShot = false
-    this.player.look(0, aimRate * dt * ((this.input.up ? 1 : 0) - (this.input.down ? 1 : 0)))
+    // WASD turns the gun and raises the barrel too; the arrows do it through the gun's keys
+    const { input } = this
+    this.player.look(traverseRate * dt * way(input.strafeLeft, input.strafeRight), aimRate * dt * way(input.forward, input.back))
     if (this.aimCamera) this.aimCamera.lookAt[1] = cameraAimHeight(this.player)
     super.update(dt, t)
     this.barrel.rotation.x = this.player.pitch
     // the mouse button or Space, held, charges the shot; Space, released, fires it
-    const spaceHeld = this.input.jump
+    const spaceHeld = this.input.attack
     if (this.input.pressed.pointer || spaceHeld) this.power.charge(dt)
     if (this.spaceHeld && !spaceHeld) this.fire()
     this.spaceHeld = spaceHeld

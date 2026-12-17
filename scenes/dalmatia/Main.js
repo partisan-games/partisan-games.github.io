@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import Scene3D from '/core/Scene3D.js'
 import { createSun, dirLight, hemLight } from '/core3d/light.js'
 import { isTouchScreen } from '/config.js'
+import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { ammoReady, createTerrainBodyFromData } from '/core3d/physics/index.js'
 import limitVisibility from '/core3d/visibility.js'
@@ -60,7 +61,7 @@ const gunField = ({ x, z, front }) => [0, .25, .5, .75].map(share =>
 export default class RaceThroughDalmatiaScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [keys.jump.label]: uiTexts.controls.brake },
+      controlKeys: { ...baseControls, [keys.brake.label]: uiTexts.controls.brake },
       reportText: text.report, customStartScreen,
     })
   }
@@ -231,6 +232,8 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     this.audioPlayer = () => this.vehicle
     this.add(this.vehicle)
     this.addMesh(...this.vehicle.wheelMeshes)
+    // on a touch screen the right thumb looks round the car
+    if (isTouchScreen) this.controllers.push(new TouchLook(this.vehicle))
 
     this.armor = new Health({ maximum: toughness('armoredCar').health })
     // the car's body meets nothing but what stands up from the ground, as its wheels are rays

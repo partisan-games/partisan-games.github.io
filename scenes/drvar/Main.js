@@ -42,6 +42,7 @@ import { createTexture } from '/core3d/helpers.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
+import AimAssist from '/core/gameplay/controllers/AimAssist.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
@@ -278,7 +279,9 @@ export default class DrvarScene extends Scene3D {
       rifle: resistanceFighter.twoHandedWeapon, machineGun: sovietPartisan.twoHandedWeapon,
     })
     this.session.scope.add(() => this.disposeScene(this.weaponView.overlay.scene))
-    this.controllers.push(new WalkKeys(this.player, input), new MouseLook(this.player), this.touchLook, this.trigger)
+    const mouseLook = new MouseLook(this.player)
+    this.controllers.push(new WalkKeys(this.player, input), mouseLook, this.touchLook,
+      new AimAssist(this.player, { off: () => mouseLook.aiming }), this.trigger)
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: gunSounds.rifle.shot })
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera, weaponSrc: null, behind: 0,

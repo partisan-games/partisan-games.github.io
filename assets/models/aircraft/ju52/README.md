@@ -1,8 +1,10 @@
 # Junkers Ju 52
 
-[model.glb](model.glb) koriste [katalog](../../../../pages/catalog.html#3d/letelice/ju-52) i nivo Drvar kroz isti prikaz.
+[model.glb](model.glb) sa 5.392 trougla koriste [katalog](../../../../pages/catalog.html#3d/junkers-ju-52) i nivo Drvar kroz isti prikaz. Krila su pojednostavljena uz očuvane trup, antenu i tri elise. Sa svakog motora uklonjene su po dve preklopljene četvrtaste plohe koje su štrčale u prikazu bez tekstura. Obris motora sada daje postojeća kružna mreža.
 
-Izgledi: model podrazumevano nosi osnovne slike (vlasnik); pixel art su slike u [pixel-art/](pixel-art/), koje katalog nudi na istom modelu, a crta ih [pixel-models.py](../../../../scripts/pixel-models.py).
+[Drvar](../../../../pages/catalog.html#3d/avioni/junkers-ju-52/drvar) je podrazumevani izgled u katalogu. „Osnovna” je dostupan izbor na istoj geometriji i izgled koji koristi nivo Drvar. Novi [atlas](drvar/corrugated.webp) daje trupu i krilima maslinastozelenu kamuflažu i ističe rebrasti lim. Crtež je poravnat sa izvornim UV rasporedom. Upotrebu Ju 52 kod Drvara potvrđuju [arhivske fotografije u studiji o desantu](https://www.govinfo.gov/content/pkg/GOVPUB-D214-PURL-gpo38657/pdf/GOVPUB-D214-PURL-gpo38657.pdf#page=40). Kamuflaža je likovna rekonstrukcija za taj kontekst.
+
+Kamuflaža pokriva gornje i bočne površine. Donja strana krila, trupa i repa preuzima plavosivu oplatu i detalje sa osnovnog izgleda, prema UV mestima vidljivim odozdo. Materijal motora zadržava izvorni atlas.
 
 ## Poreklo i prava korišćenja
 

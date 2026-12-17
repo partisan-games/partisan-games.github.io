@@ -23,7 +23,7 @@ const partOf = (object, whole) => {
 
 /**
  * The gun of `tank`, a physics vehicle with `mesh`, `height`, `depth` and `input`, in its physics `world`: it fires
- * along the tank's nose when `input.attack` is released, at the living ones of `targets`, bodies with `x`, `y`, `z` and
+ * the way the tank's gun points (`gunWay`), or along its nose, when `input.attack` is released, at the living ones of `targets`, bodies with `x`, `y`, `z` and
  * `takeHit`, and at whatever stands in the world; a target may have a `mesh` among the world's solids, its body, and a
  * shell that strikes it hits that target. `groundAt(x, z)`, where the world gives it, is the ground's height that a shell
  * is laid on, so a tree or a wreck under the end of its range does not lift it; without it the shell is laid on the
@@ -50,7 +50,8 @@ export default class TankGun {
     const { mesh, height, depth } = this.tank
     mesh.updateMatrixWorld()
     const muzzle = this.tank.muzzle ?? mesh.localToWorld(new THREE.Vector3(0, height * .25, depth * .5))
-    return { muzzle, way: mesh.getWorldDirection(new THREE.Vector3()) }
+    // a tank whose turret turns fires the way its gun points
+    return { muzzle, way: this.tank.gunWay ?? mesh.getWorldDirection(new THREE.Vector3()) }
   }
 
   /** The ground `range` metres along `barrel` from `muzzle`, as the charged range lays the shell; `solids` are what the world has but the tank. */

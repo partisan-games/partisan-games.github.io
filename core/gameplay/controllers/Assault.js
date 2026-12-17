@@ -37,6 +37,14 @@ export class Squad {
     this.spots.push({ ...spot, holder: null })
   }
 
+  /** Releases the cover at this position and the attacker who was using it. */
+  removeSpot(at) {
+    const index = this.spots.findIndex(spot => spot.at === at)
+    if (index < 0) return
+    const [spot] = this.spots.splice(index, 1)
+    spot.holder?.take(null, null)
+  }
+
   /** Takes in `member`, an attacker, in the half after the last one's. */
   join(member) {
     member.half = this.members.length % 2

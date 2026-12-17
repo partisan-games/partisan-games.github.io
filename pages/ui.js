@@ -99,7 +99,7 @@ const section = (title, ...content) => {
   return element
 }
 
-/** The touch arrows and buttons, as a touch screen shows them: all the buttons the Vis fighter has, and a jump. */
+/** The ring and buttons, as a touch screen shows them: all the buttons the Vis fighter has, and a jump. */
 function touchControls() {
   const touch = new Touch({ useJoystick: true, buttonDict: { jump: null, ...inputLayouts.fighterBomber.buttonDict } })
   touch.buttonsResize.disconnect()

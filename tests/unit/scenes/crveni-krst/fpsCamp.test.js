@@ -181,7 +181,7 @@ test('camp crouch slows the prisoner, keeps his feet planted and suppresses spri
   let held = true
   const keys = new CharacterKeys(prisoner, { get crouch() {
     return held
-  }, up: true, run: true, jump: true })
+  }, forward: true, run: true, jump: true })
   keys.update(.2)
   prisoner.update(.2)
   assert.equal(prisoner.crouched, true)

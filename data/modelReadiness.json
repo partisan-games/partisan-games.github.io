@@ -39,14 +39,14 @@
     "bombarder-b-24": [
       {
         "file": "aircraft/consolidated-b-24-liberator/model.glb",
-        "triangles": 6498,
+        "triangles": 4271,
         "enemyReady": true
       }
     ],
     "p-40": [
       {
         "file": "aircraft/curtiss-p-40-warhawk/model.glb",
-        "triangles": 10673,
+        "triangles": 7612,
         "enemyReady": true
       }
     ],
@@ -130,7 +130,7 @@
     "hurricane": [
       {
         "file": "aircraft/hawker-hurricane/model.glb",
-        "triangles": 14656,
+        "triangles": 9176,
         "enemyReady": true
       }
     ],
@@ -298,7 +298,7 @@
     "potez-25": [
       {
         "file": "aircraft/potez-25/model.glb",
-        "triangles": 13982,
+        "triangles": 10808,
         "enemyReady": true
       }
     ],
@@ -326,28 +326,28 @@
     "lysander": [
       {
         "file": "aircraft/westland-lysander/model.glb",
-        "triangles": 6290,
+        "triangles": 5435,
         "enemyReady": true
       }
     ],
     "yak-1": [
       {
         "file": "aircraft/yakovlev-yak-1/model.glb",
-        "triangles": 9172,
+        "triangles": 6104,
         "enemyReady": true
       }
     ],
     "yak-3": [
       {
         "file": "aircraft/yakovlev-yak-3/model.glb",
-        "triangles": 14411,
+        "triangles": 10978,
         "enemyReady": true
       }
     ],
     "yak-7": [
       {
         "file": "aircraft/yakovlev-yak-7/model.glb",
-        "triangles": 7566,
+        "triangles": 5124,
         "enemyReady": true
       }
     ],
@@ -984,7 +984,7 @@
     "kubelwagen-2": [
       {
         "file": "vehicle/car/kubelwagen-2/model.glb",
-        "triangles": 6378,
+        "triangles": 2886,
         "enemyReady": true
       }
     ],

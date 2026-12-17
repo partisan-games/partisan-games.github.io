@@ -15,10 +15,10 @@ export const models = [ju52Model]
 
 /** The transport's view: +X is its nose; the body owns flight, dropping and the fall. */
 export default class Ju52 {
-  constructor(body) {
+  constructor(body, model = ju52Model) {
     this.body = body
     this.mesh = new Group()
-    const figure = loadedModel(ju52Model).clone(true)
+    const figure = loadedModel(model).clone(true)
     figure.position.y = -body.size.height / 2
     this.mesh.add(figure)
     this.propellers = []

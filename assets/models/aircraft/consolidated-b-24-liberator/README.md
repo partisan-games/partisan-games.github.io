@@ -1,5 +1,7 @@
 # Consolidated B-24 Liberator
 
-[model.glb](model.glb) je bombarder Ratweek-a i kataloga, vlasnikov `b-24_liberator.glb`, bez slika; pixel art mu daje [izgled](../../../../core3d/actor/aircraft/liberatorLooks.js) iz tri nacrtana pogleda. Prost model ne treba više od 9.000 trouglova (vlasnik). Smanjen je [skriptom](../../../../scripts/glb-decimate.py) sa 8.349 na 6.498 trouglova, samo u materijalima trupa (`--materials` sa svim `Fuselage*`, `--texels 1 --shading 3 --tolerance .01`); elise i stakla ostaju cele. Manje od toga lomi gondole motora, otvara rupe ispod krila i krivi rep.
+[Model](model.glb) od 4.271 trougla koriste [katalog](../../../../pages/catalog.html#3d/avioni/consolidated-b-24-liberator) i [Ratweek](../../../../scenes/ratweek/README.md). Nastao je iz vlasnikovog `b-24_liberator.glb`. Kupole i cilindrični detalji su pojednostavljeni, a zaklonjene površine uklonjene. Sve četiri elise i komandne površine zadržavaju geometriju i ose okretanja.
+
+[Pixel art izgled](../../../../core3d/actor/aircraft/liberatorLooks.js) je podrazumevani i koristi tri nacrtana pogleda iz [pixel-art](pixel-art/).
 
 [propeller.glb](propeller.glb) je izdvojena trokraka elisa Hamilton Standard, prečnika jednog metra, koju dele B-25 i B-17.

@@ -6,14 +6,17 @@ const paintedHull = /^Fuselage(Main|Bottom|DarkGrey)(?:_NONE)?$/
 const film = 'varying vec3 vLiberatorPoint;\nvarying vec3 vLiberatorNormal;\n'
 
 function paint(original, project, direction, maps) {
+  const [deck, belly, side] = maps
   const material = original.clone()
+  // The catalogue toggles the projection through the standard material map.
+  material.map = deck
   material.roughness = .78
   material.metalness = 0
   material.customProgramCacheKey = () => 'liberator-airframe'
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, {
       liberatorProject: { value: project }, liberatorDirection: { value: direction },
-      liberatorDeck: { value: maps[0] }, liberatorBelly: { value: maps[1] }, liberatorSide: { value: maps[2] },
+      liberatorDeck: { value: deck }, liberatorBelly: { value: belly }, liberatorSide: { value: side },
     })
     shader.vertexShader = 'uniform mat4 liberatorProject;\nuniform mat3 liberatorDirection;\n' + film
       + shader.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
@@ -23,7 +26,7 @@ function paint(original, project, direction, maps) {
       `)
     shader.fragmentShader = 'uniform sampler2D liberatorDeck, liberatorBelly, liberatorSide;\n' + film
       + shader.fragmentShader.replace('#include <map_fragment>', /* glsl */ `
-        #include <map_fragment>
+        #ifdef USE_MAP
         {
           vec3 point = clamp(vLiberatorPoint, 0.0, 1.0);
           vec3 normal = normalize(vLiberatorNormal);
@@ -38,6 +41,7 @@ function paint(original, project, direction, maps) {
           float sideWeight = max(center, tail) * smoothstep(0.14, 0.8, abs(normal.x));
           diffuseColor.rgb = mix(mix(belly, deck, over), side, sideWeight);
         }
+        #endif
       `)
   }
   return material

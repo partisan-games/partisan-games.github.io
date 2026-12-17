@@ -4,6 +4,7 @@ import { ammoReady } from '/core3d/physics/index.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
 import { isTouchScreen } from '/config.js'
+import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import { Object3D } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
@@ -21,9 +22,9 @@ import { wearMarkings } from '/core3d/markings.js'
 import Health from '/core/gameplay/Health.js'
 import { healthBar, powerBar } from '/ui/components.js'
 import { currentStyleClasses } from '/ui/styles.js'
-import { baseControls } from '/ui/Controls.js'
+import { tankControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
-import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken } from './kraljevo.js'
+import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken, watchSandbagContacts } from './kraljevo.js'
 import { buildValleyFloor, groundHeight, layValley } from './valley.js'
 import { description as germanMachineGunnerFull } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as ssSoldierFull } from '/core3d/actor/derived/ww2/SSSoldier.js'
@@ -99,7 +100,7 @@ const characters = [...Object.values(defenders), ...formation.map(({ description
 export default class Tank3DScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.chargeAndFire },
+      controlKeys: { ...tankControls, [attackLabels.Space]: uiTexts.controls.chargeAndFire },
       reportText: text.report,
       customStartScreen,
       canvasBackground: kraljevo.sky,
@@ -131,7 +132,7 @@ export default class Tank3DScene extends Scene3D {
     const lineBodies = lines.map(() => [])
     // the insurgents take each cover as soon as it stands
     const squad = new Squad({ lines: lineBodies, spots: [] })
-    const { gunVisuals, cover, wrecks, pieces } = layKraljevo(this.physics, spot => squad.addSpot(spot))
+    const { gunVisuals, cover, wrecks, pieces, bags } = layKraljevo(this.physics, spot => squad.addSpot(spot))
     this.session.scope.add(() => wrecks.forEach(wreck => wreck.end()))
     // a shot stops at the first bag, barricade or house in its way
     const obstacleAt = shotCover(cover)
@@ -140,7 +141,7 @@ export default class Tank3DScene extends Scene3D {
     this.distantPieces = await buildNear(pieces, { from: kraljevo.start, within: kraljevo.nearby, scope: this.session.scope })
     if (this.ui.ended) return
 
-    this.layout = { cover, gunVisuals, obstacleAt, sees, squad, lineBodies }
+    this.layout = { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags }
     // The choice screen already looks down the approach, before a chosen tank brings its chase camera.
     const { x, z } = kraljevo.start
     const y = groundHeight(x, z)
@@ -160,10 +161,13 @@ export default class Tank3DScene extends Scene3D {
    * every fighter of the battle, which fights the tanks from the start.
    */
   async prepare(choice) {
-    const { cover, gunVisuals, obstacleAt, sees, squad, lineBodies } = this.layout
+    const { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags } = this.layout
     // a tank has no jump, so it fires on Space and brakes by driving back
     this.player = new Tank({ kind: choice, world: this.physics, camera: this.camera, pos: { ...kraljevo.start, y: 1 }, attackKey: 'Space' })
+    this.session.scope.add(watchSandbagContacts(this.physics, this.player.body, bags, cover, at => squad.removeSpot(at)))
     this.add(this.player)
+    // on a touch screen the right thumb turns the turret
+    if (isTouchScreen) this.controllers.push(new TouchLook(this.player))
 
     // a house in the street burns at its door
     this.smoke = new BigSmoke()
@@ -319,14 +323,14 @@ export default class Tank3DScene extends Scene3D {
     super.update(dt)
     this.loadThrow()
 
-    if ((this.player.input.left || this.player.input.right) && this.player.speed >= 20)
+    if ((this.player.driving.left || this.player.driving.right) && this.player.speed >= 20)
       this.trackMarks.leave({ mesh: this.player.mesh, wheelMeshes: this.player.wheelMeshes,
         ground: this.trackGround(this.player.mesh.position) })
     this.trackMarks.update(dt)
 
     this.physics.update(dt)
-    // the turret and gun follow the point the shot would be laid on
-    this.player.aimAt(this.tankGun.aimPoint(), dt)
+    // the player turns the turret; the gun rises toward the point the shot would be laid on
+    this.player.layGun(this.tankGun.aimPoint(), dt)
     this.smoke?.update(dt, t)
     this.fire?.update(dt, t)
 

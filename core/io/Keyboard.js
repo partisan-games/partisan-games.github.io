@@ -10,7 +10,10 @@ const preventSome = e => {
 class Keyboard {
   #capsLock = false
 
-  /** `touchPressesPointer`: whether a finger on the game holds the pointer as the mouse button does. */
+  /**
+   * `attackKey`: the code of the key that attacks, 'pointer' for the mouse button, or a list of them.
+   * `touchPressesPointer`: whether a finger on the game holds the pointer as the mouse button does.
+   */
   constructor({ listen = true, attackKey = defaultAttackKey, touchPressesPointer = true } = {}) {
     this.pressed = {}
     this.attackKey = attackKey
@@ -110,12 +113,36 @@ class Keyboard {
     return this.isDown(keys.right)
   }
 
+  get forward() {
+    return this.isDown(keys.forward)
+  }
+
+  get back() {
+    return this.isDown(keys.back)
+  }
+
   get strafeLeft() {
     return this.isDown(keys.strafeLeft)
   }
 
   get strafeRight() {
     return this.isDown(keys.strafeRight)
+  }
+
+  get turnLeft() {
+    return this.isDown(keys.turnLeft)
+  }
+
+  get turnRight() {
+    return this.isDown(keys.turnRight)
+  }
+
+  get lookUp() {
+    return this.isDown(keys.lookUp)
+  }
+
+  get lookDown() {
+    return this.isDown(keys.lookDown)
   }
 
   get run() {
@@ -131,9 +158,13 @@ class Keyboard {
     return this.isDown(keys.jump)
   }
 
+  get brake() {
+    return this.isDown(keys.brake)
+  }
+
   get attack() {
     if (this.listen && !gameplayInputAllowed()) return false
-    return this.pressed[this.attackKey]
+    return [this.attackKey].flat().some(key => this.pressed[key])
   }
 
   get attack2() {
