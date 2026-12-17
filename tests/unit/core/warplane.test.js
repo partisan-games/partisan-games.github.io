@@ -181,8 +181,14 @@ test('an enemy fighter makes pass after pass at the bomber, firing when it has i
 })
 
 test('a fighter whose rounds all go wide misses a bomber that swings side to side, as it does a steady one', () => {
+  // a repeatable draw of misses, one that hit when a miss allowed only for the bomber's speed across at the shot
+  let seed = 7
+  const random = () => {
+    seed = seed * 16807 % 2147483647
+    return seed / 2147483647
+  }
   const clock = new GameClock(), bomber = new Warplane({ clock, size: { length: 10, height: 3, width: 12 } })
-  const fighter = new Interceptor({ target: bomber, clock, x: 20, y: bomber.y + 10, z: -200, hitShare: 0 })
+  const fighter = new Interceptor({ target: bomber, clock, x: 20, y: bomber.y + 10, z: -200, hitShare: 0, random })
   for (let second = 0; second < 30; second++) {
     bomber.steer({ across: second % 2 ? 1 : -1 })
     play(clock, [bomber, fighter], 1)

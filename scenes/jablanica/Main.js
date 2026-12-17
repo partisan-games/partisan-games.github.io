@@ -75,7 +75,7 @@ export default class CannonScene extends Scene3D {
   }
 
   async init() {
-    await Promise.all([requestModels([...new Set([...cannonModels, ...crewModels, ...fighterModels, ...defenderModels])], { parallelAnimations: true }), ammoReady])
+    await Promise.all([requestModels([...new Set([...cannonModels, ...crewModels, ...fighterModels, ...defenderModels])]), ammoReady])
     // the keyboard also tracks a held pointer, which charges the shot on touch screens too; the fire button there
     // stands for Space, held to charge and let go to fire
     // it faces the fort, down -z

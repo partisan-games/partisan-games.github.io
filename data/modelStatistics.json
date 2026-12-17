@@ -920,7 +920,7 @@
   },
   "fiat-cr42": {
     "name": "Fiat CR.42 Falco",
-    "description": "Italijanski lovac dvokrilac; Mađari su ga vodili u Aprilskom ratu, a NDH ga je dobila posle kapitulacije Italije.",
+    "description": "Italijanski lovac dvokrilac. Mađari su ga koristili u Aprilskom ratu, a NDH ga je dobila posle kapitulacije Italije. Prikazani 383-7 služio je u 383. jurišnoj eskadrili u Zadru 1943. Izgled je rekonstruisan sa žuto-zeleno-smeđom kamuflažom, crvenom sedmicom i belim savojskim krstom na repu.",
     "group": "aircraft",
     "unladenMassKg": 1782,
     "speedKmh": 441,
@@ -928,6 +928,7 @@
     "armament": "1 × 12,7 mm i 1 × 7,7 mm Breda-SAFAT; do 200 kg bombi",
     "crew": "1",
     "source": "https://en.wikipedia.org/wiki/Fiat_CR.42_Falco",
+    "note": "Oznake i kamuflaža zadarskog primerka prema [profilu Richarda Warda](https://www.jets-are-for-kids.ch/pdf/fiat_cr42_ProfilePublications_16.pdf#page=11).",
     "models": [
       "3d/fiat-cr-42-falco"
     ]
@@ -1360,11 +1361,11 @@
   },
   "g-50": {
     "name": "Fiat G.50 bis Freccia",
-    "description": "Italijanski lovac; vazduhoplovstvo NDH dobilo ga je 1942.",
+    "description": "Italijanski lovac G.50 bis. Vazduhoplovstvo NDH dobilo ga je 1942. Andrija Arapović je 2. septembra 1944. preleteo iz vazduhoplovstva NDH partizanima na Vis. U Eskadrili za vezu Vrhovnog štaba avion je dobio belu osmicu na nosu, petokrake na trupu i krilima i partizansku zastavu na repu.",
     "group": "aircraft",
     "crew": "1",
     "source": "https://en.wikipedia.org/wiki/Fiat_G.50_Freccia",
-    "note": "NDH je 1942. dobila devet G.50 bis ([izvor](https://plane-encyclopedia.com/ww2/fiat-g-50-in-independent-state-of-croatia-service/)). Teret G.50 bis nije nađen. Brzina, masa, snaga, naoružanje iz infoboksa Vikipedije, [Fiat G.50 Freccia](https://en.wikipedia.org/wiki/Fiat_G.50_Freccia).",
+    "note": "NDH je 1942. dobila devet G.50 bis ([izvor](https://plane-encyclopedia.com/ww2/fiat-g-50-in-independent-state-of-croatia-service/)). Prelet primerka 3505 i partizanske oznake opisani su u časopisu [Maketar plus](https://www.maketarplus.com/dokumenta/2012-01.pdf#page=11). Teret G.50 bis nije nađen. Brzina, masa, snaga, naoružanje iz infoboksa Vikipedije, [Fiat G.50 Freccia](https://en.wikipedia.org/wiki/Fiat_G.50_Freccia).",
     "variant": "bis",
     "forwardGuns": [
       {

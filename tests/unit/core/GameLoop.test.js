@@ -81,3 +81,40 @@ test('a loop capped at 30 frames a second runs every other frame of a 60 Hz scre
   assert.equal(calls.length, 4)
   assert.ok(calls.slice(1).every(({ dt }) => Math.abs(dt - 1 / 30) < 1e-9))
 })
+
+test('a paused loop asks the screen for no frames, and asks one again on unpause', () => {
+  loop.start()
+  frames.step()
+  loop.pause()
+  loop.pause()
+  assert.equal(frames.pending, 0)
+  assert.equal(loop.isRunning, true)
+
+  loop.unpause()
+  loop.unpause()
+  assert.equal(frames.pending, 1)
+  frames.step()
+  assert.equal(frames.pending, 1)
+  assert.equal(calls.at(-1).dt, 0)
+})
+
+test('a scene that pauses during its frame is not called again until unpause', () => {
+  loop = new GameLoop(() => {
+    calls.push(1)
+    loop.pause()
+  })
+  loop.start()
+  frames.step()
+  frames.step()
+  assert.equal(calls.length, 1)
+  assert.equal(frames.pending, 0)
+})
+
+test('a loop stopped while paused starts again with one frame', () => {
+  loop.start()
+  loop.pause()
+  loop.stop()
+  assert.equal(loop.isRunning, false)
+  loop.start()
+  assert.equal(frames.pending, 1)
+})

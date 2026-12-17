@@ -85,6 +85,172 @@
    }
   ]
  },
+ "aircraft/arado-ar-196/model.glb": {
+  "luftwaffe": [
+   {
+    "mark": "cross",
+    "at": [
+     -0.24,
+     1.61,
+     -1.35
+    ],
+    "normal": [
+     -0.955,
+     0.275,
+     -0.105
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.48,
+    "height": 0.43,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "cross",
+    "at": [
+     -2.88,
+     1.685,
+     0.71
+    ],
+    "normal": [
+     0.072,
+     0.98,
+     -0.185
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.84,
+    "height": 0.72
+   },
+   {
+    "mark": "cross",
+    "at": [
+     -2.88,
+     1.555,
+     0.71
+    ],
+    "normal": [
+     -0.12,
+     -0.98,
+     0.14
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.86,
+    "height": 0.74
+   },
+   {
+    "mark": "luftwaffe-fin",
+    "at": [
+     -0.027,
+     2.22,
+     -2.91
+    ],
+    "normal": [
+     -1,
+     0,
+     -0.055
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.33,
+    "height": 0.36
+   },
+   {
+    "mark": "cross",
+    "at": [
+     0.24,
+     1.61,
+     -1.35
+    ],
+    "normal": [
+     0.955,
+     0.275,
+     -0.105
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.48,
+    "height": 0.43,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "cross",
+    "at": [
+     2.88,
+     1.685,
+     0.71
+    ],
+    "normal": [
+     -0.072,
+     0.98,
+     -0.185
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.84,
+    "height": 0.72
+   },
+   {
+    "mark": "cross",
+    "at": [
+     2.88,
+     1.555,
+     0.71
+    ],
+    "normal": [
+     0.12,
+     -0.98,
+     0.14
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.86,
+    "height": 0.74
+   },
+   {
+    "mark": "luftwaffe-fin",
+    "at": [
+     0.027,
+     2.22,
+     -2.91
+    ],
+    "normal": [
+     1,
+     0,
+     -0.055
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.33,
+    "height": 0.36
+   }
+  ]
+ },
  "aircraft/dornier-do-17/model.glb": {
   "luftwaffe": [
    {
@@ -6537,252 +6703,6 @@
    }
   ]
  },
- "aircraft/junkers-ju-87-a/model.glb": {
-  "luftwaffe": [
-   {
-    "mark": "cross",
-    "at": [
-     22,
-     11.5,
-     7
-    ],
-    "normal": [
-     -0.15,
-     0.988,
-     0
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "cross",
-    "at": [
-     -22,
-     11.5,
-     7
-    ],
-    "normal": [
-     0.15,
-     0.988,
-     0
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "cross",
-    "at": [
-     22,
-     10.15,
-     7
-    ],
-    "normal": [
-     0.13,
-     -0.985,
-     0.07
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "cross",
-    "at": [
-     -22,
-     10.15,
-     7
-    ],
-    "normal": [
-     -0.15,
-     -0.988,
-     0
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "cross",
-    "at": [
-     1.07,
-     12,
-     -12
-    ],
-    "normal": [
-     0.99,
-     0.126,
-     -0.068
-    ],
-    "up": [
-     -0.126,
-     0.992,
-     0.009
-    ],
-    "width": 3,
-    "height": 3
-   },
-   {
-    "mark": "cross",
-    "at": [
-     -1.07,
-     12,
-     -12
-    ],
-    "normal": [
-     -0.99,
-     0.111,
-     -0.068
-    ],
-    "up": [
-     0.111,
-     0.994,
-     0.008
-    ],
-    "width": 3,
-    "height": 3
-   }
-  ],
-  "partisans": [
-   {
-    "mark": "red-star",
-    "at": [
-     22,
-     11.5,
-     7
-    ],
-    "normal": [
-     -0.15,
-     0.988,
-     0
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "red-star",
-    "at": [
-     -22,
-     11.5,
-     7
-    ],
-    "normal": [
-     0.15,
-     0.988,
-     0
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "red-star",
-    "at": [
-     22,
-     10.15,
-     7
-    ],
-    "normal": [
-     0.13,
-     -0.985,
-     0.07
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "red-star",
-    "at": [
-     -22,
-     10.15,
-     7
-    ],
-    "normal": [
-     -0.15,
-     -0.988,
-     0
-    ],
-    "up": [
-     0,
-     0,
-     -1
-    ],
-    "width": 5,
-    "height": 5
-   },
-   {
-    "mark": "red-star",
-    "at": [
-     1.07,
-     12,
-     -12
-    ],
-    "normal": [
-     0.99,
-     0.126,
-     -0.068
-    ],
-    "up": [
-     -0.126,
-     0.992,
-     0.009
-    ],
-    "width": 3,
-    "height": 3
-   },
-   {
-    "mark": "red-star",
-    "at": [
-     -1.07,
-     12,
-     -12
-    ],
-    "normal": [
-     -0.99,
-     0.111,
-     -0.068
-    ],
-    "up": [
-     0.111,
-     0.994,
-     0.008
-    ],
-    "width": 3,
-    "height": 3
-   }
-  ]
- },
  "aircraft/focke-wulf-fw-190-a-4/model.glb": {
   "luftwaffe": [
    {
@@ -6904,6 +6824,256 @@
     ],
     "width": 2.5,
     "height": 2.5
+   }
+  ],
+  "luftwaffe-white-1": [
+   {
+    "mark": "cross",
+    "at": [
+     16,
+     3.6,
+     9
+    ],
+    "normal": [
+     -0.075,
+     0.995,
+     -0.069
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 4,
+    "height": 4
+   },
+   {
+    "mark": "cross",
+    "at": [
+     -16,
+     3.63,
+     9
+    ],
+    "normal": [
+     0.074,
+     0.995,
+     -0.066
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 4,
+    "height": 4
+   },
+   {
+    "mark": "cross",
+    "at": [
+     16,
+     2.16,
+     9
+    ],
+    "normal": [
+     0.112,
+     -0.994,
+     0.007
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 4,
+    "height": 4
+   },
+   {
+    "mark": "cross",
+    "at": [
+     -16,
+     2.18,
+     9
+    ],
+    "normal": [
+     -0.102,
+     -0.994,
+     -0.028
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 4,
+    "height": 4
+   },
+   {
+    "mark": "muted-cross",
+    "at": [
+     1.38,
+     4,
+     -10
+    ],
+    "normal": [
+     0.997,
+     0.015,
+     -0.082
+    ],
+    "up": [
+     -0.014,
+     1,
+     0.001
+    ],
+    "width": 2.5,
+    "height": 2.5,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "muted-cross",
+    "at": [
+     -1.33,
+     4,
+     -10
+    ],
+    "normal": [
+     -0.996,
+     -0.016,
+     -0.086
+    ],
+    "up": [
+     -0.016,
+     1,
+     -0.001
+    ],
+    "width": 2.5,
+    "height": 2.5,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "white-1",
+    "at": [
+     -1.56,
+     4.45,
+     -5.3
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 1.37,
+    "height": 2.2,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "white-1",
+    "at": [
+     1.6,
+     4.45,
+     -5.3
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 1.37,
+    "height": 2.2,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "white-gruppe-bar",
+    "at": [
+     -1.11,
+     3.9,
+     -12.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 1.5,
+    "height": 0.62,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "white-gruppe-bar",
+    "at": [
+     1.16,
+     3.9,
+     -12.5
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 1.5,
+    "height": 0.62,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "luftwaffe-fin-insignia",
+    "at": [
+     -0.42,
+     8.2,
+     -19.7
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 2.0,
+    "height": 2.0,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "luftwaffe-fin-insignia",
+    "at": [
+     0.47,
+     8.2,
+     -19.7
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 2.0,
+    "height": 2.0,
+    "acrossMaterials": true
    }
   ]
  },
@@ -8390,6 +8560,418 @@
     "width": 0.1094482375413057,
     "height": 0.10930130315267093,
     "acrossMaterials": true
+   }
+  ]
+ },
+ "aircraft/fiat-cr42/model.glb": {
+  "regia-aeronautica": [
+   {
+    "mark": "italian-wing-fasces",
+    "at": [
+     -2.64,
+     1.047,
+     -1.38
+    ],
+    "normal": [
+     0.07,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.74,
+    "height": 0.74
+   },
+   {
+    "mark": "italian-wing-fasces-mirror",
+    "at": [
+     2.72,
+     0.795,
+     -1.38
+    ],
+    "normal": [
+     0.02,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.74,
+    "height": 0.74
+   },
+   {
+    "mark": "italian-wing-fasces-mirror",
+    "at": [
+     -1.77,
+     -0.097,
+     -1.34
+    ],
+    "normal": [
+     -0.07,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.53,
+    "height": 0.53
+   },
+   {
+    "mark": "italian-wing-fasces",
+    "at": [
+     1.85,
+     -0.26,
+     -1.34
+    ],
+    "normal": [
+     -0.02,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.53,
+    "height": 0.53
+   },
+   {
+    "mark": "italian-fuselage-fasces",
+    "at": [
+     -0.411,
+     0.13,
+     -1.72
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.19,
+    "height": 0.19
+   },
+   {
+    "mark": "italian-fuselage-fasces",
+    "at": [
+     0.415,
+     0.13,
+     -1.72
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.19,
+    "height": 0.19
+   },
+   {
+    "mark": "fiat-383-7",
+    "at": [
+     -0.308,
+     0.083,
+     -3.41
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 1.13,
+    "height": 0.29
+   },
+   {
+    "mark": "fiat-383-7",
+    "at": [
+     0.314,
+     0.083,
+     -3.41
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 1.13,
+    "height": 0.29
+   },
+   {
+    "mark": "savoy-tail-cross",
+    "at": [
+     0.012,
+     0.65,
+     -5.13
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.5,
+    "height": 0.5
+   },
+   {
+    "mark": "savoy-tail-cross",
+    "at": [
+     0.047,
+     0.65,
+     -5.13
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 0.5,
+    "height": 0.5
+   }
+  ]
+ },
+ "aircraft/fiat-g-50/model.glb": {
+  "partisans": [
+   {
+    "mark": "yugoslav-roundel",
+    "at": [
+     -26.75,
+     -3.79,
+     -10
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ],
+    "width": 6.5,
+    "height": 6.5
+   },
+   {
+    "mark": "yugoslav-roundel",
+    "at": [
+     -26.75,
+     -4.06,
+     -10
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ],
+    "width": 6.5,
+    "height": 6.5
+   },
+   {
+    "mark": "yugoslav-roundel",
+    "at": [
+     26.25,
+     -3.79,
+     -10
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ],
+    "width": 6.5,
+    "height": 6.5
+   },
+   {
+    "mark": "yugoslav-roundel",
+    "at": [
+     26.25,
+     -4.06,
+     -10
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ],
+    "width": 6.5,
+    "height": 6.5
+   },
+   {
+    "mark": "white-8",
+    "at": [
+     -2.54,
+     -0.42,
+     -14.6
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 2.85,
+    "height": 3.8,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "yugoslav-roundel",
+    "at": [
+     -2.78,
+     0,
+     7.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 5.25,
+    "height": 5.25,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "yugoslav-tail-flag",
+    "at": [
+     -0.52,
+     4.5,
+     23.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 7.05,
+    "height": 4.7
+   },
+   {
+    "mark": "white-8",
+    "at": [
+     2.05,
+     -0.42,
+     -14.6
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 2.85,
+    "height": 3.8,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "yugoslav-roundel",
+    "at": [
+     2.27,
+     0,
+     7.5
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 5.25,
+    "height": 5.25,
+    "acrossMaterials": true
+   },
+   {
+    "mark": "yugoslav-tail-flag",
+    "at": [
+     0.035,
+     4.5,
+     23.5
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "width": 7.05,
+    "height": 4.7
    }
   ]
  }

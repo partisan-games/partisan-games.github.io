@@ -4,7 +4,7 @@
     "ar-196": [
       {
         "file": "aircraft/arado-ar-196/model.glb",
-        "triangles": 3044,
+        "triangles": 3594,
         "enemyReady": true
       }
     ],
@@ -60,7 +60,7 @@
     "do-17": [
       {
         "file": "aircraft/dornier-do-17/model.glb",
-        "triangles": 14782,
+        "triangles": 4159,
         "enemyReady": true
       }
     ],
@@ -74,7 +74,7 @@
     "fiat-cr42": [
       {
         "file": "aircraft/fiat-cr42/model.glb",
-        "triangles": 12148,
+        "triangles": 8842,
         "enemyReady": true
       }
     ],
@@ -88,7 +88,7 @@
     "storch": [
       {
         "file": "aircraft/fieseler-fi-156-storch/model.glb",
-        "triangles": 7966,
+        "triangles": 4738,
         "enemyReady": true
       }
     ],
@@ -165,7 +165,7 @@
     "hs-123": [
       {
         "file": "aircraft/henschel-hs-123/model.glb",
-        "triangles": 13335,
+        "triangles": 10904,
         "enemyReady": true
       }
     ],
@@ -180,13 +180,6 @@
       {
         "file": "aircraft/ilyushin-il-2/model.glb",
         "triangles": 4246,
-        "enemyReady": true
-      }
-    ],
-    "ju-87-a": [
-      {
-        "file": "aircraft/junkers-ju-87-a/model.glb",
-        "triangles": 8000,
         "enemyReady": true
       }
     ],

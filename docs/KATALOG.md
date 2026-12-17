@@ -4,6 +4,8 @@
 
 Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži. U katalogu su samo akteri iz Drugog svetskog rata; drugi, kao Humvee i lopta avatara, nisu ni kad ih igre koriste. Akter koga igra vozi kroz fiziku prikazuje se izgledom i animacijama, bez fizike.
 
+Spisak kataloga dolazi iz malog [indeksa](../catalog/storyIndex.json) sa adresom, nazivom, grupom i izborima svake priče i mestom njenog koda; kod priče i njena pozornica učitavaju se tek kad se priča otvori. Indeks piše `npm run catalog-index` iz [priča](../catalog/stories/index.js), a unit test pada dok zaostaje.
+
 Katalog i enciklopedija koriste istu oznaku `outOfWar` iz [podataka o ratištu](STATISTIKE.md#mašine) i iz prikaza izostavljaju tako označene modele (vlasnik).
 
 Iz projekta se uklanjaju modeli i pripadajući resursi za tipove koji se vode kao odsutni sa jugoslovenskog ratišta. Sporni i nepotvrđeni tipovi ostaju u projektu sa zabeleženim istorijskim statusom (vlasnik).
@@ -42,6 +44,16 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 - **Sekcije služe snalaženju,** nezavisno od organizacije klasa i datoteka.
 - **Kandidati** mogu biti u katalogu pre izbora za nivo; panel ih označava kao kandidate, a uvrštavanje u katalog nije dozvola za dodavanje u nivo. Sezonska namena vidi se u imenu izgleda, kao „Zimska”.
 - **Scenografija** je složena po vrsti predmeta, ne po igrama: svaka nova ili precrtana zgrada i rekvizit dobija stavku pod **Scenografijom**, sa istim crtežom kao u igri ([priče](../catalog/stories/scenery.js)). Scenografija nema stanja; hladna olupina je stanje `wreck` u priči svog vozila. Morska mina je prepreka, bez stavke.
+
+### Lakši model prvo u katalog
+
+Svaka zasebna lakša 3D mreža mora imati svoju dostupnu stavku u katalogu pre nego što je bilo koji nivo koristi (vlasnik). Pravilo važi i za model koji se koristi na svim udaljenostima i za model koji se prikazuje samo izdaleka. Kad lakša mreža potpuno zameni postojeći model u istom fajlu, postojeća stavka mora prikazivati tu mrežu pre uvođenja u nivo.
+
+1. Smesti mrežu po [pravilu za zasebnu stavku](#stavke-kataloga-i-varijante). Definiši model jednom u zajedničkim podacima. Katalog i nivo koriste taj opis i isti fajl.
+2. Dodaj stavku i obnovi indeks komandom `npm run catalog-index`. Nađi adresu komandom `npm run catalog-address -- <naziv>`. Otvori taj link probom i proveri da se prikazuje tačan fajl, uključujući položaj, pokretne delove i oznake koje taj model ima.
+3. Tek posle provere poveži model sa nivoom. Proveri da nivo učitava isti fajl. Za model za daljinu proveri oba prikaza oko praga prelaza. Ako provera ne prođe, model ostaje u katalogu dok se prikaz ili veza ne isprave.
+
+Primer je [Kukuruz](../pages/catalog.html#3d/kukuruz), čiju mrežu katalog i Rajlovac uzimaju iz [zajedničkog opisa](../core3d/actor/buildings/Rural.js).
 
 ## Upotreba
 

@@ -14,6 +14,9 @@
   cloth, in a pixel font of its own.
 - unit-sign and wh-plate: the unit sign and the Wehrmacht number plate of the Sd.Kfz. 222, cut from its own picture
   (art-source/marked.glb), the plate turned and unmirrored so that its words read.
+- italian-wing-fasces and its mirror, the fuselage fasces, the Savoy cross, and the 383-7 code of the Fiat CR.42.
+- Yugoslav roundel and tail flag and the white 8 of the Fiat G.50bis on Vis in 1944.
+- the outlined white 1 and bar, muted cross and outlined fin insignia of the Fw 190 A-4 at Kairouan.
 
 Each is drawn pixel by pixel, PIXELS high, in its own colours only, every pixel opaque or clear.
 
@@ -25,7 +28,7 @@ import struct
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[1] / 'assets/images/markings'
 PIXELS = 32
@@ -237,7 +240,127 @@ def number_333():
     return picture([CLEAR, YELLOW], number('333').astype(int))
 
 
+def italian_wing_fasces():
+    grid = np.zeros((PIXELS, PIXELS), int)
+    y, x = np.mgrid[:PIXELS, :PIXELS] - (PIXELS - 1) / 2
+    radius_squared = x ** 2 + y ** 2
+    grid[radius_squared <= 15 ** 2] = 1
+    grid[radius_squared <= 13.5 ** 2] = 2
+    for column, top, bottom in ((7, 11, 23), (13, 6, 26), (19, 9, 23)):
+        grid[top:bottom, column:column + 3] = 1
+        grid[top + 1:top + 5, column + 3:column + 6] = 1
+        grid[top:top + 6, column + 5] = 1
+    return picture([CLEAR, BLACK, WHITE], grid)
+
+
+def italian_wing_fasces_mirror():
+    return italian_wing_fasces().transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+
+
+def italian_fuselage_fasces():
+    grid = np.zeros((PIXELS, PIXELS), int)
+    y, x = np.mgrid[:PIXELS, :PIXELS] - (PIXELS - 1) / 2
+    radius_squared = x ** 2 + y ** 2
+    grid[radius_squared <= 15 ** 2] = 1
+    grid[radius_squared <= 13.5 ** 2] = 2
+    grid[6:26, 12:17] = 3
+    grid[7:14, 17:23] = 3
+    grid[6:15, 22] = 3
+    grid[15:17, 12:17] = 4
+    grid[21:23, 12:17] = 4
+    return picture([CLEAR, BLACK, (89, 124, 148, 255), YELLOW, (90, 61, 39, 255)], grid)
+
+
+def savoy_tail_cross():
+    grid = np.zeros((PIXELS, PIXELS), int)
+    grid[1:31, 13:19] = 1
+    grid[12:18, 0:32] = 1
+    grid[11:19, 12:20] = 2
+    grid[19, 14:18] = 2
+    grid[12:19, 15:17] = 1
+    grid[14:16, 13:19] = 1
+    return picture([CLEAR, WHITE, RED], grid)
+
+
+def fiat_383_7():
+    digits = {**DIGITS, '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+              '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+              '-': ['000', '000', '000', '111', '000', '000', '000']}
+    grid = np.zeros((PIXELS, PIXELS * 4), int)
+    x = 11
+    for char in '383-7':
+        glyph = np.array([[int(pixel) for pixel in row] for row in digits[char]])
+        glyph = glyph.repeat(4, axis=0).repeat(4, axis=1)
+        grid[2:30, x:x + glyph.shape[1]] = glyph * (2 if char == '7' else 1)
+        x += glyph.shape[1] + 3
+    return picture([CLEAR, BLACK, RED], grid)
+
+
+def yugoslav_roundel():
+    grid = np.zeros((PIXELS, PIXELS), int)
+    y, x = np.mgrid[:PIXELS, :PIXELS] + .5 - PIXELS / 2
+    radius = x ** 2 + y ** 2
+    grid[radius <= 15 ** 2] = 1
+    grid[radius <= 10 ** 2] = 2
+    grid[star_mask(PIXELS, 12)] = 3
+    return picture([CLEAR, BLUE, WHITE, RED], grid)
+
+
+def yugoslav_tail_flag():
+    grid = np.repeat(np.arange(3), (11, 10, 11))[:, None].repeat(PIXELS * 3 // 2, 1)
+    middle = PIXELS // 4
+    grid[:, middle:middle + PIXELS][star_mask(PIXELS, 11)] = 2
+    return picture([BLUE, WHITE, RED], grid)
+
+
+def white_8():
+    glyph = ['01110', '10001', '10001', '01110', '10001', '10001', '01110']
+    grid = np.zeros((PIXELS, 24), int)
+    grid[2:30, 2:22] = np.array([[int(pixel) for pixel in row] for row in glyph]).repeat(4, axis=0).repeat(4, axis=1)
+    return picture([CLEAR, WHITE], grid)
+
+
+def white_1():
+    canvas = Image.new('L', (20, PIXELS))
+    ImageDraw.Draw(canvas).polygon([(12, 4), (16, 4), (16, 28), (11, 28), (11, 11), (4, 15), (4, 10)], fill=1)
+    filled = np.asarray(canvas) != 0
+    return picture([CLEAR, BLACK, WHITE], np.where(filled, 2, np.where(edged(filled), 1, 0)))
+
+
+def white_gruppe_bar():
+    grid = np.zeros((PIXELS, PIXELS * 3), int)
+    grid[8:24, 3:-3] = 1
+    grid[11:21, 6:-6] = 2
+    return picture([CLEAR, BLACK, WHITE], grid)
+
+
+def muted_cross():
+    image = np.array(cross())
+    for before, after in ((BLACK, (38, 41, 43, 255)), (WHITE, (145, 148, 147, 255))):
+        image[(image == before).all(axis=-1)] = after
+    return Image.fromarray(image)
+
+
+def luftwaffe_fin_insignia():
+    canvas = Image.new('L', (PIXELS, PIXELS))
+    draw = ImageDraw.Draw(canvas)
+
+    def diagonal(u, v):
+        return 16 + u + v, 16 + u - v
+
+    for start, end in (((-5, 0), (5, 0)), ((0, -5), (0, 5)), ((5, 0), (5, 5)), ((0, 5), (-5, 5)),
+                       ((-5, 0), (-5, -5)), ((0, -5), (5, -5))):
+        draw.line([diagonal(*start), diagonal(*end)], fill=1, width=4)
+    filled = np.asarray(canvas) != 0
+    white = edged(filled)
+    black = edged(filled | white)
+    return picture([CLEAR, BLACK, WHITE], np.where(filled | black, 1, np.where(white, 2, 0)))
+
+
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, number_333, serbian_tricolor, chetnik_flag, unit_sign, wh_plate):
+    for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, number_333, serbian_tricolor,
+                 chetnik_flag, unit_sign, wh_plate, italian_wing_fasces, italian_wing_fasces_mirror, italian_fuselage_fasces,
+                 savoy_tail_cross, fiat_383_7, yugoslav_roundel, yugoslav_tail_flag, white_8,
+                 white_1, white_gruppe_bar, muted_cross, luftwaffe_fin_insignia):
         draw().save(OUT / f"{draw.__name__.replace('_', '-')}.webp", lossless=True)

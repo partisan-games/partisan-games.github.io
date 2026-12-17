@@ -120,3 +120,17 @@ test('no module loads a model when it is imported', async() => {
     .map(path => relative(root, path).replaceAll('\\', '/'))
   assert.deepEqual(loadingOnImport, [])
 })
+
+test('once a game has asked for its models, those only the games before it asked for are forgotten', async() => {
+  const { gameOpening, gameOpened } = await import('/core/sharedCaches.js')
+  const kept = { file: 'kept.unknown-kind' }, left = { file: 'left.unknown-kind' }
+  gameOpening()
+  const keptLoad = requestModel(kept), leftLoad = requestModel(left)
+  gameOpened()
+  gameOpening()
+  assert.equal(requestModel(kept), keptLoad, 'the next game shares a model it asks for again')
+  gameOpened()
+  assert.equal(requestModel(kept), keptLoad)
+  assert.notEqual(requestModel(left), leftLoad, 'a model no game asked for since loads again')
+  await Promise.allSettled([keptLoad, leftLoad, requestModel(left)])
+})

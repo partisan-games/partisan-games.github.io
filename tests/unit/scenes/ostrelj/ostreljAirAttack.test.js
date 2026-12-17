@@ -5,6 +5,9 @@ import Body from '/core/gameplay/bodies/Body.js'
 import GameClock from '/core/runtime/GameClock.js'
 import StrafedTarget from '/core/gameplay/bodies/aircraft/StrafedTarget.js'
 import { airAttack } from '/scenes/ostrelj/AirAttack.js'
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import OstreljScene from '/scenes/ostrelj/Main.js'
 
 const step = 1 / 30
 const trainSize = { length: 3, height: 3, width: 40 }
@@ -67,4 +70,31 @@ test('the strafed train stands while a rider lives', () => {
   assert.equal(train.alive, true)
   train.takeHit(riders[0].health.maximum)
   assert.equal(train.dead, true)
+})
+
+test('the plane loads on the way, once at a time, a failed load is tried again and a game ended meanwhile never gets it', async t => {
+  let attempts = 0, arrive
+  const late = new Promise(resolve => {
+    arrive = resolve
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async() => {
+    if (++attempts === 1) throw new Error('dropped')
+    await late
+    return { scene: new THREE.Group(), animations: [] }
+  })
+  const scene = Object.assign(Object.create(OstreljScene.prototype), { session: { active: true } })
+  scene.loadPlane()
+  await scene.planeLoad
+  assert.ok(!scene.planeReady)
+  scene.loadPlane()
+  const load = scene.planeLoad
+  scene.loadPlane()
+  assert.equal(scene.planeLoad, load, 'a load under way is not asked again')
+  const ended = Object.assign(Object.create(OstreljScene.prototype), { session: { active: false } })
+  ended.loadPlane()
+  arrive()
+  await Promise.all([load, ended.planeLoad])
+  assert.ok(scene.planeReady)
+  assert.ok(!ended.planeReady)
+  assert.equal(attempts, 2)
 })

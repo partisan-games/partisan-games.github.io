@@ -1,11 +1,11 @@
-import { addressOf, createCatalog, dimensionOf, findStory, frameOf, slug, soldierPreviewScale } from './catalog.js'
+import { addressOf, choicesOf, createCatalog, dimensionOf, findStory, frameOf, slug, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { zoomStep } from './scales.js'
 import { attackControls } from './attackControls.js'
 import standardControls from './standardControls.js'
 import keepStocked from './keepStocked.js'
 import { startingValues } from './tuningControls.js'
-import kinds from './stories/index.js'
+import storyIndex from './storyIndex.json' with { type: 'json' }
 import { choose, takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { fileOfFigure, markingsOf } from './markingAddOns.js'
@@ -18,8 +18,23 @@ const spinner = new Spinner()
 const list = document.getElementById('catalog-list')
 const panel = document.getElementById('catalog-panel')
 
+// the list from the index (`npm run catalog-index`): a story's code loads only once it is shown
+const kinds = storyIndex.map(kind => ({ ...kind, subgroups: new Set(kind.subgroups) }))
 const catalog = createCatalog(list, kinds)
 const find = address => findStory(kinds, address)
+
+const stories = new Map()
+/** The whole story of an `entry` of the index, once its module has loaded; a failed load is tried again when asked. */
+function storyOf(entry) {
+  if (!stories.has(entry)) stories.set(entry, import(entry.module).then(module => {
+    const story = module[entry.export][entry.at]
+    return entry.view === story.view ? story : { ...story, view: entry.view }
+  }, error => {
+    stories.delete(entry)
+    throw error
+  }))
+  return stories.get(entry)
+}
 
 /** The story on the stage, once its block is made. */
 let shown
@@ -56,8 +71,10 @@ const chosenLooks = new Map(), chosenWeapons = new Map()
 let untextured = false
 /** Whether a model of pixel art is seen in its other look, `Osnovna` or `Pixel art`, kept while its story is shown. */
 let otherLook = false
-function chosenAt(address) {
-  const { kind, story, look, weapon } = find(address)
+async function chosenAt(address) {
+  const { kind, story: entry, names } = find(address)
+  const story = await storyOf(entry)
+  const { look, weapon } = choicesOf(story, ...names)
   if (address !== addressOf(kind, story)) {
     if (look) chosenLooks.set(story, look)
     if (weapon) chosenWeapons.set(story, weapon)
@@ -149,8 +166,10 @@ function swapBlock(turn, stage, chosen) {
  */
 async function make({ restart = false } = {}) {
   const turn = ++asked
+  const { kind, story, look, weapon } = await chosenAt(location.hash.slice(1))
+  // a story asked for while this one's code loaded is the one shown
+  if (turn !== asked) return
   const previous = shown
-  const { kind, story, look, weapon } = chosenAt(location.hash.slice(1))
   const address = addressOf(kind, story)
   if (location.hash.slice(1) !== address) history.replaceState(null, '', '#' + address)
   // a look of another block is another actor, made anew, and so is one with another gun, which brings its own clips
@@ -227,9 +246,13 @@ const openFolds = new Set()
 /** The Info, open at first, stays as the viewer left it while the panel is drawn anew. */
 let infoOpen = true
 
+/** The panel's state buttons and health bar, and the state and health they show, kept while the panel stays drawn. */
+let marks = { stateButtons: [], health: null }
+
 function drawPanel() {
   panel.innerHTML = panelHtml(shown, { way, speed, untextured, otherLook, infoOpen, openFolds, figure: shownFigure(), chosenOf, tuningOf,
     chosenPart })
+  marks = { stateButtons: [...panel.querySelectorAll('[data-state]')], health: panel.querySelector('[data-health]') }
 }
 
 /** Aims `block` at the point of its `shot`, ahead of it the way it faces. */
@@ -431,13 +454,17 @@ panel.addEventListener('change', event => {
   drawPanel()
 })
 
-// the current state and health are the block's own news, read each frame without redrawing the buttons under the pointer
+// the current state and health are the block's own news, read each frame without redrawing the buttons under the pointer,
+// and written only when they change or the panel is drawn anew
 const markBlock = () => {
-  for (const button of panel.querySelectorAll('[data-state]'))
-    button.setAttribute('aria-pressed', String(button.dataset.state === shown?.block.state))
-  const health = panel.querySelector('[data-health]')
-  if (health && shown) health.value = shown.block.health.current
   requestAnimationFrame(markBlock)
+  if (!shown) return
+  const { state, health } = shown.block
+  if (marks.state !== state) {
+    for (const button of marks.stateButtons) button.setAttribute('aria-pressed', String(button.dataset.state === state))
+    marks.state = state
+  }
+  if (marks.health && marks.healthValue !== health.current) marks.health.value = marks.healthValue = health.current
 }
 
 window.addEventListener('hashchange', show)

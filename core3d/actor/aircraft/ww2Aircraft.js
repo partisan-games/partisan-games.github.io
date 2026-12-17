@@ -21,10 +21,13 @@ export const spitfireVc = (cannon, { ahead, up }) => ({ bombs: 2, guns: [pair('h
  * Its `guns` and `bombs` are those of the variant its `physical` record names ([armament](../../../docs/ARHITEKTURA.md)),
  * each muzzle where the model has the barrel, or where the gun was on the real plane, in the model's metres.
  */
-function plane({ name, file, size, noseDeg = 0, noseWheel = false, physical, drawnPropeller, guns = [], bombs = 0 }) {
-  const body = { file, size, angle: noseDeg * Math.PI / 180 }
+function plane({ name, file, size, noseDeg = 0, noseWheel = false, physical, drawnPropeller, guns = [], bombs = 0, markings, liveries, history }) {
+  const body = { file, size, angle: noseDeg * Math.PI / 180, ...markings !== undefined && { markings } }
+  const looks = liveries?.map(({ name, ...paint }) => ({ name, value: { model: { ...body, ...paint } } }))
+  const stats = modelStatistics[physical]
+  const info = history ? { ...stats, description: [stats?.description, history].filter(Boolean).join(' ') } : stats
   return { name, models: [body], description: { model: body, noseWheel, guns, bombs,
-    ...physical && { physical: modelStatistics[physical] }, ...drawnPropeller && { drawnPropeller } } }
+    ...physical && { physical: info }, ...drawnPropeller && { drawnPropeller } }, ...looks && { looks } }
 }
 
 /**

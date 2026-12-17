@@ -18,7 +18,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 | Izvor 3D modela | [3d-assets-history](references/3d-assets-history.md) | Bitan izvor (vlasnik): istorijski tačni modeli za štampu, prvo mesto za traženje novog vozila, oružja ili aviona; spisak pregledanog, upotreba u Jugoslaviji i stanje uvoza. |
 | Obrada 3D | [OBRADA-3D](OBRADA-3D.md) | Optimizacija i ispravke preuzetih modela i drveće. |
 | Likovi 3D | [LIKOVI-3D](LIKOVI-3D.md) | Priprema za Mixamo, dorada rigovanih likova i pokreti koje Mixamo nema. |
-| Optimizacija | [OPTIMIZACIJA](OPTIMIZACIJA.md) | Pravila za brže učitavanje i crtanje 3D scena, sa izvorima i načinom merenja. |
+| Optimizacija | [OPTIMIZACIJA](OPTIMIZACIJA.md) | Standard za učitavanje, izvršenje, crtanje i algoritme, sa smernicama za 3D prikaz. |
 | Arhitektura | [ARHITEKTURA](ARHITEKTURA.md) | Odgovornosti zajedničkog engine-a, obrasci i ograničenja. |
 | UI | [UI](UI.md) | Odobravanje elemenata i tekstova, prozori, komande, naslovna i novčići. |
 | Provere | [TESTING](TESTING.md) | Komande, pokrivenost i ograničenja provera. |
@@ -56,11 +56,13 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 ## Rad agenata
 
 - **Odgovor** vlasniku ima najviše dve rečenice, oko 280 znakova, i jednu stvar: jedan nalaz, predlog ili pitanje; duže poruke ne čita, ni završni izveštaj posle dugog rada. Detalji idu u plan ili dokument, uz link.
+- <a id="globalno-resavanje"></a>**Globalno rešavanje.** Kad se problem potvrdi na jednom mestu, pregledati ceo projekat za isti uzrok i sve njegove potrošače. Ispravku sprovesti na svim pogođenim mestima, kroz zajednički deo kad deli isti ugovor. Različite namene rešiti uz njihove postojeće ugovore. Stavku zatvoriti kada su obuhvaćena sva pogođena mesta, a provere pokrivaju njihove različite načine upotrebe.
 - **Pitanja.** Ne pita se ono što prati postojeći pristup projekta ili izvor, kao rasturanje metaka po istorijskom procentu pogodaka, ni ono na šta je vlasnik već odgovorio; kad nešto proglasi nebitnim, to se odmah uklanja. Autor, izvor i licenca modela su nebitni, jer je deo modela vlasnik sam pravio.
 - **Istorija** ([postupak](../.agents/skills/history-research/SKILL.md)). Istorijski detalji (naoružanje, mesta oružja, bombe, uniforme, oznake) uzimaju se iz izvora i navode u kodu ili dokumentu; u nedoumici se traže podaci, a gde ih nema, procena se označava kao procena. Ponašanje prati stvarno, na primer sva oružja aviona pucaju zajedno.
 - **Izmena podataka.** Skript koji prepisuje fajl iz `data/` najpre ga celog pročita, pa piše u `<fajl>.new`, proveri da se parsira i tek onda ga premesti preko starog: `open(p, 'w')` pre čitanja prazni fajl, a izmene posle poslednjeg komita nema odakle vratiti osim iz zapisa razgovora.
 - <a id="bez-smeca"></a>**Bez smeća i istorije** (vlasnik). Projekat čuva samo ono što se sada koristi: gotov model, sliku, kod i važeće pravilo. Ne čuvaju se recepti i skripte za jedan model, zahtevi generatoru, mere i hashovi izrade, rezervne kopije, probe, stare verzije ni opisi kako je nešto nastalo; istoriju čuva git. Ko nešto takvo napravi, briše ga kad posao završi.
 - **Pouke** agent upisuje samo u javne dokumente projekta i skilove, ne u svoju privatnu memoriju (vlasnik).
+- **Plan se čita iznova** (vlasnik). Na svaki pomen plana agent ponovo učitava [PLAN](PLAN.md), jer ga vlasnik menja tokom razgovora; ranije pročitana verzija nije osnov za odgovor ni za rad.
 - **Sam i redom.** Agent radi sam: pozadinske agente, paralelne recenzente i dodatne krugove provere pokreće samo kad ih vlasnik zatraži, a inače ih predlaže sa okvirnom cenom. Prednost imaju ciljana pretraga, delimično čitanje i najjeftinija provera koja rešava pitanje.
 - **Samostalan rad** („nastavi sam”) ne staje dok ne istekne zadato vreme ili ne ponestane stavki za agenta. Agent uzima sledeću stavku [PLAN-a](PLAN.md) po njegovom redosledu. Kad mu zatreba vlasnikova odluka, bira najoprezniju opciju koja se lako vraća, sprovodi je i u stavci je zapisuje kao odluku agenta koja čeka vlasnika. Stavka koja bez vlasnika ne može dalje dobija `⛔ Blocked` i jedno pitanje, pa agent prelazi na sledeću. Pitanje nikad ne završava rad: vlasniku se piše jednom, na kraju, samo ono što čeka njega. Da rad ne stane ni kad agent ipak završi odgovor, vlasnik ga pokreće sa `/loop <instrukcija>`.
 - **Plan je posao agenta.** U [PLAN](PLAN.md) ne ide ništa što radi vlasnik: ni pregled, ni provera, ni izbor; ono što ostane posle agentovog dela vlasnik dobija u odgovoru, a ne kao stavku (vlasnik).
@@ -73,6 +75,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 
 - **Blender** 4.5.1 LTS je u `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe` (provereno sa `--version`). Ako ga `Get-Command` ili pretraga foldera ne pronađu, proveriti Windows registar instaliranih programa i ovu putanju pre zaključka da alat nije dostupan.
 - **Python** na ovoj mašini ispisuje u cp1252, pa `print` teksta sa č, ć, š, ž ili đ puca posle upisa fajla, iako je fajl gotov; rezultat se proverava sa `grep` ili uz `PYTHONIOENCODING=utf-8`.
+- **Python na Windows-u** u tekstualnom režimu (`open(p, 'w')`) piše kraj reda CRLF, pa ceo fajl postaje izmenjen u radnom stablu; fajl projekta se otvara sa `newline='\n'`, a `git ls-files --eol | grep w/crlf` pokazuje propuste.
 - **Skripta koja menja više fajlova** piše se u fajl, sa proverom svakog nalaženja, a ne u heredoc ljuske, gde se navodnici, `\'` i `${...}` kvare. Posle pada proveriti koje su izmene već upisane.
 - **Nov fajl** se pravi alatom koji odbija da prepiše nepročitan fajl, ne sa `cat >`, koji tiho prepiše postojeći.
 

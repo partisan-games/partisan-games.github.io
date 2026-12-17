@@ -66,7 +66,7 @@ function optionalCrew(stage, members, shown) {
  * whom only a hit on the crew brings down, kneels on beside the wreck.
  */
 const fieldGun = async(stage, _way, crewShown) => {
-  await requestModels([...cannonModule.models, ...crewModels], { parallelAnimations: true })
+  await requestModels([...cannonModule.models, ...crewModels])
   const { body, model } = makeCharacter(cannonModule.description, { yaw: Math.PI / 2 })
   const hit = new GunHit(body, model.mesh, { detailed: true })
   const damage = new FieldGunDamage(body, model.mesh)
@@ -119,10 +119,11 @@ function steeredBy(stage, model, body) {
  * moving, it flies on across the stage; landing, it glides down and rolls to a stop; shot down, it falls.
  */
 const fighter = (plane, looks) => async(stage, _way, look) => {
-  await requestModels(plane.models, { parallelAnimations: true })
+  const description = look?.model ? { ...plane.description, model: look.model } : plane.description
+  await requestModels(look?.model ? [look.model] : plane.models)
   const place = { x: 0, z: -12 }
   const standIn = new Dummy({ x: 30, y: 25, z: -110, size: { length: 20, height: 5, width: 30 } })
-  const { body, model, guns } = makeInterceptor(plane.description,
+  const { body, model, guns } = makeInterceptor(description,
     { target: standIn, clock: stage.session.clock, ...place, y: 20 })
   stage.add(body, model, guns)
   if (looks) {
@@ -148,7 +149,7 @@ const fighter = (plane, looks) => async(stage, _way, look) => {
  * stand-in for a fighter circling it, ahead, above and behind in turn, so each turret's arc shows.
  */
 const bomber = (plane, looks) => async(stage, _way, look) => {
-  await requestModels(plane.models, { parallelAnimations: true })
+  await requestModels(plane.models)
   const { body, model } = makeWarplane(plane.description, { clock: stage.session.clock, height: 20, limit: 10, z: -12 })
   body.setState('idle')
   // its game moves the world past it
@@ -175,7 +176,7 @@ const bomber = (plane, looks) => async(stage, _way, look) => {
 
 /** The tower of `model` in the middle with its gun on top, firing at an unseen stand-in beside it that never falls. */
 const gunTower = model => async stage => {
-  await requestModels([model], { parallelAnimations: true })
+  await requestModels([model])
   const mesh = loadedModel(model)
   const size = modelSize(mesh)
   const body = new towerModule.default({ clock: stage.session.clock, size, y: size.height / 2 })
@@ -206,6 +207,7 @@ export const aircraft = [
   // the planes of the pool, for games to fly (owner, 2026-12-03)
   ...Object.entries(aircraftPool).filter(([id, { name }]) => !outOfWar(id, name)).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
     block: interceptorModule, stage: Stage3D,
+    ...plane.looks && { looks: plane.looks },
     create: fighter(plane),
     bomber: pooledBombers.has(id) })),
 ]
@@ -214,7 +216,7 @@ const germanCrewman = { ...germanRifleman.model, animDict: { dead: 'Crouch Death
 
 /** The crew demonstrates the drill in the catalog. The gun's target stays outside the preview. */
 const germanGun = async(stage, _way, crewShown) => {
-  await requestModels([...cannonModule.models, cannonModule.hitModel, cannonModule.wreckModel, germanCrewman], { parallelAnimations: true })
+  await requestModels([...cannonModule.models, cannonModule.hitModel, cannonModule.wreckModel, germanCrewman])
   const visual = loadedModel(cannonModule.models[0]).clone(true)
   const damaged = loadedModel(cannonModule.hitModel).clone(true)
   const wreck = loadedModel(cannonModule.wreckModel).clone(true)
@@ -255,7 +257,7 @@ export const artillery = [
     create: (stage, way, crew) => crew === 'german' ? germanGun(stage, way, true) : fieldGun(stage, way, crew) },
   { id: 'minobacac-81-3d', name: 'Italijanski minobacač', intro: modelStatistics['mortar-81'].description,
     block: mortarModule, stage: Stage3D, looks: crewLooks, create: async(stage, _way, crewShown) => {
-      await requestModels(mortarModule.models, { parallelAnimations: true })
+      await requestModels(mortarModule.models)
       const block = new mortarModule.default()
       block.mesh.rotation.y = .95
       stage.add(block)

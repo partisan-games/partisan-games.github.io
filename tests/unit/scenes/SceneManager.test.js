@@ -2,6 +2,7 @@ import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import SceneManager from '/scenes/SceneManager.js'
 import { createSceneClass, flush } from '../helpers/scenes.js'
+import { shareCache } from '/core/sharedCaches.js'
 
 let modules, imported, spinner
 
@@ -173,4 +174,21 @@ test('a scene gets its options by name, the manager among them, and none of the 
   await manager.start('game')
   assert.deepEqual(Object.keys(received), ['manager'])
   assert.equal(received.manager, manager)
+})
+
+test('the shared caches hear of a game opening before its init and of it opened after, not of one abandoned', async() => {
+  const heard = []
+  shareCache({ opening: () => heard.push('opening'), opened: () => heard.push('opened') })
+  let finishOld
+  modules.old = async() => ({ default: createSceneClass({ init: () => new Promise(done => {
+    finishOld = done
+  }) }) })
+  modules.game = async() => ({ default: createSceneClass({ init: () => heard.push('init') }) })
+  const manager = createManager()
+  const old = manager.start('old')
+  await flush()
+  await manager.start('game')
+  finishOld()
+  await old
+  assert.deepEqual(heard, ['opening', 'opening', 'init', 'opened'])
 })

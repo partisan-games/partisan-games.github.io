@@ -2,6 +2,7 @@ import config, { assets } from '/config.js'
 import AudioSession from './AudioSession.js'
 import { createAudioRandom, mixHeadroom } from './audioProfiles.js'
 import VoiceBudget from './VoiceBudget.js'
+import { shareCache } from '/core/sharedCaches.js'
 
 const cancelled = () => new DOMException('Audio request cancelled', 'AbortError')
 
@@ -53,6 +54,8 @@ export class AudioEngine {
     this.compressor = null
     this.activation = null
     this.buffers = new Map()
+    /** The game being played, counted from the page's first, so the decoded sounds of games long left are forgotten. */
+    this.game = 0
     this.loudness = new WeakMap()
     this.preloadQueue = []
     this.warming = false
@@ -211,6 +214,7 @@ export class AudioEngine {
         if (this.buffers.get(url) === entry) this.buffers.delete(url)
       })
     }
+    entry.game = this.game
     return new Promise((resolve, reject) => {
       entry.users++
       let released = false
@@ -242,6 +246,15 @@ export class AudioEngine {
     })
   }
 
+  /**
+   * A game opens: the decoded sounds that the game just left did not ask for are forgotten, as no game is left to play
+   * them; those it did stay, as the new game asks for its sounds only as it plays them. One still being decoded stays.
+   */
+  nextGame() {
+    this.game++
+    for (const [url, entry] of this.buffers) if (entry.settled && entry.game < this.game - 1) this.buffers.delete(url)
+  }
+
   loudnessOf(buffer) {
     return this.loudness.get(buffer) ?? 1
   }
@@ -264,4 +277,6 @@ export class AudioEngine {
   }
 }
 
-export default new AudioEngine()
+const audioEngine = new AudioEngine()
+shareCache({ opening: () => audioEngine.nextGame() })
+export default audioEngine

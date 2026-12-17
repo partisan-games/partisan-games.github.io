@@ -20,7 +20,7 @@ test('each prisoner stands and crouches at rest with his toes on the ground', as
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   motionFilesFromDisk(t)
-  await requestModels(models, { parallelAnimations: true })
+  await requestModels(models)
   const found = []
   for (const [index, { name, height }] of prisonerLooks.entries()) {
     const body = new Character({ crouch: true, actions: { attack: 1 }, size: { height, length: .4, width: .4 } })

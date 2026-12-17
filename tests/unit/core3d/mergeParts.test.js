@@ -71,3 +71,10 @@ test('a part marked as moving stays apart with what it holds, for a game to turn
   model.traverse(part => part.isMesh && part.material === paint && paints.push(part))
   assert.equal(paints.length, 2, 'the hull joined, the turret apart')
 })
+
+test('a part of several materials that holds nothing is cut without an error', t => {
+  const errors = t.mock.method(console, 'error', () => {})
+  const part = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), Array.from({ length: 6 }, () => new THREE.MeshLambertMaterial()))
+  mergeParts(new THREE.Group().add(part))
+  assert.equal(errors.mock.callCount(), 0)
+})

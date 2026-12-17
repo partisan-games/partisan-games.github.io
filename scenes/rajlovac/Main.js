@@ -95,6 +95,9 @@ export const comradeStarts = [{ x: -152, z: -2 }, { x: -153, z: 2 }, { x: -155, 
 /** The maize at the crossing and at the way out, each a patch of rows (`width` along x, `depth` along z). */
 export const cornFields = [{ x: -151, z: 0, width: 12, depth: 14 }, { x: -134, z: 85, width: 12, depth: 12 }]
 const cornSpacing = { row: 1.4, plant: 1.2 }
+/** The metres from a maize field beyond which its plants are drawn lighter, too far to tell apart. */
+/** The squares of metres the parked planes are batched in, and the metres off a square's middle within which its planes are drawn full. */
+const aircraftSquare = 60
 /** The hangars by the runway, the crew asleep in them, and where they come out of when the alarm wakes them. */
 const hangars = [
   { kind: 't2-hangar', x: 55, z: -45, door: { x: 34, z: -45 } },
@@ -167,9 +170,9 @@ export const difficulty = { guardSight: 12, litGuardSight: 100, darkGuardSight: 
 const truckModel = warDebris.truck.model
 const staticAircraftModel = model => ({ ...model, mergeStill: true })
 const aircraftByKind = {
-  do17: { model: staticAircraftModel(aircraftModels['do-17'].description.model) },
-  ju87: { model: staticAircraftModel(aircraftModels['ju-87-b-2'].description.model) },
-  storch: { model: staticAircraftModel(aircraftModels.storch.description.model) },
+  do17: staticAircraftModel({ ...aircraftModels['do-17'].description.model, markings: false }),
+  ju87: staticAircraftModel(aircraftModels['ju-87-lowpoly-2'].description.model),
+  storch: staticAircraftModel(aircraftModels.storch.description.model),
 }
 
 function runwaySurface() {
@@ -235,7 +238,7 @@ export default class FpsAirportScene extends Scene3D {
   }
 
   async init() {
-    const aircraftToLoad = Object.values(aircraftByKind).map(({ model }) => model)
+    const aircraftToLoad = Object.values(aircraftByKind)
     await requestModels([...aircraftToLoad, rurals.haystack.model, rurals.corn.model, warDebris.truck.model, campModels.watchtower,
       ...hangars.map(({ kind }) => airfieldThings[kind].model), airfieldThings['field-shelter'].model,
       airfieldThings['jerry-can'].model, ...barricadeModels, ...modelsOf([...guards, ...comradeLooks.map(({ description }) => description)]),
@@ -292,7 +295,7 @@ export default class FpsAirportScene extends Scene3D {
     // The German report's generic "Ju" and courier types use available model approximations.
     const toughnessOf = { do17: 'bomber', ju87: 'diveBomber', storch: 'lightPlane' }
     const park = ({ kind, x, z, yaw }) => {
-      const { model } = aircraftByKind[kind]
+      const model = aircraftByKind[kind]
       const mesh = loadedModel(model), size = modelSize(mesh)
       const body = new Building({ kind: 'aircraft', ...toughness(toughnessOf[kind]), size, x, z,
         y: heightAt(x, z) + size.height / 2 })
@@ -524,15 +527,17 @@ export default class FpsAirportScene extends Scene3D {
     }
   }
 
-  /** A patch of maize of `field`, its plants in rows, each turned its own way, as one batch of copies. */
+  /** A patch of maize with rows of instanced plants, each turned its own way. */
   corn({ x, z, width, depth }, heightAt) {
     const placements = []
     for (let dx = -width / 2; dx <= width / 2; dx += cornSpacing.row)
       for (let dz = -depth / 2; dz <= depth / 2; dz += cornSpacing.plant) {
-        const px = x + dx + (Math.random() - .5) * .3, pz = z + dz + (Math.random() - .5) * .4
-        placements.push(new Matrix4().makeRotationY(Math.random() * Math.PI * 2).setPosition(px, heightAt(px, pz), pz))
+        const px = dx + (Math.random() - .5) * .3, pz = dz + (Math.random() - .5) * .4
+        placements.push(new Matrix4().makeRotationY(Math.random() * Math.PI * 2).setPosition(px, heightAt(x + px, z + pz), pz))
       }
-    return instancedCopies(loadedModel(rurals.corn.model), placements, { castShadow: false })
+    const field = instancedCopies(loadedModel(rurals.corn.model), placements, { castShadow: false })
+    field.position.set(x, 0, z)
+    return field
   }
 
   sceneUI() {
@@ -544,43 +549,43 @@ export default class FpsAirportScene extends Scene3D {
       <div class="top-left ${score}">${text.aircraftLeft}: ${this.aircraft.filter(plane => !plane.dead).length}</div>`
   }
 
+  /**
+   * The parked planes drawn as instanced batches, in squares of `aircraftSquare` metres so the camera skips those out of
+   * view.
+   */
   createAircraftInstances() {
-    const zones = new Map()
+    const squares = new Map()
     const bodyByProxy = new WeakMap()
     const proxyHolder = new Group()
+    const proxyOf = (part, matrixWorld, body) => {
+      const proxy = new Mesh(part.geometry, part.material)
+      matrixWorld.decompose(proxy.position, proxy.quaternion, proxy.scale)
+      proxy.userData.look = part.material
+      proxy.castShadow = part.castShadow
+      proxy.receiveShadow = part.receiveShadow
+      proxy.renderOrder = part.renderOrder
+      proxyHolder.add(proxy)
+      bodyByProxy.set(proxy, body)
+      return proxy
+    }
 
     for (const body of this.aircraft) {
-      // Depth bands keep each instanced batch small enough for useful frustum culling.
-      const zone = Math.floor((body.z + mapSize / 2) / 60)
-      const proxies = []
+      const key = `${Math.floor(body.x / aircraftSquare)} ${Math.floor(body.z / aircraftSquare)}`
+      if (!squares.has(key)) squares.set(key, [])
+      const parts = squares.get(key)
       const view = this.aircraftViewByBody.get(body)
       this.aircraftBoundsByBody.set(body, new Box3().setFromObject(view.mesh))
 
       view.mesh.traverse(part => {
         if (!part.isMesh || !part.visible || Array.isArray(part.material) || part.material.transparent) return
-
-        const proxy = new Mesh(part.geometry, part.material)
         part.updateWorldMatrix(true, false)
-        part.matrixWorld.decompose(proxy.position, proxy.quaternion, proxy.scale)
-        proxy.userData.look = part.material
-        proxy.castShadow = part.castShadow
-        proxy.receiveShadow = part.receiveShadow
-        proxy.renderOrder = part.renderOrder
-        proxyHolder.add(proxy)
+        parts.push(proxyOf(part, part.matrixWorld, body))
         part.visible = false
-
-        proxies.push(proxy)
-        bodyByProxy.set(proxy, body)
       })
-
-      if (!zones.has(zone)) zones.set(zone, [])
-      zones.get(zone).push(...proxies)
     }
 
-    for (const parts of zones.values()) {
-      const group = new InstancedParts({ parts, scene: this.scene })
-
-      for (const { mesh, parts: instances } of group.sets) {
+    for (const parts of squares.values())
+      for (const { mesh, parts: instances } of new InstancedParts({ parts, scene: this.scene }).sets) {
         this.aircraftInstanceMeshes.push(mesh)
         this.aircraftBodiesByInstance.set(mesh, instances.map(part => bodyByProxy.get(part)))
         mesh.castShadow = instances.some(part => part.castShadow)
@@ -588,7 +593,7 @@ export default class FpsAirportScene extends Scene3D {
         mesh.computeBoundingSphere()
         mesh.frustumCulled = true
       }
-    }
+
   }
 
   update(dt) {

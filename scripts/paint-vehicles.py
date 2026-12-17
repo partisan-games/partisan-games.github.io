@@ -739,9 +739,6 @@ GLB_COLOURS = {
     # the Fw 190 A-4 from a print STL: RLM 71 over RLM 65, glass apart
     'assets/models/aircraft/focke-wulf-fw-190-a-4/model.glb': {'paint': from_afar(RLM_71),
                                                                'under': from_afar(RLM_65), 'glass': GLASS},
-    # the Ju 87 A from a print STL, standing in for the Ju 87 B: RLM 71 over RLM 65, glass apart
-    'assets/models/aircraft/junkers-ju-87-a/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
-                                                         'glass': GLASS},
     # the M.S.406 the NDH got from French stocks in 1943, in the same French green over blue-grey, an approximation: no
     # source gives its paint in NDH service
     'assets/models/aircraft/morane-saulnier-ms-406/model.glb': {'paint': from_afar(POTEZ_25_GREEN),

@@ -7,6 +7,7 @@ import { wearOwnMarkings } from '/core3d/markings.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
 import { pixelate } from '/core3d/assets/pixelArt.js'
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js'
 
 const textureLoader = new THREE.TextureLoader()
 
@@ -26,7 +27,7 @@ const createGroup = model => {
 /**
  * Paints anew the materials of `model` that `materials` names, so one file serves several looks: each gets its `color`
  * (linear, as glTF writes it) and its `map`, a picture under the models folder drawn on the UVs and sampling of the
- * picture it replaces, sharp when `pixelated`; `channel` may select a separate UV layout for the new picture.
+ * picture it replaces (or glTF defaults for a bare material), sharp when `pixelated`; `channel` may select a separate UV layout.
  */
 async function repaint(model, materials) {
   const pictures = new Map()
@@ -41,8 +42,13 @@ async function repaint(model, materials) {
     const { color, map, pixelated, channel } = materials[material.name]
     if (color) material.color.setRGB(...color)
     if (!map) return
-    const painted = material.map.clone()
-    painted.source = (await picture(map)).source
+    const image = await picture(map)
+    const painted = material.map?.clone() ?? image.clone()
+    if (!material.map) {
+      painted.flipY = false
+      painted.colorSpace = THREE.SRGBColorSpace
+    }
+    painted.source = image.source
     if (channel !== undefined) painted.channel = channel
     painted.needsUpdate = true
     if (pixelated) pixelate(painted)
@@ -50,7 +56,7 @@ async function repaint(model, materials) {
   }))
 }
 
-const prepareMesh = async({ model: imported, file, size = 2, texture, materials, pixelated, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
+const prepareMesh = async({ model: imported, file, size = 2, texture, materials, markings, pixelated, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
   let model = imported
   if (fitVisible) {
     // Keep the imported rig's scale and bind matrices intact. Its visible skin can be offset from its skeleton.
@@ -101,7 +107,7 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, materials,
   // fitVisible wrapper, so its markings find the merged parts there
   if (mergeStill) mergeParts(imported)
   // its markings lie on its parts as they end up, placed in the space of the model as its file holds it
-  wearOwnMarkings(imported, file)
+  wearOwnMarkings(imported, file, markings)
 
   const mesh = createGroup(model)
   if (fitVisible) {
@@ -143,9 +149,13 @@ async function gltfLoader() {
 }
 
 export async function loadGlb(params) {
-  const loader = await gltfLoader()
-  const { scene, animations } = await loader.loadAsync(`${assets.models}${params.file}`)
-  return await prepareMesh({ model: scene, animations, ...params })
+  const url = `${assets.models}${params.file}`
+  // its clips go with its scene, as a copy keeps them
+  const model = await parsedOnce(url, async() => {
+    const { scene, animations } = await (await gltfLoader()).loadAsync(url)
+    return Object.assign(scene, { animations })
+  })
+  return await prepareMesh({ model, animations: model.animations, ...params })
 }
 
 export async function loadDae(params) {
@@ -181,16 +191,53 @@ const fromOwnFolder = folder => url => {
   return own.replace(/\.(jpe?g|png|tga)$/i, '.webp')
 }
 
-export async function loadFbx(params) {
-  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+const parsing = new Map()
 
-  const { file = 'model.fbx', doubleSide, alphaTest } = params
+/**
+ * A model file parsed once for all who ask for it, by `key`, while it is parsed: each gets a copy it can prepare its own
+ * way (`ownCopy`), and the last the parsed model itself, so nothing is kept once they have it. Who asks later, or after
+ * a failure, parses anew.
+ */
+function parsedOnce(key, parse) {
+  if (!parsing.has(key)) {
+    const entry = { waiting: 0, promise: parse() }
+    entry.promise.finally(() => parsing.delete(key)).catch(() => {})
+    parsing.set(key, entry)
+  }
+  const entry = parsing.get(key)
+  entry.waiting++
+  return entry.promise.then(model => --entry.waiting ? ownCopy(model) : model)
+}
+
+/** An FBX model, its pictures found by `texture`, else in its own folder. */
+async function parseFbx(file, texture) {
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const manager = new THREE.LoadingManager()
-  manager.setURLModifier(params.texture
-    ? url => /\.(jpe?g|png|tga)$/i.test(url) ? assets.textures + params.texture : url
+  manager.setURLModifier(texture
+    ? url => /\.(jpe?g|png|tga)$/i.test(url) ? assets.textures + texture : url
     : fromOwnFolder(assets.models + file.slice(0, file.lastIndexOf('/') + 1)))
-  const loader = new FBXLoader(manager)
-  const model = await loader.loadAsync(`${assets.models}${file}`)
+  return new FBXLoader(manager).loadAsync(`${assets.models}${file}`)
+}
+
+/**
+ * A copy of a parsed `model` that a description prepares its own way: its own nodes, bones, geometry and materials, as
+ * looks regroup and repaint them; the clips and pictures shared, as no preparation changes them (a picture made sharp
+ * is the same for all who ask for the file sharp).
+ */
+function ownCopy(model) {
+  const copy = cloneSkinned(model)
+  copy.animations = model.animations
+  copy.traverse(child => {
+    if (!child.isMesh) return
+    child.geometry = child.geometry.clone()
+    child.material = Array.isArray(child.material) ? child.material.map(material => material.clone()) : child.material.clone()
+  })
+  return copy
+}
+
+export async function loadFbx(params) {
+  const { file = 'model.fbx', doubleSide, alphaTest } = params
+  const model = await parsedOnce(`${file} ${params.texture ?? ''}`, () => parseFbx(file, params.texture))
 
   // fix holes in model, in every material of a part that has several
   if (doubleSide) model.traverse(child => {
@@ -206,10 +253,9 @@ export async function loadFbx(params) {
     })
   })
 
-  if (!params.animations && model.animations.length)
-    model.animations[0].name = params.name
-
-  const animations = params.animations ? params.animations : model.animations
+  // a file's own single clip goes by the name the description gives it
+  const own = ([first, ...rest]) => first ? [Object.assign(first.clone(), { name: params.name }), ...rest] : []
+  const animations = params.animations ?? own(model.animations)
 
   return await prepareMesh({ model, animations, ...params })
 }
@@ -354,7 +400,7 @@ export const sharedClips = ({ prefix, clipStarts, forearmTwist }, names) =>
   * param.size sometimes not working, so you must use 'scale'
 * returns a promise that resolves with the { mesh, animations }
 */
-export const loadModel = async(param, { parallelAnimations = false } = {}) => {
+export const loadModel = async param => {
   const params = typeof param === 'object' ? param : { file: param }
   const ext = params.file.split('.').pop()
   switch (ext) {
@@ -372,15 +418,10 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
       if (prefix) {
         params.file = prefix + file
         if (animDict) {
-          const local = Object.values(animDict)
-          if (parallelAnimations) {
-            // Start the body now rather than waiting for every external motion to finish downloading and parsing.
-            const [mesh, animations] = await Promise.all([loadFbx({ ...params, animations: [] }), sharedClips(params, local)])
-            mesh.userData.animations = [...animations, ...mesh.userData.animations]
-            return fitHips(mesh, animations, params.motionHips)
-          }
-          params.animations = await sharedClips(params, local)
-          return fitHips(await loadFbx(params), params.animations, params.motionHips)
+          // the body and its motions download together; the clips are fitted to the body once both are in
+          const [mesh, animations] = await Promise.all([loadFbx({ ...params, animations: [] }), sharedClips(params, Object.values(animDict))])
+          mesh.userData.animations = animations
+          return fitHips(mesh, animations, params.motionHips)
         }
       }
       return loadFbx(params)

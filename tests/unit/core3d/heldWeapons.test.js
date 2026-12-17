@@ -37,7 +37,7 @@ test('any character holds any gun in both hands at its real length, and takes an
   const figures = await Promise.all(['GermanSoldier', 'GermanMachineGunner', 'PartisanLowpoly']
     .map(async name => (await import(`/core3d/actor/derived/ww2/${name}.js`)).description))
   const guns = Object.values(weapons).filter(gun => gun.hold)
-  await requestModels([...figures.map(figure => figure.model), ...guns], { parallelAnimations: true })
+  await requestModels([...figures.map(figure => figure.model), ...guns])
 
   for (const { model, animDict } of figures) {
     const source = loadedModel(model)
@@ -80,7 +80,7 @@ test('a gun shifted in the hands moves along its barrel by metres and turns as a
   const { requestModels, loadedModel } = await import('/core3d/assets/models.js')
   const { default: Animator } = await import('/core3d/actor/Animator.js')
   const { description: { model, animDict } } = await import('/core3d/actor/derived/ww2/PartisanLowpoly.js')
-  await requestModels([model, weapons.rifle], { parallelAnimations: true })
+  await requestModels([model, weapons.rifle])
   const source = loadedModel(model)
   const mesh = clone(source)
   const anim = new Animator({ mesh, animations: source.userData.animations, animDict, twoHandedWeapon: weapons.rifle })
@@ -115,7 +115,7 @@ test('while the right hand throws a grenade, the left holds the gun alone as it 
   const { requestModels, loadedModel } = await import('/core3d/assets/models.js')
   const { default: Animator } = await import('/core3d/actor/Animator.js')
   const { grenadier } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
-  await requestModels([grenadier.model, rifle], { parallelAnimations: true })
+  await requestModels([grenadier.model, rifle])
   const source = loadedModel(grenadier.model)
   const mesh = clone(source)
   const anim = new Animator({ mesh, animations: source.userData.animations, animDict: grenadier.animDict, twoHandedWeapon: rifle })
@@ -148,7 +148,7 @@ test('a grenade shows in the right hand from the start of the throw until it lea
   const { default: GrenadeInHand } = await import('/core3d/actor/characters/GrenadeInHand.js')
   const { grenadeModels } = await import('/core3d/actor/GrenadeModel.js')
   const { grenadier } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
-  await requestModels([grenadier.model, rifle, grenadeModels.stick], { parallelAnimations: true })
+  await requestModels([grenadier.model, rifle, grenadeModels.stick])
   const { body, model } = makeCharacter(grenadier)
   const hand = new GrenadeHand(body)
   const held = new GrenadeInHand(hand, model.mesh, grenadeModels.stick)
@@ -207,7 +207,7 @@ test('while the right hand salutes, the left holds the gun upright at its side, 
   const { requestModels, loadedModel } = await import('/core3d/assets/models.js')
   const { default: Animator } = await import('/core3d/actor/Animator.js')
   const { grenadier } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
-  await requestModels([grenadier.model, rifle], { parallelAnimations: true })
+  await requestModels([grenadier.model, rifle])
   const source = loadedModel(grenadier.model)
   const mesh = clone(source)
   const anim = new Animator({ mesh, animations: source.userData.animations, animDict: grenadier.animDict, twoHandedWeapon: rifle })
@@ -241,7 +241,7 @@ test('a pistol is put away while the hand that holds it salutes, and held again 
   const { saluting } = await import('/core3d/actor/characters/salute.js')
   const { grenadier } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
   const officer = saluting(armedWith(grenadier, luger))
-  await requestModels([officer.model, luger], { parallelAnimations: true })
+  await requestModels([officer.model, luger])
   const { body, model } = makeCharacter(officer)
   const pistol = model.anim.rightHandWeapon
   const frame = () => [body, model].forEach(part => part.update(1 / 30))

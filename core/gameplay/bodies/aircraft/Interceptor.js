@@ -206,15 +206,16 @@ export default class Interceptor extends Body {
 
   /**
    * Where a round flying at `speed` goes: along its nose if it flies true, as `hitShare` of them do, by default a
-   * fighter's against a bomber, or else off it by just enough to pass its target by, also as far as the target moves
-   * while the round flies to it, which way round `random` picks, so its tracer is seen to miss.
+   * fighter's against a bomber, or else off it by just enough to pass its target by, also as far as the target can move
+   * while the round flies to it, at its top `speed` if it has one, as a swinging bomber speeds up across within the
+   * flight, which way round `random` picks, so its tracer is seen to miss.
    */
   aimOf(speed) {
     const { yaw, pitch, target, distance } = this
     if (this.random() < this.hitShare) return { yaw, pitch }
     const { length = 4, height = 4, width = 4 } = target.size ?? {}
     const { x = target.vx ?? 0, y = target.vy ?? 0, z = target.vz ?? 0 } = target.velocity ?? {}
-    const drift = Math.hypot(x, y, z) * distance / speed
+    const drift = Math.max(Math.hypot(x, y, z), target.speed ?? 0) * distance / speed
     const clear = Math.atan2(Math.hypot(length, height, width) / 2 + drift, Math.max(1, distance)) * (1.2 + this.random())
     const way = this.random() * Math.PI * 2
     return { yaw: yaw + Math.cos(way) * clear, pitch: pitch + Math.sin(way) * clear }

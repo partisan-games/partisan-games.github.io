@@ -10,6 +10,8 @@ const textureLoader = new THREE.TextureLoader()
 
 const loadTexture = (filepath, halfWidth, pixelArt) => {
   const texture = textureLoader.load(filepath)
+  // by its file, buildings of the same picture can share one material
+  texture.name = filepath
   if (halfWidth) texture.repeat.set(.5, 1)
   if (pixelArt) pixelate(texture)
   return texture
@@ -263,7 +265,7 @@ export function createTexturedBuilding({ width, height, depth = width, color = 0
     new THREE.MeshPhongMaterial({ map: textures[0] }),          // 0: right
     new THREE.MeshPhongMaterial({ map: textures[1] }),          // 1: left
     new THREE.MeshPhongMaterial({ map: textures[2], color }),   // 2: top
-    new THREE.MeshBasicMaterial({ color }),                     // no bottom
+    new THREE.MeshBasicMaterial({ visible: false }),            // the bottom, on the ground, is never seen nor drawn
     new THREE.MeshPhongMaterial({ map: textures[3] }),          // 3: front
     new THREE.MeshPhongMaterial({ map: textures[4] }),          // 4: back
   ]

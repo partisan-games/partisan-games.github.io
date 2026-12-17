@@ -48,7 +48,7 @@ function splitByMaterial(part) {
     piece.receiveShadow = part.receiveShadow
     holder.add(piece)
   }
-  holder.add(...part.children)
+  if (part.children.length) holder.add(...part.children)
   part.parent.add(holder)
   part.removeFromParent()
 }

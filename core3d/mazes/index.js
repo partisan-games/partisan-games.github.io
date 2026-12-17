@@ -4,6 +4,7 @@ import { createTexture, sample } from '/core3d/helpers.js'
 import { createBuildingTexture, createBuildingGeometry, createGraffitiBuilding } from '/core3d/city.js'
 import chroma from '/libs/chroma.js'
 import { assets } from '/config.js'
+import mergeParts from '/core3d/geometry/mergeParts.js'
 
 const { Vector3 } = THREE
 const { randInt, randFloat } = THREE.MathUtils
@@ -91,10 +92,23 @@ export function meshFromTilemap({ tilemap, cellSize = 1, maxHeight = cellSize, t
   return mesh
 }
 
+/** The materials of `buildings` that look alike made one, the same picture, colour and kind, so they can be drawn together. */
+function shareMaterials(buildings) {
+  const shared = new Map()
+  const keyOf = ({ type, visible, color, map }) => [type, visible, color?.getHex(), map ? map.name || map.uuid : '', map?.repeat.x].join('|')
+  for (const building of buildings) building.material = building.material.map(material => {
+    const key = keyOf(material)
+    if (!shared.has(key)) shared.set(key, material)
+    else material.dispose()
+    return shared.get(key)
+  })
+}
+
 export function cityFromTilemap({
   tilemap, cellSize = 1, maxHeight = cellSize, textures = [], ...rest
 } = {}) {
   const group = new THREE.Group()
+  const buildings = []
   tilemap.forEach((row, j) => row.forEach((val, i) => {
     if (val > 0) {
       const height = randFloat(cellSize, maxHeight)
@@ -106,9 +120,20 @@ export function cityFromTilemap({
         defaultFile: textures.length ? 'buildings/' + sample(textures) : null,
         ...rest
       })
-      group.add(building)
+      buildings.push(building)
     }
   }))
+  shareMaterials(buildings)
+  // the buildings never move: one mesh for each material within each square of `square` cells, so the camera and the
+  // sun skip the squares out of view
+  const square = 4 * cellSize
+  // a building stands where its geometry is, its mesh at the origin
+  const squareOf = ({ geometry }) => {
+    const { center: { x, z } } = geometry.boundingSphere ?? (geometry.computeBoundingSphere(), geometry.boundingSphere)
+    return `${Math.floor(x / square)} ${Math.floor(z / square)}`
+  }
+  for (const block of Map.groupBy(buildings, squareOf).values())
+    group.add(mergeParts(new THREE.Group().add(...block)))
   const rows = (tilemap.length - 1) / 2
   const columns = (tilemap[0].length - 1) / 2
   group.translateX(-rows * cellSize)

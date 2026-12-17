@@ -193,7 +193,7 @@
       "variants": "K, Z, P",
       "whereWhen": "Bombardovanje Beograda, 6. 4. 1941; prebegli Do 17 NDH kod partizana u Glamoču, uništen 27. 11. 1943; NDH: bombarderska eskadrila sa 5–10 aviona; nad Viroviticom 1. 2. 1945; NDH Do 17 E-1 na zagrebačkim aerodromima, april 1945; ratni plen u partizanskoj mostarskoj eskadrili, maj 1945; izviđači u Zemunu 1941 i na Kozari 1942; 16 legionarskih NDH vraćeno krajem 1942; bugarska eskadrila u Kraljevu, decembar 1943; K kod Kraljevine, Z i P kod Nemaca",
       "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html), [ASN](https://aviation-safety.net/wikibase/177027), [foto](https://znaci.org/odrednica.php?slug=partizanska-avijacija), [Lazarević, str. 37](https://znaci.org/00001/239_1.pdf), [Lazarević, str. 55–57](https://znaci.org/00001/239_2.pdf), [Pejčić 42. VD, str. 89](https://znaci.org/00001/238_6.pdf), [Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf), [Pejčić 42. VD, str. 158](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u strategiji NOR, str. 79–80, 91–92, 95](https://znaci.org/00003/741.pdf)",
-      "models": ["3d/dornier-do-17"],
+        "models": ["3d/dornier-do-17"],
       "statistics": ["do-17"]
     },
     {
@@ -409,13 +409,13 @@
     },
     {
       "name": "Junkers Ju 87",
-      "modelLabels": {"junkers-ju-87-lowpoly":"Junkers Ju 87 (lowpoly 1)","junkers-ju-87-a":"Junkers Ju 87 A","junkers-ju-87-b-2":"Junkers Ju 87 B-2","junkers-ju-87-lowpoly-2":"Junkers Ju 87 (lowpoly 2)"},
+      "modelLabels": {"junkers-ju-87-lowpoly":"Junkers Ju 87 (lowpoly 1)","junkers-ju-87-b-2":"Junkers Ju 87 B-2","junkers-ju-87-lowpoly-2":"Junkers Ju 87 (lowpoly 2)"},
       "country": "Nemačka",
       "armies": ["Nemci", "Italijani", "NDH", "Bugari", "partizani"],
       "variants": "B, R, D",
       "whereWhen": "Aprilski rat; Drvar 1944; Bugari u Makedoniji 1944; StG 3 nad Bosnom u operaciji Weiss 1943; Kotor, septembar 1943; Ju 87 D 151. jurišne eskadre u Crnoj Gori, oktobar 1943; Bileća, maj 1943; ratni plen u partizanskoj mostarskoj eskadrili, dejstva po četnicima 6–9. 5. 1945; zaplenjen u Sanskom Mostu krajem februara 1945, bombarduje Busovaču bombama od 250 kg; 11 iz Zagreba kod Bosanskog Petrovca 4. 8. 1941; 12 iz Zemuna kod Krupnja, septembar 1941; 151. jurišna eskadra sa 143 aviona od maja 1943; vuku DFS 230 iz Cerklja i Alibunara 1944; 94 leta kod Batine 17. 11. 1944; B i R 1941, D kod NDH",
       "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/), [BK 0338](https://bandenkampf.blogspot.com/2018/05/bk0338.html), [BK 0256](https://bandenkampf.blogspot.com/2017/09/bk0256.html), [BK 0144](https://bandenkampf.blogspot.com/2016/03/bk0144.html), [BK 0369](https://bandenkampf.blogspot.com/2018/10/bk0369.html), [Pejčić 42. VD, str. 158, 161](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u NOR, str. 232](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 78–85](https://znaci.org/00003/741.pdf)",
-      "models": ["3d/junkers-ju-87-lowpoly", "3d/junkers-ju-87-a", "3d/junkers-ju-87-b-2", "3d/junkers-ju-87-lowpoly-2"],
+      "models": ["3d/junkers-ju-87-lowpoly", "3d/junkers-ju-87-b-2", "3d/junkers-ju-87-lowpoly-2"],
       "statistics": ["ju-87"]
     },
     {

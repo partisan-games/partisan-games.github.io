@@ -17,7 +17,7 @@ test('a prisoner who survives a hit standing flinches, and crouched keeps his po
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   motionFilesFromDisk(t)
-  await requestModels(models, { parallelAnimations: true })
+  await requestModels(models)
   const body = new Character({ crouch: true, actions: { attack: 1 } })
   const model = new PrisonerModel(body, { index: 0, textures: new Map() })
   assert.ok(body.actions.hit > 0, 'his flinch lasts as long as its recording')

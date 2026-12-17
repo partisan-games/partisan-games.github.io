@@ -19,7 +19,7 @@ test('a fighter in a fort is reached by a blast at his limbs, not through a wall
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   motionFilesFromDisk(t)
-  await requestModels(infantryModels, { parallelAnimations: true })
+  await requestModels(infantryModels)
   const fighter = makeInfantryFighter(figureOf('koca', 'strelac'), [{ position: new Vector3(0, 1, 20) }], new Map())
   fighter.place(new Vector3(), () => 0)
   fighter.measureLimbs()

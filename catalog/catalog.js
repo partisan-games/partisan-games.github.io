@@ -68,12 +68,18 @@ export function lastingAddressOf(kinds, kind, story) {
   return storiesByAddress(kinds).get(short)?.story === story ? short : addressOf(kind, story)
 }
 
+const retiredAddresses = new Map([
+  ['3d/dornier-do-17-lowpoly', '3d/dornier-do-17'],
+  ['3d/avioni/dornier-do-17-lowpoly', '3d/avioni/dornier-do-17'],
+])
+
 /**
  * The story at `address`, with its look and, for a story whose weapons are chosen apart from its looks, its weapon: the
- * first, or those an older link names after the story; an unknown address leads to the first story.
+ * first, or those an older link names after the story, whose `names` it gives too; an unknown address leads to the
+ * first story.
  */
 export function findStory(kinds, address) {
-  const parts = address.split('/')
+  const parts = (retiredAddresses.get(address) ?? address).split('/')
   const stories = storiesByAddress(kinds)
   // the longest beginning of the address that names a story; what follows names its look, then its weapon, or its
   // weapon alone if it has no looks
@@ -81,11 +87,15 @@ export function findStory(kinds, address) {
   while (at > 0 && !stories.has(parts.slice(0, at).join('/'))) at--
   // with none, the first entry of the list, as it shows
   const { kind, story } = stories.get(parts.slice(0, at).join('/')) ?? placed(kinds)[0]
-  const [lookName, weaponName] = !at ? [] : story.looks ? parts.slice(at) : [undefined, ...parts.slice(at)]
+  const names = !at ? [] : story.looks ? parts.slice(at) : [undefined, ...parts.slice(at)]
+  return { kind, story, names, ...choicesOf(story, ...names) }
+}
+
+/** The look of `story` named `lookName` in an address and its weapon named `weaponName`: the first, or the look's. */
+export function choicesOf(story, lookName, weaponName) {
   const named = (choices, name) => choices?.find(choice => slug(choice.name) === name)
   const look = named(story.looks, lookName) ?? story.looks?.[0]
-  const weapon = named(story.weapons, weaponName) ?? look?.weapon ?? story.weapons?.[0]
-  return { kind, story, look, weapon }
+  return { look, weapon: named(story.weapons, weaponName) ?? look?.weapon ?? story.weapons?.[0] }
 }
 
 /** The views of 2D soldiers and planes, each a pool that every game of that view can use (owner, 2026-11-29). */
@@ -131,7 +141,7 @@ const factions = { Partizani: 'Partizani', Četnici: 'Četnici', 'Italijanska vo
   'Nemačka vojska': 'Nemci', SS: 'Nemci', 'Waffen-SS': 'Nemci', Luftwaffe: 'Nemci' }
 
 /** A soldier sits in the faction of the army his uniform names; one with no such uniform says his own `catalogGroup`. */
-function armyGroupOf(kind, story) {
+export function armyGroupOf(kind, story) {
   if (story.catalogGroup) return story.catalogGroup
   if (kind.id === 'drugi-svetski-rat-3d' || kind.id === 'vojnici') {
     const army = factions[selectedUniform(story, story.looks?.[0])?.army]

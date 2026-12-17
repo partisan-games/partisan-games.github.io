@@ -135,9 +135,8 @@ export function wearMarkings(mesh, file, army) {
   return layMarkings(mesh, file, army)
 }
 
-/** A model just loaded from `file`, its space kept as the places', wearing the markings of its own army, the first. */
-export function wearOwnMarkings(model, file) {
+/** A model just loaded from `file`, with its default army or an explicit choice (false leaves it unmarked). */
+export function wearOwnMarkings(model, file, own = armiesOf(file)[0]) {
   model.userData.markingsRoot = true
-  const [own] = armiesOf(file)
   if (own) layMarkings(model, file, own)
 }

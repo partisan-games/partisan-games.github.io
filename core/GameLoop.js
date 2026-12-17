@@ -8,28 +8,25 @@ export default class GameLoop {
     this.minFrameMs = 1000 / maxFps - frameJitter
     this.lastTimestamp = 0
     this.time = 0
-    this.loopId = null
-    this.isPaused = this.timeStopped = false
-  }
-
-  get isRunning() {
-    return this.loopId !== null
+    // the screen's frame asked for, none while stopped or paused, as a paused loop has nothing to do
+    this.frameId = null
+    this.isRunning = this.isPaused = this.timeStopped = false
   }
 
   start() {
     if (this.isRunning) return
 
+    this.isRunning = true
     this.isPaused = this.timeStopped = false
     this.lastTimestamp = 0
-    this.loopId = requestAnimationFrame(this.mainLoop)
+    this.askFrame()
   }
 
   stop() {
     if (!this.isRunning) return
 
-    cancelAnimationFrame(this.loopId)
-    this.isPaused = false
-    this.loopId = null
+    this.cancelFrame()
+    this.isRunning = this.isPaused = false
     this.lastTimestamp = 0
     this.time = 0
   }
@@ -38,6 +35,7 @@ export default class GameLoop {
     if (!this.isRunning || this.isPaused) return
 
     this.isPaused = true
+    this.cancelFrame()
   }
 
   unpause() {
@@ -45,6 +43,16 @@ export default class GameLoop {
 
     this.isPaused = false
     this.lastTimestamp = 0
+    this.askFrame()
+  }
+
+  askFrame() {
+    this.frameId ??= requestAnimationFrame(this.mainLoop)
+  }
+
+  cancelFrame() {
+    if (this.frameId !== null) cancelAnimationFrame(this.frameId)
+    this.frameId = null
   }
 
   stopTime() {
@@ -52,9 +60,10 @@ export default class GameLoop {
   }
 
   mainLoop = timestamp => {
-    if (!this.isRunning) return
-    if (!this.isPaused) this.tick(timestamp)
-    if (this.isRunning) this.loopId = requestAnimationFrame(this.mainLoop)
+    this.frameId = null
+    if (!this.isRunning || this.isPaused) return
+    this.tick(timestamp)
+    if (this.isRunning && !this.isPaused) this.askFrame()
   }
 
   tick(timestamp) {

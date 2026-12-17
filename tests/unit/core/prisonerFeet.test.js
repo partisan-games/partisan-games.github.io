@@ -25,7 +25,7 @@ test('a prisoner crouching down and getting up keeps his feet on the ground, and
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   motionFilesFromDisk(t)
-  await requestModels(models, { parallelAnimations: true })
+  await requestModels(models)
   for (let index = 0; index < 3; index++) {
     const body = new Character({ crouch: true, actions: { attack: 1 } })
     const model = new PrisonerModel(body, { index, textures: new Map() })

@@ -155,7 +155,7 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
   const { parkedAircraft, parkedPose } = await import('/scenes/rajlovac/aircraftLayout.js')
   const { modelSize } = await import('/core3d/actor/characters/CharacterModel.js')
   const { default: BuildingModel } = await import('/core3d/actor/buildings/BuildingModel.js')
-  const modelIds = { do17: 'do-17', ju87: 'ju-87-b-2', storch: 'storch' }
+  const modelIds = { do17: 'do-17', ju87: 'ju-87-lowpoly-2', storch: 'storch' }
   const meshes = {}
   for (const [kind, id] of Object.entries(modelIds)) {
     const mesh = loadedModel(pool[id].description.model), size = modelSize(mesh)

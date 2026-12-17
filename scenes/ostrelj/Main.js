@@ -97,7 +97,7 @@ export default class OstreljScene extends Scene3D {
     // what is played only later loads after it (`loadLater`)
     const [, relief] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), narrowTrackModel,
       ...menModels, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
-      flakModel, ...airAttack.plane.models, trees[woodFir].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
+      flakModel, trees[woodFir].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
     getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`)]))
     /** How high the ground stands at `x`, `z`. */
     this.heightAt = landHeight(relief)
@@ -446,6 +446,7 @@ export default class OstreljScene extends Scene3D {
    */
   fight(dt) {
     if (!this.fighters.learned.fight) this.fighters.loadLater('fight')
+    this.loadPlane()
     this.ambushes.update()
     this.ambushes.holdStation(dt)
     this.tree.update(dt)
@@ -466,8 +467,20 @@ export default class OstreljScene extends Scene3D {
     this.post.watch()
     const living = this.boarders.filter(({ body }) => body.alive).length
     if (!living) return this.defeat(messages.comradesLost)
-    if (this.ambushes.watered && this.ambushes.stationCleared && !this.plane) this.launchPlane()
+    if (this.ambushes.watered && this.ambushes.stationCleared && this.planeReady && !this.plane) this.launchPlane()
     if (this.atFront) this.victory(messages.victory(living, this.felled))
+  }
+
+  /**
+   * The plane's models load on the way to the water station, not before Start; it comes only once they are in, and a
+   * failed load is tried again as the fight goes on.
+   */
+  loadPlane() {
+    this.planeLoad ??= requestModels(airAttack.plane.models).then(() => {
+      if (this.session.active) this.planeReady = true
+    }, () => {
+      this.planeLoad = null
+    })
   }
 
   /**

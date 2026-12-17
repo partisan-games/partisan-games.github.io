@@ -1276,3 +1276,16 @@ test('a looping sound plays at its pitch, set before it binds or while it plays,
   assert.equal(voice.playbackRate, voice.variationRate * .8)
   scene.end()
 })
+
+test('a game opening forgets the decoded sounds of the games before the one just left', async t => {
+  const { engine, stats } = fixture()
+  t.after(() => engine.dispose())
+  await engine.unlock()
+  await engine.load('first.ogg')
+  engine.nextGame()
+  await engine.load('second.ogg')
+  engine.nextGame()
+  await engine.load('second.ogg')
+  await engine.load('first.ogg')
+  assert.equal(stats.fetches, 3, 'the sound of the game just left is kept, that of the one before is decoded again')
+})

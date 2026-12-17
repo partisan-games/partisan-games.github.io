@@ -268,7 +268,7 @@ const refugee = {
     { id: 'hoda', name: 'Hoda', value: { walk: true } },
   ] }],
   create: async(stage, _way, look = 0, _weapon, { poza: pose = {} } = {}) => {
-    await requestModels(civilianModule.models, { parallelAnimations: true })
+    await requestModels(civilianModule.models)
     const body = new Building({ kind: 'civilian', size: { length: .5, height: 1.8, width: .5 }, y: .9 })
     stage.add(body, new CivilianModel(body, { look, ...pose }))
     return body

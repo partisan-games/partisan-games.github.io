@@ -44,6 +44,18 @@
       "at": [0, 0.7, -4.35]
     },
     "physical": "fw-190",
+    "history": "Beli 1 iz 4./JG 2, kojim je leteo Kurt Bühligen, fotografisan je kod Kairouana u Tunisu početkom 1943. Ima sivu kamuflažu RLM 74/75/76 i bele identifikacione trake na trupu i ispod krila.",
+    "liveries": [
+      {
+        "name": "Kairouan 1943 · Beli 1",
+        "materials": {
+          "paint": { "color": [1, 1, 1], "map": "aircraft/focke-wulf-fw-190-a-4/kairouan-1943.webp", "pixelated": true },
+          "under": { "color": [1, 1, 1], "map": "aircraft/focke-wulf-fw-190-a-4/kairouan-1943.webp", "pixelated": true }
+        },
+        "markings": "luftwaffe-white-1"
+      },
+      { "name": "Original" }
+    ],
     "bombs": 1,
     "guns": [
       {
@@ -275,6 +287,7 @@
     "size": 4.15,
     "noseDeg": -119.9774,
     "physical": "do-17",
+    "markings": "ndh",
     "bombs": 4,
     "guns": [
       {
@@ -694,29 +707,6 @@
     "noseDeg": 180,
     "physical": "me-262"
   },
-  "ju-87-a": {
-    "name": "Junkers Ju 87 A",
-    "file": "aircraft/junkers-ju-87-a/model.glb",
-    "size": 4.213,
-    "noseDeg": 180,
-    "drawnPropeller": {
-      "blades": 3,
-      "across": 3.3,
-      "at": [0, 2.44, -5.5]
-    },
-    "physical": "ju-87",
-    "bombs": 5,
-    "guns": [
-      {
-        "gun": "mg17",
-        "rounds": 500,
-        "at": [
-          { "ahead": 1.5, "up": 2.2, "side": -1.96 },
-          { "ahead": 1.5, "up": 2.2, "side": 1.96 }
-        ]
-      }
-    ]
-  },
   "bf-109-e3": {
     "name": "Messerschmitt Bf 109 E-3",
     "file": "aircraft/messerschmitt-bf-109-e3/model.glb",
@@ -754,6 +744,15 @@
     "size": 3.49,
     "noseDeg": 180,
     "physical": "fiat-cr42",
+    "markings": false,
+    "liveries": [
+      {
+        "name": "Zadar 1943 · 383-7",
+        "materials": { "Body": { "map": "aircraft/fiat-cr42/zadar-383-7.webp", "pixelated": true } },
+        "markings": "regia-aeronautica"
+      },
+      { "name": "Original" }
+    ],
     "bombs": 2,
     "guns": [
       {
@@ -771,6 +770,21 @@
     "size": 3.372,
     "noseDeg": 0,
     "physical": "g-50",
+    "markings": false,
+    "liveries": [
+      {
+        "name": "Vis 1944 · Beli 8",
+        "materials": {
+          "material1": { "map": "aircraft/fiat-g-50/vis-1944.webp", "pixelated": true, "channel": 1 },
+          "material2": { "color": [0.081, 0.101, 0.046] },
+          "material4": { "color": [0.038, 0.043, 0.041] },
+          "material6": { "map": "aircraft/fiat-g-50/vis-1944.webp", "pixelated": true, "channel": 1 },
+          "material7": { "map": "aircraft/fiat-g-50/vis-1944.webp", "pixelated": true, "channel": 1 }
+        },
+        "markings": "partisans"
+      },
+      { "name": "Original" }
+    ],
     "bombs": 2,
     "guns": [
       {

@@ -18,8 +18,10 @@ test('Reset recreates the paratrooper in his initial camera frame after landing,
     const dimensions = bytes.readUInt32LE(21)
     return new Texture({ width: (dimensions & 0x3fff) + 1, height: (dimensions >>> 14 & 0x3fff) + 1 })
   })
-  const { default: kinds } = await import('/catalog/stories/index.js')
-  const story = kinds.find(kind => kind.id === 'vojnici').stories.find(item => item.id === 'nemacki-padobranac')
+  // the story as its module gives it, which the catalogue loads once it is shown
+  const { default: storyIndex } = await import('/catalog/storyIndex.json', { with: { type: 'json' } })
+  const entry = storyIndex.find(kind => kind.id === 'vojnici').stories.find(item => item.id === 'nemacki-padobranac')
+  const story = (await import(entry.module))[entry.export][entry.at]
   const originalStage = story.stage
   const previousHash = location.hash
   t.after(() => {

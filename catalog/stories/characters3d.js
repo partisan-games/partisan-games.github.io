@@ -130,8 +130,7 @@ const characterStory = (id, name, block, Character) => ({
   ...block.description?.twoHandedWeapon && { tuning: [gunTuning] },
   create: async stage => {
     // every soldier salutes here, though a game loads the salute only where it uses it (owner, 2026-12-01)
-    await requestModels(block.description ? soldierModels(stage, block.models, block.description) : block.models,
-      { parallelAnimations: true })
+    await requestModels(block.description ? soldierModels(stage, block.models, block.description) : block.models)
     if (block.description) {
       const { body, model } = makeCharacter(soldierOf(stage, block.description))
       stage.add(body, model)
@@ -162,12 +161,12 @@ const worker = {
 async function makeWorker(stage, equipment, idle = workerModule.description.animDict.idle) {
   if (equipment === 'unarmed') {
     const description = restingIn(workerModule.description, idle)
-    await requestModels([description.model], { parallelAnimations: true })
+    await requestModels([description.model])
     const { body, model } = makeCharacter(description)
     stage.add(body, model)
     return { body, view: model }
   }
-  await requestModels([pipeSwingModel], { parallelAnimations: true })
+  await requestModels([pipeSwingModel])
   const mesh = loadedModel(pipeSwingModel)
   const { animDict } = pipeSwingModel
   const swing = smoothPipeSwing(mesh.userData.animations)
@@ -203,7 +202,7 @@ async function createInfantry(stage, block, look, { weapon, bomb, worn = [], sur
   // the saluting model in place of the plain one, not beside it: each is a whole model with its clips
   const models = [...block.models.filter(model => model !== block.description.model), soldier.model]
   await requestModels([...models, ...gun ? [gun] : [],
-    ...grenadier ? [grenadeModels[bomb]] : [], ...worn.flatMap(accessory => accessory.models)], { parallelAnimations: true })
+    ...grenadier ? [grenadeModels[bomb]] : [], ...worn.flatMap(accessory => accessory.models)])
   const { body, model } = makeCharacter({ ...soldier, dress: undefined })
   if (grenadier && !stage.bareHands) addGrenades(stage, body, model, bomb)
   if (!stage.bareHands) for (const accessory of worn) wearAccessory(model.mesh, accessory)
@@ -288,7 +287,7 @@ function infantryStory(id, name, block, character) {
 
 /** Shot while crouched, he falls from the crouch and lies there, as a fighter in a fort does in Jablanica. */
 async function fallFromCrouch(body, model) {
-  await requestModels([regular], { parallelAnimations: true })
+  await requestModels([regular])
   const recording = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.dead)
   const fall = model.anim.mixer.clipAction(clipFor(model.mesh, recording))
   const setState = body.setState.bind(body)
@@ -337,8 +336,7 @@ function enableInfantryLooks(stage, { mesh, anim }) {
  * book, a grenadier with grenades of `bomb`.
  */
 async function createHeavyInfantry(stage, module, dress, bomb) {
-  await requestModels([...soldierModels(stage, module.models, module.description), ...bomb ? [grenadeModels[bomb]] : []],
-    { parallelAnimations: true })
+  await requestModels([...soldierModels(stage, module.models, module.description), ...bomb ? [grenadeModels[bomb]] : []])
   const { body, model } = makeCharacter(soldierOf(stage, { ...module.description, dress }))
   if (bomb && !stage.bareHands) addGrenades(stage, body, model, bomb)
   stage.add(body, model)
@@ -371,7 +369,7 @@ const germanRifleman = {
     const { description, models } = armedModule({ models: [grenadier.model, ...own.filter(model => model !== meshModel)],
       description: { ...grenadier, dress: dressOf('germanRifleman', lookId, choices) } }, weapon)
     const soldier = soldierOf(stage, description)
-    await requestModels([...soldierModels(stage, models, description), grenadeModels.stick], { parallelAnimations: true })
+    await requestModels([...soldierModels(stage, models, description), grenadeModels.stick])
     const { body, model } = makeCharacter(soldier)
     if (!stage.bareHands) addGrenades(stage, body, model, 'stick')
     stage.add(body, model)
@@ -506,8 +504,7 @@ function figureStory(id, name, block, character) {
       const description = armedWith(block.description, weapon)
       const grenade = !stage.bareHands && block.grenades?.[0][0]
       const models = [...block.models.filter(each => each !== block.description.model), description.model, weapon]
-      await requestModels([...soldierModels(stage, models, description), ...grenade ? [grenadeModels[grenade]] : []],
-        { parallelAnimations: true })
+      await requestModels([...soldierModels(stage, models, description), ...grenade ? [grenadeModels[grenade]] : []])
       const { body, model } = makeCharacter(soldierOf(stage, description))
       if (grenade) addGrenades(stage, body, model, grenade)
       stage.add(body, model)
@@ -609,7 +606,7 @@ const crouchedPoses = { crouch: 'crouchIdle', rest: 'crouchRest', peek: 'crouchP
  */
 async function createPrisoner(stage, index, clothes) {
   const build = { height: prisonerModule.description.model.size, breadth: 1 }
-  await requestModels(prisonerModule.models, { parallelAnimations: true })
+  await requestModels(prisonerModule.models)
   const body = new Character({ crouch: true, size: { height: build.height, length: .4, width: .4 } })
   const model = new prisonerModule.default(body, { index, build, dress: mesh => dressWorker(stage, mesh, clothes) })
   const posture = new Posture(body, { durations: model.postureDurations,
@@ -738,7 +735,7 @@ const ww2Stories = [
     async create(stage, way, lookId) {
       const { model } = figureOf('chetnikLowpoly', lookId)
       const description = { ...chetnikLowpolyModule.description, model }
-      await requestModels(soldierModels(stage, [model, description.twoHandedWeapon], description), { parallelAnimations: true })
+      await requestModels(soldierModels(stage, [model, description.twoHandedWeapon], description))
       const { body, model: view } = makeCharacter(soldierOf(stage, description))
       stage.add(body, view)
       return body

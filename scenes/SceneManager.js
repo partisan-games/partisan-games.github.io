@@ -1,4 +1,5 @@
 import Spinner from '/ui/Spinner.js'
+import { gameOpening, gameOpened } from '/core/sharedCaches.js'
 
 const validPath = /^[\w-]+$/
 
@@ -64,11 +65,13 @@ class SceneManager {
       if (!isCurrent()) return
 
       // a scene gets its options by name; only one that starts the next scene itself uses the manager
+      gameOpening()
       const scene = this.scene = new SceneClass({ manager: this })
       scene.prepaid = prepaid
       await scene.init()
       // a newer start ended this scene while init was still running; end what init set up after that
       if (!isCurrent()) return scene.end()
+      gameOpened()
       await scene.imagesLoaded()
       if (!isCurrent() || this.scene !== scene) return
       scene.session.ready()

@@ -36,6 +36,7 @@ import { requestModels } from '/core3d/assets/models.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { Smoke } from '/core3d/Particles.js'
 import { createRockPile, rockMaterial } from '/core3d/geometry/rocks.js'
+import mergeParts from '/core3d/geometry/mergeParts.js'
 import { createStoneWall, stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
 import { createTexture } from '/core3d/helpers.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
@@ -97,6 +98,13 @@ const comradeInset = yard.inside + .75
  * where the table has no range), each hit dealing the damage of its type of gun.
  */
 const drvarGun = key => firearmOf(key, { reach: 300 })
+
+/**
+ * `objects` that never move, as the rubble heaps and the strewn barrels, one mesh for each material within each square
+ * of `square` metres, so the camera and the sun skip the squares out of view.
+ */
+const mergedInSquares = (objects, square = 30) => [...Map.groupBy(objects, ({ position: { x, z } }) =>
+  `${Math.round(x / square)} ${Math.round(z / square)}`).values()].map(group => mergeParts(new THREE.Group().add(...group)))
 
 /** A house or the church as a box a shot can strike, from the ground it covers and its `height`. */
 const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y: base + height / 2, z: (min.z + max.z) / 2,
@@ -170,8 +178,9 @@ export default class DrvarScene extends Scene3D {
     const shadowFocus = new THREE.Object3D()
     shadowFocus.position.set(13, 0, 0)
     this.scene.add(shadowFocus)
+    // shadows over the yard and the near ground before it, where they are seen (owner); farther off none are drawn
     const sun = dirLight({ scene: this.scene, target: shadowFocus, pos: [-33, 47, 42],
-      ...morning.sun, area: 43, mapSize: 1024 })
+      ...morning.sun, area: 25, mapSize: 1024 })
     sun.shadow.normalBias = .035
     sun.shadow.bias = -.00022
     sun.shadow.camera.far = 175
@@ -202,7 +211,8 @@ export default class DrvarScene extends Scene3D {
     const yardTrunks = trees.filter(tree => tree.inside).map(({ footprint }) => footprint)
     const outdoorTrunks = trees.filter(tree => !tree.inside).map(({ footprint }) => footprint)
     const traces = placeWarTraces([yardBlock, riverBanks, westApproach, ...craterPlots, ...occupied, ...outdoorTrunks], undefined, groundAt)
-    this.addMesh(...trees.map(({ mesh }) => mesh), ...traces.meshes)
+    this.addMesh(...trees.map(({ mesh }) => mesh), ...traces.meshes.filter(mesh => mesh.isMesh),
+      ...mergedInSquares(traces.meshes.filter(mesh => !mesh.isMesh)))
     this.addBombSmoke(traces.fires)
     this.footprints = [...occupied, ...outdoorTrunks]
     const churchFootprint = { min: churchBox.min, max: churchBox.max, height: churchBox.max.y }
@@ -381,7 +391,8 @@ export default class DrvarScene extends Scene3D {
   /** Spreads the rubble heaps all round the stronghold; each covers as high as it is. */
   placeCovers() {
     const { randFloat } = THREE.MathUtils
-    return Array.from({ length: covers.count }, () => {
+    const heaps = []
+    const spots = Array.from({ length: covers.count }, () => {
       let x, z
       do {
         const distance = randFloat(covers.near, covers.far), angle = randFloat(0, Math.PI * 2)
@@ -393,9 +404,11 @@ export default class DrvarScene extends Scene3D {
       const height = randFloat(...covers.height)
       const heap = createRockPile({ width: randFloat(...covers.width), height, material: this.rock })
       heap.position.set(x, groundAt(x, z), z)
-      this.addMesh(heap)
+      heaps.push(heap)
       return { x, z, height, taken: false }
     })
+    this.addMesh(...mergedInSquares(heaps))
+    return spots
   }
 
   /** How far a shot travels before a solid object or an exposed wall stops it. */

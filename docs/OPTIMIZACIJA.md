@@ -1,6 +1,6 @@
-# Optimizacija 3D scena
+# Optimizacija
 
-Pravila za brže učitavanje i crtanje Three.js scena ovog projekta: bez build koraka, sa [libs/three](../libs/three/), i za mobilne telefone. Ciljevi su u [Ciljevi](#ciljevi). Obrada pojedinačnih modela (teksture, decimacija, skriveni delovi) je u [OBRADA-3D](OBRADA-3D.md).
+Standard obuhvata učitavanje, izvršenje, crtanje i algoritme u celom projektu. Smernice za 3D prikaz važe za postojeći [Three.js](../libs/three/) i mobilne telefone. Ciljevi su u [Ciljevi](#ciljevi), a obrada pojedinačnih modela u [OBRADA-3D](OBRADA-3D.md).
 
 Izvori, po brojevima u zagradama: [1] [Utsubo, 100 saveta](https://www.utsubo.com/blog/threejs-best-practices-100-tips), [2] [ThreeJS-Optimization-List](https://github.com/sboez/ThreeJS-Optimization-List), [3] [dev.to, 4 tehnike](https://dev.to/didof/optimizing-threejs-4-key-techniques-4lad), [5] [threejsresources](https://threejsresources.com/guides/performance-optimization), [6] [Codrops](https://tympanus.net/codrops/2025/02/11/building-efficient-three-js-scenes-optimize-performance-while-maintaining-quality/), [8] [Abratabia](https://www.abratabia.com/threejs/performance.php), [9] [MDN, WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), [10] [Discover three.js, saveti](https://discoverthreejs.com/tips-and-tricks/), [11] [three.js forum, stotine likova sa kostima](https://discourse.threejs.org/t/optimization-of-large-amounts-100-1000-of-skinned-meshes-cpu-bottlenecks/58196), [12] [NotBlox, PERFORMANCE](https://github.com/iErcann/NotBlox/blob/main/PERFORMANCE.md), [13] [PlayCanvas, smernice](https://developer.playcanvas.com/user-manual/optimization/guidelines/), [14] [gltfpack](https://github.com/zeux/meshoptimizer/blob/master/gltf/README.md), [15] [gltf-transform CLI](https://gltf-transform.dev/cli), [16] [jvinhit, sabijanje glTF-a](https://jvinhit.github.io/blog/threejs-16-gltf-compression-draco-meshopt-ktx2/), [17] [Needle, optimizacija](https://engine.needle.tools/docs/how-to-guides/optimization/), [18] [three.js forum, šuma oktaedarskih impostora](https://discourse.threejs.org/t/a-forest-of-octahedral-impostors/85735), [19] [Unreal, HLOD](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition---hierarchical-level-of-detail-in-unreal-engine), [20] [GPU Gems 3, gomile likova](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch02.html), [21] [Dobbyn i dr., Geopostors](https://ics-websites.science.uu.nl/docs/vakken/mcrws/papers_new/Dobbyn%20et%20al%20-%202005%20-%20Geopostors.pdf), [22] [Cesium, prelaz LOD-a treperenjem](https://cesium.com/blog/2022/10/20/smoother-lod-transitions-in-cesium-for-unreal/), [23] [three.js forum, meshoptimizer u pregledaču](https://discourse.threejs.org/t/mesh-simplification-using-meshoptimizer/63002), [24] [three.js forum, LOD i instance](https://discourse.threejs.org/t/lod-instancing/20524). Nedostupni automatskom čitanju: dva članka sa Medium-a (Kazuki Miyazaki, Akshay Pachouri) traže prijavu, hyperyond se ne razrešava (DNS), a priručnik three.js crta tekst tek skriptom.
 
@@ -10,11 +10,11 @@ Redosled rada: prvo ono što najviše smanjuje bajtove i trouglove (modeli, pa s
 
 Na sporoj vezi igrač odustaje pre Starta, pa svaka igra pre Starta učitava najviše 5 MB, a sve preko toga u igri ([Modeli po potrebi](#modeli-po-potrebi)). Nijedan lik nema više od 10.000 trouglova, a cilj je i manje. Nijedan kadar ne crta više od 100.000 trouglova odjednom, bar na telefonu.
 
-Cilj je ispunjen kad `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne osim Crvenog krsta, probe sa `--touch` najviše 100.000 trouglova u najtežem kadru svake 3D igre, a scene izgledaju isto kao pre mere.
+Optimizujemo tako što iz koda i strukture resursa utvrdimo konkretan suvišan rad, uklonimo ga na svim pogođenim mestima i proverimo ponašanje i izgled. Merenje brzine nije uslov za izbor, primenu niti završetak optimizacije (vlasnik).
 
 ## Merenje
 
-Ništa se ne optimizuje bez merenja pre i posle [1, 8]: pretpostavljen uzrok često nije pravi, kao kad je usporenje likova zapravo dolazilo od fizike [11]. Da li kadar koči procesor ili grafička kartica, pokazuje `scene.overrideMaterial` prostim materijalom: ako sličica u sekundi poraste, koči kartica [10].
+Ovi alati služe za posebnu dijagnostiku. Redovan rad prati pravilo iz [Ciljeva](#ciljevi).
 
 | Šta | Kako se ovde meri |
 |---|---|
@@ -47,7 +47,7 @@ Igra iznad 5 MB pre Starta ne čeka modele koji se vide tek kasnije. Ide kroz [z
 - Odmah posle Starta ostatak stiže u pozadini, od najbližeg igraču ka najdaljem, bez merenja brzine veze i bez zamenskog oblika.
 - Animacije se ne odlažu dalje: posle Drvara, Oštrelja i Kraljeva ostale su samo male uštede (vlasnik).
 
-Mera je uspela kad merenje pokazuje koliko je bajtova manje pre Starta, a igra se igra dok ostatak stiže.
+Promena je spremna kada početni kadar dobija potrebne objekte, igra se nastavlja dok ostali stižu i odloženi objekti rade pri prvoj upotrebi.
 
 ## Geometrija i pozivi za crtanje
 
@@ -72,6 +72,8 @@ Mera je uspela kad merenje pokazuje koliko je bajtova manje pre Starta, a igra s
 
 Sve tehnike kojima industrija crta daleke predmete jeftinije; ocena važi za ovaj projekat (WebGL, bez build koraka, telefon).
 
+Za redovne i udaljene modele važi [isti postupak pojednostavljenja mreže](OBRADA-3D.md#postupak-pojednostavljenja-glb-mreže). Redovni model se prihvata nakon pregleda izbliza, a udaljeni na udaljenosti upotrebe i pri prelazu. Oba prvo prolaze [proveru u katalogu](KATALOG.md#lakši-model-prvo-u-katalog).
+
 - **LOD od istog modela**: `THREE.LOD` sa prostijom geometrijom na daljini [1, 5, 6, 8]. Prostija verzija nastaje unapred skriptom (bolje, jer se ne preuzima ni ne računa u igri [23]) ili u pregledaču, [SimplifyModifier](../libs/three/examples/jsm/modifiers/SimplifyModifier.js) ili meshoptimizer-om; SimplifyModifier je slab na gustim mrežama, meshoptimizer nije [23]. LOD meri daljinu svakog predmeta u svakom kadru [24], pa se isplati za teže predmete, ne za sitnice.
 - **Prelaz između nivoa**: naglo menjanje se vidi kao iskakanje; skriva se pragom iza magle, kratkim pretapanjem ili treperenjem kroz masku (*dithering*), koje je jeftinije od providnosti [22].
 - **Spojeni posrednik (HLOD)**: grupa dalekih predmeta, npr. svi džakovi jednog zaklona ili kuće jedne ulice, zamenjuje se jednim prostim spojenim modelom sa jednim materijalom; smanjuje i trouglove i pozive [19].
@@ -91,7 +93,7 @@ Sve tehnike kojima industrija crta daleke predmete jeftinije; ocena važi za ova
 - **Virtuelna geometrija (Nanite, mesh shaderi)**: mreža u grozdovima koje kartica sama bira po daljini; traži WebGPU i compute, pa za WebGL ovog projekta otpada.
 - **Tačke i Gaussian splatting**: daleki predmet kao oblak tačaka; za snimljene prostore, ne za naše modele.
 
-Za ovaj projekat redom isplativosti: impostori iz više uglova za daleke likove (Kraljevo, Crveni krst), spojeni posrednik ili LOD za ponovljene predmete kao džakovi, pa animacija u teksturi ako i dalje koče kosti. Daleki lik je 2D slika okrenuta ka kameri, kao [padobranci u Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pogleda; to može biti najveća ušteda u scenama sa mnogo ljudi. `THREE.LOD` sa prostijim modelom ili slikom u daljini ide na daleke zgrade, vozila i avione tamo gde kadar i dalje prelazi 100.000 trouglova. Za svaku primenjenu tehniku meri se dobitak u trouglovima, porede snimci pre i posle, a mera upisuje u Izmereno u scenama.
+Za ovaj projekat redom isplativosti: impostori iz više uglova za daleke likove (Kraljevo, Crveni krst), spojeni posrednik ili LOD za ponovljene predmete kao džakovi, pa animacija u teksturi ako i dalje koče kosti. Daleki lik je 2D slika okrenuta ka kameri, kao [padobranci u Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pogleda; to može biti najveća ušteda u scenama sa mnogo ljudi. `THREE.LOD` sa prostijim modelom ili slikom u daljini ide na daleke zgrade, vozila i avione tamo gde kadar i dalje prelazi 100.000 trouglova. Za primenjenu tehniku proveriti izgled u istom kadru i pri prelazu između prikaza.
 
 ## Materijali i teksture
 
@@ -116,7 +118,7 @@ Za ovaj projekat redom isplativosti: impostori iz više uglova za daleke likove 
 
 ## Izmereno u scenama
 
-Stanje prema [Ciljevima](#ciljevi); posle svake mere se meri ponovo i ovde zamenjuje.
+Ranije zabeleženi rezultati daju kontekst za postojeće tehnike.
 
 **Pre Starta** (`npm run load-size`) i **kadar na telefonu** (mobile-check ili probe sa `--touch`, bez senki) svake igre su u README-u njenog foldera. Najveći deo 3D scena su modeli likova, a [ammo.js](../libs/ammo.js) ima 1,9 MB. Merenje se razlikuje i do 3 MB od pokretanja do pokretanja, jer scene nasumično biraju likove, pa se mera proverava na pojedinačnim fajlovima.
 
@@ -128,6 +130,13 @@ Stanje prema [Ciljevima](#ciljevi); posle svake mere se meri ponovo i ovde zamen
 - Avatar spaja statične kocke u prostorne grupe sa bojom u temenima, uz originalne skrivene objekte za sudare. Spojena geometrija odgovara postojećem shaderu kontura, koji proširenje siluete računa u prostoru običnog mesha. Grupe imaju grublje granice vidljivosti, pa glavni prolaz obrađuje nešto više trouglova; ovo je ušteda crtanja, ne FPS-a. [Grupe kocki](../scenes/avatar/renderBatches.js).
 - Drive to Split deli iste instance hrastova, žbunja i trave u prostorne grupe koje kamera i sunce mogu zasebno da odbace. Cena su dodatna crtanja; ovo smanjuje rad nad geometrijom, bez potvrđenog dobitka FPS-a. Sunce ima jednu usmerenu senku blizu vozila, isključenu na dodirnom prikazu. [Raslinje](../scenes/dalmatia/nature.js) · [Svetlo](../scenes/dalmatia/Main.js).
 - Rajlovac ne crta šest lica senke udaljenog tačkastog svetla Meseca, bez promene ostale rasvete. To je mera crtanja, ne FPS-a. [Mesec](../scenes/rajlovac/Main.js).
+- Drvar spaja kamenje i razbacane bačve i sanduke po materijalu u kvadratima od 30 m, a senke pokrivaju samo dvorište i bližu okolinu (vlasnik): prvi kadar 442 → 278 poziva i 236 → 185 hiljada trouglova, izgled isti. Najveći ostatak su senke likova. [Drvar](../scenes/drvar/Main.js).
+- Rajlovac na svim udaljenostima koristi stabljiku kukuruza od 160 trouglova i mrežu Do 17 od 4.159 trouglova. [Rajlovac](../scenes/rajlovac/Main.js).
+- Zgrade od kutija ne crtaju donju stranu ([city.js](../core3d/city.js)), a kuće grada iz lavirinta dele materijale po slici i spojene su po kvadratima od četiri polja ([mazes](../core3d/mazes/index.js)): Bihać 732 → 332 poziva. Svaka strana kutije sa svojim materijalom je poseban crtež.
+- Zvuk scene ostaje na punom prolazu kroz vlasnike izvora dva puta po kadru: izmereno 0,006–0,017 ms po prolazu (Jablanica, Drvar, Rajlovac, Oštrelj), a pamćenje nepromenjenih vlasnika bi rizikovalo izgubljen prvi zvuk aktera dodatog mimo scene.
+- 2D renderer slaže slojeve iznova svakog kadra: izmereno do 0,015 ms za 100 objekata (Neretva u igri), pa pamćenje redosleda ne bi donelo ništa vidljivo, a rizikovalo bi pogrešan redosled pokretnih objekata.
+- Zraci 3D kolizije idu kroz sve prepreke, bez prostorne mreže, a animacije svih likova se osvežavaju svakog kadra: u pregledaču bez grafičke kartice zraci troše do 1,3 ms po kadru (Kraljevo, četiri zraka kroz jedan veliki teren, kom mreža prepreka ne pomaže; pomogla bi podela terena na delove) i 0,7 ms (Rajlovac), ostale igre ispod 0,2 ms, a animacije do 0,9 ms za 40 likova (Kraljevo). Ušteda ne bi bila vidljiva, a ređa poza udaljenih likova rizikuje trzanje pri približavanju (odluka agenta).
+- Tela likova ostaju FBX (vlasnik): GLB bi skratio obradu tela sa ~150 na ~4 ms, ali ukupno čekanje određuju bajtovi, a prelaz traži Phong materijal u loaderu i proveru imena materijala, kostiju i animacija svih 21 tela.
 - Kamera ne crta dalje od magle (`camera.far`), pa Oštrelj ne crta ništa iza 170 m.
 - Oštrelj crta iste nepokretne delove šina instancirano, u kratkim deonicama koje zadržavaju odbacivanje van pogleda. Grupe imaju grublje granice vidljivosti, pa glavni prolaz obrađuje nešto više trouglova; ovo je ušteda crtanja, ne FPS-a. [Pruga](../scenes/ostrelj/Main.js).
 - Ratweek ne crta komad pruge čiji je najbliži ugao kutije dublje od magle ([landscape.js](../scenes/ratweek/landscape.js)); dubina linearne magle je dubina duž pogleda, ne udaljenost. Pruga je [deo sa retkim pragovima](../assets/models/railway/track-sparse/README.md), 156 trouglova na 15,5 m, a ne deo sa nasipom i pričvršćenjima od 2.789 trouglova na 8 m (vlasnik), pa joj ne treba ni slika šina u daljini.

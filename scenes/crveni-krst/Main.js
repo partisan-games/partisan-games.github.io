@@ -77,7 +77,7 @@ export default class FpsBaseScene extends Scene3D {
 
   async init() {
     this.sceneAudio.output.preload(halt)
-    await requestModels([...modelsOf(soldiers), ...firstAidModels, ...campModels, ...escapeModels, prisonerModel], { parallelAnimations: true })
+    await requestModels([...modelsOf(soldiers), ...firstAidModels, ...campModels, ...escapeModels, prisonerModel])
     const throughMist = limitVisibility({ scene: this.scene, camera: this.camera, ...mist })
     this.scene.background = new Color(mist.color)
     this.light = hemLight({ intensity: 1.25, skyColor: 0x9cabcf, groundColor: 0x36332e, scene: this.scene })

@@ -1,4 +1,7 @@
 import { icons } from '/core/io/icons.js'
+import GameLoop from '/core/GameLoop.js'
+import { isHandheld } from '/config.js'
+import { HANDHELD_FPS } from '/core/constants.js'
 
 /**
  * Plays the battle on the home page while it is in view, not paused and no game is open; the menu is kept while a
@@ -10,8 +13,13 @@ export default function showBattlePreview(preview) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let paused = reducedMotion.matches
   let visible = false
-  let view, loading, request, previous, failed = false
+  let view, loading, failed = false
   let elapsed = .4
+  // a phone draws it as seldom as it draws the games, the battle as fast
+  const loop = new GameLoop(dt => {
+    elapsed += dt
+    view.render(elapsed)
+  }, { maxFps: isHandheld ? HANDHELD_FPS : Infinity })
 
   function resize() {
     const width = Math.min(1280, Math.round(preview.clientWidth * Math.min(devicePixelRatio, 2)))
@@ -22,13 +30,6 @@ export default function showBattlePreview(preview) {
     view?.render(elapsed)
   }
 
-  function frame(timestamp) {
-    if (previous !== undefined) elapsed += (timestamp - previous) / 1000
-    previous = timestamp
-    view.render(elapsed)
-    request = requestAnimationFrame(frame)
-  }
-
   function update() {
     // only its icon, so that on a phone it covers little of the battle (owner)
     button.innerHTML = paused ? icons.start : icons.pause
@@ -36,13 +37,12 @@ export default function showBattlePreview(preview) {
     // nothing to pause before the battle is drawn; one who paused it before, as reduced motion does, can play it
     button.hidden = failed || (!view && !paused)
     if (!visible || paused || document.hidden || !preview.isConnected || location.hash) {
-      cancelAnimationFrame(request)
-      request = previous = undefined
+      loop.stop()
       return
     }
 
     if (view) {
-      if (request === undefined) request = requestAnimationFrame(frame)
+      loop.start()
       return
     }
 
