@@ -1,4 +1,4 @@
-import { germanLateInfantry } from '../uniforms.js'
+import { germanLateInfantry } from './uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.

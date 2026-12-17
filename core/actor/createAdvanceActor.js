@@ -1,6 +1,6 @@
 import AdvanceSprite from './AdvanceSprite.js'
 import Health from '/core/gameplay/Health.js'
-import Flame from './Flame.js'
+import Flame from './effects/Flame.js'
 
 const commanderHit = 'commanderHit'
 /** It moves by driving: the standard `move` state plays its `drive` clip. */

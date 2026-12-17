@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import Sound from '/core/io/audio/SoundSource.js'
 

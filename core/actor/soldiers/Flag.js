@@ -1,4 +1,4 @@
-import Sprite from '/core/actor/Sprite.js'
+import Sprite from '/core/actor/sprites/Sprite.js'
 import { ctx } from '/core/io/canvas2d.js'
 
 export default class Flag extends Sprite {

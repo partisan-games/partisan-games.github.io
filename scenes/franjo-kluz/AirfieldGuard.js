@@ -1,7 +1,7 @@
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
-import { partisanArt } from '/core/actor/reinforcementArt.js'
-import { partisanMovement } from '/core/actor/actionArt.js'
+import { partisanArt } from '/core/actor/soldiers/reinforcementArt.js'
+import { partisanMovement } from '/core/actor/soldiers/actionArt.js'
 import { partisanWomanRifle } from '/core/actor/soldiers/partisanWomenArt.js'
 import PostFighter from '/core/gameplay/controllers/PostFighter.js'
 

@@ -1,7 +1,7 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import flagBearerArt from './flagBearerArt.js'
 import Flag from './Flag.js'
-import ArtClip from '/core/actor/ArtClip.js'
+import ArtClip from '/core/actor/sprites/ArtClip.js'
 
 /**
  * Where the pole stands ahead of the bearer's middle, how high it reaches above his feet, and where its flag hangs,

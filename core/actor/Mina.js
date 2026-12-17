@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
 export default class Mina extends GameObject2D {
   constructor(params) {

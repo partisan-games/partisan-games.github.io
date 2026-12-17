@@ -3,7 +3,7 @@ import { infantryWeapons } from './partisanLooks.js'
 import { description as soldier } from './Soldier.js'
 import shapeM33 from './shapeM33.js'
 import soldierFace from './soldierFace.js'
-import { murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
+import { murgeInfantry, murgeMachineGunner } from '/core/actor/soldiers/uniforms.js'
 import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 
 const model = { ...soldier.model, size: 1.74, fitVisible: true, animDict: {} }

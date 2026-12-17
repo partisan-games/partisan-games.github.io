@@ -1,13 +1,13 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import BombSprite from '/core/actor/projectiles/BombSprite.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import ActorAtlas from '../ActorAtlas.js'
-import { actorArt } from '../reinforcementArt.js'
+import ActorAtlas from '../sprites/ActorAtlas.js'
+import { actorArt } from '../soldiers/reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import AircraftGun from './AircraftGun.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
-import { damageVisible } from '../wreckView.js'
+import { damageVisible } from '../sprites/wreckView.js'
 
 /** A crash burst is drawn this far above the ground, in pixels, so the fire stands on it. */
 const burstLift = 64

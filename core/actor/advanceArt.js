@@ -1,4 +1,4 @@
-import { germanM36 } from './uniforms.js'
+import { germanM36 } from './soldiers/uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.

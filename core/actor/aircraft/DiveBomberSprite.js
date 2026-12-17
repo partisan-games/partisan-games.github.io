@@ -1,4 +1,4 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import BombSprite from '/core/actor/projectiles/BombSprite.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import AircraftPropellers from './AircraftPropellers.js'

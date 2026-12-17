@@ -1,6 +1,6 @@
-import ArtClip from './ArtClip.js'
+import ArtClip from './sprites/ArtClip.js'
 import art from './advanceArt.js'
-import spriteArt from './spriteArt.js'
+import spriteArt from './soldiers/spriteArt.js'
 
 export const advanceHeight = { rifleman: 1.72, gunner: 1.72, backpack: 1.72, officer: 1.72, tank: 2.27, t34: 2.72, commander: .94 }
 

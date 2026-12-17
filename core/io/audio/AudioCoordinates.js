@@ -1,4 +1,4 @@
-import { clamp } from '/core/utils.js'
+import { clamp } from '/core/utils/math.js'
 const isPoint = (value, dimensions) => Boolean(value) && Number.isFinite(value.x) && Number.isFinite(value.y)
   && (dimensions === 2 || Number.isFinite(value.z))
 

@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
 /**
  * The separate barrel of a gun body, drawn from its pivot along the barrel's angle on the screen. `facing` is the way

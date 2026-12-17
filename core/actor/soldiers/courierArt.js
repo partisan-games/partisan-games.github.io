@@ -1,4 +1,4 @@
-import { partisanMixed } from '../uniforms.js'
+import { partisanMixed } from './uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** Preserved courier poses and measurements, independent of the German replacement. */

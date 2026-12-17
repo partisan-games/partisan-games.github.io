@@ -1,4 +1,4 @@
-import { aircraft, pair } from '/core3d/aircraft/derived/ww2Aircraft.js'
+import { aircraft, pair } from '/core3d/actor/aircraft/ww2Aircraft.js'
 
 /**
  * The Bf 109 E-3 of October 1942 in the light model of the pool (owner): its flight and guns, two MG 17 in the cowling

@@ -1,11 +1,11 @@
 import { Group, Quaternion } from 'three'
-import atlasFrame, { sampleArtClip, clipSeconds } from '/core/actor/atlasFrame.js'
+import atlasFrame, { sampleArtClip, clipSeconds } from '/core/actor/sprites/atlasFrame.js'
 import frontAnimation from '/core/actor/soldiers/frontAnimation.js'
 import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { billboard } from '/core3d/assets/pixelArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
-import { germanLateInfantry } from '/core/actor/uniforms.js'
+import { germanLateInfantry } from '/core/actor/soldiers/uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 export const coverSoldierArt = {

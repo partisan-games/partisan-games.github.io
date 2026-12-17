@@ -1,4 +1,4 @@
-import { chetnikMixed } from '../uniforms.js'
+import { chetnikMixed } from './uniforms.js'
 import { chetnikTrenchArt } from './frontStandingArt.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 

@@ -5,7 +5,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { instancedCopies } from '/core3d/assets/instancedCopies.js'
 import { heightfield } from '/core3d/terrain/heightfield.js'
 import { trees } from '/core3d/actor/nature/Tree.js'
-import { seeded } from '/core/utils.js'
+import { seeded } from '/core/utils/random.js'
 
 const { randFloat, randInt } = THREE.MathUtils
 

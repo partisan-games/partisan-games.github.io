@@ -1,4 +1,4 @@
-import WorldPart from '/core/actor/WorldPart.js'
+import WorldPart from '/core/actor/sprites/WorldPart.js'
 
 // Both pictures share a frame and firing window. The stone pile ends higher in the frame.
 const covers = {

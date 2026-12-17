@@ -1,4 +1,4 @@
-import { chetnikField, chetnikMixed } from '/core/actor/uniforms.js'
+import { chetnikField, chetnikMixed } from '/core/actor/soldiers/uniforms.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import * as riflemanModule from '/core3d/actor/derived/ww2/Chetnik.js'
 import * as gunnerModule from '/core3d/actor/derived/ww2/ChetnikSubara.js'

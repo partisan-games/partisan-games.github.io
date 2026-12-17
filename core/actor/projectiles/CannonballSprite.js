@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 /** How a cannonball looks and sounds: a black ball whistling in flight, and its bang and small fire when it bursts. */

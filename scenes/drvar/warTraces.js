@@ -1,5 +1,5 @@
 import { Box3, MathUtils, TextureLoader } from 'three'
-import { seeded } from '/core/utils.js'
+import { seeded } from '/core/utils/random.js'
 import WarDebris, { createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { assets } from '/config.js'
 

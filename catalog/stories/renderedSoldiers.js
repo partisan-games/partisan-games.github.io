@@ -2,7 +2,7 @@ import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
-import { germanMountain, savaUniform } from '/core/actor/uniforms.js'
+import { germanMountain, savaUniform } from '/core/actor/soldiers/uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**

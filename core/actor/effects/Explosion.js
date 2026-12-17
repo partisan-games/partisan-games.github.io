@@ -1,7 +1,7 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
-import atlasFrame from '/core/actor/atlasFrame.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
+import atlasFrame from '/core/actor/sprites/atlasFrame.js'
 import { ctx } from '/core/io/canvas2d.js'
-import { outsideView } from '/core/actor/worldView.js'
+import { outsideView } from '/core/actor/sprites/worldView.js'
 
 /** Turns the fireball black and grey, as the smoke of a shell burst. */
 const smokeFilter = 'grayscale(1) brightness(.35) contrast(1.2)'

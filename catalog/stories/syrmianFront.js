@@ -1,6 +1,6 @@
 import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
-import { partisanTank, m15, stug, hotchkiss, t34Brigade, panzerIV } from '/core/actor/tankLooks.js'
+import { partisanTank, m15, stug, hotchkiss, t34Brigade, panzerIV } from '/core/actor/vehicles/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { yawOf } from './helpers.js'

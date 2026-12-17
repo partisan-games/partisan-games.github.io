@@ -1,5 +1,5 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
-import atlasFrame from '/core/actor/atlasFrame.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
+import atlasFrame from '/core/actor/sprites/atlasFrame.js'
 import { ctx } from '/core/io/canvas2d.js'
 
 /**

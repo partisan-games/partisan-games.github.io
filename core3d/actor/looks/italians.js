@@ -1,4 +1,4 @@
-import { murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
+import { murgeInfantry, murgeMachineGunner } from '/core/actor/soldiers/uniforms.js'
 import { italianBranches, italianFaces, italianKits, italianSoldier, italianWeapons } from '/core3d/actor/derived/ww2/italianLooks.js'
 import { faceOption } from './faceOption.js'
 

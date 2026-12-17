@@ -1,5 +1,5 @@
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
-import { murgeInfantry } from '/core/actor/uniforms.js'
+import { murgeInfantry } from '/core/actor/soldiers/uniforms.js'
 import Stage3D from '../Stage3D.js'
 import { turretsOf } from '../turretKeys.js'
 import tankPlayerControls from '../tankPlayerControls.js'

@@ -1,4 +1,4 @@
-import { smoothstep } from '/core/utils.js'
+import { smoothstep } from '/core/utils/math.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import { channel } from './Obala.js'
 

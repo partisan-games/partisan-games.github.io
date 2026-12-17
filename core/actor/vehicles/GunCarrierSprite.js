@@ -1,11 +1,11 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import ActorAtlas from '../ActorAtlas.js'
-import { actorArt } from '../reinforcementArt.js'
+import ActorAtlas from '../sprites/ActorAtlas.js'
+import { actorArt } from '../soldiers/reinforcementArt.js'
 import MuzzleFlash from '../effects/MuzzleFlash.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
-import { damageVisible } from '../wreckView.js'
+import { damageVisible } from '../sprites/wreckView.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**

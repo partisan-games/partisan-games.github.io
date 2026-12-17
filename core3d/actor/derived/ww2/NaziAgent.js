@@ -1,5 +1,5 @@
 import { luger } from '/core3d/actor/weaponModels.js'
-import { civilianSuit } from '/core/actor/uniforms.js'
+import { civilianSuit } from '/core/actor/soldiers/uniforms.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { gunSounds } from '/core/actor/gunSounds.js'

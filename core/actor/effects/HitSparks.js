@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
 /** Seconds a spark lives; a burst stays on the struck part of the moving aircraft. */
 const duration = .16

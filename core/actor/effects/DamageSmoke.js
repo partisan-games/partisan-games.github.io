@@ -1,4 +1,4 @@
-import Flame from '../Flame.js'
+import Flame from './Flame.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 /** Existing live fire/smoke particles, owned by the damaged view rather than painted into its hull. */

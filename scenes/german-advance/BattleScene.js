@@ -4,7 +4,7 @@ import SideSoldier, { sideSoldiers, grenadeThrow, shot } from '/core/gameplay/bo
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { grenadierArt } from '/core/actor/soldiers/grenadierArt.js'
 import createAdvanceActor from '/core/actor/createAdvanceActor.js'
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import art from '/core/actor/advanceArt.js'
 import { hits } from '/core/gameplay/durability.js'
 import imageReady from '/core/io/imageReady.js'

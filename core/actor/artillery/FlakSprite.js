@@ -1,10 +1,10 @@
-import BodySprite from '/core/actor/BodySprite.js'
-import WorldPart from '/core/actor/WorldPart.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
+import WorldPart from '/core/actor/sprites/WorldPart.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 import { barrel } from '/core/gameplay/bodies/artillery/Flak.js'
-import { wreckFor } from '/core/actor/wreckView.js'
+import { wreckFor } from '/core/actor/sprites/wreckView.js'
 import GunCrew from './GunCrew.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 

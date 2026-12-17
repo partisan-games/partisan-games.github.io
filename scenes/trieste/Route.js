@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import imageReady from '/core/io/imageReady.js'
 

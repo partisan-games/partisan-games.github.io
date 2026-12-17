@@ -1,7 +1,7 @@
-import { inSightAcross } from '/core/actor/worldView.js'
+import { inSightAcross } from '/core/actor/sprites/worldView.js'
 import Health from '/core/gameplay/Health.js'
 import { durability } from '/core/gameplay/durability.js'
-import Flame from '/core/actor/Flame.js'
+import Flame from '/core/actor/effects/Flame.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 /** Seconds a vehicle set on fire burns before it is a wreck, whatever its health. */

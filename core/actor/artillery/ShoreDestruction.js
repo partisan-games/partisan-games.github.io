@@ -1,4 +1,4 @@
-import Flame from '/core/actor/Flame.js'
+import Flame from '/core/actor/effects/Flame.js'
 
 /** How long a position its burst and fire are drawn for, in pixels; a larger one burns as much larger. */
 const drawnFor = 60

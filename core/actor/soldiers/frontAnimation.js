@@ -1,4 +1,4 @@
-import { clipSeconds } from '../atlasFrame.js'
+import { clipSeconds } from '../sprites/atlasFrame.js'
 
 /**
  * Which clip of his atlas `art` a soldier seen from the front shows now, and how far into it, the same in 2D and 3D:

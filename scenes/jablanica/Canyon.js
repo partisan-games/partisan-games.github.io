@@ -1,7 +1,8 @@
 import * as THREE from 'three'
-import { seeded } from '/core/utils.js'
+import { seeded } from '/core/utils/random.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { groundTexture } from '/core3d/helpers.js'
+import { groundLayers } from '/core3d/terrain/groundLayers.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 import limitVisibility from '/core3d/visibility.js'
@@ -35,35 +36,24 @@ function material(file, color, repeat = 1) {
 function earthMaterial() {
   const made = material('terrain/rocks.jpg', palette.soil)
   const [soil, gravel, snow] = ['dirt', 'sand', 'snow'].map(name => groundTexture({ file: `terrain/${name}.jpg`, anisotropy: 4 }))
-  made.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, { soilMap: { value: soil }, gravelMap: { value: gravel }, snowMap: { value: snow } })
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.)).xz;')
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;\nuniform sampler2D soilMap;\nuniform sampler2D gravelMap;\nuniform sampler2D snowMap;')
-      .replace('#include <map_fragment>', `
-        vec4 stone = texture2D(map, vMapUv);
-        float patches = sin(vGround.x * .23 + sin(vGround.y * .19)) * .3
-          + cos(vGround.y * .31 - vGround.x * .13) * .25 + .5;
-        float grit = dot(stone.rgb, vec3(.18));
-        vec4 earth = texture2D(soilMap, vGround / 5.) * vec4(.83, .88, .91, 1.);
-        vec4 sand = texture2D(gravelMap, vGround / 3.) * vec4(.92, .97, 1., 1.);
-        vec4 ground = mix(stone, earth, smoothstep(.22, .7, patches + grit));
-        diffuseColor *= mix(ground, sand, smoothstep(.76, 1.12, patches - grit * .3) * .55);
-        float snowPatches = sin(vGround.x * .43 + sin(vGround.y * .27) * 1.4) * .24
-          + cos(vGround.y * .34 - vGround.x * .19 + sin(vGround.x * .17)) * .26 + .5;
-        float snowCover = smoothstep(.69, .78, snowPatches + grit * .25);
-        vec3 settledSnow = texture2D(snowMap, vGround / 3.5).rgb * vec3(.86, .91, .96);
-        diffuseColor.rgb = mix(diffuseColor.rgb, settledSnow, snowCover);`)
-  }
-  made.customProgramCacheKey = () => 'jablanica-earth-snow'
-  made.addEventListener('dispose', () => {
-    soil.dispose()
-    gravel.dispose()
-    snow.dispose()
+  return groundLayers(made, {
+    key: 'jablanica-earth-snow',
+    textures: { soilMap: soil, gravelMap: gravel, snowMap: snow },
+    fragment: `
+      vec4 stone = texture2D(map, vMapUv);
+      float patches = sin(vGround.x * .23 + sin(vGround.y * .19)) * .3
+        + cos(vGround.y * .31 - vGround.x * .13) * .25 + .5;
+      float grit = dot(stone.rgb, vec3(.18));
+      vec4 earth = texture2D(soilMap, vGround / 5.) * vec4(.83, .88, .91, 1.);
+      vec4 sand = texture2D(gravelMap, vGround / 3.) * vec4(.92, .97, 1., 1.);
+      vec4 ground = mix(stone, earth, smoothstep(.22, .7, patches + grit));
+      diffuseColor *= mix(ground, sand, smoothstep(.76, 1.12, patches - grit * .3) * .55);
+      float snowPatches = sin(vGround.x * .43 + sin(vGround.y * .27) * 1.4) * .24
+        + cos(vGround.y * .34 - vGround.x * .19 + sin(vGround.x * .17)) * .26 + .5;
+      float snowCover = smoothstep(.69, .78, snowPatches + grit * .25);
+      vec3 settledSnow = texture2D(snowMap, vGround / 3.5).rgb * vec3(.86, .91, .96);
+      diffuseColor.rgb = mix(diffuseColor.rgb, settledSnow, snowCover);`,
   })
-  return made
 }
 
 /** Map stone in metres, rather than stretching one texture over an entire cliff. */

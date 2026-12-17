@@ -1,6 +1,6 @@
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
-import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanArt } from '/core/actor/soldiers/reinforcementArt.js'
 import courierArt from '/core/actor/soldiers/courierArt.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'

@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
 export const houseBunkerPicture = 'game-ready/artiljerija/house-bunker-pixel.webp'
 /** The size the house bunker is drawn at in the game Bunker, where its machine gunner keeps his own size. */

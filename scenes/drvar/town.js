@@ -1,5 +1,5 @@
 import { Box3, MeshLambertMaterial, RepeatWrapping, SRGBColorSpace } from 'three'
-import { seeded } from '/core/utils.js'
+import { seeded } from '/core/utils/random.js'
 import TownHouse, { modelOf } from '/core3d/actor/buildings/TownHouse.js'
 import { createTexture } from '/core3d/helpers.js'
 import { craterPlots, crossing, groundAt, river, riverBanks, roadCoordinates, surface } from './terrain.js'

@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
 /** The player's stand-in on the stage: unseen, as big as a plane, and never destroyed. */
 export default class Target extends GameObject2D {

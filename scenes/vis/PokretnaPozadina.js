@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
 /** The sea scrolling down under the aircraft: a picture of two same tiles, one above the other, as wide as the screen. */
 export default class PokretnaPozadina extends GameObject2D {

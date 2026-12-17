@@ -1,5 +1,5 @@
-import BodySprite from '../BodySprite.js'
-import ArtClip from '../ArtClip.js'
+import BodySprite from '../sprites/BodySprite.js'
+import ArtClip from '../sprites/ArtClip.js'
 import BulletSprite from '../projectiles/BulletSprite.js'
 import GrenadeSprite from '../projectiles/GrenadeSprite.js'
 import MuzzleFlash, { flashWidths } from '../effects/MuzzleFlash.js'

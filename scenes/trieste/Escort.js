@@ -1,7 +1,7 @@
 import { viewport } from '/core/io/canvas2d.js'
 import SideSoldier, { sideGun, sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
-import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanArt } from '/core/actor/soldiers/reinforcementArt.js'
 import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
 import PostFighter, { fireAhead } from '/core/gameplay/controllers/PostFighter.js'
 

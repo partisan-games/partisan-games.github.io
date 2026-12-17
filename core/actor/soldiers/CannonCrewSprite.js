@@ -1,8 +1,8 @@
-import StandingSprite from '/core/actor/StandingSprite.js'
+import StandingSprite from '/core/actor/sprites/StandingSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import uprisingArt from '/core/actor/uprisingArt.js'
-import ArtClip from '/core/actor/ArtClip.js'
-import { partisanCrewDeath, italianCrewDeath } from '/core/actor/actionArt.js'
+import uprisingArt from '/core/actor/soldiers/uprisingArt.js'
+import ArtClip from '/core/actor/sprites/ArtClip.js'
+import { partisanCrewDeath, italianCrewDeath } from '/core/actor/soldiers/actionArt.js'
 
 /**
  * How a gun crew looks and sounds, partisan or `italian`, drawn facing right: standing by, loading with the sound of

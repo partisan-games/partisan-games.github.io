@@ -1,4 +1,4 @@
-import { partisanMixed, italianField } from '../uniforms.js'
+import { partisanMixed, italianField } from './uniforms.js'
 
 const clips = {
   idle: { ms: [400, 400, 400, 400], loop: true },

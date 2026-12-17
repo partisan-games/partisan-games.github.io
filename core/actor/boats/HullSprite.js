@@ -1,4 +1,4 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 
 /** The view of a boat seen from above: its picture points down the river, along a yaw of 0, spanning its width. */

@@ -1,4 +1,4 @@
-import { clamp, smoothstep } from '/core/utils.js'
+import { clamp, smoothstep } from '/core/utils/math.js'
 import Doppler from './Doppler.js'
 import { resolveAudioProfile, distanceCutoff, screenMix } from './audioProfiles.js'
 

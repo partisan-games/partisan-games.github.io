@@ -1,6 +1,6 @@
 import HullSprite from './HullSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import { bodyImage, wreckFor } from '/core/actor/wreckView.js'
+import { bodyImage, wreckFor } from '/core/actor/sprites/wreckView.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 import { gunSounds } from '/core/actor/gunSounds.js'

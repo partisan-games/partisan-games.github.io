@@ -1,5 +1,5 @@
-import BodySprite from '/core/actor/BodySprite.js'
-import WorldPart from '/core/actor/WorldPart.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
+import WorldPart from '/core/actor/sprites/WorldPart.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import AircraftGun from './AircraftGun.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'

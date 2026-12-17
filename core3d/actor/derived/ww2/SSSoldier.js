@@ -1,7 +1,7 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanPixelOf, dressSSRiflemanSnowOf }
   from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
-import { waffenSSGreatcoat, waffenSSGreatcoatCamouflage, waffenSSSnow } from '/core/actor/uniforms.js'
+import { waffenSSGreatcoat, waffenSSGreatcoatCamouflage, waffenSSSnow } from '/core/actor/soldiers/uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 const animDict = {
   idle: 'Rifle Aiming Idle',

@@ -1,4 +1,4 @@
-import { partisanMixed } from '../uniforms.js'
+import { partisanMixed } from './uniforms.js'
 
 import { grenadeThrow } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 

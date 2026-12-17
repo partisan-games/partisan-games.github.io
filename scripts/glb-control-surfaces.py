@@ -16,7 +16,7 @@ Each surface is a node `aileron-left`, `aileron-right`, `elevator`, `rudder` (a 
 x axis along it, so a game deflects it by turning the node about its own x axis (its rest rotation, not `rotation.x`, which turns about the parent's x), from `travel[0]` to `travel[1]` degrees, kept in its
 extras with `moves`. Positive turns the trailing edge down, or the rudder to the right; the x axes of both ailerons and
 of the elevator point to the plane's right, that of the rudder up, so a model with its nose along -y gives `axis`
-(-1, 0, 0) and the rudder's `side` (-1, 0, 0), and its `aileron-right` lies at -x (tests/unit/controlSurfaceModels.test.js). The hinge line is fitted to the corners of the opening
+(-1, 0, 0) and the rudder's `side` (-1, 0, 0), and its `aileron-right` lies at -x (tests/unit/scenes/ratweek/controlSurfaceModels.test.js). The hinge line is fitted to the corners of the opening
 the cut leaves in the hinge plane. A surface that is its own parts in the model would be cut by nodes, as the turret is.
 
 blender -b --factory-startup -P scripts/glb-control-surfaces.py -- model.glb [out.glb]

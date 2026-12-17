@@ -1,4 +1,4 @@
-import { clamp } from '/core/utils.js'
+import { clamp } from '/core/utils/math.js'
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter,
   MeshStandardMaterial, RGBAFormat, SRGBColorSpace } from 'three'
 import { createGround } from '/core3d/ground.js'

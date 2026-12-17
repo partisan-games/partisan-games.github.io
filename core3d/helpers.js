@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { dir } from '/core3d/constants.js'
 import { assets } from '/config.js'
-import { shuffle } from '/core/utils.js'
+import { shuffle } from '/core/utils/random.js'
 
 const { randFloat, randFloatSpread } = THREE.MathUtils
 const raycaster = new THREE.Raycaster()

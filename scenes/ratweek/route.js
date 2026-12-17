@@ -1,4 +1,4 @@
-import { smoothstep } from '/core/utils.js'
+import { smoothstep } from '/core/utils/math.js'
 import { freightEngine, wagons } from '/core3d/actor/derived/Train.js'
 
 /**

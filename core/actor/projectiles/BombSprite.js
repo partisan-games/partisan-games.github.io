@@ -1,4 +1,4 @@
-import WorldPart from '/core/actor/WorldPart.js'
+import WorldPart from '/core/actor/sprites/WorldPart.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import Sound from '/core/io/audio/SoundSource.js'
 

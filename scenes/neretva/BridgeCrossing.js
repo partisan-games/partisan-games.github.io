@@ -1,7 +1,7 @@
 import Background from '/core/objects/Background.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
-import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanArt } from '/core/actor/soldiers/reinforcementArt.js'
 import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
 import { sideProjection } from '/core/actor/projection.js'
 

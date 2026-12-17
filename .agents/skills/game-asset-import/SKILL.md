@@ -61,6 +61,6 @@ Vrednost koje nema u izvoru procenjuje se po srodnim modelima i označava kao pr
 
 ## 5. Provere
 
-1. **Obavezno (vlasnik):** svaki model koji enciklopedija povezuje, i nov unos u `data/theatre/` sa modelom, dobija sličicu u njenoj koloni modela: `node scripts/thumbnails.mjs <adresa u katalogu>`, pa se sličica pogleda. Uvoz bez nje nije gotov; test u [encyclopedia.test.js](../../../tests/unit/encyclopedia.test.js) pada dok neka fali.
+1. **Obavezno (vlasnik):** svaki model koji enciklopedija povezuje, i nov unos u `data/theatre/` sa modelom, dobija sličicu u njenoj koloni modela: `node scripts/thumbnails.mjs <adresa u katalogu>`, pa se sličica pogleda. Uvoz bez nje nije gotov; test u [encyclopedia.test.js](../../../tests/unit/pages/encyclopedia.test.js) pada dok neka fali.
 2. Pokreni `node scripts/check-project.js`. Testovi kataloga i modela koje izmena dotiče, uključujući pokrivenost kataloga i učitavanje opisa modela, pokreću se po [pravilima rada](../../../docs/DOCS.md#rad-agenata).
 3. Vlasniku daj adresu priče u katalogu (`http://localhost:8080/pages/catalog.html#...`) i reci šta nisi video na ekranu.

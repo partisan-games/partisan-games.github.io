@@ -1,4 +1,4 @@
-import { germanField, germanMountain, waffenSSCamouflage, waffenSSField, waffenSSSnow } from '/core/actor/uniforms.js'
+import { germanField, germanMountain, waffenSSCamouflage, waffenSSField, waffenSSSnow } from '/core/actor/soldiers/uniforms.js'
 import * as gunnerModule from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import * as riflemanModule from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import * as lowpolyModule from '/core3d/actor/derived/ww2/GermanLowpoly.js'

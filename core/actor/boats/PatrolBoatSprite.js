@@ -1,12 +1,12 @@
 import HullSprite from './HullSprite.js'
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 import { renderSinking, sinking } from './SinkingWreck.js'
-import looks from '../patrolBoatLooks.js'
-import { vesselLooks, actorArt } from '../reinforcementArt.js'
-import ArtClip from '../ArtClip.js'
-import { bodyImage } from '../wreckView.js'
+import looks from './patrolBoatLooks.js'
+import { vesselLooks, actorArt } from '../soldiers/reinforcementArt.js'
+import ArtClip from '../sprites/ArtClip.js'
+import { bodyImage } from '../sprites/wreckView.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The shared generated hull, fixed bow gun and wreck, with the existing sea effects and sounds. */

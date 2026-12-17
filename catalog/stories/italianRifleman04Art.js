@@ -1,4 +1,4 @@
-import { murgeInfantry } from '/core/actor/uniforms.js'
+import { murgeInfantry } from '/core/actor/soldiers/uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 const frame = {

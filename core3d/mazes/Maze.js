@@ -1,6 +1,6 @@
 import { MathUtils } from 'three'
 import { sample } from '/core3d/helpers.js'
-import { shuffle } from '/core/utils.js'
+import { shuffle } from '/core/utils/random.js'
 import { meshFromMaze, meshFromTilemap, tileToPosition, calcPyramidHeight, cityFromTilemap } from '/core3d/mazes/index.js'
 import { recursiveBacktracker } from '/core3d/mazes/algorithms.js'
 import Cell from './Cell.js'

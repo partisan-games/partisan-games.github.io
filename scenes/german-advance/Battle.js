@@ -1,4 +1,4 @@
-import { smoothstep } from '/core/utils.js'
+import { smoothstep } from '/core/utils/math.js'
 // Three staggered groups advancing toward decreasing x, each accompanying its own tank; coordinates are metres.
 export const soldiers = [
   { group: 0, x: 5.8, z: 12.3, speed: .58, kind: 'rifleman', phase: 2.1, interval: 4.7 },

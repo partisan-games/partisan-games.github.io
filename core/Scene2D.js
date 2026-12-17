@@ -2,7 +2,7 @@ import Scene from './Scene.js'
 import Renderer2D from './Renderer2D.js'
 import { canvas2d, viewport } from '/core/io/canvas2d.js'
 import imageReady from '/core/io/imageReady.js'
-import { wreckFor } from '/core/actor/wreckView.js'
+import { wreckFor } from '/core/actor/sprites/wreckView.js'
 
 /**
  * A 2D game. `view`, in the world's pixels `{ width, height }`, is the part of the world it must always show: scaled to

@@ -1,5 +1,5 @@
-import spriteArt from '/core/actor/spriteArt.js'
-import { hummelAttack, bp42Attack } from '/core/actor/actionArt.js'
+import spriteArt from '/core/actor/soldiers/spriteArt.js'
+import { hummelAttack, bp42Attack } from '/core/actor/soldiers/actionArt.js'
 import Vehicle from '/core/gameplay/bodies/vehicles/Vehicle.js'
 import BP42 from '/core/gameplay/bodies/vehicles/BP42.js'
 import Hummel from '/core/gameplay/bodies/vehicles/Hummel.js'

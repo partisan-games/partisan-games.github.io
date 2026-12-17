@@ -1,11 +1,11 @@
-import BodySprite from '../BodySprite.js'
-import ActorAtlas from '../ActorAtlas.js'
+import BodySprite from '../sprites/BodySprite.js'
+import ActorAtlas from '../sprites/ActorAtlas.js'
 import ShellSprite from '../projectiles/ShellSprite.js'
 import MuzzleFlash from '../effects/MuzzleFlash.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import roadVehicleArt from './roadVehicleArt.js'
-import { damageVisible } from '../wreckView.js'
+import { damageVisible } from '../sprites/wreckView.js'
 
 export { roadVehicleArt }
 

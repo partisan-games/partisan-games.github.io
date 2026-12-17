@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import { viewport } from '/core/io/canvas2d.js'
 
 export default class Pokretno extends GameObject2D {

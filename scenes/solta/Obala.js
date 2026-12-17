@@ -1,4 +1,4 @@
-import { smoothstep } from '/core/utils.js'
+import { smoothstep } from '/core/utils/math.js'
 import { assets } from '/config.js'
 import { viewport } from '/core/io/canvas2d.js'
 import { coastlines, sampleSpacing, shoreBand, tileWidth } from './coastlines.js'

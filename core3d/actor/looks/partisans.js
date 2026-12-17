@@ -1,11 +1,11 @@
-import { kocaUniform, partisanMixed, savaUniform } from '/core/actor/uniforms.js'
+import { kocaUniform, partisanMixed, savaUniform } from '/core/actor/soldiers/uniforms.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import { infantryWeapons, lowpoly, regular, riflemanModel, variants, workerCapSlot, workerCaps, workerFace }
   from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { dressWorkerCap } from '/core3d/actor/derived/ww2/WorkerCap.js'
 import { kocaPortrait, looks as kocaOwn } from '/core3d/actor/derived/ww2/Partisan.js'
 import { drawPartisanCapStar } from '/core3d/actor/derived/ww2/sutjeskaLook.js'
-import { looks as savaOwn, savaPixel } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
+import { looks as savaOwn, savaPixel, savaOriginalFace } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { prisonerLooks } from '/core3d/actor/derived/ww2/Prisoner.js'
 import { looks as nikoletinaOwn } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
@@ -54,6 +54,11 @@ const koca = {
 const savaLook = (id, name, clothes, uniformName) => ({ ...ownLook({ id, name, dress: savaPixel(clothes) },
   { ...savaUniform, name: uniformName }, lowpoly, variants[id].weapon), outfit: { avocado: variants[id].outfit.avocado } })
 
+const savaFaces = { ...faceOption([
+  { id: 'portret-1943', name: 'Portret 1943' },
+  { id: 'osnovno', name: 'Prethodno', value: savaOriginalFace },
+]), wear: (look, face) => face ? { ...look, dress: both(look.dress, face) } : look }
+
 // Sava only in his pixel art clothes, SMB first (owner, 2026-12-03, 2026-12-09)
 const sava = {
   uniform: savaUniform,
@@ -67,7 +72,7 @@ const sava = {
     savaLook('snezna', 'Snežna', { 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-snow-back.webp',
       'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-snow.webp' }, 'Snežna uniforma: svetla bluza, pantalone i kapa iste boje'),
   ],
-  options: [],
+  options: [savaFaces],
 }
 
 /** `maps` without the material `slot`; the same maps if they have none. */

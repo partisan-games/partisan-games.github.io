@@ -1,4 +1,4 @@
-import { smoothstep } from '/core/utils.js'
+import { smoothstep } from '/core/utils/math.js'
 import { ambush } from './Ambush.js'
 
 const crossfade = 1.2

@@ -1,8 +1,8 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import art from './machineGunnerArt.js'
-import atlasFrame from '../atlasFrame.js'
+import atlasFrame from '../sprites/atlasFrame.js'
 import { gunSounds, playGunfire } from '/core/actor/gunSounds.js'
 
 /**

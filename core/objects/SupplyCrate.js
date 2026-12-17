@@ -1,4 +1,4 @@
-import ArtClip from '/core/actor/ArtClip.js'
+import ArtClip from '/core/actor/sprites/ArtClip.js'
 
 const art = {
   src: 'game-ready/scenery/otpisani/supply-crate.webp',

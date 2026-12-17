@@ -1,5 +1,5 @@
 import CannonballSprite from './CannonballSprite.js'
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import { mortarShape } from '/core/gameplay/bodies/artillery/Mortar.js'
 
 /** Where the bomb's picture, pointing right with its nose, is held: its middle, in its pixels. */

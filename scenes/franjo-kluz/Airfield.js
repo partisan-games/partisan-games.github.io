@@ -1,6 +1,6 @@
 import { assets } from '/config.js'
 import { ctx } from '/core/io/canvas2d.js'
-import WorldSprite from '/core/actor/WorldSprite.js'
+import WorldSprite from '/core/actor/sprites/WorldSprite.js'
 
 /** Length of the asphalt runway after the airfield building, and how much of it shows above the ground, in pixels. */
 export const runway = { length: 2000 }

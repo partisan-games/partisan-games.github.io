@@ -156,7 +156,7 @@ async function registeredEntries() {
     import('/scenes/ratweek/startScreen.js'), import('/catalog/stories/objects3d.js'),
   ])
   const flownPlanes = await Promise.all(planes.map(async plane =>
-    ({ ...plane, ...await import(`/core3d/aircraft/derived/${plane.id}.js`) })))
+    ({ ...plane, ...await import(`/core3d/actor/aircraft/${plane.id}.js`) })))
   const flown = new Set(flownPlanes.map(({ description }) => description.model.file))
   const Character = character.default
   const { descriptionOf } = pool

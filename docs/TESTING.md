@@ -28,12 +28,14 @@ Za browser je potreban Chromium.
 
 ## Pisanje unit testova (`tests/unit/`)
 
+Test stoji u podfolderu kao kod koji proverava: `core`, `core3d`, `ui`, `catalog`, `pages`, `scripts`, `data`, `assets`, a test jedne igre u `scenes/<igra>`; `project` je za proveru celog projekta (lint). Pomoćni fajlovi su u `helpers`, `setup` i `fixtures`.
+
 ### Pravi delovi umesto lažnih
 
 - **Stvarno telo i saradnici.** Test koristi stvarno telo i relevantan lanac saradnika; stub koji uvek prihvata napad ne dokazuje red, prekid ili odloženi udar. Blok proverava svoje sposobnosti, scena sastavljanje, a nivo svoja pravila.
-- **Zamenjuje se samo skupo ili nedostupno:** fajlovi modela, WebGL, slike i zvuk. Telo lika pravi se kao u igri, a dužine poteza računa `clipLengths` iz opisa lika, sa lažnim snimcima pokreta istih imena, kao u [ostreljLooks](../tests/unit/ostreljLooks.test.js).
+- **Zamenjuje se samo skupo ili nedostupno:** fajlovi modela, WebGL, slike i zvuk. Telo lika pravi se kao u igri, a dužine poteza računa `clipLengths` iz opisa lika, sa lažnim snimcima pokreta istih imena, kao u [ostreljLooks](../tests/unit/scenes/ostrelj/ostreljLooks.test.js).
 - **Zamena ne prihvata više od pravog dela.** Lažno telo koje prihvata svaki potez sakrilo je da pravo telo odbija pozdrav za koji ne zna dužinu.
-- **Nivo.** Lint i testovi blokova ne dokazuju da nivo radi. Izmena nivoa dobija test koji sa pravim modulima i modelima prolazi njegove ključne puteve: hitac igrača od tastera do štete na meti, mesto montiranih delova u okviru roditelja i dolazak do svakog zaustavljanja i ishoda. Scena se pravi kao `Object.create(Scena.prototype)` sa potrebnim poljima, kao u [ostreljGun](../tests/unit/ostreljGun.test.js); geometrija se pre toga meri skriptom iz scratchpada, pokrenutom sa `node --import ./tests/unit/setup/register.js`.
+- **Nivo.** Lint i testovi blokova ne dokazuju da nivo radi. Izmena nivoa dobija test koji sa pravim modulima i modelima prolazi njegove ključne puteve: hitac igrača od tastera do štete na meti, mesto montiranih delova u okviru roditelja i dolazak do svakog zaustavljanja i ishoda. Scena se pravi kao `Object.create(Scena.prototype)` sa potrebnim poljima, kao u [ostreljGun](../tests/unit/scenes/ostrelj/ostreljGun.test.js); geometrija se pre toga meri skriptom iz scratchpada, pokrenutom sa `node --import ./tests/unit/setup/register.js`.
 - **Slike i fizika.** Test sam postavlja mere i simulira učitavanje slika; lažna slika ne dokazuje rasterizaciju. Geometrija stvarnog GLB-a može da se proveri uz simulirano učitavanje njegovih slika: `ImageBitmapLoader` za slike GLTFLoader-a i `TextureLoader` za spoljne zamene mapa kroz `materials`. Prelazak na spoljne teksture zahteva proveru oba puta; simuliranje samo prvog može ostaviti `requestModels()` bez završetka. Testovi rasporeda mogu koristiti zamenski model. Ammo se učitava preko [adaptera](../tests/unit/setup/ammo-node.js), bez provere WebGL prikaza.
 - **Promena arta menja i ugovor testa.** Posle izmene modela, podataka, materijala ili komandi pronađi njegove direktne potrošače među testovima. Uskladi pripremu sesije i resursa i proveri tvrdnje prema traženom ponašanju; zastareo podatak, poput izlaza cevi, popravi u izvoru. Odloženo pokretanje testova ne odlaže njihovo održavanje.
 - **Happy DOM** ne završava sve browser animacije; zamenjuje se samo ono što je na granici potrebnoj testu.
@@ -42,14 +44,14 @@ Za browser je potreban Chromium.
 
 - **Bez DOM-a** se proveravaju čista logika i runtime; prikazi koriste [testno okruženje](../tests/unit/setup/register.js) i [DOM pomoćnike](../tests/unit/helpers/dom.js).
 - **Redosled učitavanja.** Moduli koji čitaju stranicu učitavaju se tek posle `createPageElements()`; pomoćni modul testa zato ne uvozi statički module kataloga ili scene, nego ih test uvozi sa `await import` posle pripreme.
-- **Dodirni ekran.** `isTouchScreen` iz [config.js](../config.js) se čita jednom, pri uvozu; test telefona je zaseban fajl koji postavi `navigator.maxTouchPoints` pre prvog uvoza, a scenu uvozi sa `await import`, kao [ostreljTouch](../tests/unit/ostreljTouch.test.js).
+- **Dodirni ekran.** `isTouchScreen` iz [config.js](../config.js) se čita jednom, pri uvozu; test telefona je zaseban fajl koji postavi `navigator.maxTouchPoints` pre prvog uvoza, a scenu uvozi sa `await import`, kao [ostreljTouch](../tests/unit/scenes/ostrelj/ostreljTouch.test.js).
 - **Kasni `import()`.** Na deo koji objekat sam učitava preko `import()` čeka se dok ne postoji; `await import` istog modula u testu ne garantuje redosled, jer okruženje razrešava module van glavne niti.
 
 ### Vreme, poza i slučajnost
 
 - **Vreme** pokreće sat sesije ili aktera, ne mock browserovih tajmera. Proverava se pauza, veliki koraci, 30 i 120 FPS, reset i ponovna upotreba.
 - **Poza 3D lika** meri se kako je igra crta: posle `update` modela (oružje se u šake namešta posle miksera) i `mesh.updateMatrixWorld(true)`, inače `Box3` i `getVertexPosition` čitaju početnu pozu.
-- **Slučajno ponašanje**, kao vremena i tempo likova, test zadaje `Math.random` nizom koji izaziva grešku, pa bez popravke pada svaki put, ne povremeno ([ostreljGun](../tests/unit/ostreljGun.test.js), pozdrav na stanici).
+- **Slučajno ponašanje**, kao vremena i tempo likova, test zadaje `Math.random` nizom koji izaziva grešku, pa bez popravke pada svaki put, ne povremeno ([ostreljGun](../tests/unit/scenes/ostrelj/ostreljGun.test.js), pozdrav na stanici).
 - **Nijedan test ne sme povremeno da pada.** Uzrok nestabilnog testa traži se čitanjem koda, ne vrtenjem testa desetinama puta ni zamenom mock-a za mock-om; posle popravke fajl se pokreće jednom.
 
 ### Memorija i gašenje

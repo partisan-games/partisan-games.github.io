@@ -1,4 +1,4 @@
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 
 /** Where the runway runs up the picture: across it, and its near end and the place a landed plane stands, down it. */

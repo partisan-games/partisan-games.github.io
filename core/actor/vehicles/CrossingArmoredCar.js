@@ -1,6 +1,6 @@
 import CrossingVehicle from '/core/actor/vehicles/CrossingVehicle.js'
 import VehicleGun from '/core/gameplay/VehicleGun.js'
-import ActorAtlas from '/core/actor/ActorAtlas.js'
+import ActorAtlas from '/core/actor/sprites/ActorAtlas.js'
 import { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
 import Sound from '/core/io/audio/SoundSource.js'

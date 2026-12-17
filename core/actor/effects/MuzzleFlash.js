@@ -1,7 +1,7 @@
-import Sprite from '/core/actor/Sprite.js'
+import Sprite from '/core/actor/sprites/Sprite.js'
 import { ctx } from '/core/io/canvas2d.js'
-import { outsideView } from '/core/actor/worldView.js'
-import spriteArt from '/core/actor/spriteArt.js'
+import { outsideView } from '/core/actor/sprites/worldView.js'
+import spriteArt from '/core/actor/soldiers/spriteArt.js'
 
 const art = spriteArt['muzzle-flash']
 const duration = art.clips.fire.seconds

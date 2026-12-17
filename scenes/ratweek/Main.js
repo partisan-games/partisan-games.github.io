@@ -16,7 +16,7 @@ import makeWarplane from '/core3d/actor/aircraft/makeWarplane.js'
 import controlSurfaces from '/core3d/actor/aircraft/controlSurfaces.js'
 import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import ProjectilesModel from '/core3d/actor/ProjectilesModel.js'
-import { aircraft } from '/core3d/aircraft/derived/ww2Aircraft.js'
+import { aircraft } from '/core3d/actor/aircraft/ww2Aircraft.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import ChaseCamera from '/core3d/actor/ChaseCamera.js'
 import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
@@ -231,7 +231,7 @@ export default class WarplaneScene extends Scene3D {
   }
 
   async prepare(plane) {
-    const { models, description, looks, paint } = await import(`/core3d/aircraft/derived/${plane}.js`)
+    const { models, description, looks, paint } = await import(`/core3d/actor/aircraft/${plane}.js`)
     await requestModels([...models, ...fighterModels, ...landmarkModels])
     if (this.ui.ended) return
     const { impactAt } = worldQueries(this.grounds)

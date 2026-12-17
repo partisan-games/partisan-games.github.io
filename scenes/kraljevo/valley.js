@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { groundTexture } from '/core3d/helpers.js'
+import { groundLayers } from '/core3d/terrain/groundLayers.js'
 import { meadowCover } from '/core/utils/noise.js'
 import Tree, { trees } from '/core3d/actor/nature/Tree.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
@@ -75,26 +76,18 @@ function material(file, color, repeat) {
 function meadowMaterial() {
   const made = material('terrain/meadow.jpg', 0xd6d8c4, 1)
   const dry = groundTexture({ file: 'terrain/suva-trava.jpg' }), earth = groundTexture({ file: 'terrain/dirt.jpg' })
-  made.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, { dryMap: { value: dry }, earthMap: { value: earth } })
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec2 cover;\nvarying vec2 vCover;')
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvCover = cover;')
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D dryMap;\nuniform sampler2D earthMap;\nvarying vec2 vCover;')
-      .replace('#include <map_fragment>', `
-        vec4 grass = texture2D(map, vMapUv);
-        float blades = dot(grass.rgb, vec3(.6)) - .25;
-        float dried = smoothstep(.3, .7, vCover.x + blades);
-        float bare = smoothstep(.3, .7, vCover.y + blades);
-        vec4 ground = mix(grass, texture2D(dryMap, vMapUv * .7) * vec4(1., .95, .8, 1.), dried);
-        diffuseColor *= mix(ground, texture2D(earthMap, vMapUv * 1.6) * vec4(.85, .78, .66, 1.), bare);`)
-  }
-  made.addEventListener('dispose', () => {
-    dry.dispose()
-    earth.dispose()
+  return groundLayers(made, {
+    key: 'kraljevo-meadow',
+    textures: { dryMap: dry, earthMap: earth },
+    attributes: { cover: 'vec2' },
+    fragment: `
+      vec4 grass = texture2D(map, vMapUv);
+      float blades = dot(grass.rgb, vec3(.6)) - .25;
+      float dried = smoothstep(.3, .7, vCover.x + blades);
+      float bare = smoothstep(.3, .7, vCover.y + blades);
+      vec4 ground = mix(grass, texture2D(dryMap, vMapUv * .7) * vec4(1., .95, .8, 1.), dried);
+      diffuseColor *= mix(ground, texture2D(earthMap, vMapUv * 1.6) * vec4(.85, .78, .66, 1.), bare);`,
   })
-  return made
 }
 
 /** Use the same triangles for the textured valley floor and the tank's wheel contacts. */

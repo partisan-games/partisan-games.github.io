@@ -78,7 +78,7 @@ Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik):
 | Pucanje | Pucanja pod svojim imenima (`down`, `drop`, `behind`). |
 | Animacija | Brzine i „Prati kamerom”. |
 | Zdravlje | Traka zdravlja. |
-| Info | Preklopni deo, otvoren na početku. Svako vozilo, avion, brod, top i oružje otvara ga rečenicom o tome šta je (vlasnik; [test](../tests/unit/catalogInfo.test.js)), vojnici imaju uniformu, a scenografija ga ne traži: kod svakog 3D objekta obavezno prvo „Visina”, izmerena na modelu kakav stoji u igri (kod lika samo telo, bez opreme), a kad je poza menja, iza nje nominalna visina modela, „1,76 m (nom. 1,80)”, pa performanse i [uniforma](#uniforma-i-pripadnost). |
+| Info | Preklopni deo, otvoren na početku. Svako vozilo, avion, brod, top i oružje otvara ga rečenicom o tome šta je (vlasnik; [test](../tests/unit/catalog/catalogInfo.test.js)), vojnici imaju uniformu, a scenografija ga ne traži: kod svakog 3D objekta obavezno prvo „Visina”, izmerena na modelu kakav stoji u igri (kod lika samo telo, bez opreme), a kad je poza menja, iza nje nominalna visina modela, „1,76 m (nom. 1,80)”, pa performanse i [uniforma](#uniforma-i-pripadnost). |
 
 - **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik). Lista delova u njemu postoji samo kad ih ima više od jednog. Ispod klizača dole levo je dugme „Vrati sve”, koje sve klizače dela vraća na početak, a dole desno „Kopiraj”. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
 - **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „B-24 Liberator”.
@@ -104,7 +104,7 @@ Panel čita blok:
 - `states`, `state` i `setState(name)` daju dugmad stanja, prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera). Svako stanje se uključuje direktno, mimo toka igre: ono što mu treba postavlja pri ulasku (lovac u `extend` sam bira tačku ispred sebe), inače dugme ruši blok.
 - **Isti redosled za sve.** Dugmad stanja, radnji (`acts`) i `hit` stoje po [standardnom redosledu](../catalog/stateOrder.js): mirovanje, kretanje, stav, priprema, napad, pogodak i kraj; složeno ime stoji odmah iza svog poslednjeg dela (`crouchAttack` iza `attack`, `aimWalk` iza `walk`), a sopstveno ime bloka pre `hit`.
 - **Jedna radnja ima jedno dugme.** Kad je `attack` jedini napad, nema dodatnog `straight`; kod više napada posebna dugmad zamenjuju opšti napad, a dupli napad iz animacija se skriva.
-- **Borbeno telo je obavezno.** Katalog služi da se isprobaju likovi igara, pa je svaki 2D vojnik, vozilo, avion, brod i artiljerija pravo telo iz igre sa zdravljem i `takeHit`, nikad samo slika ili plejer klipova ([pravilo](../catalog/combatBody.js), [provera](../tests/unit/catalogStories.test.js)). Klipovi stava, kao `crouchAttack`, vide se kroz stav i stanje tela, ne kao posebna dugmad.
+- **Borbeno telo je obavezno.** Katalog služi da se isprobaju likovi igara, pa je svaki 2D vojnik, vozilo, avion, brod i artiljerija pravo telo iz igre sa zdravljem i `takeHit`, nikad samo slika ili plejer klipova ([pravilo](../catalog/combatBody.js), [provera](../tests/unit/catalog/catalogStories.test.js)). Klipovi stava, kao `crouchAttack`, vide se kroz stav i stanje tela, ne kao posebna dugmad.
 - `health` (`current`, `maximum`) i `takeHit(damage)` daju dugme `hit`, koje skida deo zdravlja, i traku zdravlja; skala je zajednička sa igrama ([durability](../core/gameplay/durability.js)).
 - `shots` (tačka za svako pucanje), `forward` i `aimAt(point)` daju dugmad pucanja: dugme nanišani blok i stavi ga u `attack`. Pucanje sa `automatic`, kao zadnji strelac Poteza, samo nanišani, jer to oružje puca samo.
 - `physical` ([modelStatistics](../data/modelStatistics.json)) daje stvarnu masu, brzinu i naoružanje ispod trake zdravlja, uz `health.maximum` i `performance.bombs`; odnosi balansa (`speed`, `firepower`) se ne prikazuju, a vrednost koje nema u izvorima se izostavlja.
@@ -127,14 +127,14 @@ Proveri direktan izbor `dead` i `wreck`, dugme `hit` i **Reset**, zdravlje tik i
 
 ## Provere
 
-Spremnost modela vidi se u katalogu filterima „Lowpoly” i „Game-ready”. Izveštaj sa brojem trouglova, stanjima i stavkama koje nedostaju za tenkove, drumska vozila i avione ispisuje `node --import ./tests/unit/setup/register.js scripts/model-readiness.js [--lowpoly] [--game-ready]`, a ne čuva se u fajlu (vlasnik). Podatke za filtere ([modelReadiness.json](../data/modelReadiness.json)) osvežava `npm run models`; [test](../tests/unit/modelReadiness.test.js) pada dok podaci zaostaju za modelima.
+Spremnost modela vidi se u katalogu filterima „Lowpoly” i „Game-ready”. Izveštaj sa brojem trouglova, stanjima i stavkama koje nedostaju za tenkove, drumska vozila i avione ispisuje `node --import ./tests/unit/setup/register.js scripts/model-readiness.js [--lowpoly] [--game-ready]`, a ne čuva se u fajlu (vlasnik). Podatke za filtere ([modelReadiness.json](../data/modelReadiness.json)) osvežava `npm run models`; [test](../tests/unit/scripts/modelReadiness.test.js) pada dok podaci zaostaju za modelima.
 
 - Oznaku `lowpoly` u ovom izveštaju dobijaju modeli sa najviše 3.000 trouglova (vlasnik).
 - `game-ready` traži pokrete i stanja prema ulozi i do 50.000 trouglova. Tenk sa kupolom traži dve pokretne gusenice, okret kupole i elevaciju cevi. Jurišni top traži gusenice i elevaciju. Kamion traži okretanje točkova i skretanje. Svaki avion traži elisu koja se okreće. Avion koji igrač vozi i vidi (bombarderi [Ratweeka](../scenes/ratweek/startScreen.js)) traži i krilca, visinsko i pravac kormilo; kod ostalih su to dodatak (vlasnik). Stanja se čitaju iz tela koje koristi bazen.
 - Blaži `enemyReady`, za neprijatelja (vlasnik), traži ista stanja i budžet trouglova, a od pokreta samo ono čime nišani i leti: kupolu i cev tenka, cev jurišnog topa i tanketa, elisu aviona; okretanje gusenica i točkova, skretanje i kormila ne traži.
 - Oznake se računaju za svaki fajl. `gameReady: null` označava art za koji nema profila provere ili fajl koji nije mogao da se izmeri.
 
-- [catalogCoverage](../tests/unit/catalogCoverage.test.js) traži priču za svakog aktera sa spiska svojih foldera; nova vrsta bloka van njih dodaje svoj folder u spisak.
+- [catalogCoverage](../tests/unit/catalog/catalogCoverage.test.js) traži priču za svakog aktera sa spiska svojih foldera; nova vrsta bloka van njih dodaje svoj folder u spisak.
 
 Sklopive sekcije koriste native `details`/`summary`; `summary` mora biti UI cilj u [inputContext](../core/io/inputContext.js), da tastatura igre ne presretne Space i Enter.
 
@@ -142,7 +142,7 @@ Katalog namerno nema alate koji traže build, kontrole iz unutrašnjih polja obj
 
 ## Uniforma i pripadnost
 
-Panel likova posle performansi prikazuje odeljak „Info”. Podaci pripadaju izgledu: 2D atlas koristi `art.uniform`, 3D opis `description.uniform`, a varijacija može imati svoj `look.uniform` ili `look.value.uniform`. Zajednički opisi su u [uniforms](../core/actor/uniforms.js), prikaz u [uniformStats](../catalog/uniformStats.js); nisu deo zdravlja, oružja ni fizike.
+Panel likova posle performansi prikazuje odeljak „Info”. Podaci pripadaju izgledu: 2D atlas koristi `art.uniform`, 3D opis `description.uniform`, a varijacija može imati svoj `look.uniform` ili `look.value.uniform`. Zajednički opisi su u [uniforms](../core/actor/soldiers/uniforms.js), prikaz u [uniformStats](../catalog/uniformStats.js); nisu deo zdravlja, oružja ni fizike.
 
 Zapis ima `name` (uniforma), `army`, `branch` (rod), `unit` (jedinica), `candidates`, `period`, `note` i `reference: { title, href }`. Prikazuju se samo poznata polja; `period`, `note` i `reference` su interni, pa katalog nema polje „Uzor”. Uniforma se opisuje prema onome što crtež ili tekstura pokazuju: kroj, boja, oznake i period po kroju, prema [mapi uniformi](ART.md#mapa-uniformi). Jedinica se unosi samo kad je vidljiva na oznakama ili kad lik prikazuje istorijsku ličnost; nivo i bitka u kojima se lik pojavljuje nisu dokaz jedinice. `army` je čist naziv vojske iz spiska frakcija u [catalog.js](../catalog/catalog.js), jer po njemu katalog svrstava vojnika; procena i ograde idu u `note`. Polje `candidates` („Moguće jedinice”) navodi jedinice sa jugoslovenskog ratišta čiji kroj i period odgovaraju izgledu.
 

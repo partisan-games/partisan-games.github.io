@@ -1,9 +1,9 @@
-import { clamp } from '/core/utils.js'
+import { clamp } from '/core/utils/math.js'
 
 const mix = (a, b, factor) => a + (b - a) * factor
 
 /** An integer hash of the lattice point `i, j`, from 0 to 1; many times faster than one of sines. */
-function hash(i, j) {
+export function hash(i, j) {
   let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) | 0
   h = Math.imul(h ^ h >>> 13, 1274126177)
   return ((h ^ h >>> 16) >>> 0) / 4294967296

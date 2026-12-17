@@ -1,5 +1,5 @@
 import { flameGun } from '/core3d/actor/weaponModels.js'
-import { waffenSSField } from '/core/actor/uniforms.js'
+import { waffenSSField } from '/core/actor/soldiers/uniforms.js'
 import { gunner } from './GermanMachineGunner.js'
 import { gunSound } from '/core/actor/gunSounds.js'
 

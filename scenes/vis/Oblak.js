@@ -1,4 +1,4 @@
-import { randomInRange } from '/core/utils.js'
+import { randomInRange } from '/core/utils/random.js'
 import Pokretno from './Pokretno.js'
 
 export default class Cloud2D extends Pokretno {

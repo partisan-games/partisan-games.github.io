@@ -1,5 +1,5 @@
 import { mg42 } from '/core3d/actor/weaponModels.js'
-import { waffenSSField } from '/core/actor/uniforms.js'
+import { waffenSSField } from '/core/actor/soldiers/uniforms.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 

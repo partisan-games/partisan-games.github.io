@@ -1,4 +1,4 @@
-import Flame, { flame } from '../Flame.js'
+import Flame, { flame } from './Flame.js'
 
 /**
  * Seconds the smoke comes out, puffs a second, their px per second up and at most to a side, their life and size: a

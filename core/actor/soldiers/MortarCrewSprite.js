@@ -1,5 +1,5 @@
-import BodySprite from '/core/actor/BodySprite.js'
-import ArtClip from '/core/actor/ArtClip.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
+import ArtClip from '/core/actor/sprites/ArtClip.js'
 
 /** Standing and working poses share the first row. The next two rows contain each crew's fall. */
 export const mortarCrewArt = {

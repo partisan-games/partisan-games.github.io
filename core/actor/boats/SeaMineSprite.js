@@ -1,6 +1,6 @@
-import BodySprite from '../BodySprite.js'
-import ArtClip from '../ArtClip.js'
-import { actorArt } from '../reinforcementArt.js'
+import BodySprite from '../sprites/BodySprite.js'
+import ArtClip from '../sprites/ArtClip.js'
+import { actorArt } from '../soldiers/reinforcementArt.js'
 import Explosion from '../effects/Explosion.js'
 import Sound from '/core/io/audio/SoundSource.js'
 

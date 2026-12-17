@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { seeded } from '/core/utils.js'
+import { seeded } from '/core/utils/random.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { wreckModel as gunWreck } from '/core3d/actor/derived/Cannon.js'

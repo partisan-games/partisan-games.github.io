@@ -24,7 +24,7 @@ export const models = [meshModel, rifle]
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 const savoPixelMaps = {
   'army.green': 'partisan-lowpoly/savo-pixel-art/uniform.webp',
-  skin: 'partisan-lowpoly/savo-pixel-art/face.webp',
+  skin: 'partisan-lowpoly/savo-pixel-art/face-portret-1943.webp',
   brown: 'partisan-lowpoly/savo-pixel-art/hair-and-leather.webp',
   // the same trousers, with their folds, under either blouse
   'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-folds.webp',
@@ -35,6 +35,9 @@ const savoPixelMaps = {
  */
 export const savaPixel = clothes => pixelOutfit({ ...savoPixelMaps, ...clothes },
   { untinted: true, bothSides: true, shape: shapeSavoBlouse })
+
+/** His previous face, kept for comparison with the approved default portrait of 1943. */
+export const savaOriginalFace = pixelOutfit({ skin: 'partisan-lowpoly/savo-pixel-art/face.webp' }, { untinted: true })
 
 /**
  * Sava's own looks, the first his default: what the games show and the catalogue shows first (owner, 2026-12-10); the

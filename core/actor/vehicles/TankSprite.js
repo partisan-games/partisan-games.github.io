@@ -1,11 +1,11 @@
-import BodySprite from '/core/actor/BodySprite.js'
+import BodySprite from '/core/actor/sprites/BodySprite.js'
 import Barrel from '/core/actor/Barrel.js'
-import GameObject2D from '/core/actor/GameObject2D.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 import ShellSprite from '/core/actor/projectiles/ShellSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import { bodyImage, wreckFor } from '/core/actor/wreckView.js'
-import atlasFrame from '/core/actor/atlasFrame.js'
+import { bodyImage, wreckFor } from '/core/actor/sprites/wreckView.js'
+import atlasFrame from '/core/actor/sprites/atlasFrame.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**

@@ -1,5 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute, MathUtils, Mesh, MeshLambertMaterial } from 'three'
 import { groundTexture } from '/core3d/helpers.js'
+import { groundLayers } from '/core3d/terrain/groundLayers.js'
 import { createHillyTerrain } from '/core3d/ground.js'
 import { meadowCover } from '/core/utils/noise.js'
 
@@ -40,22 +41,16 @@ function distanceToLine(x, z, line) {
 function groundCover(material) {
   material.map = groundTexture({ file: 'terrain/meadow.jpg', repeat: 100 })
   const soil = groundTexture({ file: 'terrain/dirt.jpg', repeat: 100 })
-  material.onBeforeCompile = shader => {
-    shader.uniforms.soilMap = { value: soil }
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.)).xz;')
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;\nuniform sampler2D soilMap;')
-      .replace('#include <map_fragment>', `
-        vec4 grass = texture2D(map, vMapUv);
-        vec4 earth = texture2D(soilMap, vGround / 5.) * vec4(.82, .86, .9, 1.);
-        float patches = sin(vGround.x * .19 + sin(vGround.y * .13)) * .3
-          + cos(vGround.y * .23 - vGround.x * .11) * .25 + .5;
-        diffuseColor *= mix(grass, earth, smoothstep(.35, .85, patches) * .65);`)
-  }
-  material.customProgramCacheKey = () => 'rajlovac-ground-cover'
-  material.addEventListener('dispose', () => soil.dispose())
+  groundLayers(material, {
+    key: 'rajlovac-ground-cover',
+    textures: { soilMap: soil },
+    fragment: `
+      vec4 grass = texture2D(map, vMapUv);
+      vec4 earth = texture2D(soilMap, vGround / 5.) * vec4(.82, .86, .9, 1.);
+      float patches = sin(vGround.x * .19 + sin(vGround.y * .13)) * .3
+        + cos(vGround.y * .23 - vGround.x * .11) * .25 + .5;
+      diffuseColor *= mix(grass, earth, smoothstep(.35, .85, patches) * .65);`,
+  })
 }
 
 function tintGroundCover(ground) {

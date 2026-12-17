@@ -1,5 +1,5 @@
 import { origins } from './constants.js'
-import { bodyImage } from './actor/wreckView.js'
+import { bodyImage } from './actor/sprites/wreckView.js'
 import Body from './gameplay/bodies/Body.js'
 
 /** How far back a drawn thing stands, its layer or its z; one with neither stands at 0. */

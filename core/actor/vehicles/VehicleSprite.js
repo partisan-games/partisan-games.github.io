@@ -1,8 +1,8 @@
-import AtlasSprite from '/core/actor/AtlasSprite.js'
-import ArtClip from '/core/actor/ArtClip.js'
+import AtlasSprite from '/core/actor/sprites/AtlasSprite.js'
+import ArtClip from '/core/actor/sprites/ArtClip.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import ShellSprite from '/core/actor/projectiles/ShellSprite.js'
-import { damageVisible } from '../wreckView.js'
+import { damageVisible } from '../sprites/wreckView.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**

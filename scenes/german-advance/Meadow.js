@@ -1,4 +1,8 @@
-import { clamp, smoothstep } from '/core/utils.js'
+import { clamp, smoothstep } from '/core/utils/math.js'
+import { hash as random, noise } from '/core/utils/noise.js'
+
+const mix = (a, b, factor) => a + (b - a) * factor
+
 export const width = 480
 export const height = 270
 export const focalLength = 310
@@ -10,22 +14,6 @@ const treeLayers = [
   { z: 164, color: '#686e58', light: '#787f65', elevation: 5, roughness: 2.4 },
   { z: 93, color: '#535b40', light: '#63694a', elevation: 3.1, roughness: 1.65 },
 ]
-
-const mix = (a, b, factor) => a + (b - a) * factor
-
-function random(x, y) {
-  const bits = Math.imul(x ^ 0x3f45, 0x27d4eb2d) ^ Math.imul(y ^ 0x71d3, 0x165667b1)
-  return ((bits ^ (bits >>> 15)) >>> 0) / 0x100000000
-}
-
-function noise(x, y) {
-  const column = Math.floor(x)
-  const row = Math.floor(y)
-  const dx = smoothstep(x - column)
-  const dy = smoothstep(y - row)
-  return mix(mix(random(column, row), random(column + 1, row), dx),
-    mix(random(column, row + 1), random(column + 1, row + 1), dx), dy)
-}
 
 function buffer(w, h) {
   const canvas = document.createElement('canvas')

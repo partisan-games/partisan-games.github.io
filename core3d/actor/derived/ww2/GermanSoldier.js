@@ -1,5 +1,5 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
-import { germanMountain } from '/core/actor/uniforms.js'
+import { germanMountain } from '/core/actor/soldiers/uniforms.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 import { gunSounds } from '/core/actor/gunSounds.js'

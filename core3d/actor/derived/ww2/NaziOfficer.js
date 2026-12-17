@@ -1,7 +1,7 @@
 import { luger } from '/core3d/actor/weaponModels.js'
 import { dressSSOfficerOf, dressSSOfficerPixelOf, dressSSOfficerLeatherOf } from '/core3d/actor/derived/ww2/ssOfficerLook.js'
 import { prinzEugen } from '/core3d/actor/derived/ww2/ssUnits.js'
-import { blackSS, waffenSSOfficerGreatcoat } from '/core/actor/uniforms.js'
+import { blackSS, waffenSSOfficerGreatcoat } from '/core/actor/soldiers/uniforms.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { motionHips } from '/core3d/loaders.js'

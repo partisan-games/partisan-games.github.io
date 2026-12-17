@@ -1,4 +1,4 @@
-import { germanM40, chetnikField } from '../uniforms.js'
+import { germanM40, chetnikField } from './uniforms.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.

@@ -1,8 +1,8 @@
 import { billboard } from '/core3d/assets/pixelArt.js'
 import { Group } from 'three'
-import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
+import atlasFrame, { sampleArtClip } from '/core/actor/sprites/atlasFrame.js'
 import { parachutist } from '/core/gameplay/bodies/characters/Parachutist.js'
-import { germanJumpHarness } from '/core/actor/uniforms.js'
+import { germanJumpHarness } from '/core/actor/soldiers/uniforms.js'
 
 export const parachuteCollapseArt = {
   picture: 'game-ready/efekti/padobran-sleganje.webp',
