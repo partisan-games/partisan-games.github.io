@@ -3,7 +3,8 @@ import { loadedModel } from '/core3d/assets/models.js'
 
 const up = new THREE.Vector3(0, 1, 0), origin = new THREE.Vector3()
 const forward = new THREE.Vector3(), side = new THREE.Vector3(), back = new THREE.Vector3(), basis = new THREE.Matrix4()
-const place = new THREE.Vector3(), ground = new THREE.Vector3()
+const place = new THREE.Vector3(), ground = new THREE.Vector3(), foreEnd = new THREE.Vector3()
+const stand = new THREE.Quaternion(), unBore = new THREE.Quaternion()
 
 /** The point between the thumb and index of `hand`, in its own coordinates, where it is whatever the fingers do. */
 export function palmOf(figure, hand, side, finger = 'Index1') {
@@ -124,11 +125,13 @@ export default class TwoHandedGrip {
     this.figure.getWorldDirection(forward).projectOnPlane(up).normalize()
     back.copy(forward).negate()
     side.crossVectors(back, up)
-    this.rifle.quaternion.setFromRotationMatrix(basis.makeBasis(side, back, up))
-      .premultiply(this.left.getWorldQuaternion(this.parentRotation).invert())
+    // its bore up, where it is angled away from the gun's +z (`boreFrom`)
+    unBore.copy(this.held.quaternion).multiply(this.muzzle.quaternion).invert()
+    stand.setFromRotationMatrix(basis.makeBasis(side, back, up)).multiply(unBore)
+    this.rifle.quaternion.copy(stand).premultiply(this.left.getWorldQuaternion(this.parentRotation).invert())
     // the hand round its fore-end where the hand is, its butt on the figure's ground
-    this.left.localToWorld(place.copy(this.leftFist))
-      .addScaledVector(side, -this.fore.x * this.propScale).addScaledVector(back, -this.fore.y * this.propScale)
+    foreEnd.set(this.fore.x, this.fore.y, 0).multiplyScalar(this.propScale).applyQuaternion(stand)
+    this.left.localToWorld(place.copy(this.leftFist)).sub(foreEnd)
     place.y = this.figure.getWorldPosition(ground).y + this.butt * this.propScale
     this.rifle.position.copy(this.left.worldToLocal(place))
   }
