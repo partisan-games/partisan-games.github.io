@@ -33,7 +33,8 @@ export function showBalance(wallet, remaining, text = String(remaining)) {
 export default class Arcade {
   constructor() {
     this.isLocal = isLocalCoinHost(location.hostname)
-    this.coins = this.isLocal ? new DevelopmentCoins() : new DailyCoins()
+    // TEMPORARY (owner): production also plays from the development pocket while the owner tests there
+    this.coins = this.isLocal || true ? new DevelopmentCoins() : new DailyCoins()
     this.cards = [...document.querySelectorAll('.arcade-cabinet[data-path]')]
     this.games = new Map(this.cards.map(card => [card.dataset.path, card.querySelector('h3').textContent]))
 
