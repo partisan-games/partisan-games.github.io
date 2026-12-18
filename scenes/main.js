@@ -111,6 +111,7 @@ else preparePreview()
 
 document.addEventListener('click', async e => {
   const button = e.target.closest('button')
+  if (button?.hasAttribute('data-preview')) return
   const card = e.target.closest('.arcade-cabinet[data-path]')
 
   // Finish the cabinet animation before routing; the game asks for a token at Start and, with none left, does not open.

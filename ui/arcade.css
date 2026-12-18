@@ -112,8 +112,7 @@
 .arcade-subtitle {
   flex-basis: 100%;
   margin-top: 4px;
-  /* the pixel font stays sharp only at multiples of 8 px */
-  font-size: 8px;
+  font-size: 10px;
   color: #b8a271;
 }
 .arcade-screen {
@@ -125,12 +124,38 @@
   box-shadow: 0 1px #9a9e8540;
   background: #101716;
 }
-.arcade-screen > img {
+.arcade-screen > img,
+.arcade-screen > video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+.arcade-screen > video {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.arcade-watch {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid #8f8772;
+  border-radius: var(--radius);
+  background: #171c1cee;
+  color: #f2e6d8;
+  font: 650 13px/1.2 system-ui, sans-serif;
+  text-shadow: none;
+  text-transform: none;
+}
+.arcade-watch[aria-pressed="true"] {
+  border-color: #bdab82;
+  background: #473d2a;
+  color: #ffe0a0;
+}
+.arcade-watch:focus-visible { outline: 2px solid #ffe08b; outline-offset: 2px; }
 /* in the corner of its screen a game says its genre, and that two can play it */
 .arcade-tags {
   position: absolute;
@@ -188,6 +213,7 @@
 }
 @media (max-width: 500px) {
   .homepage { padding-top: 96px; }
+  .battle-preview { width: 85%; }
   .arcade-wallet { right: 12px; top: 12px; gap: 10px; padding: 10px 12px; }
   .arcade-wallet .arcade-coin { width: 32px; height: 32px; }
   .arcade-eyebrow { font-size: 7px; letter-spacing: 1px; }
