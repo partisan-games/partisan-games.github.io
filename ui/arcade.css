@@ -66,7 +66,6 @@
   text-shadow: 0 0 12px #f4b34b55;
   font-variant-numeric: tabular-nums;
 }
-.arcade-wallet small { font: 11px/1.4 Courier, monospace; color: #c1c2b8; text-shadow: none; }
 /* the drawn token at a whole share of its 96 px, so every pixel of it stays sharp */
 .arcade-coin {
   display: block;
@@ -216,13 +215,20 @@
   .homepage { padding-top: 112px; }
 }
 @media (max-width: 500px) {
-  .homepage { padding-top: 96px; }
+  .homepage { padding-top: 16px; }
   .battle-preview { width: 85%; }
-  .arcade-wallet { right: 12px; top: 12px; gap: 10px; padding: 10px 12px; }
+  .arcade-wallet { right: 0; top: 0; gap: 10px; padding: 10px 12px; }
   .arcade-wallet .arcade-coin { width: 32px; height: 32px; }
   .arcade-eyebrow { font-size: 7px; letter-spacing: 1px; }
   .arcade-balance { font-size: 17px; }
-  .arcade-wallet small { font-size: 9px; }
+}
+/* a phone lying sideways: no room kept above the page for the pocket, its spaces small (owner) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .homepage { padding-top: 16px; }
+  .arcade-wallet { right: 0; top: 0; gap: 8px; padding: 6px 10px; }
+  .arcade-wallet > div { gap: 2px; }
+  .arcade-wallet .arcade-coin { width: 32px; height: 32px; }
+  .arcade-balance { font-size: 17px; line-height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .arcade-cabinet, .arcade-slot { transition: none; }

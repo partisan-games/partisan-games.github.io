@@ -70,7 +70,7 @@ const LANDSCAPES = {
 
 /** Decorative scenery has no collision targets or simulation of its own. */
 export default class Route extends GameObject2D {
-  constructor({ groundY, distance, length, gameAssets }) {
+  constructor({ groundY, distance, length, gameAssets, raster }) {
     super(null)
     this.groundY = groundY
     this.distance = distance
@@ -88,10 +88,12 @@ export default class Route extends GameObject2D {
     this.seas = new Map()
     this.road = null
     this.sprites = new Map()
+    this.raster = raster
     this.alignRoad(groundY)
   }
 
   async loaded() {
+    if (this.road) return
     await Promise.all(this.children.map(sprite => imageReady(sprite.image, sprite.imageLoaded)))
     this.prepare()
   }
@@ -102,8 +104,18 @@ export default class Route extends GameObject2D {
 
   /** Paints the sky, the road and the faded scenery once their pictures have loaded. */
   prepare() {
-    this.road = this.createRoad()
-    this.clouds = CLOUD_SHAPES.map(profile => this.createCloud(profile))
+    this.raster ??= { road: this.createRoad(), clouds: CLOUD_SHAPES.map(profile => this.createCloud(profile)),
+      sprites: this.children.map(sprite => {
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.ceil(sprite.width)
+        canvas.height = Math.ceil(sprite.height)
+        const paint = canvas.getContext('2d')
+        paint.filter = 'saturate(55%) contrast(88%)'
+        paint.drawImage(sprite.image, 0, 0, canvas.width, canvas.height)
+        return canvas
+      }) }
+    this.road = this.raster.road
+    this.clouds = this.raster.clouds
     for (const [id, landscape] of Object.entries(LANDSCAPES)) {
       const sky = ctx.createLinearGradient(0, 0, 0, this.groundY)
       landscape.sky.forEach((color, index) => sky.addColorStop([0, .8, 1][index], color))
@@ -114,15 +126,7 @@ export default class Route extends GameObject2D {
       water.addColorStop(1, landscape.sea[1])
       this.seas.set(id, water)
     }
-    for (const sprite of this.children) {
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.ceil(sprite.width)
-      canvas.height = Math.ceil(sprite.height)
-      const paint = canvas.getContext('2d')
-      paint.filter = 'saturate(55%) contrast(88%)'
-      paint.drawImage(sprite.image, 0, 0, canvas.width, canvas.height)
-      this.sprites.set(sprite, canvas)
-    }
+    this.children.forEach((sprite, index) => this.sprites.set(sprite, this.raster.sprites[index]))
   }
 
   /** Lays the road under the line the units stand on, in pixels. */

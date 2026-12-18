@@ -256,18 +256,29 @@ export default class FpsAirportScene extends Scene3D {
     this.playerModel.attackSound = this.playerShots[this.weapon]
   }
 
-  async init() {
+  takeReplayAssets() {
+    const { terrain, runwayMesh, bunkers } = this.airfieldSurfaces
+    return this.takeReplayMeshes(this.airfieldSurfaces, [terrain.ground, ...terrain.features, runwayMesh, ...bunkers])
+  }
+
+  async init(retained) {
     const aircraftToLoad = Object.values(aircraftByKind)
     await requestModels([...aircraftToLoad, rurals.haystack.model, rurals.corn.model, warDebris.truck.model, campModels.watchtower,
       ...hangars.map(({ kind }) => airfieldThings[kind].model), airfieldThings['field-shelter'].model,
       airfieldThings['jerry-can'].model, ...barricadeModels, ...modelsOf([...guards, ...comradeLooks.map(({ description }) => description)]),
       ...comradeLooks.flatMap(({ models }) => models)])
+    if (!this.session.active) return
     this.scene.fog = new Fog(0x263244, 120, 420)
     hemLight({ scene: this.scene, skyColor: 0xc9d9f2, groundColor: 0x5c5962, intensity: 2.2 })
     this.sceneAudio.output.preload('explosion.mp3')
-    const { ground, heightAt, features } = await createRajlovacTerrain()
+    const terrain = retained?.terrain ?? await this.session.keep(createRajlovacTerrain(), ({ ground, features }) => {
+      this.disposeScene(ground)
+      features.forEach(mesh => this.disposeScene(mesh))
+    })
+    const { ground, heightAt, features } = terrain
     this.heightAt = heightAt
-    const runwayMesh = runwaySurface()
+    const runwayMesh = retained?.runwayMesh ?? runwaySurface()
+    this.addMesh(ground, ...features, runwayMesh)
     this.solids = []
 
     this.guards = []
@@ -353,8 +364,14 @@ export default class FpsAirportScene extends Scene3D {
       return tower
     })
     const lampAt = tower => tower.aims[0].getWorldPosition(new Vector3())
-    const bunker = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg', gameAssets: this.gameAssets })
-    const bunkers = bunkerPosts.map((post, i) => standing(i ? bunker.clone(true) : bunker, post, -Math.PI / 2))
+    let bunkers = retained?.bunkers
+    if (!bunkers) {
+      const bunker = await this.session.keep(loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg',
+        gameAssets: this.gameAssets }), mesh => this.disposeScene(mesh))
+      bunkers = bunkerPosts.map((post, i) => standing(i ? bunker.clone(true) : bunker, post, -Math.PI / 2))
+    }
+    this.addMesh(...bunkers)
+    this.airfieldSurfaces = { terrain, runwayMesh, bunkers }
     this.bunkerFloors = worldQueries(bunkers)
     this.searchlights = new Searchlights(this.scene)
     towers.forEach((tower, i) => this.searchlights.add(lampAt(tower), lampAt(tower).y, i * Math.PI, tower))
@@ -406,8 +423,8 @@ export default class FpsAirportScene extends Scene3D {
     moon.traverse(part => {
       if (part.isLight) part.castShadow = false
     })
-    this.addMesh(ground, ...features, runwayMesh, airfieldMarkings(mapSize, parked, heightAt), ...cornFields.map(field => this.corn(field, heightAt)),
-      moon, ...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh), ...bunkers)
+    this.addMesh(airfieldMarkings(mapSize, parked, heightAt), ...cornFields.map(field => this.corn(field, heightAt)),
+      moon, ...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh))
   }
 
   addComrade(x, z, i, { bounds, world }) {

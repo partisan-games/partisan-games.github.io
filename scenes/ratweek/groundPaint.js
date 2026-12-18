@@ -21,6 +21,15 @@ const roadColors = colors('#a59270 #b8a685 #c5b493')
 const yards = colors('#93886b #9a8f76 #a2977e')
 const meadows = colors('#818b63 #899266 #91976b')
 
+/** The across-valley samples stay the same even when the next mission generates a different route. */
+export function groundPaintColumns(width) {
+  const count = Math.round(width / pixel.across), step = width / count / samples
+  return Array.from({ length: count * samples }, (_, i) => {
+    const x = -width / 2 + (i + .5) * step
+    return { x, grainColumn: Math.floor((x + 450) / grain.across), fieldBend: Math.sin(x * .03) * 8 }
+  })
+}
+
 /** `value` modulo `n`, never negative. */
 const mod = (value, n) => (value % n + n) % n
 const tint = (color, amount) => color.map(value => Math.max(0, Math.min(255, value + amount)))
@@ -66,14 +75,13 @@ function roadsAt(u, at, track, villages) {
 }
 
 /** The colour of the ground at `x` across the row at `u` of the valley. */
-function groundColor(x, u, row) {
-  const { floor, water, track, roads, village } = row
-  const column = Math.floor((x + 450) / grain.across), line = Math.floor(u / grain.along)
+function groundColor({ x, grainColumn: column, fieldBend }, row) {
+  const { u, line, bend, floor, water, track, roads, village } = row
   const fleck = mod(column * 53 + line * 97 + (Math.floor(column / 3) ^ Math.floor(line / 3)) * 31, 41)
   const bank = Math.abs(x - water), edge = river.half + river.banks
   const out = Math.abs(x) - floor
-  const cross = x - (Math.sin(u * .019) * 5 + Math.sin(u * .0047) * 13 + water * .064)
-  const up = u + x * .17 + Math.sin(x * .03) * 8
+  const cross = x - bend
+  const up = u + x * .17 + fieldBend
   const { edges, crops } = parcels(Math.floor(up / 59))
   let index = edges.findIndex(edgeAt => edgeAt > cross) - 1
   if (index < 0) index = edges.length - 2
@@ -108,23 +116,25 @@ function groundColor(x, u, row) {
  * The picture of the ground of `route` from `from` to `to`, `width` metres across: its first row at `from`, its first
  * column at the left edge.
  */
-export function paintGround(route, from, to, width) {
-  const columns = Math.round(width / pixel.across), lines = Math.max(1, Math.round((to - from) / pixel.along))
+export function paintGround(route, from, to, width, across = groundPaintColumns(width)) {
+  const columns = across.length / samples, lines = Math.max(1, Math.round((to - from) / pixel.along))
   const data = new Uint8Array(columns * lines * 4)
   const villages = route.villages(from, to)
-  const stepAcross = width / columns / samples, stepAlong = (to - from) / lines / samples
+  const stepAlong = (to - from) / lines / samples
   for (let j = 0; j < lines; j++) {
     const rows = Array.from({ length: samples }, (_, b) => {
       const u = from + (j * samples + b + .5) * stepAlong
       const { floor } = route.valleyAt(u), track = railwayAt(u)
-      return { u, floor, water: route.riverAt(u), track, roads: roadsAt(u, route.roadOn(u), track, villages),
+      const water = route.riverAt(u)
+      const bend = Math.sin(u * .019) * 5 + Math.sin(u * .0047) * 13 + water * .064
+      return { u, floor, water, track, bend, line: Math.floor(u / grain.along), roads: roadsAt(u, route.roadOn(u), track, villages),
         village: villages.find(village => village.from <= u && u <= village.to) }
     })
     for (let i = 0; i < columns; i++) {
       const sum = [0, 0, 0]
       for (const row of rows)
         for (let a = 0; a < samples; a++) {
-          const color = groundColor(-width / 2 + (i * samples + a + .5) * stepAcross, row.u, row)
+          const color = groundColor(across[i * samples + a], row)
           for (let c = 0; c < 3; c++) sum[c] += color[c]
         }
       const at = (j * columns + i) * 4

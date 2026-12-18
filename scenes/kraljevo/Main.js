@@ -25,7 +25,7 @@ import { currentStyleClasses } from '/ui/styles.js'
 import { tankControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
 import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken, watchSandbagContacts } from './kraljevo.js'
-import { buildValleyFloor, groundHeight, layValley } from './valley.js'
+import { buildValleyFloor, createValleyFloor, groundHeight, layValley } from './valley.js'
 import { description as germanMachineGunnerFull } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as ssSoldierFull } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
@@ -112,7 +112,11 @@ export default class Tank3DScene extends Scene3D {
     })
   }
 
-  async init() {
+  takeReplayAssets() {
+    return this.takeReplayMeshes(this.valleyFloor, [this.valleyFloor.ground])
+  }
+
+  async init(retained) {
     // the tank, every man and the German guns fight from the start; the way in loads piece by piece
     await Promise.all([requestModels([...Object.values(tanks).map(({ model }) => model), ...Object.values(allies).map(({ model }) => model), ...modelsOf(characters), ...wornModels(women), ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
     if (this.ui.ended) return
@@ -130,7 +134,9 @@ export default class Tank3DScene extends Scene3D {
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
 
-    this.trackGround = buildValleyFloor(this.physics).trackGround
+    this.valleyFloor = retained ?? createValleyFloor()
+    this.addMesh(this.valleyFloor.ground)
+    this.trackGround = buildValleyFloor(this.physics, this.valleyFloor).trackGround
     this.trackMarks = new TrackMarks({ scene: this.scene })
     this.session.scope.add(() => this.trackMarks.end())
 

@@ -157,8 +157,12 @@ export default class KozaraScene extends Scene3D {
     super({ controlKeys: text.controls, reportText: text.report, goal: text.goal })
   }
 
-  async init() {
-    const [land] = await Promise.all([loadLand('kozara'), requestModels([potez, ...targetModels, trackModel])])
+  takeReplayAssets() {
+    return this.takeReplayMeshes({ land: this.land, ground: this.ground, strips: this.groundStrips }, [this.ground])
+  }
+
+  async init(retained) {
+    const [land] = await Promise.all([retained?.land ?? loadLand('kozara'), requestModels([potez, ...targetModels, trackModel])])
     if (this.ui.ended) return
     this.land = land
     this.scene.fog = new THREE.Fog(0xc9d6e2, 2000, 12000)
@@ -195,19 +199,23 @@ export default class KozaraScene extends Scene3D {
     this.home = { x: back.x + Math.sin(course.yaw) * base.aside, z: back.z + Math.cos(course.yaw) * base.aside }
     const { surface, markers } = runwayAt(land, this.home, course.yaw)
     this.runway = surface
-    const geometry = withElevation(heightfield({ width: land.width, depth: land.depth, segments: (land.cols - 1) / meshStep,
-      depthSegments: (land.rows - 1) / meshStep, height: land.heightAt, step: land.cell * meshStep }))
-    const material = groundMaterial(land.width / 60, [...ways, surface])
-    this.ground = new THREE.Mesh(geometry, material)
+    const strips = [...ways, surface]
+    this.groundStrips = JSON.stringify(strips)
+    if (retained) {
+      this.ground = retained.ground
+      if (retained.strips !== this.groundStrips) {
+        const material = groundMaterial(land.width / 60, strips)
+        this.ground.material.map.dispose()
+        this.ground.material.dispose()
+        this.ground.material = material
+      }
+    } else {
+      const geometry = withElevation(heightfield({ width: land.width, depth: land.depth, segments: (land.cols - 1) / meshStep,
+        depthSegments: (land.rows - 1) / meshStep, height: land.heightAt, step: land.cell * meshStep }))
+      this.ground = new THREE.Mesh(geometry, groundMaterial(land.width / 60, strips))
+    }
     this.ground.receiveShadow = true
     this.addMesh(this.ground, markers)
-    this.session.scope.add(() => {
-      geometry.dispose()
-      material.map.dispose()
-      material.dispose()
-      markers.geometry.dispose()
-      markers.material.dispose()
-    })
     this.player = new FreePlane({ size: modelSize(mesh), ...from, y: land.surfaceAt(from.x, from.z) + start.above,
       yaw: course.yaw, groundAt: land.surfaceAt, touchdownAt: (x, z) => touchdownAtHome(x, z, this.home),
       throttle: start.throttle, speed: potezHandling.top * Math.sqrt(start.throttle),

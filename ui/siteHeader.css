@@ -98,3 +98,10 @@
     justify-content: center;
   }
 }
+
+/* on a phone a little room under the links, before the page (owner) */
+@media (max-width: 500px), (max-height: 500px) and (orientation: landscape) {
+  .site-header {
+    padding-bottom: 12px;
+  }
+}

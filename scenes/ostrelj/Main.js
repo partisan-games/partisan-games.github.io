@@ -91,16 +91,20 @@ export default class OstreljScene extends Scene3D {
       controlKeys: { [`${attackLabels.Space} or ${attackLabels.pointer}`]: uiTexts.controls.shoot }, controlModeChoice: fpsControlChoice() })
   }
 
-  async init() {
+  takeReplayAssets() {
+    return this.takeReplayMeshes(this.terrain, this.terrain.meshes)
+  }
+
+  async init(retained) {
     const cars = [...ostrelj.train, ...ostrelj.staff.cars], loads = new Set(ostrelj.load.map(([kind]) => kind))
     const houseKinds = new Set([ostrelj.house.kind, ...defence.houses.map(({ kind }) => kind)])
     // what is played only later loads after it (`loadLater`)
     const [, relief] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), narrowTrackModel,
       ...menModels, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
       flakModel, trees[woodFir].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
-    getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`)]))
+    retained?.relief ?? getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`)]))
     /** How high the ground stands at `x`, `z`. */
-    this.heightAt = landHeight(relief)
+    this.heightAt = retained?.heightAt ?? landHeight(relief)
 
     hemLight({ ...morning.hemisphere, scene: this.scene })
     this.sun = dirLight({ scene: this.scene, target: new THREE.Object3D(), ...morning.sun, pos: [-30, 40, 20], area: 40, mapSize: 2048 })
@@ -109,7 +113,8 @@ export default class OstreljScene extends Scene3D {
     /** Whether one sees another through the haze. */
     this.inHaze = limitVisibility({ scene: this.scene, camera: this.camera, ...ostrelj.visibility })
 
-    this.addMesh(ground(this.heightAt), bank(), tracks(0), tracks(ostrelj.staff.x, -55, 26), forest(this.heightAt))
+    this.terrain = retained ?? { relief, heightAt: this.heightAt, meshes: [ground(this.heightAt), bank()] }
+    this.addMesh(...this.terrain.meshes, tracks(0), tracks(ostrelj.staff.x, -55, 26), forest(this.heightAt))
 
     const staff = new Train(ostrelj.staff.cars)
     staff.mesh.position.set(ostrelj.staff.x, 0, ostrelj.staff.z)
@@ -180,12 +185,12 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The game begins with its picture of the station, and its start screen comes as the picture ends, before the
-   * fight; one who has once watched it to its end, on this browser, may skip it (owner).
+   * The start screen follows the station film. A replay opens at the gun, where the film normally ends.
    */
   introduce() {
+    if (this.replay) this.film.skip()
+    else this.film.offerSkip()
     this.gameLoop.start()
-    this.film.offerSkip()
   }
 
   /**

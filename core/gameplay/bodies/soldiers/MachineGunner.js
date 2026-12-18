@@ -26,13 +26,14 @@ const states = {
 /**
  * A machine gunner lying behind his gun, seen from above, who turns it anywhere; his place is the gun's pivot. His
  * rounds hit the living ones of `targets` with the damage of his MG 34's. `clock` is the game clock, and he fires only
- * while `canFire()`, the first time `firstBurst` seconds in, by default his rest after a burst.
+ * while `canFire()`, the first time `firstBurst` seconds in, by default his rest after a burst, his rounds flying
+ * `roundSpeed` metres a second.
  */
 export default class MachineGunner extends Body {
-  constructor({ clock, targets = [], canFire = () => true, firstBurst = machineGun.pause, random = Math.random, view = null,
-    ...rest } = {}) {
+  constructor({ clock, targets = [], canFire = () => true, firstBurst = machineGun.pause, roundSpeed = machineGun.speed,
+    random = Math.random, view = null, ...rest } = {}) {
     super({ size: { length: 1.575, height: 1, width: .675 }, ...toughness('soldier'), yaw: Math.PI, ...rest, states })
-    Object.assign(this, { targets, canFire })
+    Object.assign(this, { targets, canFire, roundSpeed })
     this.reload = new Cooldown({ seconds: machineGun.reload, clock })
     this.pause = new Cooldown({ seconds: machineGun.pause, clock })
     this.pause.start(firstBurst)
@@ -68,7 +69,7 @@ export default class MachineGunner extends Body {
   /** Fires a round of the burst if he may and has reloaded; returns whether he fired. */
   shoot() {
     if (this.dead || !this.canFire() || !this.pause.ready || !this.reload.ready) return false
-    this.bullets.fire(this.muzzle, this.yaw, 0, machineGun.speed)
+    this.bullets.fire(this.muzzle, this.yaw, 0, this.roundSpeed)
     this.shotsFired++
     this.reload.start()
     if (++this.burstFired < machineGun.burst) return true

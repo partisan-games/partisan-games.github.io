@@ -76,17 +76,17 @@ function surface(points, indices, map, { scale = 3, shade = false } = {}) {
   return mesh
 }
 
-function groundBox({ near, far, top, physics, terrain }) {
+function groundBox({ near, far, top, terrain }) {
   const depth = near - far, height = 4
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(canyon.wall.width, height, depth), terrain)
   const { uv } = mesh.geometry.attributes
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * canyon.wall.width / 3, uv.getY(i) * depth / 3)
   mesh.position.set(0, top - height / 2, (near + far) / 2)
   mesh.receiveShadow = true
-  physics.add(mesh, 0)
+  return mesh
 }
 
-function terracedBank(physics, earth) {
+function terracedBank(earth) {
   const points = [], indices = [], halfWidth = canyon.wall.width / 2
   for (const x of [-halfWidth, -10, 10, halfWidth]) {
     points.push([x, 0, canyon.river.near])
@@ -98,7 +98,7 @@ function terracedBank(physics, earth) {
     if (i % rows === 0) continue
     indices.push(i - rows - 1, i - rows, i, i - rows - 1, i, i - 1)
   }
-  addSolidSurface(physics, surface(points, indices, earth))
+  return surface(points, indices, earth)
 }
 
 function addSolidSurface(physics, mesh) {
@@ -253,32 +253,43 @@ function wire(scenery) {
   }
 }
 
-export function buildCanyon({ scene, camera, physics, scenery, scope, fortFront }) {
+const rippleCount = 100
+
+function canyonSurfaces() {
   const random = seeded(1943)
   const earth = earthMaterial()
   const rock = material('walls/stone-wall.jpg', palette.limestone)
   rock.vertexColors = true
-  const looseRock = material('terrain/rocks.jpg', 0xc2baa4)
   const bank = material('terrain/sand.jpg', 0xb3aa8c)
-  terracedBank(physics, earth)
-  groundBox({ near: canyon.river.near, far: canyon.river.far, top: canyon.riverBed, physics, terrain: bank })
-  groundBox({ near: canyon.river.far, far: -145, top: 0, physics, terrain: earth })
+  const banks = [terracedBank(earth)]
+  const beds = [groundBox({ near: canyon.river.near, far: canyon.river.far, top: canyon.riverBed, terrain: bank }),
+    groundBox({ near: canyon.river.far, far: -145, top: 0, terrain: earth })]
   const water = new THREE.Mesh(new THREE.PlaneGeometry(canyon.wall.width, canyon.river.near - canyon.river.far + .1),
     material('water512.jpg', palette.water, 12))
   water.rotation.x = -Math.PI / 2
   water.position.set(0, canyon.water, (canyon.river.near + canyon.river.far) / 2)
   const ripples = [], foam = new THREE.LineBasicMaterial({ color: 0x9fbfba, transparent: true, opacity: .4 })
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < rippleCount; i++) {
     const x = -50 + random() * 100, z = canyon.river.far + .5 + random() * (canyon.river.near - canyon.river.far - 1)
     ripples.push(x, canyon.water + .012, z, x + .25 + random() * 1.2, canyon.water + .012, z + .025)
   }
   const rippleGeometry = new THREE.BufferGeometry()
   rippleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ripples, 3))
-  for (const side of [-1, 1]) {
-    addSolidSurface(physics, cliff(side, rock))
-    addSolidSurface(physics, shoreline(side, bank))
-  }
-  scene.add(water, new THREE.LineSegments(rippleGeometry, foam), skyline(rock), bankDetails(random, looseRock, scope, scenery))
+  for (const side of [-1, 1])
+    banks.push(cliff(side, rock), shoreline(side, bank))
+  return { banks, beds, backdrop: [water, new THREE.LineSegments(rippleGeometry, foam), skyline(rock)] }
+}
+
+export function buildCanyon({ scene, camera, physics, scenery, scope, fortFront }, surfaces = canyonSurfaces()) {
+  const { banks, beds, backdrop } = surfaces
+  scene.add(...banks, ...beds, ...backdrop)
+  beds.forEach(mesh => physics.add(mesh, 0))
+  banks.forEach(mesh => addSolidSurface(physics, mesh))
+  const random = seeded(1943)
+  // Continue the seeded sequence after the three draws made by each ripple.
+  for (let i = 0; i < rippleCount * 3; i++) random()
+  const looseRock = material('terrain/rocks.jpg', 0xc2baa4)
+  scene.add(bankDetails(random, looseRock, scope, scenery))
   wire(scenery)
   courtyardTree(scenery, fortFront)
   limitVisibility({ scene, camera, clear: 24, metres: 75, color: palette.haze })
@@ -293,4 +304,5 @@ export function buildCanyon({ scene, camera, physics, scenery, scope, fortFront 
   sun.shadow.camera.far = 80
   sun.shadow.normalBias = .025
   sun.shadow.bias = -.0002
+  return surfaces
 }

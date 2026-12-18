@@ -58,12 +58,30 @@ function box(width, height, depth, material, x, z, y = height / 2) {
   return mesh
 }
 
+function hallArt(height, back) {
+  const banner = textBoard(texts.bihac.hallSlogan, { width: 12, height: 1.2, background: '#a8201a', color: '#f4ead2' })
+  const onWall = back - wall / 2 - .01
+  banner.position.set(0, height - 1.4, onWall)
+  banner.rotation.y = Math.PI
+  const pending = []
+  const hangings = portraits.flatMap(([person, country, across]) => {
+    const face = hung(`portrait-${person}`, portrait.height, portrait.y, onWall)
+    const flag = hung(`flag-${country}`, portrait.flag, portrait.y, onWall)
+    face.mesh.position.x = across
+    pending.push(Promise.all([face.width, flag.width]).then(([faceWidth, flagWidth]) => {
+      flag.mesh.position.x = across - faceWidth / 2 - portrait.gap - flagWidth / 2
+    }))
+    return [face.mesh, flag.mesh]
+  })
+  return { meshes: [banner, ...hangings], ready: Promise.all(pending) }
+}
+
 /**
  * The hall, its door in the middle of its front wall at `x`, `z`, the hall behind it toward +z. Gives the group, the
  * meshes a body cannot walk through (its walls and stage, and its door until it is opened), the door, the places
  * of the delegates and of the presidium, each `{ x, z, faces }`, and whether a point is inside.
  */
-export default function createHall({ x, z }) {
+export default function createHall({ x, z }, retainedArt) {
   const { width, depth, height } = hallSize
   const group = new Group()
   group.position.set(x, 0, z)
@@ -90,25 +108,11 @@ export default function createHall({ x, z }) {
 
   const stageFront = depth - stage.depth - wall
   const table = box(8, .8, 1.2, wood, 0, stageFront + 2, stage.height + .4)
-  const banner = textBoard(texts.bihac.hallSlogan, { width: 12, height: 1.2, background: '#a8201a', color: '#f4ead2' })
-  banner.position.set(0, height - 1.4, back - wall / 2 - .01)
-  banner.rotation.y = Math.PI
-
+  const art = retainedArt ?? hallArt(height, back)
   const rows = Array.from({ length: benchRows }, (_, row) => stageFront - bench.first - row * bench.apart)
   const benches = rows.flatMap(benchZ => [-bench.aside, bench.aside].map(benchX =>
     box(bench.length, bench.height, bench.depth, wood, benchX, benchZ)))
-  const onWall = back - wall / 2 - .01
-  const hangingReady = []
-  const hangings = portraits.flatMap(([person, country, across]) => {
-    const face = hung(`portrait-${person}`, portrait.height, portrait.y, onWall)
-    const flag = hung(`flag-${country}`, portrait.flag, portrait.y, onWall)
-    face.mesh.position.x = across
-    hangingReady.push(Promise.all([face.width, flag.width]).then(([faceWidth, flagWidth]) => {
-      flag.mesh.position.x = across - faceWidth / 2 - portrait.gap - flagWidth / 2
-    }))
-    return [face.mesh, flag.mesh]
-  })
-  group.add(...walls, doorLeaf, stageMesh, floor, roof, table, banner, ...benches, ...hangings)
+  group.add(...walls, doorLeaf, stageMesh, floor, roof, table, ...benches, ...art.meshes)
 
   const world = (place, faces) => ({ x: x + place.x, z: z + place.z, faces: { x: x + place.x, z: z + faces } })
   const delegates = rows.flatMap(benchZ => [-bench.aside, bench.aside].flatMap(benchX =>
@@ -121,7 +125,7 @@ export default function createHall({ x, z }) {
   // the walls are where the hall stands before it is first drawn, for the rays that find them
   group.updateMatrixWorld(true)
   return {
-    group, ready: Promise.all(hangingReady), door: doorLeaf, solids: [...walls, stageMesh, doorLeaf], delegates, presidium,
+    group, art, ready: art.ready, door: doorLeaf, solids: [...walls, stageMesh, doorLeaf], delegates, presidium,
     inside: point => Math.abs(point.x - x) < width / 2 - wall && point.z > z + wall * 2 && point.z < z + depth,
   }
 }

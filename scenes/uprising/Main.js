@@ -97,7 +97,11 @@ export default class UstanakScene extends Scene2D {
       view: field, phoneView: phoneField })
   }
 
-  init() {
+  takeReplayAssets() {
+    return this.battlefield.takeReplayAssets()
+  }
+
+  init(retained) {
     this.score = [0, 0]
     this.round = 1
     this.roundWinner = null
@@ -119,7 +123,7 @@ export default class UstanakScene extends Scene2D {
       middle: viewport.width / 2, width: this.field.width * hill.width, height: hill.height * pxPerMeter } })
     this.projection = sideProjection({ pxPerMeter, groundY: this.floorY })
     this.battlefield = new Battlefield({ canvas: this.canvas, groundY: groundLevel, wind: this.wind, terrain: this.terrain,
-      gameAssets: this.gameAssets })
+      gameAssets: this.gameAssets, retained })
     this.audioChildren = [this.wind, this.battlefield]
     this.bunker = new Bunker({ x: this.fieldLeft + this.field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
     this.bunker.onload = () => this.bunker.placeOnGround(groundLevel + 20)

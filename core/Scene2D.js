@@ -36,6 +36,16 @@ export default class Scene2D extends Scene {
     })
   }
 
+  /** Keep the pixels separate from mutable actors and from their load callbacks. */
+  configureGameAssets(gameAssets, retained) {
+    this.gameAssets = { ...gameAssets, images: retained?.images ?? new Map() }
+  }
+
+  takeReplayAssets() {
+    const images = new Map([...(this.gameAssets?.images ?? [])].filter(([, image]) => image.complete && image.naturalWidth))
+    return { assets: { images } }
+  }
+
   /** Waits for the pictures of everything the scene draws, and the wreck of whatever starts destroyed. */
   imagesLoaded() {
     const withDescendants = children => children.flatMap(object =>

@@ -207,7 +207,11 @@ export default class DrvarScene extends Scene3D {
     if (this.session.active) this.equipWeapon(weapon)
   }
 
-  async init() {
+  takeReplayAssets() {
+    return this.takeReplayMeshes(this.landscape, this.landscape)
+  }
+
+  async init(retained) {
     const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture]
     const [textures, , aimClip] = await Promise.all([
       Promise.all(pictures.map(loadPixelArt)).then(loaded => new Map(pictures.map((src, i) => [src, loaded[i]]))),
@@ -233,7 +237,8 @@ export default class DrvarScene extends Scene3D {
     sun.shadow.camera.far = 175
     sun.shadow.camera.updateProjectionMatrix()
     this.rock = rockMaterial(createTexture({ file: 'terrain/rocks.jpg' }))
-    this.addMesh(createMorningSky(), createTerrain(), ...createUnac(), createCave(), createPanorama())
+    this.landscape = retained ?? [createMorningSky(), createTerrain(), ...createUnac(), createCave(), createPanorama()]
+    this.addMesh(...this.landscape)
     const distantTrees = ridgeTrees()
     this.addMesh(...distantTrees)
     this.session.scope.add(() => distantTrees.forEach(mesh => mesh.dispose()))

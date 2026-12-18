@@ -153,7 +153,7 @@ test('a 3D game wipes the shared canvas as it ends, so the next does not show it
 
 test('a 3D game puts in its scene only the meshes of what it adds, and asks three.js nothing for what has none', () => {
   const added = [], scene = { add: (...objects) => added.push(objects) }
-  const game = { scene, world: { add() {} }, syncSounds() {} }
+  const game = { scene, world: { add() {} }, syncSounds() {}, addToWorld() {} }
   Scene3D.prototype.add.call(game, { update() {} })
   assert.deepEqual(added, [], 'no empty call, which three.js reports as an error')
   const mesh = new THREE.Object3D()

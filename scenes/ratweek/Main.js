@@ -24,9 +24,10 @@ import Cooldown from '/core/gameplay/Cooldown.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { createLandmark, landmarkModels, railwayTurn } from './utils.js'
 import { createLandPiece, showTracks } from './landscape.js'
+import { groundPaintColumns } from './groundPaint.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import { trees, woodFir } from '/core3d/actor/nature/Tree.js'
-import { column, createRoute, railwayAt, refugees, segmentLength, tunnel } from './route.js'
+import { column, createRoute, groundWidth, railwayAt, refugees, segmentLength, tunnel } from './route.js'
 import ScoreMark from './ScoreMark.js'
 import ReturnFlight from './ReturnFlight.js'
 import customStartScreen, { planes } from './startScreen.js'
@@ -163,7 +164,11 @@ export default class WarplaneScene extends Scene3D {
     })
   }
 
-  async init() {
+  takeReplayAssets() {
+    return this.takeReplayMeshes({ paintColumns: this.paintColumns, sun: this.sun }, [this.sun])
+  }
+
+  async init(retained) {
     this.buildings = []
     this.audioWorldOffset = { x: 0, y: 0, z: 0 }
     /** Metres of the route flown, the pieces of land on it, and the ground among them that shots strike. */
@@ -178,7 +183,9 @@ export default class WarplaneScene extends Scene3D {
 
     this.camera.position.set(0, 29, 0)
     this.scene.fog = new THREE.Fog(0xE5C5AB, mapSize * .25, buildingDistance)
-    this.addMesh(createSun({ pos: [50, 200, 50], intensity: Math.PI * 2 }))
+    this.sun = retained?.sun ?? createSun({ pos: [50, 200, 50], intensity: Math.PI * 2 })
+    this.addMesh(this.sun)
+    this.paintColumns = retained?.paintColumns ?? groundPaintColumns(groundWidth)
 
     this.score = 0
     /** The points marks rising over what was destroyed. */
@@ -204,7 +211,7 @@ export default class WarplaneScene extends Scene3D {
   /** Lays the land of the route ahead of the plane, piece by piece, to `land.ahead` metres. */
   extendLand() {
     while (this.landEnd < this.travelled + land.ahead) {
-      const piece = createLandPiece(this.route, this.landEnd, this.landEnd + land.piece)
+      const piece = createLandPiece(this.route, this.landEnd, this.landEnd + land.piece, this.paintColumns)
       piece.group.position.z = this.travelled - this.landEnd
       piece.to = this.landEnd + land.piece
       this.landPieces.push(piece)

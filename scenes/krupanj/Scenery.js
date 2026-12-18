@@ -1,6 +1,7 @@
 import { assets } from '/config.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import { assetVariant } from '/core/io/phoneAssets.js'
+import imageAsset from '/core/io/imageAsset.js'
 
 /** Scenery has its own random stream: rebuilding it must never change mine placement or combat. */
 export function sceneryRandom(seed = 19410901) {
@@ -44,11 +45,9 @@ export default class Scenery {
     this.time = 0
     this.builds = 0
     this.children = ['zemlja.webp', 'trava.webp', 'hrast.webp', 'zbun-bocno.webp', 'grab.webp'].map(src => {
-      const image = new Image()
       const path = `${assets.images}background/krupanj-mirno/${src}`
       const variant = assetVariant(path, gameAssets, { width: gameAssets?.width / 3 })
-      image.src = variant?.url ?? path
-      return { image, variant }
+      return { image: imageAsset(variant?.url ?? path, gameAssets), variant }
     })
   }
 

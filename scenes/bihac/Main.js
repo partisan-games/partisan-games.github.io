@@ -123,11 +123,16 @@ export default class LiberatedCityScene extends Scene3D {
       reportText: text.report, goal: text.goal })
   }
 
-  async init() {
+  takeReplayAssets() {
+    return this.takeReplayMeshes({ floor: this.floor, art: this.hall.art }, [this.floor, ...this.hall.art.meshes])
+  }
+
+  async init(retained) {
     const people = Object.values(errandPeople).map(({ description }) => description)
     await requestModels([...resistanceFighterModels, ...modelsOf([...comrades, ...womenComrades, ...people]),
       ...wornModels([...women, zora, mira]), ...capModels])
-    const floor = createFloor({ file: 'terrain/ground.jpg' })
+    if (!this.session.active) return
+    const floor = this.floor = retained?.floor ?? createFloor({ file: 'terrain/ground.jpg' })
     floor.material.map.magFilter = LinearFilter
     floor.material.map.minFilter = LinearMipmapLinearFilter
     floor.material.map.anisotropy = 4
@@ -143,7 +148,7 @@ export default class LiberatedCityScene extends Scene3D {
 
     // the hall stands past the way out of the maze, its door where the way leaves it
     const exit = maze.exitPosition
-    this.hall = createHall({ x: exit.x, z: exit.z + cellSize / 2 })
+    this.hall = createHall({ x: exit.x, z: exit.z + cellSize / 2 }, retained?.art)
     this.addMesh(this.hall.group)
     await this.hall.ready
     if (this.ui.ended) return

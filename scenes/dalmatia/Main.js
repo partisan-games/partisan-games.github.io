@@ -66,7 +66,30 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     })
   }
 
-  async init() {
+  takeReplayAssets() {
+    const { squares, road, mountains } = this.landscape
+    return this.takeReplayMeshes(this.landscape, [...squares.map(({ mesh }) => mesh), road, mountains])
+  }
+
+  makeLandscape() {
+    const curve = roadCurve(route)
+    const { height: groundAt, roadDistance } = carvedGround(curve)
+    const heights = tilesAlong(curve).map(centre => ({ centre, heights: tileHeights(groundAt, centre) }))
+    const low = Math.min(...heights.map(({ heights }) => heights.min))
+    const high = Math.max(...heights.map(({ heights }) => heights.max))
+    const colourAt = (y, colour) => groundColour((y - low) / (high - low), colour)
+    const surface = groundMaterial()
+    const coverAt = (x, z, up) => grassCover(x, z, up, roadDistance(x, z))
+    const squares = heights.map(({ centre, heights }) => {
+      // A level square still needs some height for its body.
+      const middle = (heights.min + heights.max + .1) / 2
+      return { centre, heights, mesh: tileMesh(heights, groundAt, centre, middle, colourAt, surface, coverAt) }
+    })
+    return { curve, groundAt, roadDistance, low, high, squares, road: roadMesh(curve, groundAt),
+      mountains: farMountains({ radius: haze.metres - 10, haze: haze.color }) }
+  }
+
+  async init(retained) {
     await Promise.all([requestModels([houseModel(staffHouse), ...landmarkModels, ...enemyModels, ...groveModels, ...warModels, ...convoyModels]), ammoReady])
     if (this.ui.ended) return
     this.physics = new PhysicsWorld({ scene: this.scene })
@@ -86,31 +109,20 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     this.backgroundColor = haze.color
     limitVisibility({ scene: this.scene, camera: this.camera, ...haze })
     // just inside what the camera draws
-    this.mountains = farMountains({ radius: haze.metres - 10, haze: haze.color })
-    this.addMesh(this.mountains)
-
+    this.landscape = retained ?? this.makeLandscape()
+    const { curve, groundAt, roadDistance, low, high, squares, road, mountains } = this.landscape
+    this.mountains = mountains
+    this.addMesh(mountains, road, ...squares.map(({ mesh }) => mesh))
     const { start, landmarks, staff, ramps } = route
-    const curve = roadCurve(route)
-    const { height: groundAt, roadDistance } = carvedGround(curve)
     this.groundAt = groundAt
     const ground = place => groundAt(place.x, place.z)
-    const squares = tilesAlong(curve).map(centre => ({ centre, heights: tileHeights(groundAt, centre) }))
-    const low = Math.min(...squares.map(({ heights }) => heights.min))
-    const high = Math.max(...squares.map(({ heights }) => heights.max))
     this.lowest = low
-    const colourAt = (y, colour) => groundColour((y - low) / (high - low), colour)
-    const surface = groundMaterial()
-    const coverAt = (x, z, up) => grassCover(x, z, up, roadDistance(x, z))
-    for (const { centre, heights } of squares) {
+    for (const { centre, heights, mesh } of squares) {
       const { data, width, depth, min, max } = heights
-      // a level square still needs some height for its body
-      const middle = (min + max + .1) / 2
-      const square = tileMesh(heights, groundAt, centre, middle, colourAt, surface, coverAt)
-      square.userData.body = createTerrainBodyFromData({ data, width, depth, mapWidth: width - 1, mapDepth: depth - 1,
+      mesh.userData.body = createTerrainBodyFromData({ data, width, depth, mapWidth: width - 1, mapDepth: depth - 1,
         minHeight: min, maxHeight: max + .1, x: centre.x, z: centre.z, own: this.physics.own })
-      this.physics.add(square)
+      this.physics.add(mesh)
     }
-    this.addMesh(roadMesh(curve, groundAt))
     // the start is the road's first point, each landmark the next
     const rampPlaces = ramps.map(([from, to]) => midway(curve, from + 1, to + 1))
     for (const place of rampPlaces) this.physics.add(rampOn(ground, place), 0)
@@ -155,6 +167,8 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     this.session.scope.add(() => war.wrecks.forEach(wreck => wreck.end()))
     const { lines, pens } = wallLines({ curve, clear: kept, roadDistance })
     const material = stoneWallMaterial(), walls = { groundAt, physics: this.physics, material, size: tiles.size }
+    // Roadside decorations are rebuilt, so their material has a separate lifetime from the retained terrain.
+    const surface = groundMaterial(squares[0].mesh.material)
     this.addMesh(...dryStoneWalls({ lines, height: fieldWall, ...walls }),
       ...dryStoneWalls({ lines: posts.map(({ wall }) => wall), height: fight.coverHeight, ...walls }))
     this.addMesh(meadows({ pens, groundAt, material: surface }), groves({ pens, lines, groundAt, clear: kept, roadDistance }))

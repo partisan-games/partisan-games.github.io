@@ -5,7 +5,7 @@ import { Box3, Color, DirectionalLight, HemisphereLight, PerspectiveCamera } fro
 import OverlayView from '/core3d/OverlayView.js'
 import campLayout from './campLayout.js'
 import CampEnvironment, { models as campModels } from './CampEnvironment.js'
-import { createCampGround } from './campTerrain.js'
+import { createCampGround, createSnowGrain } from './campTerrain.js'
 import limitVisibility from '/core3d/visibility.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
@@ -75,9 +75,14 @@ export default class FpsBaseScene extends Scene3D {
     })
   }
 
-  async init() {
+  takeReplayAssets() {
+    return { assets: this.snowGrain }
+  }
+
+  async init(grain) {
     this.sceneAudio.output.preload(halt)
     await requestModels([...modelsOf(soldiers), ...firstAidModels, ...campModels, ...escapeModels, prisonerModel])
+    if (!this.session.active) return
     const throughMist = limitVisibility({ scene: this.scene, camera: this.camera, ...mist })
     this.scene.background = new Color(mist.color)
     this.light = hemLight({ intensity: 1.25, skyColor: 0x9cabcf, groundColor: 0x36332e, scene: this.scene })
@@ -86,7 +91,8 @@ export default class FpsBaseScene extends Scene3D {
     this.scene.add(moon)
     this.layout = campLayout()
     this.maze = this.layout.maze
-    this.addMesh(createCampGround(this.layout))
+    this.snowGrain = grain ?? createSnowGrain()
+    this.addMesh(createCampGround(this.layout, this.snowGrain))
     this.camp = new CampEnvironment(this.layout)
     this.add(this.camp)
     const coords = [...this.layout.spawnPoints]

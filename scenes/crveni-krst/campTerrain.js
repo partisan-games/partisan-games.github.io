@@ -6,6 +6,20 @@ import { createGround } from '/core3d/ground.js'
 const groundSize = 130, groundPixels = 512
 const half = groundSize / 2, texel = groundSize / groundPixels
 
+/** The snow's grain and drifts stay fixed while the footways change with the camp layout. */
+export function createSnowGrain() {
+  const grain = new Float64Array(groundPixels ** 2)
+  for (let row = 0; row < groundPixels; row++) {
+    const bands = 3 * Math.sin(row * .074)
+    for (let column = 0; column < groundPixels; column++) {
+      const i = row * groundPixels + column, key = Math.imul(i ^ (i >>> 11), 2246822519)
+      const drift = 3 * Math.sin(column * .082 + bands) + 2 * Math.sin((column - row) * .39)
+      grain[i] = drift + (((key ^ (key >>> 13)) >>> 29) - 3)
+    }
+  }
+  return grain
+}
+
 function texture(data, width, height) {
   const map = new DataTexture(data, width, height, RGBAFormat)
   map.colorSpace = SRGBColorSpace
@@ -14,7 +28,7 @@ function texture(data, width, height) {
 }
 
 /** Paint the frozen footways and contact patches into one map at the layout's actual coordinates. */
-function groundColorMap({ rooms, maze, walls, storehouse, towers, gate }) {
+function groundColorMap({ rooms, maze, walls, storehouse, towers, gate }, grain) {
   const shade = new Float32Array(groundPixels ** 2)
   const pixel = metres => Math.floor((metres + half) / texel)
   const stamp = (x, z, radius, depth, distance) => {
@@ -52,19 +66,12 @@ function groundColorMap({ rooms, maze, walls, storehouse, towers, gate }) {
     stamp(x, z, 3.1, 32, (wx, wz) => Math.max(0, Math.hypot(x - wx, z - wz) - 1.6) / 1.5)
 
   const data = new Uint8Array(shade.length * 4)
-  for (let row = 0; row < groundPixels; row++) {
-    const bands = 3 * Math.sin(row * .074)
-    for (let column = 0; column < groundPixels; column++) {
-      const i = row * groundPixels + column, o = i * 4
-      const key = Math.imul(i ^ (i >>> 11), 2246822519)
-      const grain = ((key ^ (key >>> 13)) >>> 29) - 3
-      const drift = 3 * Math.sin(column * .082 + bands) + 2 * Math.sin((column - row) * .39)
-      const snow = 181 + Math.round(drift + grain - shade[i])
-      data[o] = snow - 7 + .25 * shade[i]
-      data[o + 1] = snow
-      data[o + 2] = snow + 9 - .18 * shade[i]
-      data[o + 3] = 255
-    }
+  for (let i = 0; i < shade.length; i++) {
+    const o = i * 4, snow = 181 + Math.round(grain[i] - shade[i])
+    data[o] = snow - 7 + .25 * shade[i]
+    data[o + 1] = snow
+    data[o + 2] = snow + 9 - .18 * shade[i]
+    data[o + 3] = 255
   }
   const map = texture(data, groundPixels, groundPixels)
   map.magFilter = LinearFilter
@@ -74,10 +81,10 @@ function groundColorMap({ rooms, maze, walls, storehouse, towers, gate }) {
   return map
 }
 
-export function createCampGround(layout) {
+export function createCampGround(layout, grain = createSnowGrain()) {
   const ground = createGround({ size: groundSize, circle: false })
   ground.material.dispose()
-  ground.material = new MeshStandardMaterial({ map: groundColorMap(layout), roughness: 1 })
+  ground.material = new MeshStandardMaterial({ map: groundColorMap(layout, grain), roughness: 1 })
   ground.name = 'CampSnow'
   return ground
 }

@@ -185,29 +185,48 @@ export default class Scene3D extends Scene {
     ])
   }
 
+  /** Detach static meshes before teardown; the receiving scene adopts them or releases them on cancellation. */
+  takeReplayMeshes(assets, meshes) {
+    meshes.forEach(mesh => mesh.removeFromParent())
+    return { assets, release: () => {
+      const detached = meshes.filter(mesh => !mesh.parent)
+      if (detached.length) this.disposeScene(new THREE.Group().add(...detached))
+    } }
+  }
+
   /**
    * Frees what this game holds on the graphics card, which the shared renderer keeps otherwise.
    * A model shared with a later game is uploaded again when that game draws it.
    */
   disposeScene(scene = this.scene) {
-    const cleanups = [...revived].map(texture => () => freeTexture(texture))
-    revived.clear()
+    const seen = new Set()
+    const cleanups = []
+    const schedule = (resource, dispose = () => resource.dispose()) => {
+      if (seen.has(resource)) return
+      seen.add(resource)
+      cleanups.push(dispose)
+    }
+    const textureCleanup = texture => schedule(texture, () => freeTexture(texture))
+    if (scene === this.scene) {
+      revived.forEach(textureCleanup)
+      revived.clear()
+    }
     const disposeTextures = values => Object.values(values).forEach(value => {
-      if (value?.isTexture) cleanups.push(() => freeTexture(value))
-      else if (value?.value?.isTexture) cleanups.push(() => freeTexture(value.value)) // a shader uniform
+      if (value?.isTexture) textureCleanup(value)
+      else if (value?.value?.isTexture) textureCleanup(value.value) // a shader uniform
     })
     scene.traverse(object => {
-      if (object.isLight) cleanups.push(() => object.dispose()) // its shadow map
-      if (object.isSkinnedMesh) cleanups.push(() => object.skeleton.dispose()) // the texture with its bones
-      if (object.isInstancedMesh) cleanups.push(() => object.dispose()) // the places and colours of its copies
-      if (object.geometry) cleanups.push(() => object.geometry.dispose())
+      if (object.isLight || object.isInstancedMesh) schedule(object) // shadow maps or instance buffers
+      if (object.isSkinnedMesh) schedule(object.skeleton)
+      if (object.geometry) schedule(object.geometry)
       for (const material of [object.material].flat().filter(Boolean)) {
+        if (seen.has(material)) continue
         disposeTextures(material)
         if (material.uniforms) disposeTextures(material.uniforms)
-        cleanups.push(() => material.dispose())
+        schedule(material)
       }
     })
-    if (scene.background?.isTexture) cleanups.push(() => freeTexture(scene.background))
+    if (scene.background?.isTexture) textureCleanup(scene.background)
     runCleanups(cleanups)
   }
 }

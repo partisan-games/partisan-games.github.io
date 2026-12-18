@@ -42,29 +42,36 @@ export const placeOrder = ['grahovo', 'vilusi', 'niksic']
 
 /** The background of each round, with the front layer of earth that shells cut into. */
 export default class Battlefield {
-  constructor({ canvas, groundY, wind, terrain, gameAssets }) {
+  constructor({ canvas, groundY, wind, terrain, gameAssets, retained }) {
     this.canvas = canvas
     this.ctx = canvas.getContext('2d')
     this.wind = wind
     this.time = 0
     this.groundY = groundY
     this.gameAssets = gameAssets
+    this.images = retained?.images ?? new Map()
+    this.createImage = src => {
+      if (!this.images.has(src)) this.images.set(src, Object.assign(new Image(), { src }))
+      return this.images.get(src)
+    }
     /** The places made so far, in their order: each round makes the next, so its pictures load while this one is fought. */
     this.places = []
     this.audioChildren = this.places
     /** Every match, a new battlefield, begins at Grahovo, as its report says, and each round moves on to the next place. */
     this.nextPlace = 0
     this.ground = new GroundLayer({ width: viewport.width, height: viewport.height, floorY: terrain.floorY, surface: terrain.surface,
-      gameAssets })
+      gameAssets, createImage: this.createImage })
     terrain.view = this.ground
+    this.firstPicture = retained?.picture ?? null
     this.picture = document.createElement('canvas')
     this.showNextPlace()
+    if (retained) retained.picture = null
   }
 
   /** The place of round `index` in the sequence, made the first time it is asked for. */
   placeAt(index) {
     this.places[index] ??= new BattleBackground(this.canvas, places[placeOrder[index]],
-      { groundY: this.groundY, pictureFilter: landscapeFilter, gameAssets: this.gameAssets })
+      { groundY: this.groundY, pictureFilter: landscapeFilter, gameAssets: this.gameAssets, createImage: this.createImage })
     return this.places[index]
   }
 
@@ -72,8 +79,14 @@ export default class Battlefield {
   showNextPlace() {
     const next = this.placeAt(this.nextPlace)
     if (this.place === next) return
+    if (this.picture === this.firstPicture) this.picture = document.createElement('canvas')
     this.place = next
     this.pictureReady = false
+    if (next === this.places[0] && this.firstPicture) {
+      this.picture.width = this.picture.height = 0
+      this.picture = this.firstPicture
+      this.pictureReady = true
+    }
     for (const place of this.places) place.active = place === this.place
     this.update(0)
   }
@@ -118,6 +131,7 @@ export default class Battlefield {
       place.propCanvas = null
     }
     this.pictureReady = true
+    if (place === this.places[0]) this.firstPicture = picture
   }
 
   render() {
@@ -134,8 +148,20 @@ export default class Battlefield {
     ctx.restore()
   }
 
+  takeReplayAssets() {
+    const assets = { images: new Map([...this.images].filter(([, image]) => image.complete && image.naturalWidth)),
+      picture: this.firstPicture }
+    if (this.picture === this.firstPicture) this.picture = document.createElement('canvas')
+    this.firstPicture = null
+    return { assets, release: () => {
+      if (assets.picture) assets.picture.width = assets.picture.height = 0
+      assets.picture = null
+    } }
+  }
+
   dispose() {
     this.picture.width = this.picture.height = 0
+    if (this.firstPicture) this.firstPicture.width = this.firstPicture.height = 0
     this.pictureReady = false
     this.ground.dispose()
   }

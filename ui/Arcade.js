@@ -10,12 +10,12 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 // how long a cabinet says that no token is left before it invites a coin again
 const refusalTime = 3000
 
-/** The pocket of tokens: the coin, `note` over it, and the coins left, which `showBalance` fills. */
-export function createWallet(note) {
+/** The pocket of tokens: the coin and the coins left, which `showBalance` fills, with no note over them (owner). */
+export function createWallet() {
   const wallet = document.createElement('aside')
   wallet.className = 'arcade-wallet'
   wallet.setAttribute('aria-label', 'Daily arcade coins')
-  wallet.innerHTML = `${coin}<div><small>${note}</small><strong class="arcade-balance" aria-live="polite"></strong>` +
+  wallet.innerHTML = `${coin}<div><strong class="arcade-balance" aria-live="polite"></strong>` +
     '<span class="arcade-eyebrow">coins left</span></div>'
   return wallet
 }
@@ -50,7 +50,7 @@ export default class Arcade {
   }
 
   createWallet() {
-    const wallet = createWallet(this.isLocal ? 'LOCAL DEVELOPMENT' : `${this.coins.allowance} coins every day`)
+    const wallet = createWallet()
     document.body.appendChild(wallet)
     return wallet
   }

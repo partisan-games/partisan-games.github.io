@@ -5,6 +5,7 @@ import renderLayers from './renderLayers.js'
 import imageReady from '/core/io/imageReady.js'
 import SceneryLayer from '/core/SceneryLayer.js'
 import { assetUrl, assetVariant } from '/core/io/phoneAssets.js'
+import imageAsset from '/core/io/imageAsset.js'
 
 /** A smoke column over a burning spot, with its look; spots without their own column get this one. */
 export const defaultColumn = { broj: 26, trajanje: 16, speed: 16, vetar: 3, sirenje: 5, vijuganje: 8, nijansa: 40 }
@@ -28,7 +29,8 @@ export const burningSpots = spots => spots.map(spot => burning(...spot))
  * layout.json), which renderLayers composes by the scene's time, instead of one still picture.
  */
 export default class BattleBackground {
-  constructor(canvas, place, { groundY, pictureFilter = 'sepia(20%)', gameAssets } = {}) {
+  constructor(canvas, place, { groundY, pictureFilter = 'sepia(20%)', gameAssets,
+    createImage = src => imageAsset(src, gameAssets) } = {}) {
     const { width, height, pozari } = place
     const points = () => pozari.map(fire => this.toCanvas(fire.x, fire.y))
     const area = () => ({
@@ -47,22 +49,20 @@ export default class BattleBackground {
       width: place.preserveAspect ? Math.max(gameAssets.width, this.pictureWidth * viewport.scale) : gameAssets.width,
       minScale: .75,
     }
-    this.image = new Image()
     const path = assets.images + place.src
     this.variant = assetVariant(path, gameAssets, this.backgroundSize)
-    this.image.src = this.variant?.url ?? path
+    this.image = createImage(this.variant?.url ?? path)
     if (place.layers)
-      this.imageLoaded = this.loadLayers(`${assets.images}${place.layers}`, gameAssets)
+      this.imageLoaded = this.loadLayers(`${assets.images}${place.layers}`, gameAssets, createImage)
 
     if (place.props?.length) {
-      this.scenery = new SceneryLayer(place.props)
+      this.scenery = new SceneryLayer(place.props, { createImage })
       this.imageLoaded = Promise.all([this.imageLoaded, this.scenery.ready])
     }
     if (place.paintedSmoke) {
-      this.smokeImage = new Image()
       const smokePath = `${assets.images}game-ready/efekti/dim-pramenovi/sprites.webp`
       this.smokeVariant = assetVariant(smokePath, gameAssets, { ratio: .4 })
-      this.smokeImage.src = this.smokeVariant?.url ?? smokePath
+      this.smokeImage = createImage(this.smokeVariant?.url ?? smokePath)
       this.imageLoaded = Promise.all([this.imageLoaded, imageReady(this.smokeImage)])
     }
     // Scene.imagesLoaded owns the rejection; loading may fail before it starts waiting.
@@ -80,9 +80,9 @@ export default class BattleBackground {
    * The scene waits for every layer before starting; a failed resource follows its loading error path. A place with
    * `actors: false` shows no living things, so their clips are not loaded (owner's choice for Batina: only clouds move).
    */
-  async loadLayers(folder, gameAssets) {
-    const clouds = Object.assign(new Image(), { src: assetUrl(folder + 'clouds.webp', gameAssets, this.backgroundSize) })
-    const actors = this.place.actors === false ? null : Object.assign(new Image(), { src: folder + 'actors.png' })
+  async loadLayers(folder, gameAssets, createImage) {
+    const clouds = createImage(assetUrl(folder + 'clouds.webp', gameAssets, this.backgroundSize))
+    const actors = this.place.actors === false ? null : createImage(folder + 'actors.png')
     const [layout] = await Promise.all([
       fetch(`${folder}layout.json`).then(response => {
         if (!response.ok) throw new Error(`Background layout could not be loaded: ${folder}layout.json`)

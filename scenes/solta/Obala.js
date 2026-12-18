@@ -1,6 +1,7 @@
 import { smoothstep } from '/core/utils/math.js'
 import { assets } from '/config.js'
 import { assetVariant } from '/core/io/phoneAssets.js'
+import imageAsset from '/core/io/imageAsset.js'
 import { viewport } from '/core/io/canvas2d.js'
 import { coastlines, sampleSpacing, shoreBand, tileWidth } from './coastlines.js'
 
@@ -71,11 +72,10 @@ export default class Obala {
     this.images = {}
     this.variants = {}
     for (const picture of new Set([this.sea.water, this.sea.rocks.picture, this.sea.houses.picture])) {
-      this.images[picture] = new Image()
       const path = assets.images + `background/camac-${picture}.png`
       const variant = assetVariant(path, gameAssets, { width: tileWidth * viewport.scale, minScale: .75 })
       this.variants[picture] = variant
-      this.images[picture].src = variant?.url ?? path
+      this.images[picture] = imageAsset(variant?.url ?? path, gameAssets)
     }
   }
 

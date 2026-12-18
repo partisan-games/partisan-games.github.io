@@ -14,7 +14,7 @@ const rimThickness = 5
  * round starts; through each hole in the level ground the dark crater wall is seen, not the street or the sky.
  */
 export default class GroundLayer {
-  constructor({ width, height, floorY, surface = [], gameAssets }) {
+  constructor({ width, height, floorY, surface = [], gameAssets, createImage = src => Object.assign(new Image(), { src }) }) {
     this.top = floorY - grassAbove
     this.floorY = floorY
     this.surface = surface
@@ -22,11 +22,10 @@ export default class GroundLayer {
     this.height = height
     this.variants = new Map()
     const image = src => {
-      const result = new Image()
       const path = `${assets.images}background/ustanak-mirno/${src}.png`
       const variant = assetVariant(path, gameAssets, { width: gameAssets?.width / 5, minScale: .8 })
+      const result = createImage(variant?.url ?? path)
       if (variant) this.variants.set(result, variant)
-      result.src = variant?.url ?? path
       return result
     }
     this.earth = image('tlo')

@@ -11,7 +11,7 @@ import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/sprites/worldView.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { grenade } from '/core/gameplay/bodies/projectiles/Grenade.js'
-import MachineGunner from '/core/gameplay/bodies/soldiers/MachineGunner.js'
+import MachineGunner, { machineGun } from '/core/gameplay/bodies/soldiers/MachineGunner.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { grenadierArt } from '/core/actor/soldiers/grenadierArt.js'
 import MachineGunnerSprite from '/core/actor/soldiers/MachineGunnerSprite.js'
@@ -23,12 +23,14 @@ import { roundArt } from './roundArt.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
 import blast from '/core/gameplay/blast.js'
+import { icons } from '/core/io/icons.js'
+import { currentStyleClasses } from '/ui/styles.js'
 
 const text = texts.krupanj
 
 const ZADATO_VREME = 30
-/** How many grenades the grenadier carries. */
-const GRENADES = 3
+/** How many grenades the grenadier carries (owner, 2026-12-18). */
+const GRENADES = 4
 const fieldSize = 100
 /**
  * The yard every screen shows whole, in pixels: a window 1920 px wide shows it as before, at its natural size, a
@@ -70,7 +72,9 @@ export default class BunkerScene extends Scene2D {
     this.mitraljezac = new MachineGunner({ ...this.projection.toWorld({ x: this.bunker.x + gunnerWindow.x, y: this.bunker.y + gunnerWindow.y }),
       clock: this.session.clock, targets: [this.player], canFire: () => this.session.state === 'running', view: this.screenView,
       // the first burst comes late, so the player is not cut down at once (owner, 2026-12-18)
-      firstBurst: 6 })
+      firstBurst: 6,
+      // on a phone his rounds fly slower, so the player has time to get out of their way (owner, 2026-12-18)
+      roundSpeed: viewport.onPhone ? 10 : machineGun.speed })
     this.gunnerView = new MachineGunnerSprite(this.mitraljezac, { projection: this.projection, roundArt })
     this.controllers.push(new Gunner(this.mitraljezac, this.player))
 
@@ -140,9 +144,17 @@ export default class BunkerScene extends Scene2D {
     this.proveriPobedu()
   }
 
+  /** The time left, and below it the grenades he still carries, drawn one by one as the bombs in Franjo Kluz (owner). */
   sceneUI(t) {
     const preostalo = ZADATO_VREME - Math.floor(t)
-    return this.ui.scoreUI('Time left', preostalo)
+    return /* html */`
+      <div class="top-left ${currentStyleClasses().score}">
+        <div>
+          Time left: ${preostalo}
+          <br><span aria-label="Grenades: ${this.player.grenades}">${icons.grenade.repeat(this.player.grenades)}</span>
+        </div>
+      </div>
+    `
   }
 
   end() {

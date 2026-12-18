@@ -3,6 +3,7 @@ import { gameClosing, gameOpening, gameOpened } from '/core/sharedCaches.js'
 import { gameAssetContext } from '/core/io/phoneAssets.js'
 
 const validPath = /^[\w-]+$/
+const displayKey = () => `${window.innerWidth}x${window.innerHeight}@${window.devicePixelRatio}`
 
 class SceneManager {
   static instance = null
@@ -34,8 +35,12 @@ class SceneManager {
   }
 
   endScene() {
+    const release = this.pendingReplay
+    this.pendingReplay = null
+    release?.()
     this.scene?.end()
     this.scene = null
+    this.scenePath = null
     gameClosing()
   }
 
@@ -50,9 +55,17 @@ class SceneManager {
    * Only the latest call wins; older pending starts are abandoned. `prepaid` starts a scene that continues a game already paid
    * for, such as its next mission. `presentAfter` lets loading run before the scene can be shown.
    */
-  async start(path, showSpinner = true, { prepaid = false, presentAfter, onPrepared } = {}) {
+  async start(path, showSpinner = true, { prepaid = false, presentAfter, onPrepared, replay = false } = {}) {
     const startId = ++this.startId
     const isCurrent = () => startId === this.startId
+    const display = displayKey()
+    let retained
+    let cleanup
+    const release = () => {
+      const dispose = cleanup
+      cleanup = null
+      dispose?.()
+    }
     let loading = true
     const showLoading = () => {
       if (!loading || !isCurrent()) return
@@ -61,22 +74,40 @@ class SceneManager {
     }
 
     try {
+      if (replay && path === this.scenePath && display === this.sceneDisplay && this.scene?.session.state === 'finished') {
+        retained = this.scene.takeReplayAssets?.()
+        cleanup = retained?.release
+      }
       if (showSpinner && presentAfter) presentAfter.then(showLoading)
       else if (showSpinner) showLoading()
       this.endScene()
+      if (retained) this.pendingReplay = release
 
       if (!validPath.test(path)) throw new Error(`Invalid scene name: ${path}`)
 
       const [module, gameAssets] = await Promise.all([this.importScene(path), gameAssetContext()])
       if (!isCurrent()) return
+      if (retained && display !== displayKey()) {
+        release()
+        return this.start(path, showSpinner, { prepaid, presentAfter, onPrepared, replay })
+      }
 
       // a scene gets its options by name; only one that starts the next scene itself uses the manager
       gameOpening(gameAssets)
       const SceneClass = module.default
       const scene = this.scene = new SceneClass({ manager: this })
-      scene.gameAssets = gameAssets
+      this.scenePath = path
+      this.sceneDisplay = display
+      if (scene.configureGameAssets) scene.configureGameAssets(gameAssets, retained?.assets)
+      else scene.gameAssets = gameAssets
       scene.prepaid = prepaid
-      await scene.init()
+      scene.replay = replay
+      if (retained) {
+        scene.session.scope.add(release)
+        this.pendingReplay = null
+      }
+      await (retained ? scene.init(retained.assets) : scene.init())
+      release()
       // a newer start ended this scene while init was still running; end what init set up after that
       if (!isCurrent()) return scene.end()
       gameOpened()
@@ -94,9 +125,11 @@ class SceneManager {
     } catch (error) {
       if (!isCurrent()) return
       this.endScene()
+      if (retained) return this.start(path, showSpinner, { prepaid, presentAfter, onPrepared, replay })
       throw error
     } finally {
       loading = false
+      release()
       if (isCurrent()) this.spinner?.hide()
     }
   }

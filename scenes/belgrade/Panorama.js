@@ -2,13 +2,14 @@ import { ctx, viewport } from '/core/io/canvas2d.js'
 import { assets } from '/config.js'
 import { panorama } from './streets.js'
 import { assetUrl } from '/core/io/phoneAssets.js'
+import imageAsset from '/core/io/imageAsset.js'
 
 /** A street's panorama as high as the screen, slid by `camera.cameraX`, the screen's pixels the camera has moved. */
 export default class Panorama {
   constructor(src, camera) {
     this.camera = camera
-    this.image = new Image()
-    this.image.src = assetUrl(assets.images + src, camera.gameAssets, { height: camera.gameAssets?.height, minScale: .95 })
+    const url = assetUrl(assets.images + src, camera.gameAssets, { height: camera.gameAssets?.height, minScale: .95 })
+    this.image = imageAsset(url, camera.gameAssets)
   }
 
   /** Screen pixels to a pixel of the picture. */

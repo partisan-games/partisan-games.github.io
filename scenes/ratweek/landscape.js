@@ -91,13 +91,13 @@ function createPortal(u, from, back) {
 }
 
 /** The ground of `route` from `from` to `to`, `from` at local z 0, painted with its own picture. */
-function createGround(route, from, to) {
+function createGround(route, from, to, paintColumns) {
   const length = to - from
   const geometry = heightfield({ width: groundWidth, depth: length, segments: groundWidth / landStep,
     depthSegments: Math.round(length / landStep), centre: { x: 0, z: -length / 2 }, height: (x, z) => route.heightAt(x, from - z) })
   const { position, uv } = geometry.attributes
   for (let i = 0; i < position.count; i++) uv.setXY(i, .5 + position.getX(i) / groundWidth, -position.getZ(i) / length)
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map: paintGround(route, from, to, groundWidth) }))
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map: paintGround(route, from, to, groundWidth, paintColumns) }))
   mesh.receiveShadow = true
   return mesh
 }
@@ -181,9 +181,9 @@ function createTrees(route, from, to, count) {
  * A piece of the land of `route` from `from` to `to`: its ground, the river, the railway and the trees on the hills,
  * with `from` at its local z 0 and the route going on along -z. `ground` is what a shot or a falling plane strikes.
  */
-export function createLandPiece(route, from, to) {
+export function createLandPiece(route, from, to, paintColumns) {
   const group = new THREE.Group()
-  const ground = createGround(route, from, to)
+  const ground = createGround(route, from, to, paintColumns)
   const sampleGround = groundSampler(ground.geometry)
   const tracks = createTracks(route, from, to)
   group.add(ground, createWater(route, from, to), tracks, createTrees(route, from, to, 14))

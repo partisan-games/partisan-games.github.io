@@ -126,7 +126,7 @@ function iconList() {
 export default function renderPreview(root) {
   const windowTable = themeTable(windows)
   nameThemes(windowTable)
-  const wallet = createWallet('10 coins every day')
+  const wallet = createWallet()
   root.append(
     section('Prozori', windowTable),
     section('Tokom igre', themeTable(hud)),

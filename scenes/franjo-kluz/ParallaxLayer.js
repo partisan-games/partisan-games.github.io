@@ -1,5 +1,6 @@
 import { assets } from '/config.js'
 import { assetVariant } from '/core/io/phoneAssets.js'
+import imageAsset, { onImageLoad } from '/core/io/imageAsset.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 
 /**
@@ -15,19 +16,17 @@ export default class ParallaxLayer {
     this.opacity = opacity
     this.position = { z }
     this.sprites = Array.from({ length: count }, () => ({ x: Math.random() * viewport.width, y: 0 }))
-    this.image = new Image()
     const path = assets.images + src
-    const variant = assetVariant(path, camera.gameAssets, { width: camera.gameAssets?.width, minScale: .65 })
+    this.variant = assetVariant(path, camera.gameAssets, { width: camera.gameAssets?.width, minScale: .65 })
+    this.image = imageAsset(this.variant?.url ?? path, camera.gameAssets)
     this.imageLoaded = new Promise(resolve => {
-      this.image.onload = () => {
+      onImageLoad(this.image, () => {
         this.sprites.forEach(sprite => {
           sprite.y = place(this.height)
         })
         resolve(this.image)
-      }
+      })
     })
-    this.variant = variant
-    this.image.src = variant?.url ?? path
   }
 
   get height() {

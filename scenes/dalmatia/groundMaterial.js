@@ -14,10 +14,12 @@ export function grassCover(x, z, up, roadDistance) {
 }
 
 /** Existing grass and limestone pictures at two scales, in world metres so adjoining terrain tiles share them. */
-export default function groundMaterial() {
-  const [stone, grass] = ['rocks.jpg', 'grass.jpg'].map(file => groundTexture({ file: `terrain/${file}` }))
+export default function groundMaterial(source) {
+  const stone = source?.userData.stoneMap.clone() ?? groundTexture({ file: 'terrain/rocks.jpg' })
+  const grass = source?.userData.grassMap.clone() ?? groundTexture({ file: 'terrain/grass.jpg' })
   const material = new MeshLambertMaterial({ vertexColors: true })
   material.userData.stoneMap = stone
+  material.userData.grassMap = grass
   return groundLayers(material, {
     key: 'dalmatia-karst-rock-planes',
     textures: { karstStone: stone, karstGrass: grass },

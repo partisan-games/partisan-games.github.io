@@ -162,6 +162,77 @@ test('finishing old image loading cannot draw or start a scene after navigation'
   assert.equal(manager.scene, log[1])
 })
 
+test('leaving a replay releases detached assets before its old import finishes', async() => {
+  const log = []
+  const SceneClass = createSceneClass({ log })
+  let resolveImport, released = 0
+  modules.game = async() => ({ default: SceneClass })
+  modules.next = async() => ({ default: SceneClass })
+  const manager = createManager()
+  await manager.start('game')
+  manager.scene.takeReplayAssets = () => ({ assets: {}, release: () => {
+    released++
+  } })
+  manager.scene.session.finish()
+  modules.game = () => new Promise(resolve => {
+    resolveImport = resolve
+  })
+
+  const replay = manager.start('game', true, { replay: true })
+  await manager.start('next')
+  assert.equal(released, 1)
+  resolveImport({ default: SceneClass })
+  await replay
+
+  assert.equal(released, 1)
+  assert.equal(log.length, 2)
+  assert.equal(manager.scene, log[1])
+})
+
+test('a replay that rejects retained assets releases them once and opens a clean scene', async() => {
+  const log = []
+  const assets = {}
+  let released = 0
+  modules.game = async() => ({ default: class extends createSceneClass({ log }) {
+    takeReplayAssets() {
+      return { assets, release: () => {
+        released++
+      } }
+    }
+
+    init(retained) {
+      if (retained === assets) throw new Error('unusable assets')
+    }
+  } })
+  const manager = createManager()
+  await manager.start('game')
+  manager.scene.session.finish()
+  await manager.start('game', true, { replay: true })
+
+  assert.equal(released, 1)
+  assert.deepEqual(log.map(scene => scene.session.state), ['disposed', 'disposed', 'running'])
+  assert.equal(spinner.visible, false)
+})
+
+test('changing the viewport before replay opens the game without retaining old assets', async t => {
+  let width = 640
+  t.mock.getter(window, 'innerWidth', () => width)
+  let transfers = 0
+  modules.game = async() => ({ default: class extends createSceneClass() {
+    takeReplayAssets() {
+      transfers++
+    }
+  } })
+  const manager = createManager()
+  await manager.start('game')
+  manager.scene.session.finish()
+  width = 720
+  await manager.start('game', true, { replay: true })
+
+  assert.equal(transfers, 0)
+  assert.equal(manager.scene.session.state, 'running')
+})
+
 test('a scene gets its options by name, the manager among them, and none of the manager\'s own fields', async() => {
   let received
   modules.game = async() => ({ default: class extends createSceneClass() {

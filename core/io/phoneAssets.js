@@ -24,7 +24,7 @@ export async function gameAssetContext({
 
 /** Source dimensions stay available to callers whose coordinates are in source pixels. */
 export function assetVariant(path, gameAssets, size) {
-  if (!gameAssets || !size) return null
+  if (!gameAssets?.entries || !size) return null
   const { width = 0, height = 0, minScale = 1, ratio = 0 } = size
   if (!(width > 0 || height > 0 || ratio > 0)) return null
   const match = /^(\/assets\/[^?#]+)(.*)$/.exec(path)

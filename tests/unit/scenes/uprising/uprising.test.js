@@ -65,7 +65,7 @@ test('the round composes the still backdrop once and keeps drawing the live wind
   const { battlefield } = scene
   let preparations = 0
   const frames = []
-  battlefield.picture.getContext = () => ({ createLinearGradient: () => ({ addColorStop() {} }), fillRect() {} })
+  t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ({ createLinearGradient: () => ({ addColorStop() {} }), fillRect() {} }))
   battlefield.ctx = { save() {}, restore() {}, drawImage() {} }
   battlefield.ground.render = () => {}
   placeOrder.forEach((id, index) => battlefield.placeAt(index))

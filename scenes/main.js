@@ -83,7 +83,7 @@ const showMenu = () => {
 }
 
 /** Opens the game in the address. */
-const route = async() => {
+const route = async({ replay = false } = {}) => {
   const currentNavigation = ++navigation
   // a game's address is the name of its folder
   const path = location.hash.slice(1)
@@ -108,7 +108,7 @@ const route = async() => {
 
   elementUI.innerHTML = modalElement.innerHTML = ''
   try {
-    await (reuse ? pending.loading : manager.start(path))
+    await (reuse ? pending.loading : replay ? manager.start(path, true, { replay }) : manager.start(path))
     if (currentNavigation === navigation) document.body.dataset.loadedGame = path
   } catch (error) {
     if (currentNavigation === navigation) showLoadError(error)
@@ -157,8 +157,10 @@ document.addEventListener('click', async e => {
     location.hash = ''
 
   // a new scene of the same game, without reloading the page
-  if (button?.id === 'play-again' && !button.disabled)
-    route()
+  if (button?.id === 'play-again' && !button.disabled) {
+    button.disabled = true
+    route({ replay: true })
+  }
 })
 
-addEventListener('hashchange', route)
+addEventListener('hashchange', () => route())

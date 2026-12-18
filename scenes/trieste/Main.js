@@ -101,7 +101,13 @@ export default class ToTriesteScene extends Scene2D {
       view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
   }
 
-  async init() {
+  takeReplayAssets() {
+    const retained = super.takeReplayAssets()
+    retained.assets.raster = this.route.raster
+    return retained
+  }
+
+  async init(retained) {
     /** The line the road's units stand on, in pixels. */
     this.groundLine = viewport.height * .8 + 24
     this.projection = sideProjection({ pxPerMeter, groundY: this.groundLine })
@@ -109,7 +115,8 @@ export default class ToTriesteScene extends Scene2D {
     this.screenView = screenView(this.projection, this)
     this.score = 0
     this.levelLength = levelLength
-    this.route = new Route({ groundY: this.groundLine, distance: () => this.cameraX, length: levelLength, gameAssets: this.gameAssets })
+    this.route = new Route({ groundY: this.groundLine, distance: () => this.cameraX, length: levelLength,
+      gameAssets: this.gameAssets, raster: retained?.raster })
     /** The view's left and its right for the player, in metres, which keep the player in it. */
     this.bounds = { min: 0, max: toMeters(viewport.width * .9) }
     /** What the player's shells, rounds and bombs can hit: every enemy in play, and the enemy planes among them. */

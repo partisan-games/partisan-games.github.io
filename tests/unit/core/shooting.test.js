@@ -283,8 +283,10 @@ test('Bunker: the machine gunner hits the grenadier in his reach', async t => {
   scene.init()
   scene.session.start()
   const { player, mitraljezac: gunner } = scene
+  scene.mine.length = 0
   Object.assign(player, { x: gunner.x - 15, z: gunner.z })
-  const hit = await watch(scene, { seconds: 6, shots: shotViews(scene.gunnerView), done: () => player.hitsTaken > 0 || player.dead })
+  // The first burst starts at six seconds, then its rounds still have to reach the grenadier.
+  const hit = await watch(scene, { seconds: 9, shots: shotViews(scene.gunnerView), done: () => player.hitsTaken > 0 })
   assert.ok(hit, 'the grenadier is hit')
 })
 

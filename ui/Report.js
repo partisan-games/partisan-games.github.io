@@ -44,7 +44,7 @@ const css = /* css */`
     }
 
     & p {
-      /* nearly black ink, a little run into the paper, as on a typed report of the war (owner) */
+      /* nearly black ink, as on a typed report of the war (owner) */
       color: #161616;
       font-family: '1942 Report', Courier, monospace;
       font-size: max(16px, 5cqw);
@@ -54,7 +54,7 @@ const css = /* css */`
       margin: 0;
       /* below the counter, at the same place in every report (owner) */
       padding: 30% 12% 6%;
-      text-shadow: 0 0 .7px rgba(0, 0, 0, .6);
+      text-shadow: none;
     }
 
     & .report-word {
@@ -65,7 +65,7 @@ const css = /* css */`
     /* the time and place, bold and underlined as the heading of an order (owner): struck twice a little apart, as a
        typewriter makes bold, since a bold the browser makes up smears the font */
     & .report-title {
-      text-shadow: 0 0 .7px rgba(0, 0, 0, .6), .06em 0 0 #161616;
+      text-shadow: .06em 0 0 #161616;
       text-decoration: underline;
       text-underline-offset: .15em;
     }
@@ -93,8 +93,8 @@ const css = /* css */`
     .central-screen:has(> .report) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      /* the paper's height goes to the last row, so the right column stands packed at the top */
-      grid-template-rows: repeat(11, auto) 1fr;
+      /* the paper's height goes to the first and last rows alike, so the right column stands packed in the middle (owner) */
+      grid-template-rows: 1fr repeat(11, auto) 1fr;
       align-items: start;
       width: min(720px, calc(100vw - var(--edge) * 2));
       /* the columns no farther apart than the window's edges from them (owner) */
@@ -104,11 +104,19 @@ const css = /* css */`
         grid-column: 2;
         margin-block: 0 var(--spacing);
       }
+
+      /* an empty first row on the right, so the goal, the choices and the buttons follow it in their order: one of
+         them given a row of its own would be placed first, and the others would fill the rows above it */
+      &::before {
+        content: '';
+        grid-row: 1;
+        grid-column: 2;
+      }
     }
 
     .report {
       /* more rows than a start screen has, so the paper spans them all */
-      grid-row: 1 / span 12;
+      grid-row: 1 / -1;
       grid-column: 1;
       /* the window's height less its padding and frame, so the window does not scroll */
       height: calc(100dvh - var(--edge) * 2 - var(--padding) * 2 - var(--border-width) * 2);

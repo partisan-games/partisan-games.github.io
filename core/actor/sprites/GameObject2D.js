@@ -5,6 +5,7 @@ import Vector from '../../Vector.js'
 import { origins, FPS } from '../../constants.js'
 import { assets } from '/config.js'
 import { assetVariant } from '/core/io/phoneAssets.js'
+import imageAsset, { onImageLoad } from '/core/io/imageAsset.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 export default class GameObject2D {
@@ -44,6 +45,8 @@ export default class GameObject2D {
   loadImage(src, width, height, scale) {
     this.width = width
     this.height = height
+    this.imageSize = { width, height, scale }
+    if (this.gameAssets?.images) return this.setImage(src)
     this.image = new Image()
     this.imageLoaded = new Promise(resolve => {
       this.image.onload = () => {
@@ -61,7 +64,22 @@ export default class GameObject2D {
     const path = assets.images + src
     this.sourceImagePath = path
     this.imageVariant = assetVariant(path, this.gameAssets, this.assetSize)
-    this.image.src = this.imageVariant?.url ?? path
+    const url = this.imageVariant?.url ?? path
+    if (!this.gameAssets?.images) {
+      this.image.src = url
+      return
+    }
+    const image = this.image = imageAsset(url, this.gameAssets)
+    this.imageLoaded = new Promise(resolve => {
+      onImageLoad(image, () => {
+        if (this.image === image) {
+          const { width, height, scale } = this.imageSize
+          this.setSize(width, height, scale)
+          this.onload()
+        }
+        resolve(image)
+      })
+    })
   }
 
   get sourceWidth() {

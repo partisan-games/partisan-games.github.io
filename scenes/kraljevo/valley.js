@@ -90,8 +90,8 @@ function meadowMaterial() {
   })
 }
 
-/** Use the same triangles for the textured valley floor and the tank's wheel contacts. */
-export function buildValleyFloor(physics) {
+/** The valley's rendered surface and the grid used to find triangles under the tank. */
+export function createValleyFloor() {
   const axis = (from, to) => [-1000, ...Array.from({ length: (to - from) / 4 + 1 }, (_, i) => from + i * 4), 1000]
   const xs = axis(-120, 64), zs = axis(-100, 272)
   const geometry = new THREE.PlaneGeometry(1, 1, xs.length - 1, zs.length - 1)
@@ -117,7 +117,13 @@ export function buildValleyFloor(physics) {
   const ground = new THREE.Mesh(geometry, meadowMaterial())
   ground.material.vertexColors = true
   ground.receiveShadow = true
+  return { ground, xs, zs }
+}
 
+/** Build fresh wheel contacts from the same triangles as the rendered surface. */
+export function buildValleyFloor(physics, { ground, xs, zs } = createValleyFloor()) {
+  const { geometry } = ground
+  const { position, normal } = geometry.attributes
   const triangles = physics.own(new Ammo.btTriangleMesh())
   const vertices = Array.from({ length: 3 }, () => physics.own(new Ammo.btVector3()))
   const { index } = geometry
