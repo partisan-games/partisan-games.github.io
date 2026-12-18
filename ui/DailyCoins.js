@@ -1,4 +1,4 @@
-export const dailyAllowance = 10
+export const dailyAllowance = 50
 // Keep the established storage key so existing balances and cross-tab locks survive the rename.
 export const coinStorageKey = 'partisan-games.daily-tokens.v1'
 

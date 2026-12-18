@@ -6,7 +6,7 @@ function wallet() {
   const values = new Map()
   const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }
   let date = new Date(2026, 10, 14, 23, 59)
-  const coins = new DailyCoins({ storage, now: () => date, locks: undefined })
+  const coins = new DailyCoins({ storage, now: () => date, locks: undefined, allowance: 10 })
   return { coins, storage, setDate: value => {
     date = value
   } }
@@ -18,7 +18,7 @@ test('all games share ten coins; refresh does not refill the spent allowance', a
   await coins.spend()
   await coins.spend()
   assert.equal(coins.read().remaining, 8)
-  const reloaded = new DailyCoins({ storage, now: () => new Date(2026, 10, 14), locks: undefined })
+  const reloaded = new DailyCoins({ storage, now: () => new Date(2026, 10, 14), locks: undefined, allowance: 10 })
   assert.equal(reloaded.read().remaining, 8)
 })
 
@@ -64,7 +64,7 @@ test('transactions in different wallets use the same browser lock and storage', 
     queue = result.catch(() => {})
     return result
   } }
-  const options = { storage, now: () => new Date(2026, 10, 14), locks }
+  const options = { storage, now: () => new Date(2026, 10, 14), locks, allowance: 10 }
   const a = new DailyCoins(options), b = new DailyCoins(options)
   const results = await Promise.all(Array.from({ length: 12 }, (_, index) => (index % 2 ? a : b).spend()))
   assert.equal(results.filter(Boolean).length, 10)

@@ -21,13 +21,13 @@ import CrewRelief from './CrewRelief.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
 import { heldKey } from '/core/gameplay/controllers/heldKey.js'
-import Touch from '/core/io/Touch.js'
-import { inputLayouts } from '/core/io/inputLayouts.js'
+import SwipeAim from './SwipeAim.js'
 import { isTouchScreen } from '/config.js'
 import Bunker from '/core/objects/Bunker.js'
 import Battlefield, { landscapeFilter } from './Battlefield.js'
 import Flyby from './Flyby.js'
 import ShellMarkers from './ShellMarkers.js'
+import AimHint from './AimHint.js'
 import Wind from './Wind.js'
 import WindEffects from './WindEffects.js'
 import Terrain, { crater } from './Terrain.js'
@@ -43,10 +43,10 @@ const text = texts.uprising
  * window 1920 px wide shows it as before, at its natural size. Its far edge is `ground` of what the screen shows down
  * from the top, the line the wheels and the feet stand on `floor` pixels lower, and the planes fly at `planes` of it.
  * On a phone the sides stand closer, on a field half as wide, 24 m, so they are drawn twice as big (owner), and the
- * ground lies halfway down, so the crews stand above the touch controls in the bottom corners, with the planes higher.
+ * ground lies near the bottom of the screen (owner), with the planes higher.
  */
 const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
-const phoneField = { ...field, width: 960, ground: .5, planes: [.2, .1] }
+const phoneField = { ...field, width: 960, ground: .8, planes: [.2, .1] }
 /**
  * On the half as wide field of a phone a mortar throws with 1/√2 of its force, charged as fast to the full, so each
  * shot flies half as far and half as high as the same one on a computer, and the duel is the same at half the size (owner).
@@ -129,6 +129,7 @@ export default class UstanakScene extends Scene2D {
       clock: this.session.clock, groundAt: x => this.groundAt(x), views: { projection: this.projection, camera: this },
       show: parts => this.add(...parts), hide: parts => this.remove(...parts) }))
     this.add(new ShellMarkers({ shells: () => this.guns.flatMap(gun => gun.shells.projectiles), projection: this.projection }))
+    if (isTouchScreen) this.add(new AimHint({ piece: () => this.hintedGun, projection: this.projection }))
     this.setUpRound()
     this.setRoundScenery()
   }
@@ -226,14 +227,21 @@ export default class UstanakScene extends Scene2D {
       screen: this.keysOf(side) === leftPlayerKeys ? this.touch : null }))
   }
 
-  /** On a touch screen a joystick aims the mortar and a button charges and fires it; one for the whole game. */
+  /** On a touch screen a finger dragged over the field aims the mortar and one held still fires it; one for the whole game. */
   get touch() {
     if (!isTouchScreen) return null
     if (!this.touchScreen) {
-      this.touchScreen = new Touch({ useJoystick: true, ...inputLayouts.groundGun })
+      this.touchScreen = new SwipeAim()
       this.session.scope.add(() => this.touchScreen.end())
     }
     return this.touchScreen
+  }
+
+  /** The mortar the screen aims now, until the player has aimed or fired by touch once; otherwise null. */
+  get hintedGun() {
+    if (this.touch.used) return null
+    const side = this.realTime ? 0 : this.turns.active
+    return this.cannonKeys[side].screen && this.canShoot(side) ? this.guns[side] : null
   }
 
   /** Whether the first player holds fire, on the keyboard or the screen. */
@@ -331,6 +339,7 @@ export default class UstanakScene extends Scene2D {
 
   handleInput(dt) {
     if (this.ui.outro || this.session.state !== 'running') return
+    this.touchScreen?.update(dt)
     if (this.keyboard.isDown(keys.pause)) {
       this.pause()
       return
