@@ -21,7 +21,7 @@ export const icons = Object.freeze(Object.fromEntries(Object.keys(atlas.icons).m
 /** Paths are relative to the image root, independent of UI and game classes. */
 export const iconImages = Object.freeze({
   ammunition: 'game-ready/projektili/granata.webp',
-  coin: 'ui/coin.gif',
+  coin: 'ui/coin.webp',
   coinStill: 'ui/coin-still.png',
   /** The unlit Molotov cocktail, at its own size: 40 px with a transparent border. */
   molotov: 'game-ready/predmeti/molotov/unlit.webp',

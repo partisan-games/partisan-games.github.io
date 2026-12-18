@@ -1,4 +1,8 @@
 import { currentStyleClasses } from './styles.js'
+import { icons } from '/core/io/icons.js'
+
+/** The button that returns from a game or an error screen to the main menu. */
+export const mainMenuButton = buttonClass => /* html */`<button class="${buttonClass}" id="menu"><span class="icon">${icons.menu}</span> Main menu</button>`
 
 /** The health bar of every game, with the `share` (0 to 1) of the health left, in a corner of the screen by `place`. */
 export const healthBar = (share, place = '') => {

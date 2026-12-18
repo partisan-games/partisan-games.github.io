@@ -1,6 +1,6 @@
 import SceneManager from './SceneManager.js'
 import { arcade } from '/ui/homeArcade.js'
-import { mainMenuButton } from '/ui/UI.js'
+import { mainMenuButton } from '/ui/components.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { admission } from '/core/io/admission.js'
 import audioEngine from '/core/io/audio/AudioEngine.js'
@@ -13,6 +13,18 @@ const homepage = elementUI.querySelector('.homepage')
 
 let navigation = 0
 let openingCabinet = false
+let previewLoading
+
+function preparePreview() {
+  const preview = homepage.querySelector('.battle-preview')
+  if (!preview) return
+  previewLoading ??= import('./german-advance/Preview.js').then(({ default: showBattlePreview }) => {
+    showBattlePreview(preview)
+  }).catch(error => {
+    previewLoading = null
+    console.warn('The battle preview could not be loaded', error)
+  })
+}
 
 const showError = title => {
   const { container, button } = currentStyleClasses()
@@ -64,6 +76,7 @@ const showMenu = () => {
   document.documentElement.classList.remove('game-link')
   arcade.refresh()
   scrollTo(0, 0)
+  preparePreview()
 }
 
 /** Opens the game in the address. */
@@ -92,11 +105,7 @@ const route = async() => {
 }
 
 if (location.hash) route()
-// a game opened by its link leads back to the menu, where the battle then plays
-import('./german-advance/Preview.js').then(({ default: showBattlePreview }) => {
-  const preview = homepage.querySelector('.battle-preview')
-  if (preview) showBattlePreview(preview)
-})
+else preparePreview()
 
 document.addEventListener('click', async e => {
   const button = e.target.closest('button')

@@ -31,7 +31,6 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 ## TODO
 See [PLAN](docs/PLAN.md).c
 
-- FINALIZACIJA: proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. 
 - optimizacija sajta https://pagespeed.web.dev/analysis/https-partisan-games-github-io/w8u12gzqrdv4900ucve1qi?form_factor=mobile
 
 ## Credits

@@ -8,14 +8,14 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { setVolume } from './settings.js'
 import { resetGameplayInput, hasBlockingUi } from '/core/io/inputContext.js'
 import { uiTexts } from './texts.js'
+import { mainMenuButton } from './components.js'
+
+export { mainMenuButton } from './components.js'
 
 const elementUI = document.getElementById('ui')
 const modalElement = document.getElementById('modal')
 /** The windows that show a result: the end of a game and the end of a round. */
 const resultScreens = new Set(['end', 'round'])
-
-/** After the start screen, the top button of every screen goes back to the main menu. */
-export const mainMenuButton = buttonClass => /* html */`<button class="${buttonClass}" id="menu"><span class="icon">${icons.menu}</span> Main menu</button>`
 
 // the UI that last drew into each shared element; a game ended late must not wipe the next game's screen
 const drawnBy = new Map([[elementUI, null], [modalElement, null]])

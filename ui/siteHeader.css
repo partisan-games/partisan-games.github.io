@@ -3,7 +3,7 @@
 @font-face {
   font-family: "Press Start 2P";
   src: url("/assets/fonts/PressStart2P.ttf");
-  font-display: block;
+  font-display: swap;
 }
 
 /* While the pixel font loads, the page is laid out with this one, as wide and as high, so nothing moves when it arrives. */
@@ -80,4 +80,21 @@
 /* the development links stand among the others */
 .site-links span:not([hidden]) {
   display: contents;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .site-header h1,
+  .site-links {
+    grid-column: 1;
+  }
+
+  .site-links {
+    justify-self: center;
+    justify-content: center;
+  }
 }

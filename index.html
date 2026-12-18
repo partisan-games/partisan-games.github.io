@@ -5,9 +5,10 @@
   <meta charset="UTF-8">
   <title>Partisan Games ★</title>
   <link rel="preload" href="/assets/fonts/PressStart2P.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/ui/siteHeader.css">
   <link rel="stylesheet" href="ui/style.css">
   <link rel="stylesheet" href="ui/arcade.css">
-  <!-- a shared game link opens the game: the home page is hidden at once, so its pictures are not fetched -->
+  <!-- a shared game link hides the home page before its first paint -->
   <script>if (location.hash) document.documentElement.classList.add('game-link')</script>
   <meta name="description" content="Old-school arcade web games, built from scratch by a passionate game developer.">
   <meta name="keywords" content="Browser games, web games, HTML5 games, arcade games, 3D browser games, Three.js games, WebGL games">
@@ -21,7 +22,9 @@
       <!-- site-header --><header class="site-header"><h1><a href="/">Partisan Games <span class="site-star">★</span></a></h1><nav class="site-links" aria-label="Stranice"><a href="/pages/catalog.html">Katalog</a><a href="/pages/enciklopedija.html">Enciklopedija</a><span data-dev hidden><a href="/pages/ui.html">UI</a><a href="/pages/texts.html">Tekstovi</a></span></nav></header><!-- /site-header -->
 
       <div class="battle-preview">
-        <img src="/assets/images/scenes/bitka.webp" width="480" height="270" alt="Pešadija i tenk na livadi">
+        <img src="/assets/images/scenes/bitka.webp"
+          srcset="/assets/images/scenes/bitka-576.webp 576w, /assets/images/scenes/bitka.webp 960w"
+          sizes="min(80vw, 1120px)" width="960" height="540" fetchpriority="high" alt="Pešadija i tenk na livadi">
         <canvas id="battle-preview" width="480" height="270" aria-hidden="true" hidden></canvas>
         <button type="button" aria-controls="battle-preview" aria-label="Pause animation" hidden></button>
       </div>
@@ -36,13 +39,13 @@
       <div class="main-menu">
         <div data-path="uprising" class="arcade-cabinet">
           <h3><span class="arcade-year">1941:</span>Uprising in Montenegro<small class="arcade-subtitle">Artillery Duel</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="338" fetchpriority="high" alt="Uprising in Montenegro gameplay" src="/assets/images/scenes/uprising.webp?v=27a09d5335"><span class="arcade-tags"><span class="arcade-genre">Artillery Duel</span><span class="arcade-players">2P</span></span></div>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="338" alt="Uprising in Montenegro gameplay" src="/assets/images/scenes/uprising.webp?v=27a09d5335"><span class="arcade-tags"><span class="arcade-genre">Artillery Duel</span><span class="arcade-players">2P</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Uprising in Montenegro"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
         <div data-path="krupanj" class="arcade-cabinet">
           <h3><span class="arcade-year">1941:</span>Battle for Krupanj<small class="arcade-subtitle">Destroy the Bunker</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="338" fetchpriority="high" alt="Incoming machine-gun tracers across the wet meadow and wooded riverbanks in Battle for Krupanj" src="/assets/images/scenes/bunker.webp?v=8795036533"><span class="arcade-tags"><span class="arcade-genre">Platform</span></span></div>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="338" alt="Incoming machine-gun tracers across the wet meadow and wooded riverbanks in Battle for Krupanj" src="/assets/images/scenes/bunker.webp?v=8795036533"><span class="arcade-tags"><span class="arcade-genre">Platform</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Battle for Krupanj"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
@@ -60,7 +63,7 @@
 
         <div data-path="franjo-kluz" class="arcade-cabinet">
           <h3><span class="arcade-year">1942:</span>Franjo Kluz<small class="arcade-subtitle">Fly to Partisans</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="375" fetchpriority="high" alt="game screen" src="/assets/images/scenes/franjo-kluz.webp?v=20261214-final"><span class="arcade-tags"><span class="arcade-genre">Shoot 'em up</span></span></div>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="375" alt="game screen" src="/assets/images/scenes/franjo-kluz.webp?v=20261214-final"><span class="arcade-tags"><span class="arcade-genre">Shoot 'em up</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Franjo Kluz"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
@@ -71,26 +74,26 @@
         </div>
 
         <div data-path="ostrelj" class="arcade-cabinet">
-          <h3><span class="arcade-year">1942:</span>Partisan Railway<small class="arcade-subtitle">Locomotive</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="318" fetchpriority="high" alt="Partisan Railway gameplay" src="/assets/images/scenes/locomotive.webp?v=c2e942eb75"><span class="arcade-tags"><span class="arcade-genre">Simulation</span></span></div>
+          <h3><span class="arcade-year">1942:</span>Partisan Railway<small class="arcade-subtitle">Defend the Train</small></h3>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="318" alt="Partisan Railway gameplay" src="/assets/images/scenes/locomotive.webp?v=c2e942eb75"><span class="arcade-tags"><span class="arcade-genre">Simulation</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Partisan Railway"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
         <div data-path="bihac" class="arcade-cabinet">
-          <h3><span class="arcade-year">1942:</span>Bihać Republic<small class="arcade-subtitle">Liberated City Tour</small></h3>
+          <h3><span class="arcade-year">1942:</span>Bihać Republic<small class="arcade-subtitle">Find the AVNOJ Hall</small></h3>
           <div class="arcade-screen"><img loading="lazy" width="600" height="375" alt="Bihać Republic gameplay" src="/assets/images/scenes/liberated-city.webp?v=a5bf11fac4"><span class="arcade-tags"><span class="arcade-genre">Adventure</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Bihać Republic"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
         <div data-path="jablanica" class="arcade-cabinet">
-          <h3><span class="arcade-year">1943:</span>Battle for Jablanica<small class="arcade-subtitle">Destroy the Fortress</small></h3>
+          <h3><span class="arcade-year">1943:</span>Battle for Jablanica<small class="arcade-subtitle">Destroy the Italian Garrison</small></h3>
           <div class="arcade-screen"><img loading="lazy" width="600" height="375" alt="Battle for Jablanica gameplay" src="/assets/images/scenes/jablanica.webp?v=d0d0ed867a"><span class="arcade-tags"><span class="arcade-genre">Artillery</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Battle for Jablanica"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
         <div data-path="neretva" class="arcade-cabinet">
           <h3><span class="arcade-year">1943:</span>Battle of the Neretva<small class="arcade-subtitle">Defend the Wounded!</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="338" fetchpriority="high" alt="Battle of the Neretva: snow across the foreground battlefield" src="/assets/images/scenes/neretva.webp?v=804ab008e8"><span class="arcade-tags"><span class="arcade-genre">Shooting Gallery</span></span></div>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="338" alt="Battle of the Neretva: snow across the foreground battlefield" src="/assets/images/scenes/neretva.webp?v=804ab008e8"><span class="arcade-tags"><span class="arcade-genre">Shooting Gallery</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Battle of the Neretva"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
@@ -113,7 +116,7 @@
         </div>
 
         <div data-path="drvar" class="arcade-cabinet">
-          <h3><span class="arcade-year">1944:</span>Raid on Drvar<small class="arcade-subtitle">Hold the Position</small></h3>
+          <h3><span class="arcade-year">1944:</span>Raid on Drvar<small class="arcade-subtitle">Hold the Churchyard</small></h3>
           <div class="arcade-screen"><img loading="lazy" width="600" height="370" alt="Paratroopers dropping from Ju 52 transports over Drvar" src="/assets/images/scenes/drvar.webp"><span class="arcade-tags"><span class="arcade-genre">FPS</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Raid on Drvar"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
@@ -126,7 +129,7 @@
 
         <div data-path="vis" class="arcade-cabinet">
           <h3><span class="arcade-year">1944:</span>Partisan Squadron<small class="arcade-subtitle">Reach the Island of Vis</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="375" fetchpriority="high" alt="game screen" src="/assets/images/scenes/1944.webp?v=20261214-final"><span class="arcade-tags"><span class="arcade-genre">Shoot 'em up</span><span class="arcade-players">2P</span></span></div>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="375" alt="game screen" src="/assets/images/scenes/1944.webp?v=20261214-final"><span class="arcade-tags"><span class="arcade-genre">Shoot 'em up</span><span class="arcade-players">2P</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Partisan Squadron"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
@@ -138,12 +141,12 @@
 
         <div data-path="syrmian-front" class="arcade-cabinet">
           <h3><span class="arcade-year">1944:</span>Syrmian Front<small class="arcade-subtitle">Tank Duel</small></h3>
-          <div class="arcade-screen"><img loading="lazy" width="600" height="338" fetchpriority="high" alt="Syrmian Front gameplay" src="/assets/images/scenes/tenkici.webp?v=d47c66eafe"><span class="arcade-tags"><span class="arcade-genre">Shooter</span><span class="arcade-players">2P</span></span></div>
+          <div class="arcade-screen"><img loading="lazy" width="600" height="338" alt="Syrmian Front gameplay" src="/assets/images/scenes/tenkici.webp?v=d47c66eafe"><span class="arcade-tags"><span class="arcade-genre">Shooter</span><span class="arcade-players">2P</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Syrmian Front"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
 
         <div data-path="trieste" class="arcade-cabinet">
-          <h3><span class="arcade-year">1945:</span>Trieste Operation<small class="arcade-subtitle">To Trieste!</small></h3>
+          <h3><span class="arcade-year">1945:</span>Trieste Operation<small class="arcade-subtitle">Fight Your Way to Trieste</small></h3>
           <div class="arcade-screen"><img loading="lazy" width="600" height="338" alt="Trieste Operation gameplay" src="/assets/images/scenes/to-trieste.webp?v=20261215-t34"><span class="arcade-tags"><span class="arcade-genre">Shoot 'em up</span><span class="arcade-players">2P</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Trieste Operation"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
@@ -153,7 +156,7 @@
       <h2>Other games</h2>
       <div class="main-menu">
         <div data-path="avatar" class="arcade-cabinet">
-          <h3>Avatar</h3>
+          <h3>Avatar<small class="arcade-subtitle">Collect the Coins</small></h3>
           <div class="arcade-screen"><img loading="lazy" width="600" height="375" alt="Avatar gameplay" src="/assets/images/scenes/random-boxes.webp?v=14499379da"><span class="arcade-tags"><span class="arcade-genre">Sandbox</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Avatar"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
@@ -165,7 +168,7 @@
         </div -->
 
         <div data-path="moon-landing" class="arcade-cabinet">
-          <h3>Moon Landing</h3>
+          <h3>Moon Landing<small class="arcade-subtitle">Land on the Space Station</small></h3>
           <div class="arcade-screen"><img loading="lazy" width="600" height="375" alt="game screen" src="/assets/images/scenes/moon-landing.webp?v=20261214-final"><span class="arcade-tags"><span class="arcade-genre">Simulation</span></span></div>
           <button type="button" class="arcade-slot" aria-label="Play Moon Landing"><img class="arcade-coin" src="/assets/images/ui/coin-still.png" alt="" width="48" height="48"><span class="arcade-slot-label">INSERT COIN<small>1 COIN · 1 PLAY</small></span><span class="arcade-slot-mouth" aria-hidden="true"></span></button>
         </div>
