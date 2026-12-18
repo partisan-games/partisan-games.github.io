@@ -3,9 +3,9 @@ import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { ammoReady } from '/core3d/physics/index.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
-import { isTouchScreen } from '/config.js'
+import { isHandheld, isTouchScreen } from '/config.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
-import { Object3D } from 'three'
+import { Frustum, Group, Matrix4, Object3D, Sphere } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
 import Tank, { tanks } from '/core3d/physics/Tank.js'
@@ -98,6 +98,11 @@ const defenders = { machineGun: germanMachineGunner, rifle: germanRifleman, gren
 const characters = [...Object.values(defenders), ...formation.map(({ description }) => description)]
 
 export default class Tank3DScene extends Scene3D {
+  fighterViews = []
+  fighterFrustum = new Frustum()
+  fighterProjection = new Matrix4()
+  fighterBounds = new Sphere()
+
   constructor() {
     super({
       controlKeys: { ...tankControls, [attackLabels.Space]: uiTexts.controls.chargeAndFire },
@@ -202,7 +207,7 @@ export default class Tank3DScene extends Scene3D {
       // they run 6 m/s, as fast as a man can
       const { body, model } = makeCharacter(description,
         { x, z, speed: 3, targets: this.enemies, groundAt: groundHeight, obstacleAt })
-      this.add(body, model)
+      this.addFighter(body, model)
       return new Assault(body, { squad, enemies: this.enemies, sees })
     })
     this.controllers.push(...attackers)
@@ -225,7 +230,7 @@ export default class Tank3DScene extends Scene3D {
           { ...post, yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
         this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets, sees }))
         if (kind === 'grenadier') this.grenadiers.push({ body, model })
-        this.add(body, model)
+        this.addFighter(body, model)
         this.enemies.push(body)
         lineBodies[i].push(body)
       }
@@ -240,6 +245,36 @@ export default class Tank3DScene extends Scene3D {
     this.panzers = []
     this.sendPanzers(armored, sees, cover)
     this.loadThrow()
+  }
+
+  addFighter(body, model) {
+    if (!isHandheld) return this.add(body, model)
+    // The model's effects attach to its parent, so the whole visual leaves and enters together.
+    const group = new Group().add(model.mesh)
+    const radius = Math.max(body.size.height, body.size.length)
+    this.fighterViews.push({ group, model, radius })
+    this.addToWorld(body, model)
+    this.session.scope.add(() => {
+      // The ordinary scene cleanup owns any groups that are currently attached.
+      if (!group.parent) this.disposeScene(group)
+    })
+  }
+
+  render() {
+    const { camera, fighterViews, fighterFrustum, fighterProjection, fighterBounds } = this
+    if (fighterViews.length) {
+      camera.updateWorldMatrix(true, false)
+      fighterFrustum.setFromProjectionMatrix(fighterProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+      for (const { group, model, radius } of fighterViews) {
+        fighterBounds.center.copy(model.mesh.position)
+        fighterBounds.center.y += radius / 2
+        fighterBounds.radius = radius
+        if (fighterFrustum.intersectsSphere(fighterBounds)) {
+          if (!group.parent) this.addMesh(group)
+        } else group.removeFromParent()
+      }
+    }
+    super.render()
   }
 
   /**

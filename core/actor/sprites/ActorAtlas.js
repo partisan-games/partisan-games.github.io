@@ -2,14 +2,14 @@ import ArtClip from './ArtClip.js'
 
 /** An actor's prepared poses and attachments; collision dimensions belong to its body. */
 export default class ActorAtlas extends ArtClip {
-  constructor(art) {
-    super(art)
+  constructor(art, options) {
+    super(art, options)
     this.layers = (art.layers ?? []).map(layer => {
       if (layer.name === 'turret') return { ...layer, image: this.image }
       const [width, height] = layer.frame
       const view = new ArtClip({ src: layer.image.replace('assets/images/', ''), width, height,
         anchor: { x: layer.anchor[0], y: layer.anchor[1] },
-        clips: { spin: { ms: Array(layer.frames).fill(layer.seconds * 1000 / layer.frames), loop: true } } })
+        clips: { spin: { ms: Array(layer.frames).fill(layer.seconds * 1000 / layer.frames), loop: true } } }, options)
       this.children.push(view)
       return { ...layer, view }
     })
@@ -23,7 +23,7 @@ export default class ActorAtlas extends ArtClip {
     const cx = (left + right) / 2, cy = (top + bottom) / 2
     const { row, frame } = this.sample(name, time)
     ctx.imageSmoothingEnabled = false
-    ctx.drawImage(this.image, frame * art.width, row * art.height, art.width, art.height,
+    ctx.drawImage(this.image, ...this.sourceRect(frame * art.width, row * art.height, art.width, art.height),
       -cx * sx, -cy * sy, art.width * sx, art.height * sy)
     for (const layer of this.layers) {
       if (layer.hideOn?.includes(name)) continue
@@ -35,7 +35,8 @@ export default class ActorAtlas extends ArtClip {
       ctx.save()
       ctx.translate((layer.mount[0] - cx) * sx, (layer.mount[1] - cy) * sy)
       if (turret) ctx.rotate(gunAngle)
-      ctx.drawImage(image, index * width, (layer.row ?? 0) * height, width, height,
+      const view = turret ? this : layer.view
+      ctx.drawImage(image, ...view.sourceRect(index * width, (layer.row ?? 0) * height, width, height),
         -layer.anchor[0] * sx, -layer.anchor[1] * sy, width * sx, height * sy)
       ctx.restore()
     }

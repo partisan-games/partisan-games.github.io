@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import CannonCrew from '/core/gameplay/bodies/soldiers/CannonCrew.js'
 import FlagBearer from '/core/gameplay/bodies/soldiers/FlagBearer.js'
-import CrewRelief from '/scenes/uprising/CrewRelief.js'
+import CrewRelief, { reliefSpeed } from '/scenes/uprising/CrewRelief.js'
 
 /** The partisan side of a round: the crewman at 3 m, the skirmisher ahead of him, the flag bearer behind. */
 const side = () => {
@@ -36,6 +36,16 @@ test('when the crewman falls the skirmisher walks back to his place and serves t
   assert.ok(relief.crew.alive && relief.crew !== crew)
   assert.equal(bearer.state, 'idle', 'the flag bearer keeps his post')
   assert.equal(relief.beaten, false)
+})
+
+test('the reserve hurries to the fallen crewman faster than he walks', () => {
+  const { relief, crew, skirmisher, bearer } = side()
+  crew.takeHit(400)
+  live(relief, [skirmisher, bearer], 1)
+  assert.equal(Math.abs(skirmisher.vx), reliefSpeed)
+  skirmisher.takeHit(400)
+  live(relief, [skirmisher, bearer], .1)
+  assert.equal(Math.abs(bearer.vx), reliefSpeed)
 })
 
 test('the flag bearer goes when the one on his way falls, and the side is beaten when he falls too', () => {

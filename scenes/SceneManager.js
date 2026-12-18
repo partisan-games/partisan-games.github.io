@@ -1,5 +1,6 @@
 import Spinner from '/ui/Spinner.js'
-import { gameOpening, gameOpened } from '/core/sharedCaches.js'
+import { gameClosing, gameOpening, gameOpened } from '/core/sharedCaches.js'
+import { gameAssetContext } from '/core/io/phoneAssets.js'
 
 const validPath = /^[\w-]+$/
 
@@ -35,6 +36,7 @@ class SceneManager {
   endScene() {
     this.scene?.end()
     this.scene = null
+    gameClosing()
   }
 
   /** Ends the game and abandons one still loading, as on the way back to the menu. */
@@ -61,12 +63,14 @@ class SceneManager {
 
       if (!validPath.test(path)) throw new Error(`Invalid scene name: ${path}`)
 
-      const SceneClass = (await this.importScene(path)).default
+      const [module, gameAssets] = await Promise.all([this.importScene(path), gameAssetContext()])
       if (!isCurrent()) return
 
       // a scene gets its options by name; only one that starts the next scene itself uses the manager
-      gameOpening()
+      gameOpening(gameAssets)
+      const SceneClass = module.default
       const scene = this.scene = new SceneClass({ manager: this })
+      scene.gameAssets = gameAssets
       scene.prepaid = prepaid
       await scene.init()
       // a newer start ended this scene while init was still running; end what init set up after that

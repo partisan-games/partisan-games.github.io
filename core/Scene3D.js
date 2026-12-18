@@ -124,9 +124,14 @@ export default class Scene3D extends Scene {
 
   /** A body has no mesh: only its model is put in the 3D scene, and nothing for what has none, as three.js warns. */
   add(...children) {
-    super.add(...children)
+    this.addToWorld(...children)
     const meshes = children.filter(child => child.mesh).map(child => child.mesh)
     if (meshes.length) this.scene.add(...meshes)
+  }
+
+  /** Adds objects to the simulation when their meshes are managed separately. */
+  addToWorld(...children) {
+    super.add(...children)
   }
 
   addMesh(...meshes) {

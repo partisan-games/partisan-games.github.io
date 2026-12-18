@@ -21,13 +21,13 @@ import CrewRelief from './CrewRelief.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
 import { heldKey } from '/core/gameplay/controllers/heldKey.js'
-import SwipeAim from './SwipeAim.js'
+import Touch from '/core/io/Touch.js'
+import { inputLayouts } from '/core/io/inputLayouts.js'
 import { isTouchScreen } from '/config.js'
 import Bunker from '/core/objects/Bunker.js'
 import Battlefield, { landscapeFilter } from './Battlefield.js'
 import Flyby from './Flyby.js'
 import ShellMarkers from './ShellMarkers.js'
-import AimHint from './AimHint.js'
 import Wind from './Wind.js'
 import WindEffects from './WindEffects.js'
 import Terrain, { crater } from './Terrain.js'
@@ -43,10 +43,10 @@ const text = texts.uprising
  * window 1920 px wide shows it as before, at its natural size. Its far edge is `ground` of what the screen shows down
  * from the top, the line the wheels and the feet stand on `floor` pixels lower, and the planes fly at `planes` of it.
  * On a phone the sides stand closer, on a field half as wide, 24 m, so they are drawn twice as big (owner), and the
- * ground lies near the bottom of the screen (owner), with the planes higher.
+ * camera stands higher, the ground at .75 of the screen, so a shell has more sky (owner), with the planes higher.
  */
 const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
-const phoneField = { ...field, width: 960, ground: .8, planes: [.2, .1] }
+const phoneField = { ...field, width: 960, ground: .75, planes: [.2, .1] }
 /**
  * On the half as wide field of a phone a mortar throws with 1/√2 of its force, charged as fast to the full, so each
  * shot flies half as far and half as high as the same one on a computer, and the duel is the same at half the size (owner).
@@ -85,7 +85,7 @@ const crewSize = { length: .7, height: 1.8, width: .55 }
  */
 const hill = { height: 1.8, width: .42 }
 
-/** The history before the match; the messages in play keep to the turns and how to play. */
+/** The history before the match; the messages in play keep to the turns. */
 
 /** The second player's keys in real time, beside the first one's. */
 /** Each player aims his mortar up and down and fires it. */
@@ -107,7 +107,6 @@ export default class UstanakScene extends Scene2D {
     this.realTime = false
     this.audioPlayer = () => this.gunViews[this.vsComputer || this.realTime ? 0 : this.turns.active]
     this.announcingTurn = false
-    this.instructionsShown = false
     this.wind = new Wind()
     this.windEffects = new WindEffects(this.wind)
     // Craters stop 8 px above the bottom of the screen, so the layer never opens to nothing.
@@ -119,7 +118,8 @@ export default class UstanakScene extends Scene2D {
     this.terrain = new Terrain({ floorY: this.floorY, width: viewport.width, bottom: viewport.height - 8, hill: {
       middle: viewport.width / 2, width: this.field.width * hill.width, height: hill.height * pxPerMeter } })
     this.projection = sideProjection({ pxPerMeter, groundY: this.floorY })
-    this.battlefield = new Battlefield({ canvas: this.canvas, groundY: groundLevel, wind: this.wind, terrain: this.terrain })
+    this.battlefield = new Battlefield({ canvas: this.canvas, groundY: groundLevel, wind: this.wind, terrain: this.terrain,
+      gameAssets: this.gameAssets })
     this.audioChildren = [this.wind, this.battlefield]
     this.bunker = new Bunker({ x: this.fieldLeft + this.field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
     this.bunker.onload = () => this.bunker.placeOnGround(groundLevel + 20)
@@ -129,7 +129,6 @@ export default class UstanakScene extends Scene2D {
       clock: this.session.clock, groundAt: x => this.groundAt(x), views: { projection: this.projection, camera: this },
       show: parts => this.add(...parts), hide: parts => this.remove(...parts) }))
     this.add(new ShellMarkers({ shells: () => this.guns.flatMap(gun => gun.shells.projectiles), projection: this.projection }))
-    if (isTouchScreen) this.add(new AimHint({ piece: () => this.hintedGun, projection: this.projection }))
     this.setUpRound()
     this.setRoundScenery()
   }
@@ -227,21 +226,18 @@ export default class UstanakScene extends Scene2D {
       screen: this.keysOf(side) === leftPlayerKeys ? this.touch : null }))
   }
 
-  /** On a touch screen a finger dragged over the field aims the mortar and one held still fires it; one for the whole game. */
+  /**
+   * On a touch screen two arrows in the middle of the bottom edge aim the mortar and a button charges and fires it
+   * (owner); one for the whole game.
+   */
   get touch() {
     if (!isTouchScreen) return null
     if (!this.touchScreen) {
-      this.touchScreen = new SwipeAim()
+      this.touchScreen = new Touch({ useJoystick: true, arrowPad: true, centerArrows: true, arrows: ['up', 'down'],
+        ...inputLayouts.groundGun })
       this.session.scope.add(() => this.touchScreen.end())
     }
     return this.touchScreen
-  }
-
-  /** The mortar the screen aims now, until the player has aimed or fired by touch once; otherwise null. */
-  get hintedGun() {
-    if (this.touch.used) return null
-    const side = this.realTime ? 0 : this.turns.active
-    return this.cannonKeys[side].screen && this.canShoot(side) ? this.guns[side] : null
   }
 
   /** Whether the first player holds fire, on the keyboard or the screen. */
@@ -292,7 +288,7 @@ export default class UstanakScene extends Scene2D {
     wreckFor(this.bunker.image.src)
     super.start()
     this.turns.waitForRelease = this.firstFireHeld
-    // the report has told where the match begins, so the opening message is only the turn and how to play
+    // the report has told where the match begins, so the opening message is only the turn
     this.announceTurn()
   }
 
@@ -301,7 +297,7 @@ export default class UstanakScene extends Scene2D {
     this.turnNotice?.dispose()
     this.turnNotice = this.session.gameplay.child()
     this.announcingTurn = true
-    // real time has no turns to name, only the place of a new round and how to play
+    // real time has no turns to name, only the place of a new round
     const turn = this.realTime ? '' : this.vsComputer
       ? (this.turns.active === 0 ? text.yourTurn : text.computerTurn)
       : text.playerTurn(this.turns.active + 1)
@@ -317,20 +313,12 @@ export default class UstanakScene extends Scene2D {
       location.textContent = this.battlefield.place.place.label
       screen.prepend(location)
     }
-    const showInstructions = !this.instructionsShown && (!this.vsComputer || this.realTime || this.turns.active === 0)
-    if (showInstructions) {
-      const instructions = document.createElement('p')
-      instructions.textContent = isTouchScreen ? text.howToPlayTouch : text.howToPlay
-      if (this.realTime && !this.vsComputer) instructions.textContent += text.secondPlayer
-      screen.append(instructions)
-      this.instructionsShown = true
-    }
     this.ui.message = turn
     this.ui.turnSound.play()
     this.ui.messageElement.replaceChildren(screen)
     this.ai.beginTurn()
     if (this.vsComputer && !this.realTime && this.turns.active === 1) this.crewOf(1).setState('load')
-    this.turnNotice.after(showInstructions ? 5 : newRound ? 3 : 1.2, () => {
+    this.turnNotice.after(newRound ? 3 : 1.2, () => {
       this.ui.message = ''
       this.ui.messageElement.replaceChildren()
       this.announcingTurn = false
@@ -339,7 +327,6 @@ export default class UstanakScene extends Scene2D {
 
   handleInput(dt) {
     if (this.ui.outro || this.session.state !== 'running') return
-    this.touchScreen?.update(dt)
     if (this.keyboard.isDown(keys.pause)) {
       this.pause()
       return
@@ -418,7 +405,7 @@ export default class UstanakScene extends Scene2D {
     for (const gun of this.guns)
       gun.shells.projectiles.forEach(shell => shell.setState('idle'))
     if (this.score[winner] === 2) {
-      const result = text.matchWon(this.sideName(winner), this.vsComputer && winner === 0, this.score.join(' : '))
+      const result = text.matchWon(this.sideName(winner), this.vsComputer && winner === 0)
       if (this.vsComputer && winner === 1) this.defeat(result)
       else this.victory(result)
       return
@@ -429,11 +416,12 @@ export default class UstanakScene extends Scene2D {
 
   /** Between rounds the match goes on, as a set does in tennis; the way out is the pause (owner). */
   showRoundResult() {
+    const result = text.roundWon(this.battlefield.place.place.name, this.sideName(this.roundWinner),
+      this.vsComputer && this.roundWinner === 0)
     this.ui.showScreen('round', /* html */`
       <div class="central-screen flex-column ${currentStyleClasses().container}">
-        <h3>${text.roundWon(this.round, this.sideName(this.roundWinner), this.vsComputer && this.roundWinner === 0)}</h3>
-        <p>${this.score.join(' : ')}</p>
-        <button class="bg-olive" id="next-round">Next round</button>
+        <h3>${result}</h3>
+        <button class="bg-olive" id="next-round">Continue</button>
       </div>
     `)
   }

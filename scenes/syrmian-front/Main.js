@@ -73,7 +73,7 @@ export default class TenkiciScene extends Scene2D {
     this.battlefield = battlefieldOrder[nextBattlefield++ % battlefieldOrder.length]
     // These backgrounds are drawn in monochrome; preserve their authored values.
     this.background = new BattleBackground(this.canvas, battlefields[this.battlefield], {
-      groundY: groundLevel, pictureFilter: 'none',
+      groundY: groundLevel, pictureFilter: 'none', gameAssets: this.gameAssets,
     })
     const { clock } = this.session
     const half = fieldLength / 2
@@ -88,7 +88,8 @@ export default class TenkiciScene extends Scene2D {
       yaw: Math.PI, clock, bounds: { min: half + rightRadius, max: fieldLength - rightRadius }, breakdown })
     this.tenk.targets.push(this.tenk2)
     this.tenk2.targets.push(this.tenk)
-    const view = (body, art, barrel, facing) => new TankSprite(body, { art, facing, barrel, projection: this.projection })
+    const view = (body, art, barrel, facing) => new TankSprite(body, { art, facing, barrel, projection: this.projection,
+      gameAssets: this.gameAssets })
     this.tenkView = view(this.tenk, t34Brigade.art, t34Brigade.barrel, t34Brigade.facing)
     this.tenk2View = view(this.tenk2, enemy.art, enemy.barrel, enemy.facing)
     this.add(this.tenk, this.tenkView, this.tenk2, this.tenk2View)

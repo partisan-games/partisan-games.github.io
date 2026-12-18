@@ -196,7 +196,7 @@ test('the scene routes shared keys only to the active human gun', t => {
   assert.equal(own.force, mortar.minForce)
 })
 
-test('a player can charge and fire while the opening instructions remain visible', t => {
+test('a player can charge and fire while the opening announcement remains visible', t => {
   const scene = createScene(t)
   scene.announceTurn()
   scene.handleInput(0)
@@ -211,14 +211,12 @@ test('a player can charge and fire while the opening instructions remain visible
   assert.equal(scene.guns[0].hasActiveShot, true)
   assert.equal(scene.crewOf(0).state, 'attack', 'and fires the shot')
   assert.equal(scene.announcingTurn, true)
-  assert.match(scene.ui.messageElement.textContent, /Hold Space/)
 })
 
 test('turn announcements inform without blocking play and wait through a pause', t => {
   const scene = createScene(t)
   scene.announceTurn()
   assert.equal(scene.ui.messageElement.querySelector('h3').textContent, 'Your turn')
-  assert.match(scene.ui.messageElement.textContent, /Hold Space/)
   assert.equal(scene.canShoot(0), true)
   scene.session.pause()
   scene.session.update(100)
@@ -230,7 +228,7 @@ test('turn announcements inform without blocking play and wait through a pause',
   scene.turns.fire(0)
   scene.turns.settle(false)
   scene.announceTurn()
-  assert.equal(scene.ui.messageElement.querySelector('h3').textContent, 'Computer\'s turn')
+  assert.equal(scene.ui.messageElement.querySelector('h3').textContent, 'Enemy\'s turn')
   assert.equal(scene.crewOf(1).state, 'load', 'the computer\'s crew loads')
   assert.equal(scene.canShoot(1), true)
   scene.vsComputer = false
@@ -239,7 +237,7 @@ test('turn announcements inform without blocking play and wait through a pause',
   assert.equal(scene.ui.messageElement.querySelector('h3').textContent, 'Player 1\'s turn')
 })
 
-test('the opening message is only the turn and how to play; each later round names its 1941 location, later turns omit it', t => {
+test('the opening message is only the turn; each later round names its 1941 location, later turns omit it', t => {
   const scene = createScene(t)
   t.mock.method(scene.gameLoop, 'start', () => {})
   const labels = new Set(['Grahovo, 1941', 'Vilusi, 1941', 'Nikšić area, 1941'])
@@ -252,10 +250,8 @@ test('the opening message is only the turn and how to play; each later round nam
       assert.ok(labels.has(location))
       seen.add(location)
       assert.equal(location, scene.battlefield.place.place.label, 'the label belongs to the shown scenery')
-    } else {
+    } else
       assert.ok([...labels].every(label => !text.includes(label)), 'the report, not the opening message, tells the history')
-      assert.match(text, /Hold Space/)
-    }
     assert.match(scene.ui.messageElement.querySelector('h3').textContent, /turn/)
     assert.equal(scene.canShoot(scene.turns.active), true, 'the announcement does not block the turn')
     scene.session.pause()
@@ -314,7 +310,7 @@ test('round transitions preserve scores, alternate opening sides and cancel old 
   scene.guns[1].setState('dead')
   scene.update(0, 0)
   assert.equal(scene.session.state, 'finished')
-  assert.match(scene.ui.outro, /Player 1 wins the match/)
+  assert.match(scene.ui.outro, /Player 1 wins the battle/)
   assert.deepEqual(scene.score, [2, 1])
   scene.nextRound()
   scene.update(0, 0)
@@ -331,7 +327,7 @@ test('two computer round wins end the match with a defeat', t => {
   }
   assert.deepEqual(scene.score, [0, 2])
   assert.match(scene.ui.outro, /Game over/)
-  assert.match(scene.ui.outro, /Computer wins the match/)
+  assert.match(scene.ui.outro, /Enemy wins the battle/)
   assert.equal(scene.canShoot(1), false)
 })
 
@@ -401,12 +397,6 @@ test('each side has its skirmisher kneeling and firing toward the other, the Ita
   assert.ok(scene.skirmishers.every(soldier => soldier.state === 'attack'))
   const views = scene.roundObjects.filter(view => view instanceof SideSoldierSprite)
   assert.deepEqual(views.map(view => view.art === italianRiflemanViews.side), [false, true], 'the Italian is drawn as the Italian rifleman')
-})
-
-test('the duel tells the player to destroy the enemy mortar', t => {
-  const scene = createScene(t)
-  scene.start()
-  assert.match(scene.ui.messageElement.textContent, /Destroy the enemy mortar\. Hold Space to charge, release to fire\./)
 })
 
 test('a hill rises between the mortars, which stand on level ground', async t => {

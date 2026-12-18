@@ -1,5 +1,5 @@
 import BodySprite from '/core/actor/sprites/BodySprite.js'
-import ArtClip from '/core/actor/sprites/ArtClip.js'
+import ArtClip, { atlasAssetSize } from '/core/actor/sprites/ArtClip.js'
 
 /** Standing and working poses share the first row. The next two rows contain each crew's fall. */
 export const mortarCrewArt = {
@@ -22,7 +22,8 @@ const italianClips = clips(0, 1), partisanClips = clips(3, 2)
 export default class MortarCrewSprite extends BodySprite {
   constructor(body, { italian = false, projection, camera }) {
     super(body, null, { projection, camera })
-    this.sheet = new ArtClip({ ...mortarCrewArt, clips: italian ? italianClips : partisanClips })
+    this.sheet = new ArtClip({ ...mortarCrewArt, clips: italian ? italianClips : partisanClips },
+      { gameAssets: camera?.gameAssets, assetSize: atlasAssetSize(mortarCrewArt.height * projection.length(.01), mortarCrewArt.height) })
     this.children.push(this.sheet)
   }
 

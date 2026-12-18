@@ -240,7 +240,29 @@ const geometryOf = path => {
   return meshes.length ? hash.digest('hex') : null
 }
 const copies = new Map()
+const phoneManifest = join(root, 'assets/phone.json')
+const phoneModels = new Set()
+const assetPaths = new Set(assets)
+for (const [sourceUrl, entry] of Object.entries(JSON.parse(readFileSync(phoneManifest, 'utf8')))) {
+  const source = sourceUrl.slice(1)
+  if (!assetPaths.has(source)) {
+    report(phoneManifest, 1, `missing phone asset source: ${sourceUrl}`)
+    continue
+  }
+  for (const { path } of entry.variants) {
+    const variant = path.slice(1)
+    if (!assetPaths.has(variant) || statSync(join(root, variant)).size >= statSync(join(root, source)).size) {
+      report(phoneManifest, 1, `phone asset must exist and be smaller than its source: ${path}`)
+      continue
+    }
+    if (!variant.endsWith('.glb')) continue
+    if (source.endsWith('.glb') && /-\d+-phone\.glb$/.test(variant) &&
+        geometryOf(join(root, variant)) === geometryOf(join(root, source))) phoneModels.add(variant)
+    else report(phoneManifest, 1, `phone GLB must keep its source geometry: ${path}`)
+  }
+}
 for (const model of assets.filter(path => path.startsWith('assets/models/') && path.endsWith('.glb'))) {
+  if (phoneModels.has(model)) continue
   const geometry = geometryOf(join(root, model))
   if (geometry) copies.set(geometry, [...copies.get(geometry) ?? [], model.slice('assets/models/'.length)])
 }

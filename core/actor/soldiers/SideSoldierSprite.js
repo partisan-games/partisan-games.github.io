@@ -1,5 +1,5 @@
 import BodySprite from '../sprites/BodySprite.js'
-import ArtClip from '../sprites/ArtClip.js'
+import ArtClip, { atlasAssetSize } from '../sprites/ArtClip.js'
 import BulletSprite from '../projectiles/BulletSprite.js'
 import GrenadeSprite from '../projectiles/GrenadeSprite.js'
 import MuzzleFlash, { flashWidths } from '../effects/MuzzleFlash.js'
@@ -31,10 +31,11 @@ const footsteps = ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep
  * every atlas his body's box, `bounds`, is as tall as his body and stands on its bottom.
  */
 export default class SideSoldierSprite extends BodySprite {
-  constructor(body, { art, projection, camera, z }) {
-    super(body, art.src, { projection, camera, z, hitReaction: false })
+  constructor(body, { art, projection, camera, z, gameAssets = camera?.gameAssets }) {
+    const size = part => atlasAssetSize(projection.length(body.size.height), part.bounds[3] - part.bounds[1])
+    super(body, art.src, { projection, camera, z, hitReaction: false, gameAssets, assetSize: gameAssets && size(art) })
     this.art = art
-    this.sheets = [art, ...art.parts ?? []].map(part => new ArtClip(part))
+    this.sheets = [art, ...art.parts ?? []].map(part => new ArtClip(part, { gameAssets, assetSize: gameAssets && size(part) }))
     this.children.push(...this.sheets)
     const muzzle = this.sheetOf('attack')?.art.clips.attack.muzzle ?? this.sheetOf('crouchAttack')?.art.clips.crouchAttack.muzzle
     if (muzzle) {

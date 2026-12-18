@@ -96,7 +96,8 @@ export default class CamacScene extends Scene2D {
     this.camera = new BoatCamera()
     this.cameraX = 0
     if (!this.controllers.includes(this.keys)) this.controllers.push(this.keys)
-    this.obala = new Obala(canvas2d, stage.coast, { start: this.startX, length: stage.length, sides: stage.sides })
+    this.obala = new Obala(canvas2d, stage.coast, { start: this.startX, length: stage.length, sides: stage.sides,
+      gameAssets: this.gameAssets })
     /** Where the stage ends, in pixels: at its pier, or ahead on the open sea. */
     this.finishX = this.startX + stage.length
     this.encounter = new SBoatEncounter({ scene: this, target: this.player, start: this.startX, length: stage.length,

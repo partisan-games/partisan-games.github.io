@@ -16,9 +16,16 @@ const loaded = new Map()
 /** The game that last asked for each model, counted from the page's first. */
 const askedIn = new Map()
 let game = 0
+let gameAssets
 
 shareCache({
-  opening: () => game++,
+  opening: assets => {
+    game++
+    gameAssets = assets
+  },
+  closing: () => {
+    gameAssets = null
+  },
   opened: () => {
     for (const [key, asker] of askedIn) if (asker < game) {
       askedIn.delete(key)
@@ -29,7 +36,7 @@ shareCache({
 })
 
 // the whole description: one file prepared at two sizes (a propeller on different planes) is two models
-const keyOf = model => JSON.stringify(Object.keys(model).sort().map(key => [key, model[key]]))
+const keyOf = model => JSON.stringify([gameAssets?.width ?? 0, Object.keys(model).sort().map(key => [key, model[key]])])
 
 /** Check public catalogue membership without importing its stories or blocking existing model requests. */
 let catalogModels
@@ -51,7 +58,8 @@ export function requestModel(model) {
   askedIn.set(key, game)
   if (!loads.has(key)) {
     // loadModel rewrites the file of the object it gets.
-    const pending = isDev && model.catalogId !== undefined ? loadCatalogModel({ ...model }) : loadModel({ ...model })
+    const params = { ...model, gameAssets }
+    const pending = isDev && model.catalogId !== undefined ? loadCatalogModel(params) : loadModel(params)
     const load = pending
       .then(mesh => {
         // a load forgotten while it ran serves only those who awaited it

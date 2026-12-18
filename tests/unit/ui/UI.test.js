@@ -102,24 +102,7 @@ test('switching games does not add a full screen button', () => {
   last.end()
 })
 
-test('several paid pictures to choose from share one token by the title; each paid button shows its own', () => {
-  const ui = new UI(fakeScene)
-  ui.showScreen('start', `<div><h2>Choose</h2>${'<label data-paid><input type="image"></label>'.repeat(4)}</div>`)
-  ui.markPaid()
-  ui.markPaid()
-  assert.equal(document.querySelectorAll('#modal .price').length, 1, 'one token, also when marked again')
-  assert.ok(document.querySelector('#modal h2 .price'))
-  ui.showScreen('start', `<div><h2>Choose mode</h2>${'<button data-paid>Mode</button>'.repeat(2)}</div>`)
-  ui.markPaid()
-  assert.equal(document.querySelectorAll('#modal button .price').length, 2)
-  const price = document.querySelector('#modal button .price')
-  assert.equal(price.firstElementChild.tagName, 'IMG', 'the coin first, then its count (owner, 2026-12-06)')
-  assert.equal(price.textContent, '× 1')
-  assert.equal(document.querySelectorAll('#modal h2 .price').length, 0)
-  ui.end()
-})
-
-test('a start screen with no token left still shows the price, says why Start cannot be pressed, and stops saying it once one comes', async t => {
+test('a start screen with no token left says why Start cannot be pressed, and stops saying it once one comes', async t => {
   const { admission } = await import('/core/io/admission.js')
   const { uiTexts } = await import('/ui/texts.js')
   let left = 0
@@ -127,7 +110,6 @@ test('a start screen with no token left still shows the price, says why Start ca
   const ui = new UI(fakeScene)
   ui.renderStartScreen()
   assert.ok(document.querySelector('#start').disabled)
-  assert.match(document.querySelector('#start .price').textContent, /^× 1$/)
   assert.equal(document.querySelector('#modal .no-coins').textContent, uiTexts.noCoins)
   left = 3
   ui.markPaid()

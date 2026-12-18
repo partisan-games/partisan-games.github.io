@@ -23,8 +23,8 @@ const womenPlaces = [2, 5]
 
 /** Partisans file over the wreck of the Jablanica bridge, between the German and the Chetnik stages. */
 export default class BridgeCrossing {
-  constructor({ width, height }) {
-    this.background = new Background(picture.src)
+  constructor({ width, height, gameAssets }) {
+    this.background = new Background(picture.src, gameAssets)
     const across = width / picture.width, down = height / picture.height
     const pxPerMeter = picture.pxPerMeter * down
     const projection = sideProjection({ pxPerMeter, groundY: height })

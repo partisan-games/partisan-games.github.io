@@ -76,7 +76,7 @@ export default class BunkerScene extends Scene2D {
       .filter(p => !najdaljeTacke.some(tacka => tacka.x === p.x && tacka.y === p.y))
       .map(p => new Mina(p))
     this.add(this.bunker, this.mitraljezac, this.gunnerView, this.player, this.playerView, ...this.mine)
-    this.background = new Scenery({ yard, actors: [
+    this.background = new Scenery({ yard, gameAssets: this.gameAssets, actors: [
       { ...this.projection.point(this.player), radius: 65 },
       { x: this.bunker.x, y: this.bunker.y, radius: 170 },
       ...this.mine.map(({ x, y }) => ({ x, y, radius: 32 })),

@@ -1,0 +1,116 @@
+[
+  {
+    "files": [
+      "images/background/ustanak-mirno/grahovo.webp",
+      "images/background/ustanak-mirno/niksic.webp",
+      "images/background/ustanak-mirno/vilusi.webp"
+    ],
+    "widths": [512, 1024],
+    "pixel": true
+  },
+  {
+    "files": [
+      "images/background/otpisani/bulevar-kralja-aleksandra.webp",
+      "images/background/otpisani/kalemegdan.webp",
+      "images/background/otpisani/savski-most.webp",
+      "images/background/otpisani/terazije.webp"
+    ],
+    "widths": [1758, 3750]
+  },
+  {
+    "files": [
+      "images/background/razrusen-grad-ww2-pixel.webp",
+      "images/background/bihac-ww2-pixel.webp",
+      "images/background/drvar-spring-1944-pixel.webp",
+      "images/background/uzice-ww2-pixel.webp",
+      "images/background/srem-crno-belo/jesen-1944.webp",
+      "images/background/srem-crno-belo/batina.webp",
+      "images/background/srem-crno-belo/prolece-1945.webp",
+      "images/background/batina-1944/clouds.webp",
+      "images/background/neretva-zima/nemci.webp",
+      "images/background/neretva-mirno/cetnici.webp",
+      "images/background/neretva-late-winter-1943-pixel.webp",
+      "images/game-ready/scenery/vis/baza.webp",
+      "images/game-ready/scenery/franjo-kluz/aerodrom.webp",
+      "images/game-ready/scenery/franjo-kluz/ruina.webp"
+    ],
+    "widths": [512, 1024]
+  },
+  {
+    "files": [
+      "images/background/camac-solta-coasts.png",
+      "images/background/camac-solta.png",
+      "images/background/camac-vis-kanal.png",
+      "images/background/camac-vis-luka.png",
+      "images/background/vis-ocean-redraw.webp"
+    ],
+    "widths": [448, 576]
+  },
+  {
+    "files": [
+      "images/background/krupanj-mirno/zemlja.webp",
+      "images/background/krupanj-mirno/trava.webp",
+      "images/background/krupanj-mirno/hrast.webp",
+      "images/background/krupanj-mirno/zbun-bocno.webp",
+      "images/background/krupanj-mirno/grab.webp",
+      "images/background/ustanak-mirno/tlo.png",
+      "images/background/ustanak-mirno/zid.png",
+      "images/background/ustanak-mirno/ivica.png",
+      "images/game-ready/scenery/do-trsta/kuca-07.webp",
+      "images/game-ready/scenery/do-trsta/kuca-04.webp",
+      "images/game-ready/scenery/crkva-do-trsta.webp",
+      "images/game-ready/scenery/neretva-crater.webp"
+    ],
+    "widths": [128, 256, 384]
+  },
+  {
+    "files": [
+      "images/game-ready/vojnici/partizanski-strelac-standard.webp",
+      "images/game-ready/vojnici/partizanski-strelac-standing.webp",
+      "images/game-ready/vojnici/italijanski-strelac-hod.webp",
+      "images/game-ready/vojnici/italijanski-strelac-standing.webp",
+      "images/game-ready/vojnici/italijanski-strelac-reactions.webp",
+      "images/game-ready/vojnici/italijanski-strelac-run.webp",
+      "images/game-ready/vojnici/italijanski-strelac-sprites.webp",
+      "images/game-ready/vojnici/partisan-bearer.webp",
+      "images/game-ready/vojnici/italian-bearer.webp",
+      "images/game-ready/avioni/fiat-cr42-states.webp",
+      "images/game-ready/avioni/imam-ro57-states.webp",
+      "images/game-ready/vojnici/otpisani-strazar-bocno.webp",
+      "images/game-ready/vojnici/otpisani-automatar-bocno.webp",
+      "images/game-ready/vojnici/otpisani-mitraljezac-bocno.webp",
+      "images/game-ready/vozila/sdkfz251-sprites.webp",
+      "images/game-ready/vozila/sdkfz222-sprites.webp",
+      "images/game-ready/tenkovi/t34-85-brigade-layers.webp",
+      "images/game-ready/tenkovi/t34-85-brigade-armor-hits.webp",
+      "images/game-ready/tenkovi/m15-42-layers.webp",
+      "images/game-ready/tenkovi/m15-42-armor-hits.webp",
+      "images/game-ready/tenkovi/stug-iii-layers.webp",
+      "images/game-ready/tenkovi/stug-iii-armor-hits.webp",
+      "images/game-ready/tenkovi/panzer-iv-layers.webp",
+      "images/game-ready/tenkovi/panzer-iv-armor-hits.webp",
+      "images/game-ready/artiljerija/minobacac/posada-sprites.webp",
+      "images/game-ready/efekti/dim-pramenovi/sprites.webp"
+    ],
+    "scale": 0.5,
+    "nearest": true,
+    "lossless": true
+  },
+  {
+    "files": [
+      "images/textures/terrain/concrete.jpg",
+      "images/textures/terrain/asphalt.jpg",
+      "images/textures/vehicles/renault-ft-base.webp"
+    ],
+    "widths": [256]
+  },
+  {
+    "files": [
+      "models/building/drvar-church/church.glb",
+      "models/aircraft/ju52/model.glb",
+      "models/nature/trees/oak.glb",
+      "models/vehicle/truck/opel-blitz/model.glb"
+    ],
+    "widths": [256, 512]
+  }
+]

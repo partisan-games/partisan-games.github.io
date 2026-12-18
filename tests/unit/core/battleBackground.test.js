@@ -74,6 +74,22 @@ test('a battlefield where nothing burns is not heard burning', () => {
   assert.deepEqual(playing, [false])
 })
 
+test('a smaller battlefield only scales source coordinates, leaving ground and fire in place', async() => {
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  Object.assign(canvas2d, { width: 640, height: 360 })
+  viewport.required = null
+  const draws = []
+  const canvas = { getContext: () => ({ drawImage: (...args) => draws.push(args.slice(1)) }) }
+  const place = { ...places.grahovo, props: [], paintedSmoke: false }
+  const background = new BattleBackground(canvas, place, { groundY: 290 })
+  background.drawOnGround({ naturalWidth: 1536, naturalHeight: 1024 }, 1536, 1024)
+  background.drawOnGround({ naturalWidth: 512, naturalHeight: 341 }, 1536, 1024)
+  assert.deepEqual(draws.slice(2).map(call => call.slice(4)), draws.slice(0, 2).map(call => call.slice(4)))
+  assert.equal(draws[2][2], 512)
+  assert.equal(draws[3][1], place.ground * 341)
+  assert.equal(background.toCanvas(0, place.height * place.ground).y, 290)
+})
+
 function layerLoading(t, response = { ok: true, json: async() => ({ width: 1536, height: 1024 }) }) {
   const images = []
   t.mock.method(globalThis, 'fetch', async() => response)

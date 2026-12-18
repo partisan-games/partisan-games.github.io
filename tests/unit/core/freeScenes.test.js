@@ -29,12 +29,12 @@ test('a tour with an intro starts and replays without consulting an empty or una
     scene.session.ready()
     scene.ui.renderStartScreen()
     assert.equal(document.querySelector('#start').disabled, false)
-    assert.equal(document.querySelectorAll('[data-paid], .price').length, 0)
+    assert.equal(document.querySelectorAll('[data-paid]').length, 0)
     await scene.play('chosen')
     assert.equal(scene.session.state, 'running')
     scene.defeat('Finished')
     assert.equal(document.querySelector('#play-again').disabled, false)
-    assert.equal(document.querySelectorAll('[data-paid], .price').length, 0)
+    assert.equal(document.querySelectorAll('[data-paid]').length, 0)
     scene.end()
   }
   assert.equal(charge.mock.callCount(), 0)
@@ -51,12 +51,10 @@ test('2D and 3D games retain token pricing; an empty wallet cannot start them', 
   const paid = new Scene({ canvas: document.createElement('canvas'), goal: 'Start', disableEvents: true })
   paid.session.ready()
   paid.ui.renderStartScreen()
-  assert.equal(document.querySelectorAll('.price').length, 1)
+  assert.ok(document.querySelector('#start.paid'))
   await paid.play()
   assert.equal(charge.mock.callCount(), 1)
   paid.defeat('Finished')
-  // playing again opens the start screen, whose Start takes the token: one price for one charge
-  assert.equal(document.querySelectorAll('#play-again .price').length, 0)
   assert.equal(document.querySelector('#play-again').disabled, false)
   paid.end()
   left = 0

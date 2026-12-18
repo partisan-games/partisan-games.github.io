@@ -70,17 +70,17 @@ const LANDSCAPES = {
 
 /** Decorative scenery has no collision targets or simulation of its own. */
 export default class Route extends GameObject2D {
-  constructor({ groundY, distance, length }) {
+  constructor({ groundY, distance, length, gameAssets }) {
     super(null)
     this.groundY = groundY
     this.distance = distance
     this.stageLength = length / stages.length
     this.roadHeight = Math.min(140, Math.max(64, viewport.height * .16))
-    this.forest = new GameObject2D('game-ready/scenery/shumarak.webp', { width: 250, visible: false })
+    this.forest = new GameObject2D('game-ready/scenery/shumarak.webp', { width: 250, visible: false, gameAssets })
     this.buildings = [
-      new GameObject2D('game-ready/scenery/do-trsta/kuca-07.webp', { width: 72, visible: false }),
-      new GameObject2D('game-ready/scenery/do-trsta/kuca-04.webp', { width: 90, visible: false }),
-      new GameObject2D('game-ready/scenery/crkva-do-trsta.webp', { width: 78, visible: false }),
+      new GameObject2D('game-ready/scenery/do-trsta/kuca-07.webp', { width: 72, visible: false, gameAssets }),
+      new GameObject2D('game-ready/scenery/do-trsta/kuca-04.webp', { width: 90, visible: false, gameAssets }),
+      new GameObject2D('game-ready/scenery/crkva-do-trsta.webp', { width: 78, visible: false, gameAssets }),
     ]
     this.children.push(this.forest, ...this.buildings)
     this.clouds = []

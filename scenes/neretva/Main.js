@@ -101,8 +101,8 @@ export default class NeretvaScene extends Scene2D {
     this.defender = viewerTarget(this.health)
     this.preostaloVreme = holdTime
     this.chetniks = this.army('cetnici')
-    this.crossing = new BridgeCrossing({ width: this.width, height: this.height })
-    this.battlefield = new Battlefield()
+    this.crossing = new BridgeCrossing({ width: this.width, height: this.height, gameAssets: this.gameAssets })
+    this.battlefield = new Battlefield(this.gameAssets)
     this.manTrenches(this.army('nemci'))
     // Ju 87s attack the crossing while the Germans hold the trenches
     const projection = sideProjection({ pxPerMeter: planePxPerMeter, groundY: viewport.height * view.rows.near })
@@ -119,7 +119,7 @@ export default class NeretvaScene extends Scene2D {
     const { kind, ...army } = armies[faction]
     return {
       ...army,
-      background: new Background(armyBackgrounds[faction]),
+      background: new Background(armyBackgrounds[faction], this.gameAssets),
       near: this.praviSvabe(8, sideProjection({ pxPerMeter, groundY: viewport.height * view.rows.near }), { scale: 1, faction, kind }),
       far: this.praviSvabe(12, sideProjection({ pxPerMeter: pxPerMeter / 2, groundY: viewport.height * view.rows.far }),
         { scale: .5, faction, kind }),

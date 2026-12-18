@@ -8,6 +8,8 @@ const caches = new Set()
 /** `cache` is told of the games: `opening()` before one asks for anything, `opened()` once it has. */
 export const shareCache = cache => caches.add(cache)
 
-export const gameOpening = () => caches.forEach(cache => cache.opening?.())
+export const gameOpening = gameAssets => caches.forEach(cache => cache.opening?.(gameAssets))
 
 export const gameOpened = () => caches.forEach(cache => cache.opened?.())
+
+export const gameClosing = () => caches.forEach(cache => cache.closing?.())

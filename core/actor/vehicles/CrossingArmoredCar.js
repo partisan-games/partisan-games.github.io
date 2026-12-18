@@ -1,6 +1,7 @@
 import CrossingVehicle from '/core/actor/vehicles/CrossingVehicle.js'
 import VehicleGun from '/core/gameplay/VehicleGun.js'
 import ActorAtlas from '/core/actor/sprites/ActorAtlas.js'
+import { atlasAssetSize } from '/core/actor/sprites/ArtClip.js'
 import { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
 import Sound from '/core/io/audio/SoundSource.js'
@@ -28,12 +29,13 @@ export default class CrossingArmoredCar extends CrossingVehicle {
     const { size, speed } = gunCarrierKinds[kind]
     super({ ...place, speed, length: size.length, durability: kind, gun: new VehicleGun(guns[kind]) })
     this.picture = gunCarrierPictures[kind]
-    this.sheet = new ActorAtlas(this.picture)
+    this.height = size.height * this.pixelsPerMeter
+    this.sheet = new ActorAtlas(this.picture, { gameAssets: this.camera?.gameAssets,
+      assetSize: atlasAssetSize(this.height, this.picture.bounds[3] - this.picture.bounds[1]) })
     this.children.push(this.sheet)
     this.shotSound = new Sound(gunSounds.burst.shot, { profile: 'rifle', spatial: { getPosition: () => ({ x: this.x, y: this.feet }) } })
     this.sounds = [this.shotSound]
     this.onShot = onShot
-    this.height = size.height * this.pixelsPerMeter
   }
 
   fire() {

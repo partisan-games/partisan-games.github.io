@@ -4,6 +4,7 @@ import { exitedLeftFully, offScreen } from '/core/utils/bounds.js'
 import Vector from '../../Vector.js'
 import { origins, FPS } from '../../constants.js'
 import { assets } from '/config.js'
+import { assetVariant } from '/core/io/phoneAssets.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 export default class GameObject2D {
@@ -12,10 +13,12 @@ export default class GameObject2D {
   constructor(src, {
     width, height, x = 200, y = 200, z = 0, scale = 1, speed = 0, flammable = false, origin = origins.center,
     flipY = 1, flipX = 1, scaleX = 1, scaleY = 1, shadow = false, debug = false, alive = true, smoky = false, visible = true,
-    tunedFps = FPS,
+    tunedFps = FPS, gameAssets, assetSize,
   } = {}) {
     this.tunedFps = tunedFps // the frame rate its per-frame values, such as friction, were tuned at
     this.position = new Vector(x, y, z)
+    this.gameAssets = gameAssets
+    this.assetSize = assetSize ?? (gameAssets && { width: (width ?? 0) * viewport.scale, height: (height ?? 0) * viewport.scale })
     if (src) this.loadImage(src, width, height, scale)
     else {
       this.width = width || 10
@@ -55,17 +58,34 @@ export default class GameObject2D {
   onload() {} // for subclasses
 
   setImage(src) {
-    this.image.src = assets.images + src
+    const path = assets.images + src
+    this.sourceImagePath = path
+    this.imageVariant = assetVariant(path, this.gameAssets, this.assetSize)
+    this.image.src = this.imageVariant?.url ?? path
+  }
+
+  get sourceWidth() {
+    return this.imageVariant?.sourceWidth ?? this.image.naturalWidth
+  }
+
+  get sourceHeight() {
+    return this.imageVariant?.sourceHeight ?? this.image.naturalHeight
+  }
+
+  sourceRect(x, y, width, height) {
+    if (!this.imageVariant) return [x, y, width, height]
+    const sx = this.imageVariant.width / this.sourceWidth, sy = this.imageVariant.height / this.sourceHeight
+    return [x * sx, y * sy, width * sx, height * sy]
   }
 
   setSize = (width, height, scale) => {
     if (!width && !height) {
-      this.width = this.image.naturalWidth * scale
-      this.height = this.image.naturalHeight * scale
+      this.width = this.sourceWidth * scale
+      this.height = this.sourceHeight * scale
     } else if (width && !height)
-      this.height = (width / this.image.naturalWidth) * this.image.naturalHeight
+      this.height = (width / this.sourceWidth) * this.sourceHeight
     else if (!width && height)
-      this.width = (height / this.image.naturalHeight) * this.image.naturalWidth
+      this.width = (height / this.sourceHeight) * this.sourceWidth
   }
 
   get diagonal() {

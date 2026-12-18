@@ -44,6 +44,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
     },
     ui: { scoreUI: (label, value) => `${label} ${value}` },
     arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst, loadThrow: Kraljevo.prototype.loadThrow,
+    addFighter: Kraljevo.prototype.addFighter,
     sendPanzers: Kraljevo.prototype.sendPanzers, prepare: Kraljevo.prototype.prepare,
   }
   t.after(() => {

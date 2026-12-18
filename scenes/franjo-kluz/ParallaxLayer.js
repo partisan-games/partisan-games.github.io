@@ -1,4 +1,5 @@
 import { assets } from '/config.js'
+import { assetVariant } from '/core/io/phoneAssets.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 
 /**
@@ -15,15 +16,22 @@ export default class ParallaxLayer {
     this.position = { z }
     this.sprites = Array.from({ length: count }, () => ({ x: Math.random() * viewport.width, y: 0 }))
     this.image = new Image()
+    const path = assets.images + src
+    const variant = assetVariant(path, camera.gameAssets, { width: camera.gameAssets?.width, minScale: .65 })
     this.imageLoaded = new Promise(resolve => {
       this.image.onload = () => {
         this.sprites.forEach(sprite => {
-          sprite.y = place(this.image.naturalHeight)
+          sprite.y = place(this.height)
         })
         resolve(this.image)
       }
     })
-    this.image.src = assets.images + src
+    this.variant = variant
+    this.image.src = variant?.url ?? path
+  }
+
+  get height() {
+    return this.variant?.sourceHeight ?? this.image.naturalHeight
   }
 
   update(dt) {
@@ -33,7 +41,8 @@ export default class ParallaxLayer {
   /** Drawn inside the camera's translation, so it adds the camera back to place each sprite on the screen. */
   render() {
     if (!this.image.naturalWidth) return
-    const { naturalWidth: width, naturalHeight: height } = this.image
+    const width = this.variant?.sourceWidth ?? this.image.naturalWidth
+    const { height } = this
     const span = viewport.width + width
     const left = this.camera.cameraX
     ctx.save()

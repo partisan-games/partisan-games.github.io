@@ -24,7 +24,7 @@ export function damageVisible(view) {
 
 /** Until the replacement loads keep the previous body, rather than drawing an empty object. */
 export function bodyImage(body) {
-  const wreck = body.dead && wreckFor(body.image?.src)
+  const wreck = body.dead && wreckFor(body.sourceImagePath ?? body.image?.src)
   if (wreck?.complete && wreck.naturalWidth > 0) return wreck
   const target = body.body ?? body.damageBody
   const heavy = target?.alive && target.health.current < target.health.maximum / 4 && body.heavyArt?.image

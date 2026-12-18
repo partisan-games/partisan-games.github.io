@@ -29,6 +29,14 @@ const css = /* css */`
     opacity: .4;
     pointer-events: none;
   }
+  /* the arrows in one row in the middle of the bottom edge, between the corners (owner) */
+  .joystick.arrow-pad.centered {
+    left: 50%;
+    translate: -50% 0;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    grid-auto-flow: column;
+  }
   /* the cross of four arrows, kept in reserve for a game that asks for it (owner) */
   .joystick.arrow-pad {
     width: auto;
@@ -137,13 +145,15 @@ const defaultIcons = { jump: icons.jump }
 export default class Touch {
   /**
    * `arrows` are the ways of the ring a game uses: one it does not use stays off, however the thumb pushes. A game
-   * with `arrowPad` shows the cross of arrows kept in reserve instead of the ring, only the arrows it uses; one with
-   * `leftFire` has a second fire button over the ring.
+   * with `arrowPad` shows the cross of arrows kept in reserve instead of the ring, only the arrows it uses, or with
+   * `centerArrows` those arrows in one row in the middle of the bottom edge; one with `leftFire` has a second fire
+   * button over the ring.
    */
   constructor({ useJoystick, arrows = directions, buttonDict, enabled = true, toggleRun = false, arrowPad = false,
-    leftFire = false }) {
+    centerArrows = false, leftFire = false }) {
     this.arrows = arrows
     this.arrowPad = arrowPad
+    this.centerArrows = centerArrows
     this.leftFire = leftFire
     /**
      * How far the thumb pushes the ring each way past its dead middle, `x` and `y` from -1 to 1, down and right
@@ -236,6 +246,7 @@ export default class Touch {
     document.body.appendChild(this.joystick)
     if (this.arrowPad) {
       this.joystick.classList.add('arrow-pad')
+      this.joystick.classList.toggle('centered', this.centerArrows)
       directions.filter(way => this.arrows.includes(way)).forEach(way => this.addArrow(way))
       return
     }
@@ -255,7 +266,7 @@ export default class Touch {
     const element = document.createElement('button')
     element.className = 'joystick-btn'
     element.innerHTML = icons[way]
-    Object.assign(element.style, { gridRow: arrowPlaces[way].row, gridColumn: arrowPlaces[way].col })
+    if (!this.centerArrows) Object.assign(element.style, { gridRow: arrowPlaces[way].row, gridColumn: arrowPlaces[way].col })
     this.addBtnEvents(element, way)
     this.joystick.appendChild(element)
   }

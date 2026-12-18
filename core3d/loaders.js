@@ -8,8 +8,15 @@ import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
 import { pixelate } from '/core3d/assets/pixelArt.js'
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js'
+import { assetUrl } from '/core/io/phoneAssets.js'
 
 const textureLoader = new THREE.TextureLoader()
+
+function modelAsset(url, gameAssets) {
+  if (!gameAssets) return url
+  const prefix = location.origin !== 'null' && url.startsWith(location.origin + '/') ? location.origin : ''
+  return prefix + assetUrl(url.slice(prefix.length), gameAssets, { width: gameAssets.width > 800 ? 512 : 256 })
+}
 
 const getScale = (mesh, newHeight) => {
   const height = getHeight(mesh)
@@ -29,10 +36,10 @@ const createGroup = model => {
  * (linear, as glTF writes it) and its `map`, a picture under the models folder drawn on the UVs and sampling of the
  * picture it replaces (or glTF defaults for a bare material), sharp when `pixelated`; `channel` may select a separate UV layout.
  */
-async function repaint(model, materials) {
+async function repaint(model, materials, gameAssets) {
   const pictures = new Map()
   const picture = path => {
-    if (!pictures.has(path)) pictures.set(path, textureLoader.loadAsync(`${assets.models}${path}`))
+    if (!pictures.has(path)) pictures.set(path, textureLoader.loadAsync(modelAsset(assets.models + path, gameAssets)))
     return pictures.get(path)
   }
   const named = new Set()
@@ -59,7 +66,7 @@ async function repaint(model, materials) {
   }))
 }
 
-const prepareMesh = async({ model: imported, file, size = 2, texture, materials, markings, pixelated, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
+const prepareMesh = async({ model: imported, file, size = 2, texture, materials, markings, pixelated, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill, gameAssets }) => {
   let model = imported
   if (fitVisible) {
     // Keep the imported rig's scale and bind matrices intact. Its visible skin can be offset from its skeleton.
@@ -78,8 +85,8 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, materials,
   if (shouldCenter) centerMesh(model)
   if (shouldAdjustHeight) adjustHeight(model)
 
-  if (materials) await repaint(imported, materials)
-  const map = texture ? await textureLoader.loadAsync(`${assets.textures}${texture}`) : null
+  if (materials) await repaint(imported, materials, gameAssets)
+  const map = texture ? await textureLoader.loadAsync(modelAsset(assets.textures + texture, gameAssets)) : null
 
   model.traverse(child => {
     if (child.isMesh) {
@@ -144,18 +151,20 @@ const dracoDecoder = '/libs/three/examples/jsm/libs/draco/'
 let dracoLoader
 
 /** A GLTF loader that also reads Draco-compressed geometry, its decoder shared and fetched only by a model that has it. */
-async function gltfLoader() {
+async function gltfLoader(gameAssets) {
   const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'),
     import('three/examples/jsm/loaders/DRACOLoader.js')])
   dracoLoader ??= new DRACOLoader().setDecoderPath(dracoDecoder)
-  return new GLTFLoader().setDRACOLoader(dracoLoader)
+  const manager = gameAssets ? new THREE.LoadingManager().setURLModifier(url => modelAsset(url, gameAssets)) : undefined
+  return new GLTFLoader(manager).setDRACOLoader(dracoLoader)
 }
 
 export async function loadGlb(params) {
-  const url = `${assets.models}${params.file}`
+  const { gameAssets } = params
+  const url = modelAsset(assets.models + params.file, gameAssets)
   // its clips go with its scene, as a copy keeps them
-  const model = await parsedOnce(url, async() => {
-    const { scene, animations } = await (await gltfLoader()).loadAsync(url)
+  const model = await parsedOnce(JSON.stringify([url, gameAssets?.width]), async() => {
+    const { scene, animations } = await (await gltfLoader(gameAssets)).loadAsync(url)
     return Object.assign(scene, { animations })
   })
   return await prepareMesh({ model, animations: model.animations, ...params })
@@ -174,7 +183,7 @@ export async function loadMd2(params) {
   const { MD2Loader } = await import('three/examples/jsm/loaders/MD2Loader.js')
 
   const loader = new MD2Loader()
-  const map = await textureLoader.loadAsync(`${assets.models}${texture}`)
+  const map = await textureLoader.loadAsync(modelAsset(assets.models + texture, params.gameAssets))
   const geometry = await loader.loadAsync(`${assets.models}${file}`)
   const { animations } = geometry
   const material = new THREE.MeshLambertMaterial({ map })
@@ -213,12 +222,13 @@ function parsedOnce(key, parse) {
 }
 
 /** An FBX model, its pictures found by `texture`, else in its own folder. */
-async function parseFbx(file, texture) {
+async function parseFbx(file, texture, gameAssets) {
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const manager = new THREE.LoadingManager()
-  manager.setURLModifier(texture
+  const resolve = texture
     ? url => /\.(jpe?g|png|tga)$/i.test(url) ? assets.textures + texture : url
-    : fromOwnFolder(assets.models + file.slice(0, file.lastIndexOf('/') + 1)))
+    : fromOwnFolder(assets.models + file.slice(0, file.lastIndexOf('/') + 1))
+  manager.setURLModifier(url => modelAsset(resolve(url), gameAssets))
   return new FBXLoader(manager).loadAsync(`${assets.models}${file}`)
 }
 
@@ -239,8 +249,8 @@ function ownCopy(model) {
 }
 
 export async function loadFbx(params) {
-  const { file = 'model.fbx', doubleSide, alphaTest } = params
-  const model = await parsedOnce(`${file} ${params.texture ?? ''}`, () => parseFbx(file, params.texture))
+  const { file = 'model.fbx', texture, doubleSide, alphaTest, gameAssets } = params
+  const model = await parsedOnce(JSON.stringify([file, texture, gameAssets?.width]), () => parseFbx(file, texture, gameAssets))
 
   // fix holes in model, in every material of a part that has several
   if (doubleSide) model.traverse(child => {

@@ -353,7 +353,7 @@ export default class FpsAirportScene extends Scene3D {
       return tower
     })
     const lampAt = tower => tower.aims[0].getWorldPosition(new Vector3())
-    const bunker = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' })
+    const bunker = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg', gameAssets: this.gameAssets })
     const bunkers = bunkerPosts.map((post, i) => standing(i ? bunker.clone(true) : bunker, post, -Math.PI / 2))
     this.bunkerFloors = worldQueries(bunkers)
     this.searchlights = new Searchlights(this.scene)

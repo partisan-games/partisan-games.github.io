@@ -1,3 +1,6 @@
+/** Metres a second at which a reserve hurries to the fallen crewman's place, twice his walk (owner, 2026-12-18). */
+export const reliefSpeed = 2
+
 /**
  * Who serves one side's mortar (owner, 2026-11-30): its `crew`, and when he falls, the first of the `reserves` still
  * standing, who leaves his post for the crewman's place. There `onArrive(man)` makes him the new crewman and gives
@@ -30,6 +33,7 @@ export default class CrewRelief {
     if (!this.runner) return
     this.reserves.splice(this.reserves.indexOf(this.runner), 1)
     this.runner.yaw = this.post < this.runner.x ? Math.PI : 0
+    this.runner.speed = reliefSpeed
     this.runner.setState('move')
   }
 }

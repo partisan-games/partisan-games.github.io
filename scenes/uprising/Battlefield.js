@@ -8,14 +8,14 @@ export const landscapeFilter = 'saturate(125%) brightness(106%) contrast(104%)'
 /** The places of the 1941 uprising on Sava Kovačević's path, one for each round (owner's decision), for BattleBackground. */
 export const places = {
   grahovo: {
-    label: 'Grahovo, 1941',
+    label: 'Grahovo, 1941', name: 'Grahovo',
     src: 'background/ustanak-mirno/grahovo.webp', width: 768, height: 512, ground: 852 / 1024,
     paintedSmoke: true, preserveAspect: true,
     props: [{ id: 'italian-fallen-side', x: 557, y: 753, scale: .41, flip: true }],
     ...burning(220, 387, .25, .6, 1.6),
   },
   vilusi: {
-    label: 'Vilusi, 1941',
+    label: 'Vilusi, 1941', name: 'Vilusi',
     src: 'background/ustanak-mirno/vilusi.webp', width: 768, height: 512, ground: 854 / 1024,
     paintedSmoke: true, preserveAspect: true,
     props: [
@@ -26,7 +26,7 @@ export const places = {
     ...burning(1320, 522, .25, 2.2, 2.9),
   },
   niksic: {
-    label: 'Nikšić area, 1941',
+    label: 'Nikšić area, 1941', name: 'Nikšić',
     src: 'background/ustanak-mirno/niksic.webp', width: 768, height: 512, ground: 798 / 1024,
     paintedSmoke: true, preserveAspect: true,
     props: [
@@ -42,18 +42,20 @@ export const placeOrder = ['grahovo', 'vilusi', 'niksic']
 
 /** The background of each round, with the front layer of earth that shells cut into. */
 export default class Battlefield {
-  constructor({ canvas, groundY, wind, terrain }) {
+  constructor({ canvas, groundY, wind, terrain, gameAssets }) {
     this.canvas = canvas
     this.ctx = canvas.getContext('2d')
     this.wind = wind
     this.time = 0
     this.groundY = groundY
+    this.gameAssets = gameAssets
     /** The places made so far, in their order: each round makes the next, so its pictures load while this one is fought. */
     this.places = []
     this.audioChildren = this.places
     /** Every match, a new battlefield, begins at Grahovo, as its report says, and each round moves on to the next place. */
     this.nextPlace = 0
-    this.ground = new GroundLayer({ width: viewport.width, height: viewport.height, floorY: terrain.floorY, surface: terrain.surface })
+    this.ground = new GroundLayer({ width: viewport.width, height: viewport.height, floorY: terrain.floorY, surface: terrain.surface,
+      gameAssets })
     terrain.view = this.ground
     this.picture = document.createElement('canvas')
     this.showNextPlace()
@@ -62,7 +64,7 @@ export default class Battlefield {
   /** The place of round `index` in the sequence, made the first time it is asked for. */
   placeAt(index) {
     this.places[index] ??= new BattleBackground(this.canvas, places[placeOrder[index]],
-      { groundY: this.groundY, pictureFilter: landscapeFilter })
+      { groundY: this.groundY, pictureFilter: landscapeFilter, gameAssets: this.gameAssets })
     return this.places[index]
   }
 

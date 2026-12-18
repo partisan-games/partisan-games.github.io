@@ -43,8 +43,9 @@ export default function renderLayers(ctx, images, layout, elapsed, {
     ctx.drawImage(images.actors, frame * cell, actor.row * cell, cell, cell,
       actor.x - actor.anchor[0], actor.y - actor.anchor[1], cell, cell)
     // Restore the unchanged foreground sandbags over the observer's waist.
+    const sx = (images.base.naturalWidth ?? width) / width, sy = (images.base.naturalHeight ?? height) / height
     for (const [x, y, w, h] of actor.occlusion || [])
-      ctx.drawImage(images.base, x, y, w, h, x, y, w, h)
+      ctx.drawImage(images.base, x * sx, y * sy, w * sx, h * sy, x, y, w, h)
   }
   ctx.restore()
 }

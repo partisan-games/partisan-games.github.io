@@ -20,6 +20,7 @@
     "probe": "node scripts/probe.js",
     "mobile-check": "node scripts/mobile-check.js",
     "load-size": "node scripts/load-size.js",
+    "phone-assets": "python scripts/phone-assets.py",
     "catalog-address": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-address.js",
     "catalog-index": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-index.js",
     "models": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/model-readiness.js --write",

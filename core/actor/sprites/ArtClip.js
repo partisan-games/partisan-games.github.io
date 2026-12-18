@@ -1,10 +1,17 @@
 import GameObject2D from './GameObject2D.js'
 import atlasFrame, { sampleArtClip, clipSeconds } from './atlasFrame.js'
+import { viewport } from '/core/io/canvas2d.js'
+
+/** Body sizes are measured in scene pixels. The atlas is cropped in its original pixels. */
+export function atlasAssetSize(drawnHeight, sourceHeight) {
+  const pixels = drawnHeight * viewport.scale
+  return pixels >= 24 ? { ratio: pixels / sourceHeight } : {}
+}
 
 /** A separately loaded atlas, drawn by its owning view at a measured anchor; never an independent actor. */
 export default class ArtClip extends GameObject2D {
-  constructor(art) {
-    super(art.src, { width: art.width, height: art.height, visible: false })
+  constructor(art, { gameAssets, assetSize = {} } = {}) {
+    super(art.src, { width: art.width, height: art.height, visible: false, gameAssets, assetSize })
     this.art = art
   }
 
@@ -24,7 +31,7 @@ export default class ArtClip extends GameObject2D {
     ctx.translate(x, y)
     ctx.scale(flip, 1)
     ctx.imageSmoothingEnabled = false
-    ctx.drawImage(this.image, ...atlasFrame(width, height, frame, row, gutter),
+    ctx.drawImage(this.image, ...this.sourceRect(...atlasFrame(width, height, frame, row, gutter)),
       -anchor.x * scaleX, -anchor.y * scaleY, width * scaleX, height * scaleY)
     ctx.restore()
     return true

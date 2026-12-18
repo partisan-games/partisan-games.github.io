@@ -4,6 +4,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import renderLayers from './renderLayers.js'
 import imageReady from '/core/io/imageReady.js'
 import SceneryLayer from '/core/SceneryLayer.js'
+import { assetUrl, assetVariant } from '/core/io/phoneAssets.js'
 
 /** A smoke column over a burning spot, with its look; spots without their own column get this one. */
 export const defaultColumn = { broj: 26, trajanje: 16, speed: 16, vetar: 3, sirenje: 5, vijuganje: 8, nijansa: 40 }
@@ -27,7 +28,7 @@ export const burningSpots = spots => spots.map(spot => burning(...spot))
  * layout.json), which renderLayers composes by the scene's time, instead of one still picture.
  */
 export default class BattleBackground {
-  constructor(canvas, place, { groundY, pictureFilter = 'sepia(20%)' } = {}) {
+  constructor(canvas, place, { groundY, pictureFilter = 'sepia(20%)', gameAssets } = {}) {
     const { width, height, pozari } = place
     const points = () => pozari.map(fire => this.toCanvas(fire.x, fire.y))
     const area = () => ({
@@ -41,10 +42,17 @@ export default class BattleBackground {
     this.sceneGroundY = groundY
     this.pictureFilter = pictureFilter
     this.ctx = canvas.getContext('2d')
+    this.backgroundSize = gameAssets && {
+      height: gameAssets.height,
+      width: place.preserveAspect ? Math.max(gameAssets.width, this.pictureWidth * viewport.scale) : gameAssets.width,
+      minScale: .75,
+    }
     this.image = new Image()
-    this.image.src = `${assets.images}${place.src}`
+    const path = assets.images + place.src
+    this.variant = assetVariant(path, gameAssets, this.backgroundSize)
+    this.image.src = this.variant?.url ?? path
     if (place.layers)
-      this.imageLoaded = this.loadLayers(`${assets.images}${place.layers}`)
+      this.imageLoaded = this.loadLayers(`${assets.images}${place.layers}`, gameAssets)
 
     if (place.props?.length) {
       this.scenery = new SceneryLayer(place.props)
@@ -52,7 +60,9 @@ export default class BattleBackground {
     }
     if (place.paintedSmoke) {
       this.smokeImage = new Image()
-      this.smokeImage.src = `${assets.images}game-ready/efekti/dim-pramenovi/sprites.webp`
+      const smokePath = `${assets.images}game-ready/efekti/dim-pramenovi/sprites.webp`
+      this.smokeVariant = assetVariant(smokePath, gameAssets, { ratio: .4 })
+      this.smokeImage.src = this.smokeVariant?.url ?? smokePath
       this.imageLoaded = Promise.all([this.imageLoaded, imageReady(this.smokeImage)])
     }
     // Scene.imagesLoaded owns the rejection; loading may fail before it starts waiting.
@@ -70,9 +80,9 @@ export default class BattleBackground {
    * The scene waits for every layer before starting; a failed resource follows its loading error path. A place with
    * `actors: false` shows no living things, so their clips are not loaded (owner's choice for Batina: only clouds move).
    */
-  async loadLayers(folder) {
-    const image = name => Object.assign(new Image(), { src: `${folder}${name}` })
-    const clouds = image('clouds.webp'), actors = this.place.actors === false ? null : image('actors.png')
+  async loadLayers(folder, gameAssets) {
+    const clouds = Object.assign(new Image(), { src: assetUrl(folder + 'clouds.webp', gameAssets, this.backgroundSize) })
+    const actors = this.place.actors === false ? null : Object.assign(new Image(), { src: folder + 'actors.png' })
     const [layout] = await Promise.all([
       fetch(`${folder}layout.json`).then(response => {
         if (!response.ok) throw new Error(`Background layout could not be loaded: ${folder}layout.json`)
@@ -97,11 +107,12 @@ export default class BattleBackground {
     }
     if (!this.scenery) return picture
     this.propCanvas ??= Object.assign(document.createElement('canvas'), {
-      width: picture.naturalWidth ?? picture.width, height: picture.naturalHeight ?? picture.height,
+      width: picture === this.image && this.variant ? this.variant.sourceWidth : picture.naturalWidth ?? picture.width,
+      height: picture === this.image && this.variant ? this.variant.sourceHeight : picture.naturalHeight ?? picture.height,
     })
     const ctx = this.propCanvas.getContext('2d')
     ctx.clearRect(0, 0, this.propCanvas.width, this.propCanvas.height)
-    ctx.drawImage(picture, 0, 0)
+    ctx.drawImage(picture, 0, 0, this.propCanvas.width, this.propCanvas.height)
     this.scenery.render(ctx)
     return this.propCanvas
   }
@@ -135,8 +146,12 @@ export default class BattleBackground {
     const left = (viewport.width - pictureWidth) / 2
     const horizon = height * this.place.ground
     const visibleHeight = this.place.preserveAspect ? groundY * width / pictureWidth : horizon
-    ctx.drawImage(picture, 0, horizon - visibleHeight, width, visibleHeight, left, 0, pictureWidth, groundY)
-    ctx.drawImage(picture, 0, horizon, width, height - horizon, left, groundY, pictureWidth, viewport.height - groundY)
+    const sourceWidth = picture.naturalWidth ?? width
+    const sourceScaleY = (picture.naturalHeight ?? height) / height
+    ctx.drawImage(picture, 0, (horizon - visibleHeight) * sourceScaleY, sourceWidth, visibleHeight * sourceScaleY,
+      left, 0, pictureWidth, groundY)
+    ctx.drawImage(picture, 0, horizon * sourceScaleY, sourceWidth, (height - horizon) * sourceScaleY,
+      left, groundY, pictureWidth, viewport.height - groundY)
   }
 
   update(dt) {
@@ -150,13 +165,16 @@ export default class BattleBackground {
       if (!this.smokeImage.complete || !this.smokeImage.naturalWidth) return
       const { x, y, faza, broj, trajanje, speed, vetar, seme } = profil
       const life = Math.min(trajanje, 10), count = Math.min(broj, 12)
+      const variant = this.smokeVariant
+      const frameWidth = variant ? 128 * variant.width / variant.sourceWidth : 128
+      const frameHeight = variant ? 128 * variant.height / variant.sourceHeight : 128
       for (let i = 0; i < count; i++) {
         const age = (t + faza + i * life / count) % life
         const frame = Math.min(7, Math.floor(age / life * 8))
         const size = 12 + Math.sqrt(age) * 6
         const across = x + age * (windSpeed ?? vetar) + Math.sin(age + seme + i) * age
         const up = y - 4 - age * speed * .65
-        ctx.drawImage(this.smokeImage, frame * 128, 0, 128, 128,
+        ctx.drawImage(this.smokeImage, frame * frameWidth, 0, frameWidth, frameHeight,
           Math.round(across - size / 2), Math.round(up - size / 2), Math.ceil(size), Math.ceil(size))
       }
       return
@@ -247,7 +265,9 @@ export default class BattleBackground {
     if (!picture) return false
     ctx.save()
     ctx.filter = this.pictureFilter
-    this.drawOnGround(picture, picture.naturalWidth ?? picture.width, picture.naturalHeight ?? picture.height, ctx)
+    const variant = picture === this.image && this.variant
+    this.drawOnGround(picture, variant ? variant.sourceWidth : picture.naturalWidth ?? picture.width,
+      variant ? variant.sourceHeight : picture.naturalHeight ?? picture.height, ctx)
     ctx.restore()
     return true
   }

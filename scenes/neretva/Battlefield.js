@@ -1,4 +1,5 @@
 import { assets } from '/config.js'
+import { assetVariant } from '/core/io/phoneAssets.js'
 
 // Screen fractions and widths, from the distant field to the ground around the defenders.
 const scars = [[.26, .36, .036], [.73, .40, .05], [.08, .68, .08], [.84, .71, .09],
@@ -39,12 +40,14 @@ function smokeSprite() {
 
 /** Visual dressing for the fixed Neretva camera, drawn between its background and actors. */
 export default class Battlefield {
-  constructor() {
+  constructor(gameAssets) {
     this.crater = new Image()
     this.crater.addEventListener('load', () => {
       this.dirty = true
     })
-    this.crater.src = `${assets.images}game-ready/scenery/neretva-crater.webp`
+    const path = assets.images + 'game-ready/scenery/neretva-crater.webp'
+    this.craterVariant = assetVariant(path, gameAssets, { width: Math.min(gameAssets?.width * .18, gameAssets?.height * .23) })
+    this.crater.src = this.craterVariant?.url ?? path
     this.layer = document.createElement('canvas')
     this.posts = []
     this.impacts = []
@@ -70,7 +73,8 @@ export default class Battlefield {
   }
 
   drawCrater(ctx, x, y, width) {
-    const height = width * this.crater.naturalHeight / this.crater.naturalWidth
+    const variant = this.craterVariant
+    const height = width * (variant?.sourceHeight ?? this.crater.naturalHeight) / (variant?.sourceWidth ?? this.crater.naturalWidth)
     ctx.drawImage(this.crater, x - width / 2, y - height / 2, width, height)
   }
 

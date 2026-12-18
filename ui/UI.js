@@ -1,6 +1,6 @@
-import { icons, iconImages } from '/core/io/icons.js'
+import { icons } from '/core/io/icons.js'
 import { admission } from '/core/io/admission.js'
-import config, { isTouchScreen, assets } from '/config.js'
+import config, { isTouchScreen } from '/config.js'
 import Controls from '../ui/Controls.js'
 import Report from './Report.js'
 import { currentStyleClasses, setUiStyle, styleChoices, uiStyleChoice, chooseUiStyle, onStyleChange } from './styles.js'
@@ -20,27 +20,13 @@ const resultScreens = new Set(['end', 'round'])
 // the UI that last drew into each shared element; a game ended late must not wipe the next game's screen
 const drawnBy = new Map([[elementUI, null], [modalElement, null]])
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-
-/** The one token a paid start costs, written out by its picture, turning while one is available. */
-const priceTag = available => {
-  const image = available && !reducedMotion.matches ? iconImages.coin : iconImages.coinStill
-  return `<span class="price" role="img" aria-label="costs 1 token"><img src="${assets.images}${image}" alt="" width="24" height="24"><span aria-hidden="true">× 1</span></span>`
-}
-
 /**
- * Shows the token of a paid game on each button in `screen` that starts it (`data-paid`); several pictures to choose
- * from, which are not buttons, share one token by the screen's title. With `left` none, they are disabled; an unknown
- * pocket, `null`, leaves them working, as it is not empty.
+ * Marks each control in `screen` that starts a paid game (`data-paid`); the tokens show only on the home page, not on
+ * the buttons (owner). With `left` none, they are disabled; an unknown pocket, `null`, leaves them working, as it is
+ * not empty.
  */
 export function markPaid(screen, left) {
   const paid = [...screen.querySelectorAll('[data-paid]')]
-  screen.querySelectorAll('.price').forEach(price => price.remove())
-  const pictures = paid.filter(element => !element.matches('button'))
-  const priced = pictures.length > 1
-    ? [...paid.filter(element => element.matches('button')), screen.querySelector('h2, h3') ?? pictures[0]]
-    : paid
-  for (const element of priced) element.insertAdjacentHTML('beforeend', priceTag(left !== 0))
   for (const element of paid) {
     element.classList.add('paid')
     const control = element.matches('button, input') ? element : element.querySelector('button, input')
@@ -89,8 +75,8 @@ export const pictureChoiceScreen = ({ container }, { title, goal, choices, optio
 `
 
 /**
- * The window Esc opens, Continue at its bottom (owner, 2026-12-06). Playing again shows no price: it opens the start
- * screen, whose Start takes the token, so the player sees one price for one charge.
+ * The window Esc opens, Continue at its bottom (owner, 2026-12-06). Playing again opens the start screen, whose Start
+ * takes the token.
  */
 export const pauseScreen = ({ container, button }) => /* html */`
   <div class="central-screen flex-column ${container}">
@@ -322,7 +308,7 @@ export default class UI {
   }
 
   /**
-   * Marks the paid controls of the open screen with their price, and says why they cannot be pressed once no token
+   * Marks the paid controls of the open screen, and says why they cannot be pressed once no token
    * is left, as a greyed button says nothing by itself (owner); called again when the pocket changes.
    */
   markPaid() {

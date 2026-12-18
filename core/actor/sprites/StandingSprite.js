@@ -28,14 +28,14 @@ export default class StandingSprite extends BodySprite {
     if (this.renderHit(ctx)) return
     const { art } = this
     const gutter = art.gutter ?? 0
-    const width = this.image.naturalWidth / art.columns - 2 * gutter
-    const height = this.image.naturalHeight / art.names.length - 2 * gutter
+    const width = this.sourceWidth / art.columns - 2 * gutter
+    const height = this.sourceHeight / art.names.length - 2 * gutter
     const feet = this.y + this.height / 2
     ctx.save()
     ctx.translate(this.x, feet)
     ctx.scale(this.flipY, 1)
     ctx.imageSmoothingEnabled = false
-    ctx.drawImage(this.image, ...atlasFrame(width, height, this.frame, art.names.indexOf(this.clip), gutter),
+    ctx.drawImage(this.image, ...this.sourceRect(...atlasFrame(width, height, this.frame, art.names.indexOf(this.clip), gutter)),
       -this.width / 2, -this.height * art.baseline, this.width, this.height)
     ctx.restore()
   }

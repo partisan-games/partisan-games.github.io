@@ -49,7 +49,8 @@ export default class AtlasSprite extends BodySprite {
     const clip = art.clips[this.clip]
     const source = wrecked ? [0, 0, sourceWidth, sourceHeight]
       : atlasFrame(width, height, (clip.firstColumn ?? 0) + this.frame, clip.row, art.gutter)
-    ctx.drawImage(image, ...source,
+    const crop = !wrecked ? this.sourceRect(...source) : damaged ? this.damageArt.sourceRect(...source) : source
+    ctx.drawImage(image, ...crop,
       (dx - (left + right) / 2) * scale, this.height / 2 + (dy - art.anchor.y) * scale, sourceWidth * scale, sourceHeight * scale)
     ctx.restore()
     if (this.burning) this.flame.render(this.smoky)

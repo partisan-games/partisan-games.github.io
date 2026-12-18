@@ -44,7 +44,7 @@ const folders = {
   'scenes/belgrade': ['Main.js', 'streets.js', 'Panorama.js'],
   'scenes/uprising': [
     'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'Flyby.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
-    'WindEffects.js', 'ShellMarkers.js', 'AimHint.js', 'SwipeAim.js',
+    'WindEffects.js', 'ShellMarkers.js',
   ],
   'scenes/syrmian-front': ['Main.js', 'startScreen.js', 'battlefields.js'],
   'scenes/vis': [

@@ -6,7 +6,7 @@ test('the home page battle can be played again after a game and the way back to 
   createPageElements()
   location.hash = ''
   document.body.insertAdjacentHTML('beforeend',
-    '<div class="battle-preview"><canvas hidden></canvas><button type="button" hidden>Pause animation</button></div>')
+    '<div class="battle-preview"><img alt=""><canvas hidden></canvas><button type="button" hidden>Pause animation</button></div>')
   const preview = document.querySelector('.battle-preview')
   const button = preview.querySelector('button')
   const { default: showBattlePreview } = await import('/scenes/german-advance/Preview.js')
@@ -26,7 +26,7 @@ test('the home page battle offers its pause only once it is drawn, as a small ic
   createPageElements()
   location.hash = ''
   document.body.insertAdjacentHTML('beforeend',
-    '<div class="battle-preview"><canvas hidden></canvas><button type="button" hidden></button></div>')
+    '<div class="battle-preview"><img alt=""><canvas hidden></canvas><button type="button" hidden></button></div>')
   const preview = document.querySelector('.battle-preview')
   const button = preview.querySelector('button')
   const { default: showBattlePreview } = await import('/scenes/german-advance/Preview.js')

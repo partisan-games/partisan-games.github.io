@@ -96,7 +96,7 @@ export default class VisScene extends Scene2D {
     this.runwayLandings = null
     this.siren = { sounds: [new Sound('air-raid-siren.mp3', { profile: 'ambience' })] }
     this.audioChildren.push(this.siren)
-    const okean = new PokretnaPozadina(speed, this.width, this.height)
+    const okean = new PokretnaPozadina(speed, this.width, this.height, this.gameAssets)
     this.add(okean, this.zdravlje, this.ostrvo, ...this.pilots.flatMap(pilot => [pilot.body, pilot.view]), ...this.oblaci)
   }
 
@@ -301,7 +301,7 @@ export default class VisScene extends Scene2D {
   landToBase() {
     this.landing = true
     if (this.baza) this.remove(this.baza)
-    this.baza = new Baza({ speed })
+    this.baza = new Baza({ speed, gameAssets: this.gameAssets, assetSize: { width: this.gameAssets?.width, minScale: .75 } })
     this.remove(this.ostrvo, this.zdravlje)
     this.add(this.baza)
   }

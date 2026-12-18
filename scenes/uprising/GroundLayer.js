@@ -1,5 +1,6 @@
 import { assets } from '/config.js'
 import imageReady from '/core/io/imageReady.js'
+import { assetVariant } from '/core/io/phoneAssets.js'
 import { crater } from './Terrain.js'
 
 /** The layer's grass rises this far above the line units stand on, level with the turf strip under each cannon. */
@@ -7,27 +8,30 @@ const grassAbove = 7
 /** Thickness of the scorched rim below a crater's floor. */
 const rimThickness = 5
 
-const image = src => {
-  const result = new Image()
-  result.src = `${assets.images}background/${src}`
-  return result
-}
-
 /**
  * The front layer of earth that shells cut into, rising over a hill where the `surface` (a height a pixel column, y
  * down) is above `floorY`, with its grass on top. It is redrawn into its own canvas only when a crater appears or a
  * round starts; through each hole in the level ground the dark crater wall is seen, not the street or the sky.
  */
 export default class GroundLayer {
-  constructor({ width, height, floorY, surface = [] }) {
+  constructor({ width, height, floorY, surface = [], gameAssets }) {
     this.top = floorY - grassAbove
     this.floorY = floorY
     this.surface = surface
     this.width = width
     this.height = height
-    this.earth = image('ustanak-mirno/tlo.png')
-    this.wall = image('ustanak-mirno/zid.png')
-    this.rim = image('ustanak-mirno/ivica.png')
+    this.variants = new Map()
+    const image = src => {
+      const result = new Image()
+      const path = `${assets.images}background/ustanak-mirno/${src}.png`
+      const variant = assetVariant(path, gameAssets, { width: gameAssets?.width / 5, minScale: .8 })
+      if (variant) this.variants.set(result, variant)
+      result.src = variant?.url ?? path
+      return result
+    }
+    this.earth = image('tlo')
+    this.wall = image('zid')
+    this.rim = image('ivica')
     this.cuts = []
     this.dirty = true
     this.canvas = null
@@ -51,7 +55,9 @@ export default class GroundLayer {
   /** A repeating tile whose top-left corner sits on the layer's top edge. */
   pattern(ctx, tile) {
     const pattern = ctx.createPattern(tile, 'repeat')
-    pattern.setTransform(new DOMMatrix().translate(0, this.top))
+    const matrix = new DOMMatrix().translate(0, this.top), variant = this.variants.get(tile)
+    if (variant) matrix.scaleSelf(variant.sourceWidth / variant.width, variant.sourceHeight / variant.height)
+    pattern.setTransform(matrix)
     return pattern
   }
 
@@ -91,11 +97,15 @@ export default class GroundLayer {
     ctx.fillStyle = this.pattern(ctx, this.earth)
     ctx.fillRect(0, this.top, this.width, this.height - this.top)
     // a hill: the earth, grass first, stands each crater column up from the hill's surface
+    const variant = this.variants.get(this.earth)
+    const earthWidth = variant?.sourceWidth ?? this.earth.naturalWidth
+    const earthHeight = variant?.sourceHeight ?? this.earth.naturalHeight
+    const sx = this.earth.naturalWidth / earthWidth
     for (let x = 0; x < this.surface.length; x += crater.column) {
       const surface = this.surface[x]
       if (surface >= this.floorY) continue
-      ctx.drawImage(this.earth, x % this.earth.naturalWidth, 0, crater.column, this.earth.naturalHeight,
-        x, surface - grassAbove, crater.column, this.earth.naturalHeight)
+      ctx.drawImage(this.earth, (x % earthWidth) * sx, 0, crater.column * sx, this.earth.naturalHeight,
+        x, surface - grassAbove, crater.column, earthHeight)
     }
     this.paintSurface(ctx)
     const rim = this.pattern(ctx, this.rim)

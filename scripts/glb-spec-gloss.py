@@ -21,12 +21,16 @@ def read(path):
     return gltf, data[28 + json_length:28 + json_length + struct.unpack_from('<I', data, 20 + json_length)[0]]
 
 
-def write(path, gltf, binary):
+def pack(gltf, binary):
     text = json.dumps(gltf, separators=(',', ':')).encode()
     text += b' ' * (-len(text) % 4)
     binary += b'\0' * (-len(binary) % 4)
-    path.write_bytes(struct.pack('<4sII', b'glTF', 2, 28 + len(text) + len(binary)) + struct.pack('<I4s', len(text), b'JSON')
-                     + text + struct.pack('<I4s', len(binary), b'BIN\0') + binary)
+    return (struct.pack('<4sII', b'glTF', 2, 28 + len(text) + len(binary)) + struct.pack('<I4s', len(text), b'JSON')
+            + text + struct.pack('<I4s', len(binary), b'BIN\0') + binary)
+
+
+def write(path, gltf, binary):
+    path.write_bytes(pack(gltf, binary))
 
 
 def metallic_roughness(material):

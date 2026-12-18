@@ -27,6 +27,7 @@ Telefon češće pada zbog memorije nego zbog sporog crtanja [5].
 
 ## Učitavanje
 
+- **Manji resursi u igrama na telefonu.** Za dodirni uređaj bez miša igra bira najmanju odgovarajuću varijantu iz [manifesta](../assets/phone.json) prema veličini prikaza. Pozadina može da se razvuče, a položaji, izrezi i veličine objekata zadržavaju izvorne koordinate. Računar, poziv izvan igre i resurs bez odgovarajuće varijante koriste izvor. [Priprema](ART.md#pozadine-i-scene)
 - **Ograničenje veličine.** Glavni model do oko 2 MB, sve pre Starta do 5 MB [5]; ostalo se učitava u igri, pre nego što zatreba, po [Modelima po potrebi](#modeli-po-potrebi).
 - **GLB umesto FBX-a** gde je moguće [1, 2]; FBX likovi ostaju dok ih ne zameni proveren GLB.
 - **Sabijanje geometrije Draco-om** (`KHR_draco_mesh_compression`) jednom, ručno, sa `GLTFLoader.setDRACOLoader` [1, 5, 6, 16, 17]. Draco vraća iste 32-bitne brojeve i ne dira čvorove; meshopt iz gltf-transform-a kvantizuje tačke i za to menja matrice čvorova, pa bi pomerio osu elise i točka, a meshopt bez gubitka nije manji od samog gzip-a. Dekoder (oko 100 KB preko mreže) stiže tek sa prvim sabijenim modelom. Draco ne sabija animacije, pa GLB fajlovi samo sa pokretima ostaju kakvi su. Ni gltfpack ni gltf-transform ne čitaju FBX [14, 15], pa FBX likovi dobijaju sabijanje tek kao proveren GLB.
@@ -53,6 +54,7 @@ Promena je spremna kada početni kadar dobija potrebne objekte, igra se nastavlj
 
 - **Budžet za telefon**: oko 100 poziva za crtanje i 100.000 trouglova po kadru [1, 5]; izvori se razlikuju, pa [6] dozvoljava i nekoliko stotina poziva, a [12, 13] 100–200 za slabe telefone.
 - **Sakrivanje umesto uklanjanja**: `visible = false` ili `Layers` za grupe, jer dodavanje i uklanjanje iz scene košta više [10].
+- **Odloženo dodavanje prikaza borca.** U mobilnom Kraljevu borac je u simulaciji od početka. Njegova grupa sa modelom i efektima ulazi u scenu kad njene granice uđu u kadar i domet kamere, a odvaja se kad iz njih izađe. [Kraljevo](../scenes/kraljevo/Main.js)
 - **InstancedMesh** za isti oblik i materijal ponovljen mnogo puta [1, 5, 6, 8]; ovde jele u [trees.js](../core3d/geometry/trees.js) i delovi u [InstancedParts](../core3d/assets/InstancedParts.js). Smanjuje pozive, ne trouglove, i ne radi za lik sa kostima. Posle pomeranja kopija ide `instanceMatrix.needsUpdate` i `computeBoundingSphere()`. Kamera odseca celu grupu kopija ili nijednu, pa se kopije rasute po velikom prostoru dele po kvadratima: ograda logora Crvenog krsta u kvadratima od 30 m spustila je kadar na telefonu sa 137.000 na 120.000 trouglova.
 - **Spajanje statične geometrije** po delu scene i materijalu, nikad cele scene u jedan komad, jer se tada ne odseca ništa izvan kadra [1, 5, 6, 8]; ovde je teren Oštrelja jedan komad, a šuma ima sve jele u kadru.
 - **Odsecanje izvan kadra** ostaje uključeno (`frustumCulled`); liku koji ivicom ekrana nestaje pre vremena povećava se sfera granica [1, 5, 6, 8].

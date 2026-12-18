@@ -26,6 +26,14 @@ test('a flag bearer marches in his facing direction, rests, and stays where he f
   assert.equal(bearer.x, x)
 })
 
+test('a flag bearer walks at his own speed, so a scene can make him run', () => {
+  const bearer = new FlagBearer({ x: 0 })
+  bearer.speed = 3
+  bearer.setState('move')
+  live(bearer, 1)
+  assert.ok(Math.abs(bearer.x - 3) < .01)
+})
+
 test('a skirmisher stands until set to fire, then fires again and again at his interval', () => {
   const soldier = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 30 })
   assert.deepEqual(soldier.states, ['idle', 'move', 'attack', 'standUp', 'kneel', 'dead'])

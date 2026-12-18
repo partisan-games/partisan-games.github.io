@@ -14,8 +14,8 @@ export default class AtlasPart extends WorldPart {
   }
 
   onload() {
-    this.width = this.image.naturalWidth / this.frames * this.partScale
-    this.height = this.image.naturalHeight * this.partScale
+    this.width = this.sourceWidth / this.frames * this.partScale
+    this.height = this.sourceHeight * this.partScale
   }
 
   render() {
@@ -25,12 +25,12 @@ export default class AtlasPart extends WorldPart {
   /** Draws the current frame where the part is; an owner that draws the part itself, in its own order, calls this. */
   draw() {
     if (!this.image.naturalWidth) return
-    const frameWidth = this.image.naturalWidth / this.frames
+    const frameWidth = this.sourceWidth / this.frames
     ctx.save()
     ctx.translate(this.x, this.y)
     ctx.rotate(this.angle)
     ctx.scale(this.flipY, this.flipX)
-    ctx.drawImage(this.image, this.frame * frameWidth, 0, frameWidth, this.image.naturalHeight,
+    ctx.drawImage(this.image, ...this.sourceRect(this.frame * frameWidth, 0, frameWidth, this.sourceHeight),
       -this.width / 2, -this.height / 2, this.width, this.height)
     ctx.restore()
   }

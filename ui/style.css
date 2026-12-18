@@ -759,39 +759,6 @@ progress.potisak::-moz-progress-bar {
   }
 }
 
-/* a button that starts a paid game, with its token right of the label, all on one line in the middle; a picture to
-   choose from keeps its own layout */
-button.paid {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing);
-  max-width: 100%;
-  white-space: nowrap;
-}
-
-.price {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex: 0 0 auto;
-}
-
-/* the one token of a screen of several paid choices, after its title */
-:is(h2, h3) > .price {
-  margin-left: 8px;
-  vertical-align: middle;
-}
-
-.price img {
-  display: block;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 auto;
-  image-rendering: pixelated;
-  filter: drop-shadow(1px 0 0 var(--black)) drop-shadow(-1px 0 0 var(--black)) drop-shadow(0 1px 0 var(--black)) drop-shadow(0 -1px 0 var(--black));
-}
-
 
 .paid:disabled {
   cursor: not-allowed;
@@ -805,16 +772,6 @@ button.paid {
 .start-notice,
 .no-coins {
   color: #ff9b8e;
-}
-
-@media (max-width: 440px) {
-  button.paid { gap: 4px; }
-}
-
-@media (max-width: 360px) {
-  button.paid { gap: 3px; font-size: 12px; }
-  .price { gap: 3px; }
-  .price img { width: 20px; height: 20px; }
 }
 
 .paid.bg-olive:disabled { background-color: #555d43; }

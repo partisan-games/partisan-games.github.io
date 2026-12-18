@@ -1,7 +1,7 @@
 import BodySprite from '/core/actor/sprites/BodySprite.js'
 import flagBearerArt from './flagBearerArt.js'
 import Flag from './Flag.js'
-import ArtClip from '/core/actor/sprites/ArtClip.js'
+import ArtClip, { atlasAssetSize } from '/core/actor/sprites/ArtClip.js'
 
 /**
  * Where the pole stands ahead of the bearer's middle, how high it reaches above his feet, and where its flag hangs,
@@ -16,9 +16,11 @@ const pole = { top: 143, flag: 140 }
 export default class FlagBearerSprite extends BodySprite {
   constructor(body, { italian = false, flagTime, projection, camera }) {
     const art = flagBearerArt[italian ? 'italian' : 'partisan']
-    super(body, art.src, { projection, camera, hitReaction: false })
+    const gameAssets = camera?.gameAssets
+    const assetSize = gameAssets && atlasAssetSize(projection.length(body.size.height), art.referencePixels)
+    super(body, art.src, { projection, camera, hitReaction: false, gameAssets, assetSize })
     this.flag = new Flag({ x: 0, y: 0, italian, getTime: flagTime })
-    this.sheet = new ArtClip(art)
+    this.sheet = new ArtClip(art, { gameAssets, assetSize })
     this.children.push(this.sheet, this.flag)
     this.walked = 0
     this.hitsSeen = body.hitsTaken

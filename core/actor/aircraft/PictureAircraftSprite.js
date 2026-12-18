@@ -3,6 +3,7 @@ import BombSprite from '/core/actor/projectiles/BombSprite.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import ActorAtlas from '../sprites/ActorAtlas.js'
+import { atlasAssetSize } from '../sprites/ArtClip.js'
 import { actorArt } from '../soldiers/reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import AircraftGun from './AircraftGun.js'
@@ -53,13 +54,15 @@ export const aircraftPictures = {
  */
 export default class PictureAircraftSprite extends BodySprite {
   constructor(body, { picture, projection, camera }) {
-    super(body, picture.src, { projection, camera, facing: picture.facing, flammable: true })
+    const gameAssets = camera?.gameAssets
+    const assetSize = gameAssets && atlasAssetSize(projection.length(body.size.height), picture.bounds[3] - picture.bounds[1])
+    super(body, picture.src, { projection, camera, facing: picture.facing, flammable: true, gameAssets, assetSize })
     this.burst = new Explosion(camera)
     this.children.push(this.burst, ...(body.bombBay ?? []).map(round => new BombSprite(round, { projection, camera })))
     this.engineSound = new Sound('engine-aircraft.mp3', { loop: true, profile: 'engine', volume: .2, spatial: { getPosition: () => this.position } })
     this.sounds.push(this.engineSound)
     this.crashSeen = body.crashed
-    this.sheet = new ActorAtlas(picture)
+    this.sheet = new ActorAtlas(picture, { gameAssets, assetSize })
     this.children.push(this.sheet)
     this.children.push(new DamageSmoke(this))
     if (body.bullets) this.gun = new AircraftGun(this, { muzzle: picture.muzzle })

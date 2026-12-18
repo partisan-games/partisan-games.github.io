@@ -3,8 +3,8 @@ import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 /** The sea scrolling down under the aircraft: a picture of two same tiles, one above the other, as wide as the screen. */
 export default class PokretnaPozadina extends GameObject2D {
 
-  constructor(speed = 10, width = window.innerWidth, height = window.innerHeight) {
-    super('background/vis-ocean-redraw.webp', { width, z: 2 })
+  constructor(speed = 10, width = window.innerWidth, height = window.innerHeight, gameAssets) {
+    super('background/vis-ocean-redraw.webp', { width, z: 2, gameAssets, assetSize: { width: gameAssets?.width, minScale: .65 } })
     this.screen = { width, height }
     this.dx = 0
     this.dy = speed

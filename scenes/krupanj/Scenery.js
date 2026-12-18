@@ -1,5 +1,6 @@
 import { assets } from '/config.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
+import { assetVariant } from '/core/io/phoneAssets.js'
 
 /** Scenery has its own random stream: rebuilding it must never change mine placement or combat. */
 export function sceneryRandom(seed = 19410901) {
@@ -37,15 +38,17 @@ export function riverCourse(width, height, yardHeight) {
 
 /** Existing terrain and plant art baked once per viewport; each frame is one background blit and one rain path. */
 export default class Scenery {
-  constructor({ yard, actors }) {
+  constructor({ yard, actors, gameAssets }) {
     this.yard = yard
     this.actors = actors
     this.time = 0
     this.builds = 0
     this.children = ['zemlja.webp', 'trava.webp', 'hrast.webp', 'zbun-bocno.webp', 'grab.webp'].map(src => {
       const image = new Image()
-      image.src = `${assets.images}background/krupanj-mirno/${src}`
-      return { image }
+      const path = `${assets.images}background/krupanj-mirno/${src}`
+      const variant = assetVariant(path, gameAssets, { width: gameAssets?.width / 3 })
+      image.src = variant?.url ?? path
+      return { image, variant }
     })
   }
 
@@ -65,10 +68,15 @@ export default class Scenery {
     const [earth, grass, tree, tuft, broadTree] = this.children.map(child => child.image)
     // A late-summer meadow, interrupted by wet, trodden soil rather than a bare gravel field.
     paint.filter = 'brightness(.92)'
-    paint.fillStyle = paint.createPattern(grass, 'repeat')
+    const pattern = (image, variant) => {
+      const fill = paint.createPattern(image, 'repeat')
+      if (variant) fill.setTransform(new DOMMatrix().scale(variant.sourceWidth / variant.width, variant.sourceHeight / variant.height))
+      return fill
+    }
+    paint.fillStyle = pattern(grass, this.children[1].variant)
     paint.fillRect(0, 0, width, height)
     paint.filter = 'brightness(.9)'
-    const mud = paint.createPattern(earth, 'repeat')
+    const mud = pattern(earth, this.children[0].variant)
     for (let i = 0; i < 25; i++) {
       const x = pick(-100, width + 100), y = pick(-80, height + 80)
       const rx = pick(60, 185), ry = pick(25, 85), angle = pick(-.8, .8)

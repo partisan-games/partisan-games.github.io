@@ -6,6 +6,7 @@ import ShellSprite from '/core/actor/projectiles/ShellSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { bodyImage, wreckFor } from '/core/actor/sprites/wreckView.js'
 import atlasFrame from '/core/actor/sprites/atlasFrame.js'
+import { atlasAssetSize } from '/core/actor/sprites/ArtClip.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
@@ -15,8 +16,10 @@ import { gunSounds } from '/core/actor/gunSounds.js'
  * reload, fire when it burns, its wreck, and its shells. It only reads the body.
  */
 export default class TankSprite extends BodySprite {
-  constructor(body, { art, facing = 1, barrel, projection, camera, z = -1, shellLayer }) {
-    super(body, art.src, { projection, camera, facing, flammable: true, z })
+  constructor(body, { art, facing = 1, barrel, projection, camera, z = -1, shellLayer, gameAssets = camera?.gameAssets }) {
+    const sourceHeight = art.contentBounds ? art.contentBounds[3] - art.contentBounds[1] : art.frame.height
+    const assetSize = gameAssets && atlasAssetSize(projection.length(body.size.height), sourceHeight)
+    super(body, art.src, { projection, camera, facing, flammable: true, z, gameAssets, assetSize })
     this.art = art
     wreckFor(art.src)
     this.shellLayer = shellLayer
@@ -24,7 +27,7 @@ export default class TankSprite extends BodySprite {
     this.barrel.position.z = z + (barrel.behind ? .01 : 0)
     this.flash = new MuzzleFlash(camera ?? { cameraX: 0, cameraY: 0 })
     this.flash.position.z = z
-    this.armorHits = art.damageSrc && new GameObject2D(art.damageSrc, { visible: false })
+    this.armorHits = art.damageSrc && new GameObject2D(art.damageSrc, { visible: false, gameAssets, assetSize })
     this.shellViews = this.projectileViews
     this.shotSound = new Sound(gunSounds.cannon.shot, { volume: .8, profile: 'cannon', spatial: { getPosition: () => this.shotPoint ?? this.position } })
     this.loadSound = new Sound('cannon-load.mp3', { volume: .4, profile: 'cannon', spatial: { getPosition: () => this.position } })
@@ -106,12 +109,13 @@ export default class TankSprite extends BodySprite {
     ctx.imageSmoothingEnabled = false
     const image = bodyImage(this)
     const wreckRow = this.body.dead && this.art.wreckRow !== undefined ? this.art.wreckRow : undefined
-    if (image !== this.image || wreckRow !== undefined)
-      ctx.drawImage(image, ...atlasFrame(frame.width, frame.height, 0, wreckRow ?? 0, image === this.image ? gutter : 0), x, y, width, height)
-    else {
+    if (image !== this.image || wreckRow !== undefined) {
+      const crop = atlasFrame(frame.width, frame.height, 0, wreckRow ?? 0, image === this.image ? gutter : 0)
+      ctx.drawImage(image, ...(image === this.image ? this.sourceRect(...crop) : crop), x, y, width, height)
+    } else {
       const turretRow = clips[this.clip].row + (this.body.turretBack ? 4 : 2)
-      ctx.drawImage(image, ...atlasFrame(frame.width, frame.height, this.frameIndex, turretRow, gutter), x, y, width, height)
-      ctx.drawImage(image, ...atlasFrame(frame.width, frame.height, this.frameIndex, clips[this.clip].row, gutter), x, y, width, height)
+      for (const row of [turretRow, clips[this.clip].row])
+        ctx.drawImage(image, ...this.sourceRect(...atlasFrame(frame.width, frame.height, this.frameIndex, row, gutter)), x, y, width, height)
       if (this.body.health.current < this.body.health.maximum && this.armorHits?.image.naturalWidth)
         ctx.drawImage(this.armorHits.image, x, y, width, height)
     }

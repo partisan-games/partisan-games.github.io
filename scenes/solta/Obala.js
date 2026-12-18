@@ -1,5 +1,6 @@
 import { smoothstep } from '/core/utils/math.js'
 import { assets } from '/config.js'
+import { assetVariant } from '/core/io/phoneAssets.js'
 import { viewport } from '/core/io/canvas2d.js'
 import { coastlines, sampleSpacing, shoreBand, tileWidth } from './coastlines.js'
 
@@ -61,16 +62,20 @@ const openWater = { from: .35, to: .65 }
  * ends. Only the land of a band is drawn, so a coast lies on any water.
  */
 export default class Obala {
-  constructor(canvas, stage, { start = 0, length = Infinity, sides } = {}) {
+  constructor(canvas, stage, { start = 0, length = Infinity, sides, gameAssets } = {}) {
     this.canvas = canvas
     this.sea = seas[stage]
     this.stretches = coastStretches(start, length, sides)
     this.position = { z: 1 }
     this.sampleSpacing = sampleSpacing
     this.images = {}
+    this.variants = {}
     for (const picture of new Set([this.sea.water, this.sea.rocks.picture, this.sea.houses.picture])) {
       this.images[picture] = new Image()
-      this.images[picture].src = assets.images + `background/camac-${picture}.png`
+      const path = assets.images + `background/camac-${picture}.png`
+      const variant = assetVariant(path, gameAssets, { width: tileWidth * viewport.scale, minScale: .75 })
+      this.variants[picture] = variant
+      this.images[picture].src = variant?.url ?? path
     }
   }
 
@@ -135,7 +140,9 @@ export default class Obala {
       if (mirror) ctx.scale(-1, 1)
       // the middle of the picture, away from the lights and shallows its own coasts cast on the water
       const top = water.naturalHeight * openWater.from, rows = water.naturalHeight * (openWater.to - openWater.from)
-      ctx.drawImage(water, 0, top, tileWidth, rows, 0, 0, tileWidth, height)
+      const variant = this.variants[this.sea.water]
+      const sourceWidth = variant ? tileWidth * water.naturalWidth / variant.sourceWidth : tileWidth
+      ctx.drawImage(water, 0, top, sourceWidth, rows, 0, 0, tileWidth, height)
       ctx.restore()
     }
     for (const side of [-1, 1])
@@ -162,7 +169,10 @@ export default class Obala {
     ctx.translate(left + (mirror ? sampleSpacing : 0), side < 0 ? channel.top : channel.bottom)
     ctx.scale(mirror ? -1 : 1, (fromTop ? inward : -inward) * drawn / rows)
     const sourceX = mirror ? x - sampleSpacing : x
-    ctx.drawImage(image, Math.max(0, sourceX), fromTop ? 0 : image.naturalHeight - rows, sampleSpacing, rows,
+    const variant = this.variants[art.picture]
+    const sx = variant ? image.naturalWidth / variant.sourceWidth : 1
+    const sy = variant ? image.naturalHeight / variant.sourceHeight : 1
+    ctx.drawImage(image, Math.max(0, sourceX) * sx, fromTop ? 0 : image.naturalHeight - rows * sy, sampleSpacing * sx, rows * sy,
       0, fromTop ? 0 : -rows, sampleSpacing, rows)
     ctx.restore()
   }

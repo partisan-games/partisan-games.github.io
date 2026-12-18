@@ -27,6 +27,5 @@ test('the UI page draws every window and HUD element in each theme, with every i
   assert.ok(paid.length > 0)
   assert.ok(paid.every(element => (element.matches('button, input') ? element : element.querySelector('button, input')).disabled))
   showTokens(true)
-  assert.ok(windows.querySelectorAll('.price').length > 0)
   assert.ok(paid.every(element => !(element.matches('button, input') ? element : element.querySelector('button, input')).disabled))
 })

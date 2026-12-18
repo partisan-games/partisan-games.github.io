@@ -66,18 +66,37 @@ const css = /* css */`
     }
   }
 
-  /* on a phone lying sideways the report gives way and scrolls, so the button under it stays on the screen */
-  @media (max-height: 500px) {
-    /* there the screen's height no longer bounds the window, and its labels and choices need the width */
+  /* on a phone lying sideways the paper stands on the left, as high as the screen, and the goal, the choices and the
+     buttons on the right, so the whole window fits without scrolling, with smaller letters on the paper (owner) */
+  @media (max-height: 500px) and (orientation: landscape) {
     .central-screen:has(> .report) {
-      width: var(--window-max-width);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* the paper's height goes to the last row, so the right column stands packed at the top */
+      grid-template-rows: repeat(11, auto) 1fr;
+      align-items: start;
+      width: min(720px, calc(100vw - var(--edge) * 2));
+      /* the columns no farther apart than the window's edges from them (owner) */
+      gap: 0 var(--padding);
+
+      > :not(.report) {
+        grid-column: 2;
+        margin-block: 0 var(--spacing);
+      }
     }
 
     .report {
-      min-height: 0;
+      /* more rows than a start screen has, so the paper spans them all */
+      grid-row: 1 / span 12;
+      grid-column: 1;
+      /* the window's height less its padding and frame, so the window does not scroll */
+      height: calc(100dvh - var(--edge) * 2 - var(--padding) * 2 - var(--border-width) * 2);
       aspect-ratio: auto;
-      flex: 1 1 auto;
       overflow-y: auto;
+
+      & p {
+        font-size: 12px;
+      }
     }
   }
 `

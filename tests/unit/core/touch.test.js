@@ -85,6 +85,19 @@ test('a game may show the cross of arrows kept in reserve instead of the ring, o
   assert.equal(touch.down, false)
 })
 
+test('a game may show its arrows in one row in the middle of the bottom edge', t => {
+  const touch = new Touch({ useJoystick: true, arrowPad: true, centerArrows: true, arrows: ['up', 'down'] })
+  t.after(() => touch.end())
+  const pad = document.querySelector('.joystick')
+  assert.equal(getComputedStyle(pad).left, '50%')
+  const [up, down] = pad.querySelectorAll('.joystick-btn')
+  assert.equal(up.style.gridRow, '', 'one row, not the cross')
+  down.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }))
+  assert.deepEqual([touch.up, touch.down], [false, true])
+  down.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }))
+  assert.equal(touch.down, false)
+})
+
 test('the fire button over the ring fires as the one on the right does, and goes with the ring', t => {
   const touch = new Touch({ useJoystick: true, leftFire: true, buttonDict: { attack: 'fire' } })
   t.after(() => touch.end())
