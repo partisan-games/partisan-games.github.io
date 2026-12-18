@@ -15,10 +15,11 @@ export function makeCharacterBody(mesh, animDict, settings, options) {
  * and what it hits;
  * `impactAt` is the view's query for a bullet's mark on the world, and `ground` what its steps sound on.
  */
-export default function makeCharacter({ model, animDict, firearm, twoHandedWeapon, rightHandWeapon, attackSound, attackProfile, flame, cannonFlash, raise, clipRaise, deathPose, dress, partMotion, body: settings },
+export default function makeCharacter({ model, animDict, firearm, twoHandedWeapon, rightHandWeapon, attackSound, attackProfile, flame, cannonFlash, raise, clipRaise, deathPose, dress, partMotion, fitWeaponAnimations, body: settings },
   { impactAt, ground, ...options } = {}) {
   const mesh = loadedModel(model)
-  const animations = aimedAnimations(mesh.userData.animations ?? [], animDict)
+  const clips = mesh.userData.animations ?? []
+  const animations = aimedAnimations(fitWeaponAnimations?.(clips, twoHandedWeapon, model) ?? clips, animDict)
   // one with a crouch clip can crouch
   const crouch = animations.some(clip => clip.name === animDict.crouch)
   const gun = firearm && firearmOf(firearm)

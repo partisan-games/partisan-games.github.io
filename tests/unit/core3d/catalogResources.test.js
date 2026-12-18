@@ -666,7 +666,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
   assert.equal(pixel.geometry.attributes.position.count, face.geometry.attributes.position.count)
 })
 
-test('Sava opens in his SMB pixel art and switches looks on the same mesh', async t => {
+test('Sava opens in his SMB pixel art with pockets and switches looks on the same mesh', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -678,7 +678,7 @@ test('Sava opens in his SMB pixel art and switches looks on the same mesh', asyn
   const savo = ww2.find(({ id }) => id === 'partizan-jednostavan-model-3d')
   const olive = savo.looks.find(look => look.id === 'maslinasta')
   const brown = savo.looks.find(look => look.id === 'smedji')
-  assert.equal(savo.looks[0].id, 'smb', 'the default look')
+  assert.equal(savo.looks[0].id, 'smb-dzepovi', 'the default look')
   assert.ok(!savo.looks.some(look => ['original', 'zimski', 'maslinasti'].includes(look.id)),
     'without his own clothes, nor the dark olive and olive blouses (owner, 2026-12-03)')
   const { variants } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
@@ -690,7 +690,7 @@ test('Sava opens in his SMB pixel art and switches looks on the same mesh', asyn
   const parts = view.mesh.getObjectsByProperty('isSkinnedMesh', true)
   assert.ok(parts.some(part => part.name === 'brkovi'))
   const smb = () => parts.find(part => part.name === 'Partisan').material.find(item => item.name === 'army.green').map.name
-  assert.match(smb(), /\/uniform-smb-back\.webp$/)
+  assert.match(smb(), /\/uniform-smb-pockets\.webp$/)
   const before = parts.map(({ geometry, skeleton }) => ({ geometry, skeleton }))
   // his blouse as his model has it, before the reshaping of his pixel art; the catalogue's soldier salutes, so it is the
   // saluting model's
@@ -767,7 +767,7 @@ test('Sava opens in his SMB pixel art and switches looks on the same mesh', asyn
   assert.equal(material('army.green').map, oliveMap)
   assert.equal(view.anim.twoHandedWeapon, rifle)
   stage.setLook(savo.looks[0].value)
-  assert.match(smb(), /\/uniform-smb-back\.webp$/)
+  assert.match(smb(), /\/uniform-smb-pockets\.webp$/)
   assert.equal(torso.geometry.index.count, blouseIndices)
 
   const berthier = savo.weapons.find(weapon => weapon.id === 'berthier').value

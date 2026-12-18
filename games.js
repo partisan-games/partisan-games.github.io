@@ -10,6 +10,7 @@ export const games = {
   kraljevo: { year: '1941', title: 'Siege of Kraljevo', subtitle: 'Take the Town Square', genre: 'Tactics' },
   'crveni-krst': { year: '1942', title: 'Breakout from Crveni Krst', subtitle: 'Escape Concentration Camp', genre: 'FPS' },
   'franjo-kluz': { year: '1942', title: 'Franjo Kluz', subtitle: 'Fly to Partisans', genre: "Shoot 'em up" },
+  kozara: { year: '1942', title: 'First Partisan Wings', subtitle: 'Help Kozara', genre: 'Flight' },
   ostrelj: { year: '1942', title: 'Partisan Railway', subtitle: 'Locomotive', genre: 'Simulation' },
   bihac: { year: '1942', title: 'Bihać Republic', subtitle: 'Liberated City Tour', genre: 'Adventure' },
   jablanica: { year: '1943', title: 'Battle for Jablanica', subtitle: 'Destroy the Fortress', genre: 'Artillery' },

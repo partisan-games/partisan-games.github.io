@@ -49,7 +49,7 @@ function averageOf(map) {
  * An unlit material, whose shade is painted in its picture, would be a flat blot bare, so its meshes wear a lit one of
  * its colour instead.
  * The markings keep theirs: they are add-ons, worn or not apart from the look.
- * Each material taken is kept in `taken` with its picture and colour, to be given them back. Called each frame, it also
+ * Each material taken is kept in `taken` with its pictures and colour, to be given them back. Called each frame, it also
  * bares a picture a dress puts on after the model is made.
  */
 export function takeMaps(root, taken, paint) {
@@ -57,8 +57,16 @@ export function takeMaps(root, taken, paint) {
     const slots = [object.material ?? []].flat()
     slots.forEach((slot, index) => {
       if (slot.name === markings) return
+      if ((slot.map || slot.normalMap) && !taken.has(slot)) taken.set(slot, { worn: [] })
+      const entry = taken.get(slot)
+      if (slot.normalMap) {
+        entry.normalMap = slot.normalMap
+        slot.normalMap = null
+        slot.needsUpdate = true
+      }
       if (slot.map) {
-        taken.set(slot, { map: slot.map, color: slot.color?.clone(), worn: [] })
+        entry.map = slot.map
+        entry.color = slot.color?.clone()
         const own = slot.userData?.bare
         const original = slot.userData?.bareLinear
         const colour = own ? new Color().setRGB(...own, SRGBColorSpace)
@@ -67,10 +75,10 @@ export function takeMaps(root, taken, paint) {
         if (colour) slot.color.copy(colour)
         slot.map = null
         slot.needsUpdate = true
-        if (slot.isMeshBasicMaterial) taken.get(slot).lit = new MeshLambertMaterial({ color: slot.color, side: slot.side,
+        if (slot.isMeshBasicMaterial) entry.lit = new MeshLambertMaterial({ color: slot.color, side: slot.side,
           transparent: slot.transparent, opacity: slot.opacity, alphaTest: slot.alphaTest, vertexColors: slot.vertexColors })
       }
-      const { lit, worn } = taken.get(slot) ?? {}
+      const { lit, worn } = entry ?? {}
       if (!lit) return
       worn.push([object, index])
       if (Array.isArray(object.material)) object.material[index] = lit
@@ -86,7 +94,7 @@ export function takeMaps(root, taken, paint) {
 export function hasMaps(root, taken) {
   let found = taken.size > 0
   root.traverse(({ material }) => {
-    found ||= [material ?? []].flat().some(slot => slot.map && slot.name !== markings)
+    found ||= [material ?? []].flat().some(slot => (slot.map || slot.normalMap) && slot.name !== markings)
   })
   return found
 }
@@ -111,15 +119,20 @@ export function lookName(root, taken = new Map()) {
  * unlit materials back on their meshes.
  */
 export function giveMaps(taken) {
-  for (const [slot, { map, color, lit, worn }] of taken) {
+  for (const [slot, { map, normalMap, color, lit, worn }] of taken) {
     for (const [object, index] of worn)
       if (Array.isArray(object.material)) object.material[index] = slot
       else object.material = slot
     lit?.dispose()
-    if (slot.map) continue
-    slot.map = map
-    if (color) slot.color.copy(color)
-    slot.needsUpdate = true
+    if (map && !slot.map) {
+      slot.map = map
+      if (color) slot.color.copy(color)
+      slot.needsUpdate = true
+    }
+    if (normalMap && !slot.normalMap) {
+      slot.normalMap = normalMap
+      slot.needsUpdate = true
+    }
   }
   taken.clear()
 }

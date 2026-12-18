@@ -7,6 +7,7 @@ export const assets = {
   images: '/assets/images/',
   textures: '/assets/images/textures/',
   models: '/assets/models/',
+  terrain: '/assets/terrain/',
   sounds: '/assets/sounds/',
 }
 

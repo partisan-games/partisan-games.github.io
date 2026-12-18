@@ -71,6 +71,10 @@ export function lastingAddressOf(kinds, kind, story) {
 const retiredAddresses = new Map([
   ['3d/dornier-do-17-lowpoly', '3d/dornier-do-17'],
   ['3d/avioni/dornier-do-17-lowpoly', '3d/avioni/dornier-do-17'],
+  ['3d/junkers-ju-86-lowpoly', '3d/junkers-ju-86'],
+  ['3d/avioni/junkers-ju-86-lowpoly', '3d/avioni/junkers-ju-86'],
+  ['3d/henschel-hs-123-52-a13', '3d/henschel-hs-123'],
+  ['3d/avioni/henschel-hs-123-52-a13', '3d/avioni/henschel-hs-123'],
 ])
 
 /**

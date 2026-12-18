@@ -6,7 +6,9 @@
       "country": "SAD",
       "armies": ["Sovjeti"],
       "whereWhen": "244. bombarderska divizija 17. vazdušne armije, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front))",
-      "sources": "[244. divizija](https://ru.wikipedia.org/wiki/244-я_бомбардировочная_авиационная_дивизия)"
+      "sources": "[244. divizija](https://ru.wikipedia.org/wiki/244-я_бомбардировочная_авиационная_дивизия)",
+      "models": ["3d/douglas-a-20g-havoc"],
+      "statistics": ["a-20"]
     },
     {
       "name": "Avia BH-33",
@@ -121,21 +123,27 @@
       "country": "Italija",
       "armies": ["Italijani"],
       "whereWhen": "Aprilski rat; 72 u Tirani, 1941",
-      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Vazduhoplovstvo u strategiji NOR, str. 87](https://znaci.org/00003/741.pdf)"
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Vazduhoplovstvo u strategiji NOR, str. 87](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/macchi-c-200-saetta"],
+      "statistics": ["c-200"]
     },
     {
       "name": "Macchi C.202 Folgore",
       "whereWhen": "Zapadno od Zagreba, mart 1944. NDH. Tokom 1944. i u Borovu i na Borongaju.",
       "country": "Italija",
       "armies": ["NDH"],
-      "sources": "[Macchi C.202](https://en.wikipedia.org/wiki/Macchi_C.202_Folgore), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Macchi C.202](https://en.wikipedia.org/wiki/Macchi_C.202_Folgore), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/macchi-c-202-folgore"],
+      "statistics": ["c-202"]
     },
     {
       "name": "Macchi C.205 Veltro",
       "whereWhen": "Kod Bjelovara, 30. jun 1944. Lovci NDH u presretanju savezničkih bombardera.",
       "country": "Italija",
       "armies": ["NDH"],
-      "sources": "[Macchi C.205](https://en.wikipedia.org/wiki/Macchi_C.205_Veltro), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Macchi C.205](https://en.wikipedia.org/wiki/Macchi_C.205_Veltro), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/macchi-c-205-veltro"],
+      "statistics": ["c-205"]
     },
     {
       "name": "Caproni Ca.135",
@@ -296,13 +304,13 @@
     },
     {
       "name": "Henschel Hs 123",
-      "modelLabels": {"henschel-hs-123":"Henschel Hs 123","henschel-hs-123-2":"Henschel Hs 123 (2)"},
+      "modelLabels": {"henschel-hs-123":"Henschel Hs 123 (52+A13)"},
       "country": "Nemačka",
       "armies": ["Nemci"],
       "variants": "A",
       "whereWhen": "Aprilski rat, iz Bugarske",
       "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
-      "models": ["3d/henschel-hs-123", "3d/henschel-hs-123-2"],
+      "models": ["3d/henschel-hs-123"],
       "statistics": ["hs-123"]
     },
     {
@@ -397,7 +405,9 @@
       "country": "Nemačka",
       "armies": ["Mađari"],
       "whereWhen": "Aprilski rat",
-      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/junkers-ju-86"],
+      "statistics": ["ju-86"]
     },
     {
       "name": "Junkers Ju 87",
@@ -432,11 +442,11 @@
     },
     {
       "name": "Messerschmitt Me 262 A-1a",
-      "modelLabels": {"messerschmitt-me-262":"Messerschmitt Me 262 A-1a","messerschmitt-me-262-b":"Messerschmitt Me 262 B"},
+      "modelLabels": {"messerschmitt-me-262":"Messerschmitt Me 262 A-1a"},
       "country": "Nemačka",
       "whereWhen": "Moguće prisustvo u Jugoslaviji: Jack Oliver je u naknadnom svedočenju opisao napad aviona identifikovanog kao Me 262 posle bombardovanja Zagreba. Njegova 53. misija datirana je 30. 6. 1944. u biografskom članku, a muzej USAF prvi dokumentovani borbeni napad Me 262 datira 25. 7. 1944. Razlika od 25 dana ostavlja mogućnost greške u datumu ili sećanju; svedočenje se ne odbacuje, ali traži nezavisnu potvrdu. Baziranje i organizovana borbena upotreba na jugoslovenskom ratištu nisu potvrđeni.",
       "sources": "[Svedočenje Jacka Olivera, str. 8](https://www.glo.texas.gov/sites/default/files/oral-histories/oral-history/assets/oliver/Oliver_Jack_transcript.pdf#page=8), [biografski datum 53. misije](https://saladovillagevoice.com/jack-oliver-day-in-bell-county/), [prvi borbeni napad, muzej USAF](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196266/USAFmuseum/messerschmitt-me-262a-schwalbe/), [provera navoda i ograničenja](/docs/references/ww2-yu/me-262/README.md#prisustvo-u-jugoslaviji)",
-      "models": ["3d/messerschmitt-me-262", "3d/messerschmitt-me-262-b"],
+      "models": ["3d/messerschmitt-me-262"],
       "statistics": ["me-262"]
     },
     {
@@ -552,7 +562,9 @@
       "armies": ["Kraljevina", "Italijani", "NDH"],
       "variants": "K",
       "whereWhen": "K kod Kraljevine",
-      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/savoia-marchetti-sm-79-sparviero"],
+      "statistics": ["sm-79"]
     },
     {
       "name": "Savoia-Marchetti SM.82",
@@ -651,6 +663,15 @@
       "sources": "[Pejčić, str. 271](https://znaci.org/00001/115_10.pdf), [Vazduhoplovstvo u NOR, str. 213](https://znaci.org/00003/719.pdf)"
     },
     {
+      "name": "Martin B-26 Marauder",
+      "country": "SAD",
+      "armies": ["Britanci"],
+      "whereWhen": "Sredozemno savezničko vazduhoplovstvo nad Jugoslavijom 1944",
+      "sources": "[Pejčić, str. 270–273](https://znaci.org/00001/115_10.pdf)",
+      "models": ["3d/martin-b-26-marauder"],
+      "statistics": ["b-26"]
+    },
+    {
       "name": "Focke-Wulf Fw 58 Weihe",
       "country": "Nemačka",
       "armies": ["Nemci", "Bugari"],
@@ -669,7 +690,9 @@
       "country": "Nemačka",
       "armies": ["Nemci", "partizani"],
       "whereWhen": "Jedan oborio Selimbegović na M.S.406 iznad Banje Luke 23. 9. 1944; dva u partizanskoj transportnoj grupi, Zemun 1945",
-      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 419, 427](https://znaci.org/00003/741.pdf)"
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 419, 427](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/junkers-w-34"],
+      "statistics": ["w-34"]
     },
     {
       "name": "Arado Ar 196",

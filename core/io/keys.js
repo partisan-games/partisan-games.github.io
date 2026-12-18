@@ -30,6 +30,12 @@ export const keys = {
   pause: { codes: ['Escape'], label: 'Esc' },
 }
 
+/** Keys that do the same as another: the Enter by the numpad is the Enter (owner). */
+const sameKeys = { NumpadEnter: 'Enter' }
+
+/** The code of the key of `event`, the one it does the same as if there is one. */
+export const keyCode = event => sameKeys[event.code] ?? event.code
+
 /** Games pick the attack key; 'pointer' is the left mouse button. */
 export const defaultAttackKey = 'Space'
 export const attackLabels = { Enter: 'Enter', Space: 'Space', pointer: 'Mouse', rightPointer: 'Right click' }

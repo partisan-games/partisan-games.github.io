@@ -210,3 +210,13 @@ test('on a touch screen the joystick aims the mortar and the button charges it a
   player.handleInput(.1)
   assert.deepEqual(calls, ['charge', 'up', 'launch', 'down'])
 })
+
+test('the Enter by the numpad does what the Enter does', t => {
+  const keyboard = new Keyboard({ attackKey: 'Enter' })
+  t.after(() => keyboard.end())
+  press('keydown', 'NumpadEnter')
+  assert.ok(keyboard.attack, 'it attacks')
+  assert.ok(keyboard.attack2, 'it fires the second weapon')
+  press('keyup', 'NumpadEnter')
+  assert.equal(keyboard.attack, false)
+})

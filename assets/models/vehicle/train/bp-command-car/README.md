@@ -1,3 +1,7 @@
 # Komandni vagon
 
+Procep na spoju gornjeg oklopa i podvozja zatvoren je upuštenim umetkom od 28 trouglova po obrisu postojeće ploče. Spoj je proveren sa oba boka i odozdo. Model ima 10.625 trouglova.
+
 [model.glb](model.glb) je komandni vagon nemačkog oklopnog voza, sa okvirnom antenom na krovu, STL za štampu u razmeri 1:72 iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20trains/1_72_BP_45_Artillery_AA_command_cars) (Skyfox3Ddesigns, „BP 45”), istog izvora kao [oklopni vagon](../armored-wagon/README.md). Vozovi BP 42 i BP 44 imali su vagon u kom su komandir voda, njegov štab i radio-telegrafisti ([tank-afv](https://tank-afv.com/armored-trains/ww2/germany/panzerzug-bp-42.php)); isti izvor stavlja vozove 21, 24 i 25 na Balkan 1944. Boja je *Dunkelgrau* (vlasnik); vrata, poklopci i blokovi za osmatranje su u materijalu `shade`, nijansu tamnije (vlasnik). U [Train](../../../../../core3d/actor/derived/Train.js) u razmeri 0,072; u katalogu: Vozovi.
+
+Uklanjanje skrivenih ploha i selektivno pojednostavljenje smanjuju mrežu sa 14.000 na 10.597 trouglova. Zaključana su temena gornjeg sklopa sa antenom i kružnim otvorom, kraj vagona i oklop uz plitke spojeve vrata i poklopaca. Čelični donji sklop koristi stroži prag, a materijal `shade` izuzet je od pojednostavljenja. Bez zaštite gornjeg sklopa kružni obruč vidljivo gubi oblinu. Završni model upoređen je sa obe strane, odozgo i odozdo u katalogu.

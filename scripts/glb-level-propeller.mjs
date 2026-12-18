@@ -1,8 +1,9 @@
 /**
  * Level a plane modelled as it stands on the ground, its nose up: turn the whole model about the origin of its scene, in
- * the vertices of each part, so the shaft of its propellers (the axis along which their vertices spread least) lies
- * level. Nodes keep their places and axes, so a propeller still turns about the axis of its node nearest the line of
- * flight, now along its shaft. Prints the angle and how a point of the scene, such as a muzzle, moves: `[x, y, z]`
+ * the vertices of each part, so the shaft of its propellers (the axis along which their vertices, seen from the side,
+ * spread least) lies level. The turn is about the axis across the plane (x) only, so the wings stay as they were. Nodes
+ * keep their places and axes, so a propeller still turns about the axis of its node nearest the line of flight, now
+ * along its shaft. Prints the angle and how a point of the scene, such as a muzzle, moves: `[x, y, z]`
  * becomes the matrix times it.
  *
  * node scripts/glb-level-propeller.mjs model.glb [Propeller]
@@ -39,16 +40,22 @@ function invert({ linear: m, shift }) {
   return { linear, shift: linear.map(row => -dot(row, shift)) }
 }
 
-/** The direction along which the points spread least: the smallest eigenvector of their covariance. */
+/**
+ * The direction, in the plane of the plane's height and length (y, z), along which the points seen from the side spread
+ * least: the smallest eigenvector of their covariance there. Seen from the side the blades spread across the shaft and
+ * only their twist along it; in three dimensions a two-bladed propeller spreads as little along its chord as along its
+ * shaft, which leaned the shaft sideways (Hs 123 (52+A13), 3°) and the turn rolled the wings.
+ */
 function leastSpread(points) {
-  const c = [0, 1, 2].map(k => points.reduce((sum, p) => sum + p[k], 0) / points.length)
-  const m = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
-  for (const p of points) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) m[a][b] += (p[a] - c[a]) * (p[b] - c[b])
-  // power iteration on trace·I − C finds the eigenvector of C's smallest eigenvalue
-  const trace = m[0][0] + m[1][1] + m[2][2]
-  let v = [1, 1, 1]
-  for (let i = 0; i < 1000; i++) v = unit([0, 1, 2].map(a => trace * v[a] - dot(m[a], v)))
-  return v
+  const [cy, cz] = [1, 2].map(k => points.reduce((sum, p) => sum + p[k], 0) / points.length)
+  let [yy, yz, zz] = [0, 0, 0]
+  for (const p of points) {
+    yy += (p[1] - cy) ** 2
+    yz += (p[1] - cy) * (p[2] - cz)
+    zz += (p[2] - cz) ** 2
+  }
+  const least = (yy + zz) / 2 - Math.hypot((yy - zz) / 2, yz)
+  return unit(Math.abs(yz) > 1e-12 ? [0, yz, least - yy] : yy < zz ? [0, 1, 0] : [0, 0, 1])
 }
 
 const vertices = nodes => nodes.flatMap(node => {

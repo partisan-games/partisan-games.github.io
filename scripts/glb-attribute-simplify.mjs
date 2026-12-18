@@ -40,7 +40,7 @@ const processed = new Set()
 for (const node of root.listNodes()) {
   let moving = false
   for (let parent = node; parent; parent = parent.getParentNode())
-    moving ||= !!parent.getExtras().moves || new RegExp(`^(${partNames.wheelPrefix}|${partNames.steerPrefix}|track-|${partNames.turret}|${partNames.gun}$|Propeller_|${partNames.gearPrefix})`).test(parent.getName())
+    moving ||= !!parent.getExtras().moves || new RegExp(`^(${partNames.wheelPrefix}|${partNames.steerPrefix}|track-|${partNames.turret}|${partNames.gun}$|Propeller_|${partNames.propellerPrefix}|${partNames.gearPrefix})`).test(parent.getName())
   for (const primitive of node.getMesh()?.listPrimitives() ?? []) {
     if (processed.has(primitive)) continue
     processed.add(primitive)

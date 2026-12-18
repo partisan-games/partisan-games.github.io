@@ -95,8 +95,9 @@ def drawn(path, yaw, pitch, width):
             if image is not None:
                 u = weights @ uv[[a, b, c]]
                 rows, columns = image.shape[:2]
-                base = image[np.clip((u[:, 1] * rows).astype(int), 0, rows - 1),
-                             np.clip((u[:, 0] * columns).astype(int), 0, columns - 1)] * colour
+                # glTF repeats a picture by default, so a UV of -0.3 reads it at 0.7 (AEC Mk II: v from -1 to 0)
+                base = image[np.clip((u[:, 1] % 1 * rows).astype(int), 0, rows - 1),
+                             np.clip((u[:, 0] % 1 * columns).astype(int), 0, columns - 1)] * colour
             else:
                 base = np.broadcast_to(colour, (len(ys), 3))
             depth[ys, xs] = near[front]

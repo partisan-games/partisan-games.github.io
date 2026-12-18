@@ -1,3 +1,4 @@
+import { AnimationClip, QuaternionKeyframeTrack } from 'three'
 import { rifle } from '/core3d/actor/weaponModels.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import shapeSavoBlouse from './savoBlouse.js'
@@ -46,9 +47,49 @@ export const savaOriginalFace = pixelOutfit({ skin: 'partisan-lowpoly/savo-pixel
  * catalogue adds his looks in the colours of `partisanLooks` after them.
  */
 export const looks = [
+  { id: 'smb-dzepovi', name: 'SMB s džepovima', dress: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-smb-pockets.webp' }) },
   // his pixel art blouse in the project's SMB, of scripts/uniform_colors.py (owner, 2026-12-03)
   { id: 'smb', name: 'SMB', dress: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-smb-back.webp' }) },
   { id: 'maslinasta', name: 'Maslinasta', dress: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp' }) },
 ]
 
-export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: gunSounds.rifle.shot }
+export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle,
+  fitWeaponAnimations: savaRifleGrip, attackSound: gunSounds.rifle.shot }
+
+// Local joint rotations for Sava's left hand around the wooden fore-end of his Mauser.
+const fingers = {
+  Thumb1: [.18182, .15533, .86667, .43782],
+  Thumb2: [.01485, .00598, -.50386, .86364],
+  Thumb3: [-.1122, -.0168, -.09781, .98872],
+  Index1: [.50861, .00619, -.00249, .86097],
+  Index2: [.67391, -.00022, -.05876, .73647],
+  Index3: [-.00092, -.00251, .01062, .99994],
+  Middle1: [.6632, -.0069, -.02064, .74813],
+  Middle2: [.53063, .00542, -.06706, .84493],
+  Middle3: [.09516, -.00376, -.00045, .99545],
+  Ring1: [.65167, -.01077, -.02562, .75799],
+  Ring2: [.52479, .00561, -.07401, .84799],
+  Ring3: [.119, -.00125, -.00964, .99285],
+  Pinky1: [.49882, -.00155, -.06192, .86449],
+  Pinky2: [.64314, -.01535, -.07343, .76206],
+  Pinky3: [.0534, .00436, -.04526, .99754],
+}
+const heldClips = new Set(['Rifle Idle', 'Rifle Walk', 'Rifle Run', 'Firing Rifle', 'Fire Rifle Crouch'])
+const posed = new WeakMap()
+
+/** Hold the fore-end through clips where Sava's left wrist is under it. Other characters use the shared originals. */
+function savaRifleGrip(animations, weapon, model) {
+  if (model.file !== meshModel.file || weapon?.file !== rifle.file) return animations
+  return animations.map(clip => {
+    if (!heldClips.has(clip.name)) return clip
+    if (!posed.has(clip)) {
+      const grip = new Map(Object.entries(fingers).map(([joint, rotation]) => {
+        const name = `mixamorigLeftHand${joint}.quaternion`
+        return [name, new QuaternionKeyframeTrack(name, [0], rotation)]
+      }))
+      const tracks = clip.tracks.filter(track => !grip.has(track.name))
+      posed.set(clip, new AnimationClip(clip.name, clip.duration, [...tracks, ...grip.values()], clip.blendMode))
+    }
+    return posed.get(clip)
+  })
+}

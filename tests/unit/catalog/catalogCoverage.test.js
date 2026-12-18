@@ -25,8 +25,9 @@ const folders = {
   'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
     'CrossingVehicle.js', 'CrossingTank.js', 'CrossingArmoredCar.js', 'ReliefTank.js', 'battlefieldTankProfiles.js', 'tankLooks.js', 'vehicleArt.js'],
   // a bomber's guns are seen in the story of the fighter they fire at; what a plane strafes is a level's target, not
-  // an atom with a look (owner)
-  'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js', 'planeStates.js', 'StrafedTarget.js'],
+  // an atom with a look (owner); a plane flown freely is a way of flying, flown in First Partisan Wings, whose Potez 25 is
+  // the catalog's
+  'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js', 'planeStates.js', 'StrafedTarget.js', 'FreePlane.js'],
   'core/gameplay/bodies/artillery': ['ArtilleryPiece.js', 'CrewHealth.js'],
   // the Bunker game's machine gunner lies in the window of the house bunker, whose story shows him (owner's decision)
   'core/gameplay/bodies/soldiers': ['MachineGunner.js'],
@@ -71,7 +72,7 @@ const folders = {
     'ww2Aircraft.js',
     // helpers, looks and bases of the planes' bodies, which were not checked before the folders were joined
     'bomberLooks.js', 'controlSurfaces.js', 'liberatorLooks.js', 'makeInterceptor.js', 'makeWarplane.js', 'restingPose.js', 'TransportSprite.js',
-    'WarplaneModel.js', 'wreckPaint.js'],
+    'SmokeTrail.js', 'WarplaneModel.js', 'wreckPaint.js'],
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games
   // the list of models, and the view of a tower, seen in the tower's story
   // and Kraljevo's sandbag wall, the catalog's sandbags with a body for the tank to push (owner, 2026-12-06)

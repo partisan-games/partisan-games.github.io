@@ -251,7 +251,7 @@ test('infantry looks open the equipment of the right individual, and an unknown 
   const open = path => findStory(kinds, addressByIds(kinds, `drugi-svetski-rat-3d/${path}`))
   const { story: lowpoly, look: lowpolyDefault } = open('partizan-jednostavan-model-3d')
   assert.equal(lowpoly.name, 'Sava')
-  assert.equal(lowpolyDefault.id, 'smb')
+  assert.equal(lowpolyDefault.id, 'smb-dzepovi')
   const nikoletina = open('sovjetski-partizan-3d')
   assert.equal(nikoletina.story.name, 'Nikoletina')
   assert.deepEqual(groupOf(nikoletina.kind, nikoletina.story), ['Vojnici', 'Partizani'])

@@ -262,7 +262,9 @@
       "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "Fotografisan u vuči artiljerijskog oruđa na defileu u Kragujevcu 1. maja 1945.",
-      "sources": "[Dimitrijević, str. 48](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=48)"
+      "sources": "[Dimitrijević, str. 48](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=48)",
+      "models": ["3d/sd-kfz-7-2"],
+      "statistics": ["sdkfz-7-2"]
     },
     {
       "name": "Sd.Kfz. 9",

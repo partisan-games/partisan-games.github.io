@@ -45,6 +45,30 @@ for (const muzzleZ of [.8, -.8])
     assert.ok(barrel(tank).dot(toPoint) > .999, 'the barrel points at the point')
   })
 
+test('a game may give a gun its own speeds, the shared ones left for the rest', () => {
+  const { turret, gun } = tankOf(.8)
+  const aim = turretAim(turret, gun, { turn: .5, rise: .3 })
+  aim.aimAt(new THREE.Vector3(30, 400, 30), 1)
+  assert.ok(Math.abs(Math.abs(turret.rotation.y) - .5) < 1e-9, 'it turns at its own speed')
+  assert.ok(Math.abs(liftOf(gun) - .3) < 1e-9, 'and rises at its own')
+})
+
+test('a model without a turret still gets an aim, as before', () => {
+  assert.doesNotThrow(() => turretAim(undefined, undefined))
+})
+
+test('a turret its model turns half round turns to the point as any other', () => {
+  const tank = tankOf(-.8)
+  tank.turret.quaternion.set(0, 1, 0, 0)
+  tank.hull.updateMatrixWorld(true)
+  const aim = turretAim(tank.turret, tank.gun)
+  const point = new THREE.Vector3(-30, 1.5, 30)
+  for (let i = 0; i < 100; i++) aim.aimAt(point, .1)
+  tank.hull.updateMatrixWorld(true)
+  const toPoint = point.clone().sub(tank.turret.getWorldPosition(new THREE.Vector3())).normalize()
+  assert.ok(barrel(tank).dot(toPoint) > .999, 'the barrel points at the point')
+})
+
 test('the turret turns the short way round, and the gun stays within its elevation', () => {
   const tank = tankOf(.8)
   tank.aim.aimAt(new THREE.Vector3(-1, 1.5, -30), 1)

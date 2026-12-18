@@ -1,9 +1,9 @@
-import { keys, defaultAttackKey } from './keys.js'
+import { keys, defaultAttackKey, keyCode } from './keys.js'
 import { gameplayInputAllowed, isUiTarget } from './inputContext.js'
 
 // prevent shake, click on enter, scroll, etc.
 const preventSome = e => {
-  if (['Space', 'Enter', 'PageUp', 'PageDown'].includes(e.code) || e.code.startsWith('Arrow'))
+  if (['Space', 'Enter', 'PageUp', 'PageDown'].includes(keyCode(e)) || e.code.startsWith('Arrow'))
     e.preventDefault()
 }
 
@@ -71,11 +71,11 @@ class Keyboard {
     this.run = e.getModifierState?.(keys.run.lock) ?? false
     if (!gameplayInputAllowed(e.target)) return
     preventSome(e)
-    this.pressed[e.code] = true
+    this.pressed[keyCode(e)] = true
   }
 
   handleKeyUp(e) {
-    this.pressed[e.code] = false
+    this.pressed[keyCode(e)] = false
     this.run = e.getModifierState?.(keys.run.lock) ?? false
   }
 

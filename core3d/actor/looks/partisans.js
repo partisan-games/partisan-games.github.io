@@ -59,12 +59,13 @@ const savaFaces = { ...faceOption([
   { id: 'osnovno', name: 'Prethodno', value: savaOriginalFace },
 ]), wear: (look, face) => face ? { ...look, dress: both(look.dress, face) } : look }
 
-// Sava only in his pixel art clothes, SMB first (owner, 2026-12-03, 2026-12-09)
+// Sava's SMB blouse with pockets comes first (owner, 2026-12-18).
 const sava = {
   uniform: savaUniform,
   looks: [
-    ownLook(savaOwn[0], { ...savaUniform, name: 'SMB bluza, sivosmeđe pantalone i partizanska kapa' }, lowpoly),
-    ownLook(savaOwn[1], { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' }, lowpoly),
+    ownLook(savaOwn[0], { ...savaUniform, name: 'SMB bluza s prsnim džepovima, sivosmeđe pantalone i partizanska kapa' }, lowpoly),
+    ownLook(savaOwn[1], { ...savaUniform, name: 'SMB bluza, sivosmeđe pantalone i partizanska kapa' }, lowpoly),
+    ownLook(savaOwn[2], { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' }, lowpoly),
     savaLook('smedji', 'Braon', { 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown-folds-back.webp' },
       'Braon bluza, sivosmeđe pantalone i partizanska kapa'),
     // his pixel art blouse, cap and trousers, with their folds, in the snow white of scripts/uniform_colors.py (owner,

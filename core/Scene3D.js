@@ -122,10 +122,11 @@ export default class Scene3D extends Scene {
     this.renderer = new OutlineEffect(this.renderer, { defaultThickness: 0.0025, ...options })
   }
 
-  /** A body has no mesh: only its model is put in the 3D scene. */
+  /** A body has no mesh: only its model is put in the 3D scene, and nothing for what has none, as three.js warns. */
   add(...children) {
     super.add(...children)
-    this.scene.add(...children.filter(child => child.mesh).map(child => child.mesh))
+    const meshes = children.filter(child => child.mesh).map(child => child.mesh)
+    if (meshes.length) this.scene.add(...meshes)
   }
 
   addMesh(...meshes) {
@@ -134,7 +135,8 @@ export default class Scene3D extends Scene {
 
   remove(...children) {
     super.remove(...children)
-    this.scene.remove(...children.filter(child => child.mesh).map(child => child.mesh))
+    const meshes = children.filter(child => child.mesh).map(child => child.mesh)
+    if (meshes.length) this.scene.remove(...meshes)
   }
 
   removeMesh(...meshes) {

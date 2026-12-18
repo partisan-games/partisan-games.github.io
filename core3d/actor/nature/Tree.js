@@ -9,8 +9,6 @@ export const trees = {
   'burnt-oak': { name: 'Nagoreli hrast', model: { file: 'nature/trees/burnt-oak.glb', size: 7, fitVisible: true, mergeStill: true } },
   broadleaf: { name: 'Listopadno drvo', model: { file: 'nature/trees/broadleaf/model.glb', size: 10, fitVisible: true, mergeStill: true } },
   'young-broadleaf': { name: 'Mlado listopadno drvo', model: { file: 'nature/trees/young-broadleaf/model.glb', size: 7, fitVisible: true, mergeStill: true } },
-  'lowpoly-round': { name: 'Okruglo drvo low poly', model: { file: 'nature/trees/lowpoly-round/model.glb', size: 8, fitVisible: true, mergeStill: true } },
-  'lowpoly-crowns': { name: 'Drvo sa tri krošnje low poly', model: { file: 'nature/trees/lowpoly-crowns/model.glb', size: 8, fitVisible: true, mergeStill: true } },
   'lowpoly-dead': { name: 'Suvo drvo low poly', model: { file: 'nature/trees/lowpoly-dead/model.glb', size: 8, fitVisible: true, mergeStill: true } },
   'lowpoly-fir': { name: 'Jela low poly', model: { file: 'nature/trees/lowpoly-fir/model.glb', size: 12, fitVisible: true, mergeStill: true } },
   'painted-pine': { name: 'Jelka', model: { file: 'nature/trees/painted-pine/model.glb', size: 12, fitVisible: true, mergeStill: true } },

@@ -15,6 +15,7 @@ Sve igre, po načinu upravljanja. Tasteri su u [keys](../core/io/keys.js), raspo
 | Vozi bez nišana | Dalmacija | oklopni automobil | strelice ili WASD | — | — | Space koči |
 | | Ratweek | avion, 3D | strelice ili WASD po ekranu | — | Space | Enter rakete |
 | | Franjo Kluz | Potez, 2D | ←→ brzina, ↑↓ visina | — | Space | Enter bomba |
+| | Kozara | Potez, 3D | W nos gore, S nos dole, A/D naginjanje; ↑↓ gas | — | Space | Enter bomba |
 | | Vis | avion odozgo | strelice ili WASD | — | Space | Enter bomba |
 | | Šolta | čamac odozgo | ↑ gas, ←→ okret | — | Space | Enter raketa |
 | | Krupanj | bombaš sa strane | strelice ili WASD | — | Space: drži i pusti za granatu | — |
@@ -37,7 +38,7 @@ Nemačko napredovanje nema igrača; to je prikaz bitke.
 ## Prakse iz drugih igara i smernica
 
 - **Tenk: kamera vodi, kupola prati.** U World of Tanks miš pomera kameru i nišan, a kupola se okreće ka nišanu svojom brzinom; trup se vozi WASD-om nezavisno. Tenk bez kupole okreće trup kad nišan izađe iz ugla cevi. Preciznost raste kad tenk stoji. Tanki Online dodaje pogled okolo bez okretanja kupole (desni taster) i prelazak sa tastature na miš u svakom trenutku.
-- **Avion: miš pokazuje kuda, „instruktor” leti.** War Thunder u arkadnom režimu prevodi položaj kursora u komande kormila preko automatskog pilota, pa igrač nišani kao u pucačini, a tasteri ostaju za direktno upravljanje.
+- **Avion se vodi tasterima, ne mišem (vlasnik).** Let mišem kao u World of Warplanes, gde se avion sam okreće ka kursoru, vlasnik je odbacio u Kozari: W diže nos, S ga spušta, A i D naginju, strelice menjaju gas, Space puca. Pušten, avion se sam vraća u vodoravan let.
 - **Vojnik: kretanje u odnosu na kameru.** Savremene pucačine pomeraju lik u odnosu na kameru, a ne u odnosu na njegovo telo („tank controls”).
 - **Kamera iz trećeg lica.** Jednostavnija kamera (fiksni ugao ili prvo lice) je bolja kad odgovara igri; igrač treba da može da je pomeri u granicama; zaklon se otkriva zracima pre nego što zakloni lik, a kamera ne sme stalno da skače oko geometrije.
 - **Odziv.** Pritisak koji stigne malo pre nego što je akcija moguća čuva se kratko (input buffer), a skok je moguć i trenutak posle silaska sa ivice (coyote time); ubrzanje i kočenje zadaju se kao trajanje, pa se lako podešavaju.

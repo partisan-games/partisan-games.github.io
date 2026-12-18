@@ -1,9 +1,5 @@
 {
  "original": {
-  "models/aircraft/messerschmitt-me-262/model.glb": {
-   "cammo": "models/aircraft/messerschmitt-me-262/art-source/cammo.png",
-   "material_13": "models/aircraft/messerschmitt-me-262/art-source/material-13.jpg"
-  },
   "models/aircraft/heinkel-he-111-b/model.glb": {
    "He111H-3_eng_03": "models/aircraft/heinkel-he-111-b/art-source/he111h-3-eng-03.webp",
    "Heinkel_He_111_B": "models/aircraft/heinkel-he-111-b/art-source/heinkel-he-111-b.webp",

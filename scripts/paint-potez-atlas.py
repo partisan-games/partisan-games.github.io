@@ -22,18 +22,20 @@ CHARTS = [
     ((0, 297, 256, 512), 2, 1), ((256, 297, 512, 512), 2, -1),
 ]
 
+# Shared grey-olive for Potez 5007 and Breguet 4521 (docs/OBRADA-3D.md).
+AIRFRAME_OLIVE = np.array([92., 95., 73.])
+
 
 def airframe(points, side):
     x, y, z = points.T
     ax = abs(x)
     shade = ((np.floor(z * .30 + x * .13) + np.floor(y * .42)) % 5 - 2) * .65
-    # Match the earlier Kluz atlas with its original linear livery tint applied.
-    cloth = (92., 94., 65.) if side == 1 else (90., 92., 64.)
+    cloth = AIRFRAME_OLIVE if side == 1 else AIRFRAME_OLIVE - (2, 2, 1)
     color = np.tile(cloth, (len(points), 1))
 
     wing = (ax > 32) & (z > 22)
     lower = wing & (side == -1)
-    color[lower] = (79, 85, 64)
+    color[lower] = AIRFRAME_OLIVE - (13, 9, 1)
     rib = abs((ax + 3) % 12 - 6)
     shade += np.where(wing & (rib < 1.1), 8, 0)
     shade -= np.where(wing & (rib >= 1.1) & (rib < 2.4), 4, 0)
@@ -45,7 +47,7 @@ def airframe(points, side):
     shade -= np.where(tail & (abs(z + 146) < 1.25), 9, 0)
 
     cowling = (z > 83) & (ax < 29) & (y > 54) & (y < 103)
-    color[cowling] = (91, 94, 79)
+    color[cowling] = AIRFRAME_OLIVE + (-1, 0, 14)
     seams = cowling & ((abs(z - 88) < 1.1) | (abs(z - 141) < .9) | (abs(y - 66) < .7))
     shade[seams] -= 17
     rivets = cowling & (abs(y - 69) < 1) & (abs(z % 7 - 3.5) < 1.2)

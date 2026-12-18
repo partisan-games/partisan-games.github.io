@@ -2788,6 +2788,21 @@
     "note": "Masa 7,81 t i brzina 52,5 km/h su iz infoboksa porodice 251. Snaga iz infoboksa Vikipedije, [Sd.Kfz. 251](https://en.wikipedia.org/wiki/Sd.Kfz._251).",
     "powerHp": 99
   },
+  "sdkfz-7-2": {
+    "name": "Sd.Kfz. 7/2",
+    "description": "Nemački srednji polugusenični tegljač sa protivavionskim topom 3,7 cm Flak 36; Sd.Kfz. 7 je u Jugoslaviji fotografisan u vuči oruđa na defileu JA u Kragujevcu 1. maja 1945.",
+    "group": "halfTrack",
+    "massKg": 11530,
+    "speedKmh": 44,
+    "terrainSpeedKmh": 21,
+    "powerHp": 133,
+    "armament": "3,7 cm Flak 36",
+    "crew": "7",
+    "structure": "armored",
+    "basis": "gun variant",
+    "source": "https://www.quartermastersection.com/german/afvs/520/SdKfz72",
+    "note": "Brzina, posada (komandir, dva nišandžije, tri punioca i vozač) i Flak sa 120 granata iz Quartermaster Section za 7/2; njena masa od 10.024 kg je verovatno greška u zapisu, pa je masa 11,53 t i snaga 135 PS (Maybach HL 62) iz infoboksa Vikipedije za Sd.Kfz. 7 ([Sd.Kfz. 7](https://en.wikipedia.org/wiki/Sd.Kfz._7)). Model ima oklopljenu kabinu, jednu od dve izvedbe; debljina njenog oklopa nije nađena. Sd.Kfz. 7 u Kragujevcu: [Dimitrijević, str. 48](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=48); 7/2 na jugoslovenskom ratištu nije potvrđen."
+  },
   "sdkfz-252": {
     "name": "Sd.Kfz. 252",
     "description": "Nemački laki polugusenični nosač municije za jurišne topove; upotreba na jugoslovenskom ratištu nije potvrđena.",
@@ -2982,5 +2997,240 @@
     "armament": "2 × 20 mm MG FF u krilima, 1 × 7,92 mm MG 17 u motoru, 1–2 × 7,92 mm MG 15 pozadi, 2 bombe od 50 kg",
     "crew": "2",
     "source": "https://en.wikipedia.org/wiki/Arado_Ar_196"
+  },
+  "c-200": {
+    "size": {
+      "length": 8.25,
+      "height": 3.05,
+      "width": 10.58
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Macchi_C.200_Saetta",
+    "name": "Macchi C.200 Saetta",
+    "description": "Italijanski lovac; Regia Aeronautica ga je u Aprilskom ratu 1941. imala u Albaniji, 72 u Tirani, i njime napadala Jugoslaviju do 14. aprila.",
+    "group": "aircraft",
+    "unladenMassKg": 1964,
+    "speedKmh": 504,
+    "powerHp": 870,
+    "armament": "2 × 12,7 mm Breda-SAFAT",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Macchi_C.200_Saetta",
+    "variant": "rane serije",
+    "forwardGuns": [
+      {
+        "gun": "bredaSafat127",
+        "count": 2,
+        "place": "na poklopcu motora",
+        "rounds": 370
+      }
+    ],
+    "armamentSource": "https://en.wikipedia.org/wiki/Macchi_C.200_Saetta",
+    "note": "Bombe su nosili samo neki avioni, preuređeni na terenu, pa ih lovac u igri nema. Broj u Tirani iz [Vazduhoplovstva u strategiji NOR, str. 87](https://znaci.org/00003/741.pdf)."
+  },
+  "c-202": {
+    "size": {
+      "length": 8.85,
+      "height": 3.49,
+      "width": 10.58
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Macchi_C.202_Folgore",
+    "name": "Macchi C.202 Folgore",
+    "description": "Italijanski lovac; vazduhoplovstvo NDH je 1944. dobilo oko 20 aviona, prvih 16 iz serije XII, i njima presretalo savezničke bombardere.",
+    "group": "aircraft",
+    "unladenMassKg": 2491,
+    "speedKmh": 600,
+    "powerHp": 1159,
+    "armament": "2 × 12,7 mm Breda-SAFAT na poklopcu motora, od serije VII i 2 × 7,7 mm Breda-SAFAT u krilima; bombe od 50, 100 ili 160 kg",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Macchi_C.202_Folgore",
+    "variant": "CB, serije IV–VIII",
+    "forwardGuns": [
+      {
+        "gun": "bredaSafat127",
+        "count": 2,
+        "place": "na poklopcu motora; mitraljeze od 7,7 mm u krilima igra ne gađa",
+        "rounds": 400
+      }
+    ],
+    "bombLoad": "2, procenjeno; po 50, 100 ili 160 kg",
+    "armamentSource": "https://en.wikipedia.org/wiki/Macchi_C.202_Folgore",
+    "note": "Podaci su iz specifikacije C.202CB serija IV–VIII; mitraljezi u krilima su od serije VII, pa ih je imala i serija XII vazduhoplovstva NDH. Izvor daje 360 ili 400 metaka po cevi na poklopcu i 500 u krilima, a za bombe samo težine, pa je broj procenjen po G.50."
+  },
+  "c-205": {
+    "size": {
+      "length": 8.85,
+      "height": 3.04,
+      "width": 10.58
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Macchi_C.205_Veltro",
+    "name": "Macchi C.205 Veltro",
+    "description": "Italijanski lovac; vazduhoplovstvo NDH je 1944. dobilo četiri, a u presretanju kod Bjelovara 30. juna 1944. saveznici su oborili pet italijanskih lovaca NDH.",
+    "group": "aircraft",
+    "unladenMassKg": 2581,
+    "speedKmh": 642,
+    "powerHp": 1500,
+    "armament": "2 × 12,7 mm Breda-SAFAT u nosu, 2 × 20 mm MG 151/20 u krilima; 2 × 160 kg bombi",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Macchi_C.205_Veltro",
+    "variant": "V",
+    "forwardGuns": [
+      {
+        "gun": "bredaSafat127",
+        "count": 2,
+        "place": "u nosu",
+        "rounds": 400
+      },
+      {
+        "gun": "mg151",
+        "count": 2,
+        "place": "u krilima",
+        "rounds": 250
+      }
+    ],
+    "bombLoad": "2 × 160 kg",
+    "armamentSource": "https://en.wikipedia.org/wiki/Macchi_C.205_Veltro"
+  },
+  "sm-79": {
+    "size": {
+      "length": 16.2,
+      "height": 4.1,
+      "width": 20.2
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Savoia-Marchetti_SM.79_Sparviero",
+    "name": "Savoia-Marchetti SM.79 Sparviero",
+    "description": "Italijanski trimotorni bombarder; Kraljevina Jugoslavija je 1939. dobila verziju SM.79K, većina je izgubljena u Aprilskom ratu, a jedan je preuzela NDH.",
+    "group": "aircraft",
+    "unladenMassKg": 7700,
+    "speedKmh": 460,
+    "powerHp": 861,
+    "engines": 3,
+    "armament": "1 × 12,7 mm Breda-SAFAT napred, 1 gore i 1 dole, 2 × 7,7 mm bočno; 1.200 kg bombi",
+    "crew": "6",
+    "source": "https://en.wikipedia.org/wiki/Savoia-Marchetti_SM.79_Sparviero",
+    "variant": "III",
+    "forwardGuns": [
+      {
+        "gun": "bredaSafat127",
+        "count": 1,
+        "place": "iznad kabine, puca napred",
+        "rounds": 370,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "1.200 kg; 5, procenjeno",
+    "armamentSource": "https://en.wikipedia.org/wiki/Savoia-Marchetti_SM.79_Sparviero",
+    "note": "Specifikacija Vikipedije je za SM.79-III, sa rasponom 20,2 m; SM.79 ranijih serija ima raspon 21,2 m, kao model. Broj metaka nije nađen, pa je uzet kao kod C.200 (370), a broj bombi je procena za 1.200 kg tereta."
+  },
+  "ju-86": {
+    "size": {
+      "length": 17.86,
+      "height": 4.7,
+      "width": 22.5
+    },
+    "sizeSource": "https://de.wikipedia.org/wiki/Junkers_Ju_86",
+    "name": "Junkers Ju 86 D-1",
+    "description": "Nemački dvomotorni bombarder; mađarsko vazduhoplovstvo je izvoznom verzijom Ju 86 K-2 učestvovalo u Aprilskom ratu 1941.",
+    "group": "aircraft",
+    "unladenMassKg": 5340,
+    "speedKmh": 325,
+    "powerHp": 600,
+    "engines": 2,
+    "armament": "3 × 7,92 mm MG 15 (nos, gore, dole na uvlačenje); do 800 kg bombi",
+    "crew": "4",
+    "source": "https://de.wikipedia.org/wiki/Junkers_Ju_86",
+    "variant": "D-1",
+    "forwardGuns": [
+      {
+        "gun": "mg15",
+        "count": 1,
+        "place": "posade, u nosu; model ga nema, pa je na vrhu nosa",
+        "rounds": 375,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "16 × SC 50 (800 kg); 4, procenjeno",
+    "armamentSource": "https://de.wikipedia.org/wiki/Junkers_Ju_86",
+    "note": "Podaci su nemačkog Ju 86 D-1 sa dizel-motorima Jumo 205: za mađarski K-2, sa licencnim motorima Gnome-Rhône Mistral Major (66 izrađenih), podaci nisu nađeni. Model nosi švedske oznake naslikane u slikama, ne mađarske. Broj metaka je procena kao kod Do 17 (pet doboša od 75)."
+  },
+  "w-34": {
+    "size": {
+      "length": 10.27,
+      "height": 3.53,
+      "width": 18.48
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Junkers_W_34",
+    "name": "Junkers W 34",
+    "description": "Nemački jednomotorni laki transportni avion; jedan je 23. septembra 1944. iznad Banje Luke oborio Selimbegović na M.S.406, a partizanska transportna grupa imala je dva u Zemunu 1945.",
+    "group": "aircraft",
+    "unladenMassKg": 1700,
+    "speedKmh": 265,
+    "powerHp": 650,
+    "armament": "nema; naoružana verzija 2 × 7,92 mm gore i 1 dole, 6 × 50 kg bombi",
+    "crew": "2",
+    "source": "https://en.wikipedia.org/wiki/Junkers_W_34",
+    "variant": "he",
+    "armamentSource": "https://en.wikipedia.org/wiki/Junkers_W_34",
+    "note": "Specifikacija je za W 34he, raspona 18,48 m, kao kod verzija f i fi; verzije a i be imale su raspon 17,75 m ([de.wikipedia](https://de.wikipedia.org/wiki/Junkers_W_34)), po kom je merena veličina modela. Pored posade nosio je šest putnika."
+  },
+  "a-20": {
+    "size": {
+      "length": 14.63,
+      "height": 5.52,
+      "width": 18.68
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Douglas_A-20_Havoc",
+    "name": "Douglas A-20G Havoc",
+    "description": "Američki laki bombarder; sovjetska 244. bombarderska divizija 17. vazdušne armije letela je njime u Beogradskoj operaciji 1944.",
+    "group": "aircraft",
+    "unladenMassKg": 7272,
+    "speedKmh": 510,
+    "powerHp": 1600,
+    "engines": 2,
+    "armament": "6 × 12,7 mm M2 Browning u nosu, 2 u gornjoj kupoli, 1 pozadi pod trupom; 1.800 kg bombi",
+    "crew": "3",
+    "source": "https://en.wikipedia.org/wiki/Douglas_A-20_Havoc",
+    "variant": "G-20-DO",
+    "forwardGuns": [
+      {
+        "gun": "m2Browning",
+        "count": 6,
+        "place": "u nosu; model ima četiri vidljive cevi, pa igra puca iz njih",
+        "rounds": 300,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "do 1.800 kg (4.000 lb); 4, procenjeno",
+    "armamentSource": "https://en.wikipedia.org/wiki/Douglas_A-20_Havoc",
+    "note": "Prvih 250 A-20G imalo je u nosu četiri topa od 20 mm i dva mitraljeza od 12,7 mm. Broj metaka nije nađen, pa je uzet kao kod mitraljeza u nosu B-25, a broj bombi je procena."
+  },
+  "b-26": {
+    "size": {
+      "length": 17.75,
+      "height": 6.55,
+      "width": 21.64
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Martin_B-26_Marauder",
+    "name": "Martin B-26G Marauder",
+    "description": "Američki dvomotorni srednji bombarder; Sredozemno savezničko vazduhoplovstvo njime je 1944. napadalo ciljeve u Jugoslaviji.",
+    "group": "aircraft",
+    "unladenMassKg": 10886,
+    "speedKmh": 462,
+    "powerHp": 2000,
+    "engines": 2,
+    "armament": "11 × 12,7 mm M2 Browning: 1 u nosu, 4 u blisterima uz trup, 2 u gornjoj kupoli, 2 u repu, 2 bočno; 1.800 kg bombi",
+    "crew": "7",
+    "source": "https://en.wikipedia.org/wiki/Martin_B-26_Marauder",
+    "variant": "G",
+    "forwardGuns": [
+      {
+        "gun": "m2Browning",
+        "count": 1,
+        "place": "u nosu; četiri u blisterima uz trup model nema, pa ih igra ne gađa",
+        "rounds": 300,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "do 1.800 kg (4.000 lb); 4, procenjeno",
+    "armamentSource": "https://en.wikipedia.org/wiki/Martin_B-26_Marauder",
+    "note": "Motori R-2800-43 imali su 2.000–2.200 KS. Broj metaka nije nađen, pa je uzet kao kod mitraljeza u nosu B-25, a broj bombi je procena. Model je trup izdužio: prema pravom rasponu dugačak je 20,3 m."
   }
 }

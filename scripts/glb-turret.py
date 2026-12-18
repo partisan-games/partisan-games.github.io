@@ -212,6 +212,13 @@ TURRETS = {
         'gun': [{'x': (.8, 2.4), 'y': (-9.2, None), 'z': (31, 33)}],
         'ring': 29.2, 'axis': (0, -19.66), 'trunnion': (1.6, -9.6, 32), 'elevation': (-10, 30),
     },
+    # the Sd.Kfz. 7/2 of 42manako, its front along +x: the 3.7 cm Flak 36 on its turntable over the bed, its barrel laid
+    # back and up 4 degrees in the model; the carriage with its shields turns, the barrel and its cradle rise, from -8 to
+    # +85 degrees as the Flak 36 (Wikipedia, 3.7 cm Flak 18/36/37), so -12 to +81 of the model's laying
+    'assets/models/vehicle/armored-car/sdkfz-7-2/model.glb': {
+        'turret nodes': ['Object_15'], 'gun nodes': ['Object_13', 'Object_14'],
+        'ring': 37.8, 'axis': (-25.88, 0), 'trunnion': (-25.9, 0, 47.5), 'elevation': (-12, 81),
+    },
     # armoured trains, printed at 1:72: a list cuts several turrets, `turret-2` and so on after the first
     # the Panzer IV H turret ahead, its gun laid up 20 degrees in the print, so it lays from -28 to 0 degrees of that,
     # -8 to +20 as on the tank (Jentz, Panzer Tracts 4); the Ostwind turret behind, its 3.7 cm Flak 43 laid level,

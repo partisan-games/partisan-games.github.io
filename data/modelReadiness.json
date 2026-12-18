@@ -18,7 +18,7 @@
     "breguet-14": [
       {
         "file": "aircraft/breguet-14/model.glb",
-        "triangles": 9760,
+        "triangles": 6164,
         "enemyReady": true
       }
     ],
@@ -61,6 +61,13 @@
       {
         "file": "aircraft/dornier-do-17/model.glb",
         "triangles": 4159,
+        "enemyReady": true
+      }
+    ],
+    "a-20": [
+      {
+        "file": "aircraft/douglas-a-20g-havoc/model.glb",
+        "triangles": 21136,
         "enemyReady": true
       }
     ],
@@ -155,17 +162,10 @@
         "enemyReady": true
       }
     ],
-    "hs-123-2": [
+    "hs-123-52a13": [
       {
-        "file": "aircraft/henschel-hs-123-2/model.glb",
-        "triangles": 16098,
-        "enemyReady": true
-      }
-    ],
-    "hs-123": [
-      {
-        "file": "aircraft/henschel-hs-123/model.glb",
-        "triangles": 10904,
+        "file": "aircraft/henschel-hs-123-52a13/model.glb",
+        "triangles": 4918,
         "enemyReady": true
       }
     ],
@@ -180,6 +180,13 @@
       {
         "file": "aircraft/ilyushin-il-2/model.glb",
         "triangles": 4246,
+        "enemyReady": true
+      }
+    ],
+    "ju-86": [
+      {
+        "file": "aircraft/junkers-ju-86/model.glb",
+        "triangles": 6063,
         "enemyReady": true
       }
     ],
@@ -207,7 +214,14 @@
     "ju-88": [
       {
         "file": "aircraft/junkers-ju-88/model.glb",
-        "triangles": 14906,
+        "triangles": 5974,
+        "enemyReady": true
+      }
+    ],
+    "w-34": [
+      {
+        "file": "aircraft/junkers-w-34/model.glb",
+        "triangles": 21577,
         "enemyReady": true
       }
     ],
@@ -222,6 +236,34 @@
       {
         "file": "aircraft/lockheed-p-38-lightning/model.glb",
         "triangles": 298,
+        "enemyReady": true
+      }
+    ],
+    "c-200": [
+      {
+        "file": "aircraft/macchi-c-200-saetta/model.glb",
+        "triangles": 31431,
+        "enemyReady": true
+      }
+    ],
+    "c-202": [
+      {
+        "file": "aircraft/macchi-c-202-folgore/model.glb",
+        "triangles": 20025,
+        "enemyReady": true
+      }
+    ],
+    "c-205": [
+      {
+        "file": "aircraft/macchi-c-205-veltro/model.glb",
+        "triangles": 28949,
+        "enemyReady": true
+      }
+    ],
+    "b-26": [
+      {
+        "file": "aircraft/martin-b-26-marauder/model.glb",
+        "triangles": 25594,
         "enemyReady": true
       }
     ],
@@ -242,15 +284,8 @@
     "bf-110": [
       {
         "file": "aircraft/messerschmitt-bf-110/model.glb",
-        "triangles": 13781,
+        "triangles": 8973,
         "enemyReady": true
-      }
-    ],
-    "me-262-b": [
-      {
-        "file": "aircraft/messerschmitt-me-262-b/model.glb",
-        "triangles": 9750,
-        "enemyReady": false
       }
     ],
     "me-262": [
@@ -313,6 +348,13 @@
       {
         "file": "aircraft/republic-p-47-thunderbolt/model.glb",
         "triangles": 456,
+        "enemyReady": true
+      }
+    ],
+    "sm-79": [
+      {
+        "file": "aircraft/savoia-marchetti-sm-79/model.glb",
+        "triangles": 25496,
         "enemyReady": true
       }
     ],
@@ -908,6 +950,13 @@
       {
         "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb",
         "triangles": 14103,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-7-2": [
+      {
+        "file": "vehicle/armored-car/sdkfz-7-2/model.glb",
+        "triangles": 14583,
         "enemyReady": true
       }
     ],

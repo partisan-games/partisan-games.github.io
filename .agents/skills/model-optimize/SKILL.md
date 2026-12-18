@@ -18,4 +18,6 @@ Pravila, granice i tehnike su u [obaveznim optimizacijama](../../../docs/OBRADA-
 
 Kad model ima zabeleženu granicu, raspodeli smanjenje po delovima. Izdvoji zaobljene sklopove i ponavljane detalje za posebnu probu, a izvornu mrežu sačuvaj na delovima koji pri smanjenju prve izgube oblik. Ako plitki detalji postanu rupe ili deformacije, prenesi ih na jednostavniju plohu u teksturu i proveri oba izgleda kada postoje. Postupci i primeri su u [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova).
 
+Kad najveći deo mreže nose motori, točkovi ili drugi ponavljani sklopovi, prvo potraži preklopljene trouglove i uporedi orijentaciju, materijal, UV i normale. Sitne cevi i veće oplate u istom primitivu sabij po povezanim komponentama, sa pragom u razmeri svake komponente. Pri sabijanju elise sačuvaj izvorni centar kao ishodište čvora ako se osa u prikazu računa iz proseka temena. [Primer Ju 88](../../../assets/models/aircraft/junkers-ju-88/README.md)
+
 Snimci pre i posle svakog pokušaja idu po veštini [visual-bug](../visual-bug/SKILL.md), sa strane, odozgo i odozdo, i izbliza delove koje README pominje.

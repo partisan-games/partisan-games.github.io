@@ -89,6 +89,10 @@ WHEELS = {
     # (`glb-belts.py`) is higher and is left. The front is -y, as its nose turns to -z in the game
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'material': 'tyre', 'caps': True, 'front': '-y', 'steered': ['front']},
     'assets/models/vehicle/armored-car/sdkfz-251-lowpoly/model.glb': {'material': 'VT_Sdkfz251_tire', 'front': '-y', 'steered': ['front']},
+    # the Sd.Kfz. 7/2 of 42manako: its front wheels are nodes of their own, their inner hub caps small nodes beside them;
+    # the road wheels stay inside the belts
+    'assets/models/vehicle/armored-car/sdkfz-7-2/model.glb': {'nodes': ['Object_24', 'Object_33'], 'caps': True, 'front': '+x',
+                                                              'steered': ['front']},
     # Proleterka: four coupled axles of wheels of .425 m, the front +y; the coupling rods
     # (the two engines' pairs of axles) reach out beyond the wheel rims, the crank pins at their ends sit in the wheels
     # the armoured BR 57 (an STL in millimetres of a print): five axles of wheels of 9.6 units, 20.7 units apart, the chimney toward -y.

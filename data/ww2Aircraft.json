@@ -367,6 +367,17 @@
     "size": 4.165,
     "noseDeg": 180,
     "physical": "bf-110",
+    "history": "Izgled „Balkan 1941” je rekonstrukcija Bf 110C iz 2./ZG 26. Fotografije potvrđuju oznaku U8+BK, a paleta RLM 70, 71 i 65 preuzeta je iz uporednih prikaza ranih Bf 110C.",
+    "markings": false,
+    "liveries": [
+      {
+        "name": "Balkan 1941",
+        "markings": "luftwaffe",
+        "materials": {
+          "TexMap": { "color": [1, 1, 1], "map": "aircraft/messerschmitt-bf-110/balkan-1941/airframe.webp", "pixelated": true }
+        }
+      }
+    ],
     "bombs": 2,
     "guns": [
       {
@@ -514,38 +525,21 @@
       }
     ]
   },
-  "hs-123": {
+  "hs-123-52a13": {
     "name": "Henschel Hs 123",
-    "file": "aircraft/henschel-hs-123/model.glb",
-    "size": 3.598,
+    "file": "aircraft/henschel-hs-123-52a13/model.glb",
+    "size": 3.661,
     "noseDeg": 180,
     "physical": "hs-123",
+    "history": "Model prikazuje primerak 52+A13 sa kamuflažom i oznakama.",
     "bombs": 4,
     "guns": [
       {
         "gun": "mg17",
         "rounds": 500,
         "at": [
-          { "ahead": 2.5, "up": 0.9, "side": -0.12 },
-          { "ahead": 2.5, "up": 0.9, "side": 0.12 }
-        ]
-      }
-    ]
-  },
-  "hs-123-2": {
-    "name": "Henschel Hs 123 (2)",
-    "file": "aircraft/henschel-hs-123-2/model.glb",
-    "size": 3.2,
-    "noseDeg": 180,
-    "physical": "hs-123",
-    "bombs": 4,
-    "guns": [
-      {
-        "gun": "mg17",
-        "rounds": 500,
-        "at": [
-          { "ahead": 2.63, "up": 0.41, "side": -0.12 },
-          { "ahead": 2.63, "up": 0.41, "side": 0.12 }
+          { "ahead": 3.26, "up": 2.48, "side": -0.12 },
+          { "ahead": 3.26, "up": 2.48, "side": 0.12 }
         ]
       }
     ]
@@ -592,6 +586,19 @@
     "size": 3.453,
     "noseDeg": 180,
     "physical": "breguet",
+    "history": "Teksturisani izgled je rekonstrukcija po profilu Čajavčevog Bregueta XIX, broj 4521, na postojećem modelu Bregueta 14.",
+    "markings": "partisans",
+    "liveries": [
+      {
+        "name": "Čajavec · 1942",
+        "materials": {
+          "paint": { "color": [1, 1, 1], "map": "aircraft/breguet-14/cajavec-1942/airframe.webp", "pixelated": true },
+          "under": { "color": [1, 1, 1], "map": "aircraft/breguet-14/cajavec-1942/airframe.webp", "pixelated": true },
+          "propeller": { "color": [1, 1, 1], "map": "aircraft/breguet-14/cajavec-1942/airframe.webp", "pixelated": true }
+        }
+      },
+      { "name": "Osnovna" }
+    ],
     "guns": [
       { "gun": "vickers", "rounds": 500, "at": [{ "ahead": 2.6, "up": 2.4, "side": -0.3 }] }
     ]
@@ -636,7 +643,7 @@
     "noseDeg": 180,
     "physical": "potez",
     "history": "Franjo Kluz preleteo je 23. maja 1942. iz Zalužana na Urije kod Prijedora avionom broj 5007. Katalog prikazuje rekonstrukciju sa oznakama NDH i partizanski izgled sa petokrakom na repu po uzoru na Čajavčev Breguet XIX.",
-    "markings": "ndh",
+    "markings": "partisans",
     "liveries": [
       {
         "name": "Maslinastozelena",
@@ -687,14 +694,26 @@
       }
     ]
   },
-  "me-262": { "name": "Messerschmitt Me 262", "file": "aircraft/messerschmitt-me-262/model.glb", "pixelated": true, "size": 3.178, "noseDeg": -90, "noseWheel": true, "physical": "me-262" },
-  "me-262-b": {
-    "name": "Messerschmitt Me 262 B",
-    "file": "aircraft/messerschmitt-me-262-b/model.glb",
+  "me-262": {
+    "name": "Messerschmitt Me 262",
+    "file": "aircraft/messerschmitt-me-262/model.glb",
+    "pixelated": true,
+    "size": 3.178,
+    "noseDeg": -90,
     "noseWheel": true,
-    "size": 3.712,
-    "noseDeg": 180,
-    "physical": "me-262"
+    "physical": "me-262",
+    "history": "Rana siva prikazuje rekonstruisanu šemu ranih Me 262, sa sivim poljima RLM 74/75 i svetlom plavosivom donjom stranom RLM 76. Zelena prikazuje kasniju šemu RLM 81/82/76.",
+    "liveries": [
+      {
+        "name": "Rana siva",
+        "materials": {
+          "cammo": { "map": "aircraft/messerschmitt-me-262/rana-siva/upper.webp", "pixelated": true },
+          "material_6": { "map": "aircraft/messerschmitt-me-262/rana-siva/lower.webp", "pixelated": true },
+          "material_13": { "map": "aircraft/messerschmitt-me-262/rana-siva/frame.webp", "pixelated": true }
+        }
+      },
+      { "name": "Zelena" }
+    ]
   },
   "bf-109-e3": {
     "name": "Messerschmitt Bf 109 E-3",
@@ -1067,6 +1086,153 @@
         "at": [
           { "ahead": 1.5, "up": 2.2, "side": -1.96 },
           { "ahead": 1.5, "up": 2.2, "side": 1.96 }
+        ]
+      }
+    ]
+  },
+  "c-200": {
+    "name": "Macchi C.200 Saetta",
+    "file": "aircraft/macchi-c-200-saetta/model.glb",
+    "size": 3.409,
+    "noseDeg": 180,
+    "physical": "c-200",
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 370,
+        "at": [
+          { "ahead": 2.97, "up": 1.66, "side": -0.215 },
+          { "ahead": 2.97, "up": 1.66, "side": 0.215 }
+        ]
+      }
+    ]
+  },
+  "c-202": {
+    "name": "Macchi C.202 Folgore",
+    "file": "aircraft/macchi-c-202-folgore/model.glb",
+    "size": 3.374,
+    "noseDeg": 180,
+    "physical": "c-202",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 400,
+        "at": [
+          { "ahead": 2.4, "up": -0.03, "side": -0.083 },
+          { "ahead": 2.4, "up": -0.03, "side": 0.209 }
+        ]
+      }
+    ]
+  },
+  "c-205": {
+    "name": "Macchi C.205 Veltro",
+    "file": "aircraft/macchi-c-205-veltro/model.glb",
+    "size": 3.346,
+    "noseDeg": 180,
+    "physical": "c-205",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 400,
+        "at": [
+          { "ahead": 4.15, "up": 1.61, "side": -0.155 },
+          { "ahead": 4.15, "up": 1.61, "side": 0.155 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 2.75, "up": 0.94, "side": -1.8 },
+          { "ahead": 2.75, "up": 0.94, "side": 1.8 }
+        ]
+      }
+    ]
+  },
+  "sm-79": {
+    "name": "Savoia-Marchetti SM.79 Sparviero",
+    "file": "aircraft/savoia-marchetti-sm-79/model.glb",
+    "size": 5.081,
+    "noseDeg": 180,
+    "physical": "sm-79",
+    "bombs": 5,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 370,
+        "at": [
+          { "ahead": 4.56, "up": 3.35, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "ju-86": {
+    "name": "Junkers Ju 86",
+    "file": "aircraft/junkers-ju-86/model.glb",
+    "size": 4.866,
+    "noseDeg": 180,
+    "physical": "ju-86",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg15",
+        "rounds": 375,
+        "at": [
+          { "ahead": 9.4, "up": 1.85, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "w-34": {
+    "name": "Junkers W 34",
+    "file": "aircraft/junkers-w-34/model.glb",
+    "size": 4.292,
+    "noseDeg": 180,
+    "physical": "w-34"
+  },
+  "a-20": {
+    "name": "Douglas A-20G Havoc",
+    "file": "aircraft/douglas-a-20g-havoc/model.glb",
+    "noseWheel": true,
+    "size": 5.487,
+    "noseDeg": 0,
+    "physical": "a-20",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 4.7, "up": 0.319, "side": -0.146 },
+          { "ahead": 4.7, "up": 0.319, "side": 0.146 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 4.7, "up": 0.679, "side": -0.111 },
+          { "ahead": 4.7, "up": 0.679, "side": 0.111 }
+        ]
+      }
+    ]
+  },
+  "b-26": {
+    "name": "Martin B-26 Marauder",
+    "file": "aircraft/martin-b-26-marauder/model.glb",
+    "noseWheel": true,
+    "size": 5.527,
+    "noseDeg": 90,
+    "physical": "b-26",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 9.5, "up": 1.3, "side": -0.65 }
         ]
       }
     ]

@@ -26,10 +26,20 @@ function restOf(turret) {
 }
 
 /**
+ * Gives `turret` its yaw as its first angle, so `rotation.y` turns it about its upright axis: a turret its model turns
+ * half round, as the Ostwind at the back of the armoured wagon, comes as a half turn about x and z, about which a
+ * change of `rotation.y` would turn it the wrong way.
+ */
+function upright(turret) {
+  if (turret && turret.rotation.order !== 'YXZ') turret.rotation.reorder('YXZ')
+}
+
+/**
  * Turns `turret` to `yaw` radians about its upright axis, or as near as its `traverse` lets it: the degrees it may turn
  * from where it stands in its model, least and most, as a casemate's gun mount; one without it turns all round.
  */
 export function setTurn(turret, yaw) {
+  upright(turret)
   const arc = turret.userData.traverse
   const rest = arc ? restOf(turret) : 0
   turret.rotation.y = arc ? rest + clamp(yaw - rest, ...arc.map(degToRad)) : yaw
@@ -54,10 +64,12 @@ export function traverse(turret, gun, way, lift, dt) {
 
 /**
  * Turns `turret` of a model, and raises its `gun`, a child of the turret, toward a point of the world. The turret turns
- * about its upright axis at `turretSpeed`, within the `traverse` of its extras, and the gun rises at `gunSpeed`, within the `elevation` of its extras, so the
- * barrel follows a point that moves, and the muzzle node, a child of the gun, goes where the shots leave from.
+ * about its upright axis at `turn` radians a second, `turretSpeed` unless a game gives a gun's own, within the `traverse` of its extras, and the gun rises at
+ * `rise`, `gunSpeed` unless given, within the `elevation` of its extras, so the barrel follows a point that moves, and the
+ * muzzle node, a child of the gun, goes where the shots leave from. The defaults are shared by every game (owner).
  */
-export default function turretAim(turret, gun) {
+export default function turretAim(turret, gun, { turn = turretSpeed, rise = gunSpeed } = {}) {
+  upright(turret)
   /** How far the turret still has to turn to face `point`, in radians, the short way round. */
   function turnTo(point) {
     const hull = turret.parent
@@ -85,7 +97,7 @@ export default function turretAim(turret, gun) {
   return {
     /** Turns and raises toward `point`, in world coordinates, for `dt` seconds. */
     aimAt(point, dt) {
-      const reach = turretSpeed * dt
+      const reach = turn * dt
       setTurn(turret, turret.rotation.y + clamp(turnTo(point), -reach, reach))
       // the gun lifts toward the point from its own pivot, which the turret has just carried round
       this.liftAt(point, dt)
@@ -93,8 +105,8 @@ export default function turretAim(turret, gun) {
 
     /** Only raises the gun toward `point` for `dt` seconds, the turret left where something else turns it. */
     liftAt(point, dt) {
-      const rise = gunSpeed * dt
-      setLift(gun, liftOf(gun) + clamp(liftTo(point), -rise, rise))
+      const step = rise * dt
+      setLift(gun, liftOf(gun) + clamp(liftTo(point), -step, step))
     },
 
     /** How far the turret and gun still are from lying on `point`, in radians: `turn` about the upright axis and `lift`. */

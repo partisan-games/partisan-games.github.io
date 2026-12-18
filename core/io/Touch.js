@@ -1,5 +1,6 @@
 import { gameplayInputAllowed, hasBlockingUi } from './inputContext.js'
 import { icons } from './icons.js'
+import { keyCode } from './keys.js'
 
 const css = /* css */`
   .joystick, .button-container {
@@ -364,19 +365,19 @@ export default class Touch {
     for (const type of ['pointerup', 'pointerleave', 'pointercancel'])
       element.addEventListener(type, e => pointer(false, e))
     element.addEventListener('keydown', e => {
-      if (!this.enabled || !['Space', 'Enter'].includes(e.code) || hasBlockingUi()) return
+      if (!this.enabled || !['Space', 'Enter'].includes(keyCode(e)) || hasBlockingUi()) return
       e.preventDefault()
       e.stopPropagation()
-      if (held.has(e.code)) return
-      held.add(e.code)
+      if (held.has(keyCode(e))) return
+      held.add(keyCode(e))
       if (toggles) this[key] = !this[key]
       update()
     })
     element.addEventListener('keyup', e => {
-      if (!['Space', 'Enter'].includes(e.code)) return
+      if (!['Space', 'Enter'].includes(keyCode(e))) return
       e.preventDefault()
       e.stopPropagation()
-      held.delete(e.code)
+      held.delete(keyCode(e))
       update()
     })
     element.addEventListener('blur', () => {

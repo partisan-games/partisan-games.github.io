@@ -1181,6 +1181,18 @@
     "noseDeg": 180,
     "sizeNote": "stvarna dužina, 5,8 m"
   },
+  "sdkfz-7-2": {
+    "name": "Sd.Kfz. 7/2",
+    "kind": "armoredCar",
+    "category": "halfTrack",
+    "paint": "dunkelgrau",
+    "shell": "shell37",
+    "file": "vehicle/armored-car/sdkfz-7-2/model.glb",
+    "size": 2.85,
+    "noseDeg": 90,
+    "muzzle": [0, 2.618, -1.495],
+    "sizeNote": "srednja razmera stvarne dužine i širine, 6,85 i 2,35 m"
+  },
   "sdkfz-252": {
     "name": "Sd.Kfz. 252",
     "kind": "armoredCar",

@@ -718,11 +718,6 @@ GLB_COLOURS = {
                                                               'wheel': from_afar(LOCOMOTIVE_RED)},
     # the aircraft from print STLs, their parts given by scripts/glb-aircraft-parts.py: German ones in RLM 71 over RLM 65
     # with RLM 70 propellers, the Fw 189 under a glazed nacelle
-    'assets/models/aircraft/henschel-hs-123/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
-                                                         'propeller': RLM_70},
-    # the second Hs 123 keeps its painted wings; the parts its source left without a picture's coordinates take paint
-    'assets/models/aircraft/henschel-hs-123-2/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
-                                                           'propeller': RLM_70},
     'assets/models/aircraft/focke-wulf-fw-189/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
                                                            'propeller': RLM_70, 'glass': GLASS},
     # the Potez 630 of the Royal Yugoslav air force in the Potez 25's green over French blue-grey, an approximation:
@@ -770,6 +765,11 @@ GLB_COLOURS = {
     # light grey
     'assets/models/aircraft/boeing-b-17-flying-fortress/model.glb': {'Green_Medium': from_afar(OLIVE_DRAB),
                                                                      'Medium_Gray': from_afar(NEUTRAL_GRAY)},
+    # the B-26 of the 12th Air Force over Yugoslavia, Olive Drab over Neutral Gray, from a model of one material whose
+    # author's pastel corner colours were dropped
+    'assets/models/aircraft/martin-b-26-marauder/model.glb': {'paint': from_afar(OLIVE_DRAB),
+                                                              'under': from_afar(NEUTRAL_GRAY),
+                                                              'propeller': BLACK, 'glass': GLASS},
     # the Italian 65/17 mountain gun from a print STL, one material, in the grey-green of Italian armour
     'assets/models/weapon/cannon/cannone-65-17/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN)},
     # the German light field howitzer of 1942, in Dunkelgrau as all German vehicles in Yugoslavia (owner), and the
@@ -817,6 +817,9 @@ GLB_COLOURS = {
     # the Sd.Kfz. 233 from SketchUp, one grey piece rebuilt with its tyres cut out (scripts/stl-to-glb.py); its paint
     # carries the Dunkelgrau picture of its plates (scripts/glb-plate-texture.py), its bare colour is in BARE_COLOURS
     'assets/models/vehicle/armored-car/sdkfz-233/model.glb': {'tyre': RUBBER},
+    # the Sd.Kfz. 7/2 of Sketchfab keeps its picture; its tyres, black in it, have their own colour
+    # (scripts/glb-black-to-material.py) for the catalog's bare look
+    'assets/models/vehicle/armored-car/sdkfz-7-2/model.glb': {'tyre': RUBBER},
     # its picture stays on the body; the tyres, black in it, have their own colour for the catalog's bare look
     'assets/models/vehicle/car/willys-mb/model.glb': {'tyre': RUBBER},
     # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with

@@ -1,8 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as THREE from 'three'
+import SmokeTrail from '/core3d/actor/aircraft/SmokeTrail.js'
 import WarplaneModel from '/core3d/actor/aircraft/WarplaneModel.js'
 import Warplane, { ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
+import FreePlane from '/core/gameplay/bodies/aircraft/FreePlane.js'
 import { distanceGain } from '/core/io/audio/SpatialAudio.js'
 import { audioProfiles } from '/core/io/audio/audioProfiles.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
@@ -99,11 +101,12 @@ test('a cold wreck keeps its scorch but has no blast, fire, smoke or turning pro
   burning.body.y = 0
   burning.model.update(1 / 30, 0)
   burning.model.update(1 / 30, 0)
-  const fire = burning.model.fire.mesh, smoke = burning.model.smoke.mesh
+  const fire = burning.model.fire.mesh, { smoke } = burning.model
+  assert.ok(smoke.puffs.length > 0, 'it smokes')
   burning.body.setState('wreck')
   burning.model.update(1 / 30, 0)
   assert.equal(fire.parent, null, 'its fire goes out')
-  assert.equal(smoke.parent, null, 'and its smoke')
+  assert.equal(smoke.puffs.length, 0, 'and its smoke')
 })
 
 test('a plane that comes down before its particles have loaded still burns once they have', async() => {
@@ -178,9 +181,7 @@ test('a plane smokes from its first hit, or one told so only once its health is 
   for (const [smokesBelow, hurt, smoking] of [[undefined, 10, true], [.6, 30, false], [.6, 40, true]]) {
     const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
     const model = new WarplaneModel(body, { mesh: new THREE.Group(), smokesBelow })
-    // the model loads its particles on its own
-    await import('/core3d/Particles.js')
-    await new Promise(setImmediate)
+    new THREE.Scene().add(model.mesh)
     body.hitsTaken = 1
     body.health.damage(body.health.maximum * hurt / 100)
     model.update(1 / 30, 0)
@@ -188,14 +189,82 @@ test('a plane smokes from its first hit, or one told so only once its health is 
   }
 })
 
-test('a plane smokes from low on its fuselage, a fifth of its height above its middle', async() => {
+test('a plane smokes from low on its fuselage, a fifth of its height above its middle, and leaves it in the air', () => {
   createPageElements()
   const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
   const model = new WarplaneModel(body, { mesh: new THREE.Group() })
-  await import('/core3d/Particles.js')
-  await new Promise(setImmediate)
+  new THREE.Scene().add(model.mesh)
   body.hitsTaken = 1
   body.health.damage(1)
+  model.update(0, 0)
+  const [first] = model.smoke.puffs
+  assert.ok(Math.abs(first.position.y - 30.6) < 1e-9, `${first.position.y - 30} m above its middle`)
+  const { x } = first.position
+  body.x += 50
+  model.update(.1, 0)
+  assert.ok(Math.abs(first.position.x - x) < 1e-9, 'the puff stays where it was given off')
+  const given = model.smoke.puffs.slice(1).map(puff => puff.position.x - x)
+  assert.ok(given.length > 1 && given.every(off => off > 0 && off <= 50), `the new ones along its way: ${given}`)
+})
+
+test('a plane\'s smoke is the thicker, darker and longer-lived, the worse it is hurt', () => {
+  createPageElements()
+  const puffOf = hurt => {
+    const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
+    const model = new WarplaneModel(body, { mesh: new THREE.Group() })
+    new THREE.Scene().add(model.mesh)
+    body.hitsTaken = 1
+    body.health.damage(body.health.maximum * hurt)
+    model.update(0, 0)
+    return model.smoke.puffs[0]
+  }
+  const light = puffOf(.1), bad = puffOf(.8)
+  assert.ok(bad.material.opacity > light.material.opacity, 'thicker')
+  assert.ok(bad.material.color.getHSL({}).l < light.material.color.getHSL({}).l, 'darker')
+  assert.ok(bad.userData.life > light.userData.life, 'longer-lived')
+})
+
+test('a puff of smoke fades away as the camera nears it, and not out of its way', () => {
+  const puff = new SmokeTrail(new THREE.Scene(), 3)
+  puff.update(0, new THREE.Vector3(), 1)
+  const [sprite] = puff.puffs, camera = new THREE.PerspectiveCamera()
+  camera.position.set(0, 0, 100)
+  sprite.onBeforeRender(null, null, camera)
+  assert.equal(sprite.material.opacity, sprite.userData.shown, 'whole far off')
+  camera.position.set(0, 0, 1)
+  sprite.onBeforeRender(null, null, camera)
+  assert.ok(sprite.material.opacity < sprite.userData.shown / 10, 'all but gone by the lens')
+})
+
+test('a plane flown with a throttle sounds louder and higher as it opens it', () => {
+  createPageElements()
+  const body = new FreePlane({ size: { length: 9, height: 3, width: 10 }, y: 300 })
+  const model = new WarplaneModel(body, { mesh: new THREE.Group() })
+  const hear = throttle => {
+    body.throttle = throttle
+    for (let i = 0; i < 90; i++) model.update(1 / 30, 0)
+    return { volume: model.engineSound.volume, pitch: model.engineSound.pitch }
+  }
+  const closed = hear(0), open = hear(1)
+  assert.ok(open.volume > closed.volume * 2, 'louder')
+  assert.ok(open.pitch > closed.pitch + .2, 'higher')
+})
+
+test('a falling bomb points along its flight, leaving level and tipping nose down', () => {
+  const clock = new GameClock()
+  const body = new Warplane({ clock, groundAt: () => 0, ordnance: ordnance.bomb })
+  body.y = 500
+  const model = new WarplaneModel(body, { mesh: new THREE.Group() })
+  body.dropBomb()
   model.update(1 / 30, 0)
-  assert.ok(Math.abs(model.smoke.mesh.position.y - .6) < 1e-9, `${model.smoke.mesh.position.y} m above its middle`)
+  const [{ body: bomb, mesh }] = model.bombs
+  const nose = () => new THREE.Vector3(1, 0, 0).applyEuler(mesh.rotation)
+  const flight = () => new THREE.Vector3(bomb.vx, bomb.vy, bomb.vz).normalize()
+  const level = nose().y
+  for (let i = 0; i < 60; i++) {
+    bomb.update(1 / 30)
+    model.update(1 / 30, 0)
+  }
+  assert.ok(nose().distanceTo(flight()) < 1e-6, 'along its flight')
+  assert.ok(nose().y < level - .3, 'its nose down as it falls')
 })

@@ -17,6 +17,8 @@
 - italian-wing-fasces and its mirror, the fuselage fasces, the Savoy cross, and the 383-7 code of the Fiat CR.42.
 - Yugoslav roundel and tail flag and the white 8 of the Fiat G.50bis on Vis in 1944.
 - the outlined white 1 and bar, muted cross and outlined fin insignia of the Fw 190 A-4 at Kairouan.
+- breguet-wing-band: the white band across the Breguet's upper wing with its red star, drawn as many pixels a metre
+  as the red star under the wing, so the two look alike (owner).
 
 Each is drawn pixel by pixel, PIXELS high, in its own colours only, every pixel opaque or clear.
 
@@ -35,6 +37,8 @@ PIXELS = 32
 CLEAR, BLACK, WHITE, RED = (0, 0, 0, 0), (20, 20, 20, 255), (240, 238, 230, 255), (200, 20, 20, 255)
 # the turret number's colour, measured in its picture on the Panzer IV G
 YELLOW = (212, 194, 129, 255)
+# the Breguet's wing band, as its first picture had it
+BAND_WHITE = (231, 231, 218, 255)
 # Insignia Blue (ANA 605) of American aircraft markings, an approximation
 BLUE = (35, 48, 85, 255)
 TRICOLOR_BLUE = (20, 60, 150, 255)
@@ -105,6 +109,17 @@ def star_mask(size, reach):
 
 def red_star():
     return picture([CLEAR, RED], star_mask(PIXELS, PIXELS / 2).astype(int))
+
+
+def breguet_wing_band():
+    # the band's 36 by 53 units at the 32 pixels the red star spans its 12 units under the wing; its star, 17 units
+    # across, in the middle as on the colour profile
+    width, height, reach = 96, 141, 26
+    grid = np.ones((height, width), int)
+    star = star_mask(2 * reach, reach)
+    top, left = (height - 2 * reach) // 2, (width - 2 * reach) // 2
+    grid[top:top + 2 * reach, left:left + 2 * reach][star] = 2
+    return picture([CLEAR, BAND_WHITE, RED], grid)
 
 
 def white_star():
@@ -361,6 +376,6 @@ if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, number_333, serbian_tricolor,
                  chetnik_flag, unit_sign, wh_plate, italian_wing_fasces, italian_wing_fasces_mirror, italian_fuselage_fasces,
-                 savoy_tail_cross, fiat_383_7, yugoslav_roundel, yugoslav_tail_flag, white_8,
+                 savoy_tail_cross, fiat_383_7, breguet_wing_band, yugoslav_roundel, yugoslav_tail_flag, white_8,
                  white_1, white_gruppe_bar, muted_cross, luftwaffe_fin_insignia):
         draw().save(OUT / f"{draw.__name__.replace('_', '-')}.webp", lossless=True)

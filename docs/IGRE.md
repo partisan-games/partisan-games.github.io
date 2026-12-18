@@ -26,7 +26,7 @@ Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija n
 
 ### Istorijska vernost
 
-Istorija je izvor ideja i ukus igre, ne presudno merilo izbora. Oružje koje su imali Nemci mogli su imati i partizani, kao plen; takav izbor se ne naziva anahronizmom ni slobodom igre, a mesto i vreme nivoa ne pomeraju se da bi neprijatelji ili oružje odgovarali zapisu. Realnija mogućnost ulazi u PLAN kao otvorena ideja. Izgled i boje i dalje prate istoriju. Izveštaj uvodnog prozora počinje redom sa mestom i vremenom nivoa, pa praznim redom (vlasnik).
+Istorija je izvor ideja i ukus igre, ne presudno merilo izbora. Oružje koje su imali Nemci mogli su imati i partizani, kao plen; takav izbor se ne naziva anahronizmom ni slobodom igre, a mesto i vreme nivoa ne pomeraju se da bi neprijatelji ili oružje odgovarali zapisu. Realnija mogućnost ulazi u PLAN kao otvorena ideja. Izgled i boje i dalje prate istoriju. Izveštaj uvodnog prozora počinje redom sa mestom i vremenom nivoa, pa praznim redom (vlasnik). Igra počinje blizu akcije: avion je već u vazduhu, bez poletanja, a prvi neprijatelj je na par kilometara, ne posle dugog praznog preleta, i kad bi stvarne razdaljine to tražile (vlasnik).
 
 **Nemačke uniforme** se biraju iz [slikovne mape](ART.md#mapa-uniformi), a obrazloženja i ograničenja dokaza su u [istraživačkim beleškama](references/ww2-yu/nemacke-uniforme/istrazivanje.md). Opšti spisak jedinica ili projektni crtež ne potvrđuju određeni komplet u konkretnoj bici.
 

@@ -2,7 +2,7 @@
 
 [model.glb](model.glb) je francuski izviđački dvokrilac Potez 25, koji je jugoslovensko vazduhoplovstvo imalo u oko 200 primeraka iz licencne proizvodnje Ikarusa; posle aprila 1941. NDH ga je koristila protiv partizana ([Wikipedia](https://en.wikipedia.org/wiki/Potez_25), [Wikipedia, vazduhoplovstvo NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)). Izvor je STL za štampu `potez_xxv.stl` iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww1/aircraft).
 
-Likso i Čanak opisuju Kluzov Potez 5007 kao maslinastozelen, u standardnoj boji korišćenoj na sličnim avionima Kraljevine Jugoslavije. Nijansa `#726D47` u katalogu služi kao likovna procena sa fotografije Frkine makete. Tačna nijansa aviona 5007 ostaje nepotvrđena. [Hrvatsko ratno zrakoplovstvo u Drugome svjetskom ratu, „Godina 1942.”](https://pdfcoffee.com/hrzuiisvjetskomratu-pdf-free.html) · [Fotografija makete](https://i.postimg.cc/kGzcmySL/IMG-35d68ca1bbf634587bcf25977341d891-V.jpg)
+Likso i Čanak opisuju Kluzov Potez 5007 kao maslinastozelen, u standardnoj boji korišćenoj na sličnim avionima Kraljevine Jugoslavije. Podrazumevana tekstura koristi [projektnu sivomaslinastu](../../../../docs/OBRADA-3D.md#istorijska-boja), a izgled „Osnovna” koristi `#726D47` prema fotografiji Frkine makete. Tačna nijansa aviona 5007 ostaje nepotvrđena. [Hrvatsko ratno zrakoplovstvo u Drugome svjetskom ratu, „Godina 1942.”](https://pdfcoffee.com/hrzuiisvjetskomratu-pdf-free.html) · [Fotografija makete](https://i.postimg.cc/kGzcmySL/IMG-35d68ca1bbf634587bcf25977341d891-V.jpg)
 
 U [bazenu aviona](../../../../data/ww2Aircraft.json) ima pravi raspon krila, a naoružanje je u [avioni](../../../../pages/avioni.html#avioni). U katalogu je među avionima.
 

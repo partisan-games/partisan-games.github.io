@@ -1,29 +1,39 @@
 import * as THREE from 'three'
-import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import wreckPaint from './wreckPaint.js'
+import SmokeTrail from './SmokeTrail.js'
 import * as partNames from '/core3d/assets/partNames.js'
 
 /** The scorch a crashed plane leaves on the ground, as wide as its wingspan at most, in metres. */
 const scorchSize = { least: 6, most: 9 }
 const down = { x: 0, y: -1, z: 0 }
 
-/** The picture of a falling bomb, nose down, as the 2D games show it: its size in pixels, and how long it is in metres. */
-const bombPicture = { src: 'items/bomba.png', width: 48, height: 114, length: 1.6 }
-const textureLoader = new THREE.TextureLoader()
+/**
+ * A falling bomb's shape, in metres: its body `length` long and `radius` thick, its nose `nose` long, and two crossed
+ * fins `fin` wide at its tail; dark olive, as the bombs of the war were painted.
+ */
+const bombShape = { length: 1.6, radius: .14, nose: .3, fin: .4, color: 0x3d4233 }
 
-/** The look all the bombs of one plane share: the picture, upright and as long as a bomb, facing the camera. */
+/**
+ * The look all the bombs of one plane share: a bomb lying along +x, which `OrdnanceModel` turns along its flight, so it
+ * leaves the plane level and tips nose down as it falls, rather than a picture standing upright (owner).
+ */
 function bombLook() {
-  const { src, width, height, length } = bombPicture
-  const map = textureLoader.load(assets.images + src)
-  map.colorSpace = THREE.SRGBColorSpace
-  map.magFilter = THREE.NearestFilter
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, alphaTest: .5 }))
-  sprite.scale.set(length * width / height, length, 1)
-  return sprite
+  const { length, radius, nose, fin, color } = bombShape
+  const material = new THREE.MeshLambertMaterial({ color })
+  const body = length - nose
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * .6, body, 10).rotateZ(-Math.PI / 2)
+    .translate(-nose / 2, 0, 0), material)
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(radius, nose, 10).rotateZ(-Math.PI / 2)
+    .translate(body / 2, 0, 0), material)
+  const fins = [0, Math.PI / 2].map(turn => new THREE.Mesh(new THREE.BoxGeometry(fin, fin, .02).rotateX(turn)
+    .translate(-length / 2 + fin / 2, 0, 0), material))
+  const bomb = new THREE.Group().add(shell, tip, ...fins)
+  bomb.userData.alongFlight = true
+  return bomb
 }
 
 /** The look of a rocket: a dark tube lying along its flight. */
@@ -32,6 +42,13 @@ function rocketLook() {
   mesh.rotateX(Math.PI * .5)
   return mesh
 }
+
+/**
+ * The engine of a plane flown with a `throttle`: from closed to open it grows from the first to the second `volume`
+ * and its note from the first to the second `pitch`, following the throttle within about 1 / `ease` seconds, so the
+ * player hears the throttle at once.
+ */
+export const throttleNote = { volume: [.1, .3], pitch: [.75, 1.1], ease: 3 }
 
 /** How each kind of a plane's ordnance looks, and the sound it makes in flight: a bomb's whistle, a rocket's roar. */
 const ordnanceLooks = {
@@ -53,6 +70,7 @@ class OrdnanceModel {
     const flying = body.state === 'flight'
     mesh.visible = flying
     mesh.position.set(body.x, body.y, body.z)
+    if (mesh.userData.alongFlight) mesh.rotation.set(0, body.yaw, body.pitch, 'YZX')
     this.flightSound.setPlaying(flying)
   }
 }
@@ -102,6 +120,7 @@ const gearStates = new Set(['still', 'land'])
 
 /** How high above a plane's middle its smoke trails, a share of its height: low on its fuselage (owner). */
 const smokeHeight = .2
+const smokeFrom = new THREE.Vector3()
 
 /**
  * How a warplane looks and sounds in 3D: its model where the body flies, nosed up as it pitches and banked as it rolls,
@@ -153,9 +172,9 @@ export default class WarplaneModel {
     this.sounds = [this.engineSound, this.crashSound]
     this.audioChildren = this.bombs
     this.seen = { hits: 0, crashed: false }
-    import('/core3d/Particles.js').then(({ Explosion, Smoke, Fire }) => {
+    import('/core3d/Particles.js').then(({ Explosion, Fire }) => {
       this.explosion = new Explosion({ size: 4 })
-      Object.assign(this, { Smoke, Fire })
+      Object.assign(this, { Fire })
       // a wreck that came down before the particles loaded still burns, unless it lies cold
       if (this.seen.crashed && !this.ended && !this.cold) this.lightFire()
     })
@@ -277,10 +296,19 @@ export default class WarplaneModel {
     }
   }
 
+  /** The engine's loudness and note eased toward its throttle. */
+  followThrottle(dt) {
+    const { engineSound } = this, { volume, pitch, ease } = throttleNote, open = this.body.throttle
+    const share = Math.min(1, dt * ease)
+    engineSound.volume += (volume[0] + (volume[1] - volume[0]) * open - engineSound.volume) * share
+    engineSound.pitch += (pitch[0] + (pitch[1] - pitch[0]) * open - engineSound.pitch) * share
+  }
+
   update(dt, t) {
     const { body } = this
     this.place()
     this.engineSound.setPlaying(engineRunning(body) && !body.landing)
+    if ('throttle' in body) this.followThrottle(dt)
     if (body.dead && !body.airborne && !this.seen.crashed) {
       this.seen.crashed = true
       this.crash()
@@ -293,15 +321,7 @@ export default class WarplaneModel {
     }
     if (this.pilot) this.pilot.visible = !body.dead && !this.cold
     this.burn(dt, t)
-    const hurt = body.hitsTaken > 0 && body.health.current / body.health.maximum <= this.smokesBelow
-    if ((hurt || body.dead) && !this.cold && !this.smoke && this.Smoke) {
-      this.smoke = new this.Smoke()
-      this.mesh.add(this.smoke.mesh)
-      this.smoke.mesh.position.y += body.size.height * smokeHeight
-      this.smoke.mesh.position.z += body.size.length * .4
-    }
-    // the smoke trails longer the more of its health it has lost, whatever its health
-    this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
+    this.trailSmoke(dt)
     // its wheels are out only on the ground and as it comes down to land, drawn up in flight
     const wheelsOut = gearStates.has(body.state)
     this.gear.forEach(part => {
@@ -316,10 +336,24 @@ export default class WarplaneModel {
     this.explosion?.expand({ velocity: 1.1, maxRounds: 30 })
   }
 
+  /**
+   * Once hurt enough, smoke trails from low on its fuselage behind its middle, left in the air as it flies on, the
+   * worse the more of its health it has lost.
+   */
+  trailSmoke(dt) {
+    const { body, mesh } = this
+    const hurt = body.hitsTaken > 0 && body.health.current / body.health.maximum <= this.smokesBelow
+    if ((hurt || body.dead) && !this.cold && !this.smoke && mesh.parent)
+      this.smoke = new SmokeTrail(mesh.parent, body.size.height)
+    if (!this.smoke) return
+    const from = mesh.localToWorld(smokeFrom.set(0, body.size.height * smokeHeight, body.size.length * .4))
+    this.smoke.update(dt, mesh.parent.worldToLocal(from), body.dead ? 1 : 1 - body.health.current / body.health.maximum)
+  }
+
   /** Its fire and smoke gone, as a wreck shot down before it lay cold. */
   putOut() {
     this.fire?.mesh.removeFromParent()
-    this.smoke?.mesh.removeFromParent()
+    this.smoke?.dispose()
     this.fire = this.smoke = null
   }
 
@@ -329,6 +363,7 @@ export default class WarplaneModel {
     this.bombs.forEach(bomb => bomb.mesh.removeFromParent())
     this.explosion?.mesh.removeFromParent()
     this.fire?.mesh.removeFromParent()
+    this.smoke?.dispose()
     this.scorch?.removeFromParent()
   }
 }

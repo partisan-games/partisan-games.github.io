@@ -17,6 +17,24 @@ test('only a model that wears a picture can be bared, and stays so while bare', 
   assert.equal(hasMaps(pictured, taken), true)
 })
 
+test('a relief-only material can be bared and restored without changing its colour', () => {
+  const relief = new Texture()
+  const panel = new MeshStandardMaterial({ normalMap: relief, color: 0x556644 })
+  const marks = new MeshStandardMaterial({ name: 'Markings', map: new Texture() })
+  const model = new Group().add(new Mesh(undefined, [panel, marks]))
+  const taken = new Map()
+  for (let i = 0; i < 2; i++) {
+    assert.equal(hasMaps(model, taken), true)
+    takeMaps(model, taken)
+    takeMaps(model, taken)
+    assert.equal(panel.normalMap, null)
+    assert.equal(panel.color.getHex(), 0x556644)
+    assert.ok(marks.map)
+    giveMaps(taken)
+    assert.equal(panel.normalMap, relief)
+  }
+})
+
 test('the pictures are named as the model names them, also while bare, never by its markings', () => {
   const markings = new MeshStandardMaterial({ name: 'Markings', map: new Texture() })
   markings.userData.look = 'Krstovi'

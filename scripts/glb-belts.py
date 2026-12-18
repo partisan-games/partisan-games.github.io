@@ -53,6 +53,7 @@ LINKS = {
     'semovente-m42': 110, 'm13-40': 110,  # half of a kit's 220 links for the M13/40 family
     'panzer-ii-lowpoly': 108,
     'l3': 80, 'tk3': 80, 'l6-40': 84, 'semovente-l40': 84, 'toldi': 94, 'nimrod': 104, 'zrinyi-ii': 100,
+    'sdkfz-7-2': 53,  # an estimate: 9.6 m round the belt over the 180 mm link of Zgw 50/360/180 (a kit maker's name)
 }
 # materials of the tracks where they are not `track`: pictures of tracks in models made elsewhere; or, where the tracks
 # are part of the hull's picture, the box they fill in the tank's frame and the model's units: how far to either side
@@ -80,6 +81,8 @@ TRACKS = {
     'sdkfz-251-lowpoly': {'VTrackL_Sdkfz251', 'VTrackR_Sdkfz251'},
     'sdkfz-251-applepie': {'materials': {'Treads1Mtl'}, 'convex': True},
     'su-76': {'MI_R24_SU-76_track'}, 'isu-152': {'trackrtrack.mtl'},
+    # the outer and inner bands of its track made the traced outline run twice along the top
+    'sdkfz-7-2': {'materials': {'track'}, 'convex': True},
 }
 # TRACK of scripts/paint-vehicles.py, made linear as glTF's colour factor is
 STEEL = [c ** 2.2 for c in (.23, .21, .19)] + [1]

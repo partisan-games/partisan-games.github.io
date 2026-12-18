@@ -110,6 +110,9 @@ indexHtml.split('\n').forEach((text, i) => {
     menuPaths.add(path)
     if (!scenes.includes(path)) report(join(root, 'index.html'), i + 1, `menu entry without scene "${path}"`)
   }
+  // a coin slot without its mouth breaks the coin's flight into it (Arcade.coinPath)
+  if (text.includes('class="arcade-coin"') && !text.includes('class="arcade-slot-mouth"'))
+    report(join(root, 'index.html'), i + 1, 'coin slot without its mouth')
   for (const [, src] of text.matchAll(/src="(\/assets\/[^"]+)"/g))
     if (!assetExists(src)) report(join(root, 'index.html'), i + 1, `asset not found "${src}"`)
 })

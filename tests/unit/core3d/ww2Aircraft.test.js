@@ -91,7 +91,8 @@ function spinnerOff(propeller, spinner) {
   return off < .02 ? off : 0
 }
 
-const levelled = new Set(['he-111-3d', 'he-111-b-3d', 'hs-123-2-3d', 'blenheim-iv-3d'])
+const levelled = new Set(['he-111-3d', 'he-111-b-3d', 'blenheim-iv-3d', 'hs-123-52a13-3d', 'c-200-3d', 'c-202-3d', 'c-205-3d',
+  'sm-79-3d', 'ju-86-3d', 'w-34-3d', 'a-20-3d', 'b-26-3d'])
 
 test('every pool plane in the catalogue flies there, holding its fire, its propellers on its nose ahead and its guns on it', async t => {
   createPageElements()
