@@ -14,8 +14,8 @@ export const tower = { range: 200, interval: .5, damage: hits.cannon20.damage, e
 /**
  * A tower with a gun on its top, which fires at the nearest living one of `targets` within its range, at where it is
  * when the round leaves; out of range, its rounds in the air are spent. `clock` is the game clock, `random` scatters
- * the rounds of a gun with a spread. It fires only once `ready()`, as its model's barrel laid on the target (plan
- * CEV-NISAN); a tower whose gun is not seen fires at once.
+ * the rounds of a gun with a spread. It fires only once `ready()`, as its model's barrel laid on the target (owner); a
+ * tower whose gun is not seen fires at once.
  */
 export default class Tower extends Building {
   constructor({ clock, targets = [], gun = tower, random = Math.random, ready = () => true, ...rest } = {}) {

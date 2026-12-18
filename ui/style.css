@@ -202,6 +202,49 @@ button {
   text-align: center;
 }
 
+/* a box with its close button in the corner, so the button never wraps onto a line of its own */
+.install-hint {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--padding);
+  max-width: var(--window-max-width);
+  margin: 0 auto 20px;
+  padding: var(--padding) calc(var(--padding) * 3);
+  border: 1px solid var(--white);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.install-hint[hidden] {
+  display: none;
+}
+
+.install-hint .install-add {
+  outline: 1px solid var(--white);
+}
+
+.install-hint ol {
+  margin: 0;
+  padding-left: 2em;
+  text-align: left;
+  line-height: 1.6rem;
+}
+
+.install-hint .safari-button {
+  width: 2em;
+  height: 2em;
+  vertical-align: middle;
+}
+
+.install-hint .install-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--spacing);
+}
+
 .main-menu {
     display:grid;
     gap:20px;

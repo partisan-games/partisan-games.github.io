@@ -12,6 +12,20 @@ export const uiTexts = {
   skipIntro: 'Skip intro',
   // under Start on a computer: the browser's own full screen, which Esc does not leave, so Esc still pauses
   fullScreenHint: 'F11: full screen',
+  // on the home page of a touch screen: the page added to the home screen opens full screen (manifest.webmanifest)
+  installHint: {
+    // Safari's steps, with its buttons drawn where {share} and {more} stand: many do not know which button is Share,
+    // and since iOS 26 it hides under the page menu beside the address (Apple Support, "Open as web app")
+    appleTitle: 'Add to Home Screen:',
+    appleSteps: [
+      'Tap {share} Share. On iOS 26 it is under {more} next to the address.',
+      'Choose Add to Home Screen.',
+      'Keep Open as Web App on.',
+    ],
+    offer: 'Play full screen from your home screen.',
+    add: 'Add to Home Screen',
+    close: 'Close',
+  },
   // the button on the report's paper that turns its typing sound off and on again
   reportSoundOff: 'Typing sound off',
   reportSoundOn: 'Typing sound on',

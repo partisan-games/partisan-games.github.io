@@ -1,6 +1,7 @@
 import SceneManager from './SceneManager.js'
 import { arcade } from '/ui/homeArcade.js'
 import { mainMenuButton } from '/ui/components.js'
+import { showInstallHint } from '/ui/installHint.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { admission } from '/core/io/admission.js'
 import audioEngine from '/core/io/audio/AudioEngine.js'
@@ -10,6 +11,7 @@ const elementUI = document.getElementById('ui')
 const modalElement = document.getElementById('modal')
 // the menu sits where a game draws its HUD; it is kept, to come back to without reloading the page
 const homepage = elementUI.querySelector('.homepage')
+showInstallHint(homepage.querySelector('.uvod'))
 
 let navigation = 0
 let openingCabinet = false

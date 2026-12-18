@@ -6,7 +6,7 @@ const from = new Vector3(), to = new Vector3(), way = new Vector3(), toTarget = 
 /**
  * Whether one of `barrels`, each `{ gun, muzzle }`, parts of a model whose barrel runs from the gun's pivot to its
  * muzzle, points at `point` of the world within `within` radians: a gun fires only once it is laid, so none hits what
- * it does not point at (plan CEV-NISAN).
+ * it does not point at (owner).
  */
 export default function barrelLaid(barrels, point, within = laidWithin) {
   return barrels.some(({ gun, muzzle }) => {

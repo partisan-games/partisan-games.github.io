@@ -102,7 +102,7 @@ export default class EnemyGun {
     if (this.state !== 'attack' || !target.alive) return
     const distance = Math.hypot(target.x - this.x, target.z - this.z)
     if (distance > enemyGun.reach) return
-    // the crew turns the gun to the target at a turret's speed, and it fires only once laid on it (plan CEV-NISAN)
+    // the crew turns the gun to the target at a turret's speed, and it fires only once laid on it (owner)
     const wanted = Math.atan2(target.x - this.x, target.z - this.z)
     this.yaw = turnToward(this.yaw, wanted, turretSpeed * dt)
     const laid = Math.abs(turn(this.yaw, wanted)) < laidWithin

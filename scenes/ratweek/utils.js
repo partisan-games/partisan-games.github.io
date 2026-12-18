@@ -153,7 +153,7 @@ function make(Body, kind, mesh, { base = 0, look = {}, ...options } = {}) {
   const size = { length: width, height, width: length }
   const body = new Body({ kind, size, y: base + size.height / 2, ...options })
   const model = new BuildingModel(body, { mesh, ...look })
-  // a gun whose turret is seen fires once its barrel is laid on the plane (plan CEV-NISAN)
+  // a gun whose turret is seen fires once its barrel is laid on the plane (owner)
   if (model.aim) body.ready = () => model.aim.laid()
   return { body, model }
 }

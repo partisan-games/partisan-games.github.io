@@ -42,7 +42,7 @@ export const soldierTurn = Math.PI
 
 /**
  * Swings `body` round toward `target`, seen from `from`, by as far as it turns in `dt` seconds at `soldierTurn`, as a
- * man brings his gun to bear; says whether he faces it within `laidWithin`, when he may fire (plan CEV-NISAN).
+ * man brings his gun to bear; says whether he faces it within `laidWithin`, when he may fire (owner).
  */
 export function swingTo(body, from, target, dt) {
   const wanted = Math.atan2(from.z - target.z, target.x - from.x)

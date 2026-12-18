@@ -1,18 +1,22 @@
-import { bulletDamage, hits } from '/core/gameplay/durability.js'
+import { hits } from '/core/gameplay/durability.js'
+import Rounds, { leadOf, muzzleSpeed, velocityOf, wayTo } from './rounds.js'
 
 /**
  * The "šarac" (MG 34) fitted to Kluz's Potez (Lazarević 2, pp. 43–44), on the rear ring, since it could not fire through
  * the propeller without a synchronizer: Mitracić fires a burst every `interval` seconds at the nearest living target
- * within `reach` metres and more than `ahead` radians off the nose, hitting it by `chance` at point-blank, falling with
- * the square of its share of the reach, for a machine gun's damage as the target's armour lets it through. The place
- * is the owner's choice of the agent; the numbers are approximated.
+ * within `reach` metres and more than `ahead` radians off the nose, a round at `speed` led to where it will be, thrown
+ * off by up to `spread` radians, which hits what it meets, for a machine gun's damage as the target's armour lets it
+ * through (owner). The place is the owner's choice of the agent; the numbers are approximated.
  */
-export const rearGun = { reach: 400, interval: 1, chance: .3, ahead: Math.PI / 3, damage: hits.machineGun.damage }
+export const rearGun = { reach: 400, interval: 1, speed: muzzleSpeed.machineGun, spread: .02, ahead: Math.PI / 3, damage: hits.machineGun.damage }
+
+const still = { x: 0, y: 0, z: 0 }
 
 /** Mitracić's fire from `plane` at `targets` while it flies; `shots` counts the bursts, for a view to hear. */
 export default class RearGun {
   constructor(plane, targets, random = Math.random) {
     Object.assign(this, { plane, targets, random, wait: 0, shots: 0 })
+    this.rounds = new Rounds({ ...rearGun, random })
   }
 
   /** The nearest living target within reach and out of the nose's way, and its distance. */
@@ -35,13 +39,16 @@ export default class RearGun {
 
   update(dt) {
     this.wait = Math.max(0, this.wait - dt)
+    this.rounds.update(dt, this.targets)
     const { plane } = this
     if (this.wait > 0 || !plane.alive || !plane.airborne) return
     const aimed = this.aimed()
     if (!aimed) return
     this.wait = rearGun.interval
     this.shots++
-    if (this.random() < rearGun.chance * (1 - aimed.distance / rearGun.reach) ** 2)
-      aimed.target.takeHit(bulletDamage(aimed.target, rearGun.damage), plane)
+    // he leads the target by how it moves against the plane, whose way his rounds keep
+    const own = velocityOf(plane), theirs = aimed.target.airborne ? velocityOf(aimed.target) : still
+    const against = { x: theirs.x - own.x, y: theirs.y - own.y, z: theirs.z - own.z }
+    this.rounds.fire(plane, wayTo(plane, leadOf(plane, aimed.target, against, rearGun.speed)), rearGun.spread, own)
   }
 }

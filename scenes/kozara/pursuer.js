@@ -1,5 +1,6 @@
 import FreePlane, { potezHandling } from '/core/gameplay/bodies/aircraft/FreePlane.js'
-import { bulletDamage, hits, toughness } from '/core/gameplay/durability.js'
+import { hits, toughness } from '/core/gameplay/durability.js'
+import Rounds, { muzzleSpeed, velocityOf } from './rounds.js'
 
 /**
  * How the Focke-Wulf that chased Kluz on 14 June 1942 (Leković, pp. 56–58) handles: a Fw 189, the twin-engined
@@ -14,12 +15,13 @@ export const fw189Handling = {
 /**
  * How it hunts: it keeps `floor` metres over the land it will cross in the next `lookAhead` seconds, so low in the
  * valleys it cannot follow the Potez (the plan); its two forward MG 17 fire a burst every `interval` seconds while
- * the Potez flies within `reach` metres and `cone` radians of its nose, hitting by `chance` at point-blank, falling
- * with the square of its share of the reach. It sets off `behind` metres behind the Potez and `above` metres over it.
+ * the Potez flies within `reach` metres and `cone` radians of its nose, their rounds flying along it at `speed`, up
+ * to `spread` radians off, and hitting what they meet (owner). It sets off `behind` metres behind the Potez and `above` metres over it.
  * The numbers are approximated.
  */
 export const pursuit = {
-  floor: 120, lookAhead: 3, reach: 500, cone: .06, interval: .5, chance: .5, damage: hits.machineGun.damage,
+  floor: 120, lookAhead: 3, reach: 500, cone: .06, interval: .5, speed: muzzleSpeed.machineGun, spread: .015,
+  damage: hits.machineGun.damage,
   behind: 1500, above: 200,
 }
 
@@ -28,6 +30,7 @@ export default class Pursuer extends FreePlane {
   constructor({ target, random = Math.random, ...rest }) {
     super({ handling: fw189Handling, ...toughness('bomber'), throttle: 1, ...rest })
     Object.assign(this, { target, random, wait: 0, shots: 0 })
+    this.rounds = new Rounds({ ...pursuit, random })
   }
 
   /** It behind `target`, flying the way it flies, over the land there. */
@@ -38,6 +41,7 @@ export default class Pursuer extends FreePlane {
   }
 
   update(dt) {
+    this.rounds.update(dt, [this.target])
     if (this.alive && this.airborne) {
       this.hunt()
       this.fire(dt)
@@ -70,7 +74,6 @@ export default class Pursuer extends FreePlane {
     if (Math.acos(Math.min(1, along)) > pursuit.cone) return
     this.wait = pursuit.interval
     this.shots++
-    if (this.random() < pursuit.chance * (1 - distance / pursuit.reach) ** 2)
-      target.takeHit(bulletDamage(target, pursuit.damage), this)
+    this.rounds.fire(this, this, pursuit.spread, velocityOf(this))
   }
 }

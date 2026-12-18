@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { readFile } from 'node:fs/promises'
 import GameSession from '/core/runtime/GameSession.js'
 import World from '/core/World.js'
+import { hits } from '/core/gameplay/durability.js'
 import FreePlaneKeys from '/core/gameplay/controllers/FreePlaneKeys.js'
 import Kozara, { continueWithMission, goal, missions } from '/scenes/kozara/Main.js'
 import { bombFall } from '/scenes/kozara/bombMark.js'
@@ -208,6 +209,15 @@ export async function play({ tactic: { mission, fly } }) {
   } })
   scene.start()
   const look = { wait: 0, holds: {}, throttle: scene.player.throttle }
+  // what took the Potez's strength, by what fired at it
+  const hurt = { train: 0, ground: 0, pursuer: 0, other: 0 }
+  const takeHit = scene.player.takeHit.bind(scene.player)
+  scene.player.takeHit = (damage, source) => {
+    const { stack } = new Error()
+    const by = stack.includes('Pursuer') ? 'pursuer' : stack.includes('GroundFire') ? (damage >= hits.cannon20.damage ? 'train' : 'ground') : 'other'
+    hurt[by] += damage
+    return takeHit(damage, source)
+  }
 
   let time = 0
   let waitedForPursuer = false
@@ -232,6 +242,7 @@ export async function play({ tactic: { mission, fly } }) {
     health: player.health.current / player.health.maximum,
     wrecked: scene.convoy.filter(car => !car.alive).length, train: scene.train.health.current, bombs: player.bombsLeft,
     home: Math.round(Math.hypot(scene.home.x - player.x, scene.home.z - player.z)),
+    hurt: Object.entries(hurt).map(([by, amount]) => `${by} ${Math.round(amount)}`).join(' '),
   }
   scene.session.finish()
   scene.world.end()

@@ -1,4 +1,4 @@
-/** How near the way to its target a gun must point to fire at it, in radians: 3° (owner, plan CEV-NISAN). */
+/** How near the way to its target a gun must point to fire at it, in radians: 3° (owner). */
 export const laidWithin = 3 * Math.PI / 180
 
 /** How far `to` turns from `from`, between -π and π radians. */
