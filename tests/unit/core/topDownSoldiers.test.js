@@ -46,6 +46,16 @@ test('a machine gunner turns his gun where he aims and fires bursts of five afte
   assert.equal(gunner.shotsFired, machineGun.burst, 'then rests')
 })
 
+test('a machine gunner can wait longer for his first burst than for the next', () => {
+  const clock = new GameClock()
+  const gunner = new MachineGunner({ x: 12.5, z: 12.5, clock, firstBurst: 6 })
+  gunner.setState('attack')
+  live(clock, [gunner], 5.9)
+  assert.equal(gunner.shotsFired, 0)
+  live(clock, [gunner], 1)
+  assert.equal(gunner.shotsFired, machineGun.burst)
+})
+
 test('the keys of Krupanj push a grenadier, as far at 30 as at 60 frames a second, and he glides to a stop when let go', () => {
   const at = fps => {
     const clock = new GameClock()

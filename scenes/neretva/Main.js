@@ -242,7 +242,8 @@ export default class NeretvaScene extends Scene2D {
     if (event.target.closest('button, input, select, a, #ui, #modal, dialog')) return
     this.player.shotSound.play()
     // the screen's pixels in the world's
-    const aim = { x: event.pageX / viewport.scale, y: event.pageY / viewport.scale }
+    const { scale, offset } = viewport
+    const aim = { x: (event.pageX - offset.x) / scale, y: (event.pageY - offset.y) / scale }
     if (this.airAttack.shoot(aim)) {
       this.pogoci++
       return

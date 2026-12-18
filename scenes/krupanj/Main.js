@@ -68,7 +68,9 @@ export default class BunkerScene extends Scene2D {
     this.player.face(Math.sign(najdaljeTacke[1].x - najdaljeTacke[0].x) || -1)
     // the gunner lies at the bunker's window, his rounds flying at the grenadier
     this.mitraljezac = new MachineGunner({ ...this.projection.toWorld({ x: this.bunker.x + gunnerWindow.x, y: this.bunker.y + gunnerWindow.y }),
-      clock: this.session.clock, targets: [this.player], canFire: () => this.session.state === 'running', view: this.screenView })
+      clock: this.session.clock, targets: [this.player], canFire: () => this.session.state === 'running', view: this.screenView,
+      // the first burst comes late, so the player is not cut down at once (owner, 2026-12-18)
+      firstBurst: 6 })
     this.gunnerView = new MachineGunnerSprite(this.mitraljezac, { projection: this.projection, roundArt })
     this.controllers.push(new Gunner(this.mitraljezac, this.player))
 

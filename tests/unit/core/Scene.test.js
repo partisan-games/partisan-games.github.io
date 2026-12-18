@@ -566,14 +566,39 @@ test('on a phone a 2D scene shows its smaller phone view, drawn bigger', async t
   createPageElements()
   const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
   t.mock.method(canvas2d, 'getContext', () => new Proxy({}, { get: (o, k) => o[k] ?? (() => {}) }))
-  const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
-  t.after(() => scene.end())
-  Object.assign(canvas2d, { width: 844, height: 390 })
+  const start = (width, height) => {
+    Object.assign(canvas2d, { width, height })
+    const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
+    t.after(() => scene.end())
+  }
+  start(844, 390)
   assert.equal(viewport.onPhone, true)
   assert.ok(Math.abs(viewport.scale - 844 / 1280) < 1e-9)
-  Object.assign(canvas2d, { width: 1920, height: 1080 })
+  start(1920, 1080)
   assert.equal(viewport.onPhone, false)
   assert.equal(viewport.scale, 1)
+})
+
+test('a 2D game keeps the world it laid out when the screen changes, scaled to fit it whole and centred', async t => {
+  createPageElements()
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  const transforms = []
+  t.mock.method(canvas2d, 'getContext', () => new Proxy({ setTransform: (...m) => transforms.push(m) },
+    { get: (o, k) => o[k] ?? (() => {}) }))
+  Object.assign(canvas2d, { width: 640, height: 300 })
+  const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 960, height: 400 } })
+  t.after(() => scene.end())
+  const laidOut = [scene.width, scene.height]
+  assert.ok(Math.abs(laidOut[1] - 450) < 1e-9)
+  // a browser's bar takes 40 px of the screen
+  Object.assign(canvas2d, { width: 640, height: 260 })
+  assert.deepEqual([scene.width, scene.height], laidOut, 'the world stays as laid out')
+  const scale = 260 / 450
+  assert.ok(Math.abs(viewport.scale - scale) < 1e-9, 'and its whole height fits the lower screen')
+  scene.draw()
+  const [a, , , d, x, y] = transforms.at(-2)
+  assert.ok(Math.abs(a - scale) < 1e-9 && a === d)
+  assert.ok(Math.abs(x - (640 - 960 * scale) / 2) < 1e-9 && y === 0, 'centred across the screen')
 })
 
 test('a touch screen held upright is measured as lying sideways, as it is played, so a game laid out then fits it once turned', async t => {
@@ -585,15 +610,17 @@ test('a touch screen held upright is measured as lying sideways, as it is played
   t.after(() => {
     viewport.sideways = sideways
   })
-  const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
-  t.after(() => scene.end())
-  const measured = () => [viewport.onPhone, viewport.scale, viewport.width, viewport.height]
-  Object.assign(canvas2d, { width: 844, height: 390 })
-  const turned = measured()
+  const measured = (width, height) => {
+    Object.assign(canvas2d, { width, height })
+    const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
+    t.after(() => scene.end())
+    return [viewport.onPhone, viewport.scale, viewport.width, viewport.height]
+  }
+  const turned = measured(844, 390)
   viewport.sideways = true
-  Object.assign(canvas2d, { width: 390, height: 844 })
-  assert.deepEqual(measured(), turned)
+  assert.deepEqual(measured(390, 844), turned)
   viewport.sideways = false
+  measured(390, 844)
   assert.equal(viewport.width, 1920, 'a screen not played sideways, as a tall window, is measured as it stands')
   assert.ok(viewport.height > 4000)
 })

@@ -14,6 +14,7 @@ export default class Scene2D extends Scene {
     super({ canvas, ...params })
     viewport.required = required
     viewport.phone = phoneView
+    viewport.hold()
     this.backgroundColor = null
     this.renderer = new Renderer2D({ canvas: this.canvas })
     this.audioWorldOffset = { x: 0, y: 0 }
@@ -63,10 +64,11 @@ export default class Scene2D extends Scene {
       height: this.height })
   }
 
-  /** Draws in the world's pixels, scaled to the screen. */
+  /** Draws in the world's pixels, scaled to the screen and centred on it, with the screen round the world left empty. */
   draw() {
-    const { ctx } = this.renderer, { scale } = viewport
-    ctx?.setTransform?.(scale, 0, 0, scale, 0, 0)
+    const { ctx } = this.renderer, { scale, offset } = viewport
+    if (offset.x || offset.y) ctx?.clearRect?.(0, 0, this.canvas.width, this.canvas.height)
+    ctx?.setTransform?.(scale, 0, 0, scale, offset.x, offset.y)
     super.draw()
     ctx?.setTransform?.(1, 0, 0, 1, 0, 0)
   }

@@ -48,17 +48,21 @@ class SceneManager {
 
   /**
    * Only the latest call wins; older pending starts are abandoned. `prepaid` starts a scene that continues a game already paid
-   * for, such as its next mission.
+   * for, such as its next mission. `presentAfter` lets loading run before the scene can be shown.
    */
-  async start(path, showSpinner = true, { prepaid = false } = {}) {
+  async start(path, showSpinner = true, { prepaid = false, presentAfter, onPrepared } = {}) {
     const startId = ++this.startId
     const isCurrent = () => startId === this.startId
+    let loading = true
+    const showLoading = () => {
+      if (!loading || !isCurrent()) return
+      this.initSpinner()
+      this.spinner.show()
+    }
 
     try {
-      if (showSpinner) {
-        this.initSpinner()
-        this.spinner.show()
-      }
+      if (showSpinner && presentAfter) presentAfter.then(showLoading)
+      else if (showSpinner) showLoading()
       this.endScene()
 
       if (!validPath.test(path)) throw new Error(`Invalid scene name: ${path}`)
@@ -77,6 +81,10 @@ class SceneManager {
       if (!isCurrent()) return scene.end()
       gameOpened()
       await scene.imagesLoaded()
+      loading = false
+      if (!isCurrent() || this.scene !== scene) return
+      onPrepared?.()
+      if (presentAfter) await presentAfter
       if (!isCurrent() || this.scene !== scene) return
       scene.session.ready()
       scene.ui.loaded()
@@ -88,6 +96,7 @@ class SceneManager {
       this.endScene()
       throw error
     } finally {
+      loading = false
       if (isCurrent()) this.spinner?.hide()
     }
   }

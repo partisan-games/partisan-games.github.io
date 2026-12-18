@@ -15,6 +15,7 @@ showInstallHint(homepage.querySelector('.uvod'))
 
 let navigation = 0
 let openingCabinet = false
+let cabinetLoad
 let previewLoading
 
 function preparePreview() {
@@ -86,6 +87,14 @@ const route = async() => {
   const currentNavigation = ++navigation
   // a game's address is the name of its folder
   const path = location.hash.slice(1)
+  const pending = cabinetLoad
+  const reuse = pending?.path === path
+  if (pending) {
+    cabinetLoad = null
+    if (!reuse && path) manager.leave()
+    document.body.classList.remove('arcade-opening')
+    pending.present()
+  }
   if (!path) return showMenu()
 
   delete document.body.dataset.loadedGame
@@ -99,10 +108,10 @@ const route = async() => {
 
   elementUI.innerHTML = modalElement.innerHTML = ''
   try {
-    await manager.start(path)
+    await (reuse ? pending.loading : manager.start(path))
     if (currentNavigation === navigation) document.body.dataset.loadedGame = path
   } catch (error) {
-    showLoadError(error)
+    if (currentNavigation === navigation) showLoadError(error)
   }
 }
 
@@ -114,16 +123,30 @@ document.addEventListener('click', async e => {
   if (button?.hasAttribute('data-preview')) return
   const card = e.target.closest('.arcade-cabinet[data-path]')
 
-  // Finish the cabinet animation before routing; the game asks for a token at Start and, with none left, does not open.
+  // The animation covers loading; the game still asks for a token at Start.
   if (card) {
     if (openingCabinet || location.hash || arcade.refuse(card.dataset.path)) return
-    // The first report is shown after the cabinet animation and scene loading.
     if (e.isTrusted) audioEngine.unlock().then(() => manager.scene?.syncSounds()).catch(() => {})
     openingCabinet = true
     const currentNavigation = navigation
+    const { path } = card.dataset
+    let present
+    const presentAfter = new Promise(resolve => {
+      present = resolve
+    })
+    let prepared
+    const gamePrepared = new Promise(resolve => {
+      prepared = resolve
+    })
+    document.body.classList.add('arcade-opening')
     try {
-      await arcade.insertCoin(card.dataset.path)
-      if (currentNavigation === navigation && !location.hash) location.hash = card.dataset.path
+      const animation = arcade.insertCoin(path, gamePrepared)
+      const loading = manager.start(path, true, { presentAfter, onPrepared: prepared })
+      // The router reports a failed load once the animation has finished.
+      loading.catch(prepared)
+      cabinetLoad = { path, loading, present }
+      await animation.catch(error => console.warn('The coin animation could not be played', error))
+      if (currentNavigation === navigation && !location.hash) location.hash = path
     } finally {
       openingCabinet = false
     }

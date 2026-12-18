@@ -183,6 +183,18 @@ test('start screen reports share one stylesheet', async() => {
   container.remove()
 })
 
+test('a report underlines its first line, the time and place, as its heading', async() => {
+  const { default: Report } = await import('/ui/Report.js')
+  const container = document.createElement('div')
+  document.body.appendChild(container)
+  new Report({ text: 'Krupanj, September 1941\n\nInsurgents attack.', container }).stop()
+  const heading = [...container.querySelectorAll('.report-title')].map(word => word.textContent)
+  assert.deepEqual(heading, ['Krupanj,', 'September', '1941'])
+  new Report({ text: 'Destroy all enemy aircraft.', container }).stop()
+  assert.equal(container.querySelectorAll('.report-title').length, 3, 'a report of one line has no heading')
+  container.remove()
+})
+
 for (const middle of ['same', 'different'])
   test(`the latest repeated message keeps its full duration (${middle})`, t => {
     const { clock, scene } = timedScene()

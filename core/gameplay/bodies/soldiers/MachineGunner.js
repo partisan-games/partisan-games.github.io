@@ -26,15 +26,16 @@ const states = {
 /**
  * A machine gunner lying behind his gun, seen from above, who turns it anywhere; his place is the gun's pivot. His
  * rounds hit the living ones of `targets` with the damage of his MG 34's. `clock` is the game clock, and he fires only
- * while `canFire()`.
+ * while `canFire()`, the first time `firstBurst` seconds in, by default his rest after a burst.
  */
 export default class MachineGunner extends Body {
-  constructor({ clock, targets = [], canFire = () => true, random = Math.random, view = null, ...rest } = {}) {
+  constructor({ clock, targets = [], canFire = () => true, firstBurst = machineGun.pause, random = Math.random, view = null,
+    ...rest } = {}) {
     super({ size: { length: 1.575, height: 1, width: .675 }, ...toughness('soldier'), yaw: Math.PI, ...rest, states })
     Object.assign(this, { targets, canFire })
     this.reload = new Cooldown({ seconds: machineGun.reload, clock })
     this.pause = new Cooldown({ seconds: machineGun.pause, clock })
-    this.pause.start()
+    this.pause.start(firstBurst)
     this.burstFired = 0
     this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: gun.damage, max: gun.damage }, random }))
   }

@@ -16,33 +16,45 @@ const css = /* css */`
     max-width: calc(100vw - var(--edge) * 2);
   }
 
-  /* a report whose text starts a little higher, nearer the counter (owner) */
-  .central-screen.raised-report {
-    --report-top: 36%;
-  }
-
   .report {
     background-color: #cccccc;
-    background-image: url(/assets/images/ui/document.jpg);
-    /* the whole paper, its frame too, in its own shape, which a longer text stretches down */
-    background-size: 100% 100%;
     aspect-ratio: 717 / 632;
     /* as wide as its window, which the rest of the start screen sizes: its own text never widens it; the letters
        grow with it, so a line holds as many words on every screen */
     width: 100%;
     container-type: inline-size;
     position: relative;
+    isolation: isolate;
+    /* the paper's top edge cut off, so the counter stands near the top (owner) */
+    overflow: clip;
+
+    /* the paper in pieces of its picture: a longer or higher paper stretches only its blank middle down, so the counter
+       at its top keeps its shape and the text, which starts below the counter by the paper's width, never runs over it */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-style: solid;
+      border-width: calc(250cqw / 7.17) calc(40cqw / 7.17) calc(40cqw / 7.17);
+      border-image: url(/assets/images/ui/document.jpg) 250 40 40 fill stretch;
+      /* past the paper's top and its bottom, so neither the dark band above nor the one below it shows (owner); drawn
+         out there, not placed, so a paper that scrolls on a phone gets no scroll from it */
+      border-image-outset: 10cqw 0 calc(30cqw / 7.17);
+    }
 
     & p {
-      color: #333;
+      /* nearly black ink, a little run into the paper, as on a typed report of the war (owner) */
+      color: #161616;
       font-family: '1942 Report', Courier, monospace;
       font-size: max(16px, 5cqw);
-      font-weight: bold;
+      /* the font has no bold of its own, and a bold the browser makes up smears it (owner) */
+      font-weight: normal;
       line-height: 1.2;
       margin: 0;
-      /* below the counter at the top of the paper */
-      padding: var(--report-top, 40%) 12% 6%;
-      text-shadow: none;
+      /* below the counter, at the same place in every report (owner) */
+      padding: 30% 12% 6%;
+      text-shadow: 0 0 .7px rgba(0, 0, 0, .6);
     }
 
     & .report-word {
@@ -50,11 +62,20 @@ const css = /* css */`
       white-space: nowrap;
     }
 
+    /* the time and place, bold and underlined as the heading of an order (owner): struck twice a little apart, as a
+       typewriter makes bold, since a bold the browser makes up smears the font */
+    & .report-title {
+      text-shadow: 0 0 .7px rgba(0, 0, 0, .6), .06em 0 0 #161616;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+
     /* the typing sound on and off, in the paper's top right corner, out of the way of its text */
     & .report-sound {
       position: absolute;
-      top: 4%;
-      right: 4%;
+      /* as far from the paper's top edge as from its right one, inside the dark frame of the picture's side (owner) */
+      top: 1.5cqw;
+      right: calc(1.5cqw + 35cqw / 7.17);
       background: none;
       border: none;
       padding: 0;
@@ -95,7 +116,9 @@ const css = /* css */`
       overflow-y: auto;
 
       & p {
-        font-size: 12px;
+        font-size: 14px;
+        /* right below the counter, as the small letters leave the paper room (owner) */
+        padding-top: calc(20% + 4px);
       }
     }
   }
@@ -132,8 +155,11 @@ export default class Report {
     this.p = createHtml(container)
     this.characters = []
 
+    // the first line, the time and place, is the report's heading
+    let heading = text.includes('\n')
     for (const segment of text.match(/\s+|\S+/g) || []) {
       if (/^\s+$/.test(segment)) {
+        if (segment.includes('\n')) heading = false
         for (const character of segment) {
           this.p.append(character === '\n' ? document.createElement('br') : document.createTextNode(character))
           this.characters.push(null)
@@ -142,7 +168,7 @@ export default class Report {
       }
 
       const word = document.createElement('span')
-      word.className = 'report-word'
+      word.className = heading ? 'report-word report-title' : 'report-word'
       for (const character of segment) {
         const letter = document.createElement('span')
         letter.textContent = character

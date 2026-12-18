@@ -16,7 +16,7 @@ const startScreen = ({ container }) => {
   `).join('')
 
   return /* html */`
-    <div class="central-screen flex-column raised-report ${container}" id="start-screen">
+    <div class="central-screen flex-column ${container}" id="start-screen">
         <h2>${text.chooseVehicle}</h2>
         <div class="game-screen-select aircraft-select filled-two-by-two-select">
             ${options}

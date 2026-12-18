@@ -154,7 +154,7 @@ for (const page of htmlPages) {
 
 // the home page's cabinets show the games of games.js, in its order and with its years, titles, subtitles, genres and 2P tags
 const { games } = await import(pathToFileURL(join(root, 'games.js')).href)
-const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>\s*<div class="arcade-screen">.*?<span class="arcade-genre">([^<]*)<\/span>(<span class="arcade-players">2P<\/span>)?<\/span><\/div>/g)]
+const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>\s*<div class="arcade-screen">.*?<span class="arcade-genre">([^<]*)<\/span>(<span class="arcade-players">2P<\/span>)?<\/span>/gs)]
   .map(([, path, year, title, subtitle, genre, players]) => ({ path, year, title, subtitle, genre, players: players ? 2 : undefined }))
 const listed = Object.entries(games).map(([path, { year, title, subtitle, genre, players }]) => ({ path, year, title, subtitle, genre, players }))
 if (JSON.stringify(cabinets) !== JSON.stringify(listed))

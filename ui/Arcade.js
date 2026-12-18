@@ -64,8 +64,8 @@ export default class Arcade {
     return { token, x: to.left + to.width / 2 - from.left - from.width / 2, y: to.top + to.height / 2 - from.top - from.height / 2 }
   }
 
-  /** The original cabinet animation; spending the token still belongs to the game's Start button. */
-  async insertCoin(path) {
+  /** A brief hold after the coin lands covers the last part of loading. */
+  async insertCoin(path, gamePrepared) {
     if (reducedMotion.matches) return
     const flight = this.coinPath(path)
     if (!flight) return
@@ -74,9 +74,17 @@ export default class Arcade {
       { transform: 'translateY(0) rotateY(0)', opacity: 1 },
       { transform: `translate(${x * .7}px, ${y - 6}px) rotateY(65deg)`, opacity: 1, offset: .7 },
       { transform: `translate(${x}px, ${y}px) rotateY(90deg) scale(.8)`, opacity: 0 },
-    ], { duration: 320, easing: 'ease-in', fill: 'forwards' })
-    await animation.finished.catch(() => {})
-    animation.cancel()
+    ], { duration: 550, easing: 'ease-in', fill: 'forwards' })
+    let hold
+    try {
+      await animation.finished
+      await Promise.race([gamePrepared, new Promise(resolve => {
+        hold = setTimeout(resolve, 150)
+      })])
+    } finally {
+      clearTimeout(hold)
+      animation.cancel()
+    }
   }
 
   /**
