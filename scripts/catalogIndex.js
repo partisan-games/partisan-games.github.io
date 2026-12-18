@@ -24,11 +24,14 @@ export async function buildStoryIndex(kinds) {
     id: kind.id, title: kind.title, subgroups: [...kind.subgroups],
     stories: kind.stories.map(story => {
       const { module, export: from, at } = sourceOf(story)
+      const { model } = story
+      if (model?.catalogId !== undefined && model.catalogId !== story.id)
+        throw new Error(`Model "${model.file}" names catalogue entry "${model.catalogId}", but the story is "${story.id}"`)
       return {
         id: story.id, name: story.name, dimension: dimensionOf(story), catalogGroup: armyGroupOf(kind, story),
         view: story.view, artViews: story.artViews ? true : undefined, subgroup: story.subgroup,
         secondBand: story.secondBand, looks: names(story.looks), weapons: names(story.weapons),
-        module, export: from, at,
+        module, export: from, at, modelFile: model?.catalogId === undefined ? undefined : (model.prefix ?? '') + model.file,
       }
     }),
   }))

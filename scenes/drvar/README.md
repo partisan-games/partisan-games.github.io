@@ -1,6 +1,6 @@
 # Raid on Drvar
 
-Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice](#drvar-25-maj-1944)). Igrač sa saborcima izdržava talase desanta, od kojih je poslednji najjači; pobeda nastupa kad Ličani priđu dvorištu sa zapada ([talasi](assault.js)). HUD prikazuje talas i vreme do pojačanja. [Likovne smernice](../../docs/ART.md#završna-dorada-3d-scene) · [reference](../../docs/references/ww2-yu/drvar/README.md).
+Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice](#drvar-25-maj-1944)). Igrač sa saborcima izdržava talase desanta, od kojih je poslednji najjači; pobeda nastupa kad Ličani priđu dvorištu sa zapada ([talasi](assault.js)). HUD prikazuje talas i vreme do pojačanja. Težina: [bot](../../scripts/bot/drvar.js) dobija 25 od 40 partija, otkad Nemci bacaju bombu na 12 s umesto 22 (vlasnik, 2026-12-18). [Likovne smernice](../../docs/ART.md#završna-dorada-3d-scene) · [reference](../../docs/references/ww2-yu/drvar/README.md).
 
 <a id="drvar-25-maj-1944"></a>
 

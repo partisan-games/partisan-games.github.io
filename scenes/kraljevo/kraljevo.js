@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { groundTexture } from '/core3d/helpers.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
@@ -13,6 +14,7 @@ import WireFence, { models as wireModels } from '/core3d/actor/buildings/WireFen
 import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { assets } from '/config.js'
 import { sandbagScatter } from './sandbagScatter.js'
+import { trees as fieldTrees, litter, scorches, strewn } from './layout.js'
 
 /**
  * The way into Kraljevo on 31 October 1941, in metres, the tank coming along +z on the road from Čačak: the wire and
@@ -30,36 +32,21 @@ export const kraljevo = {
   sky: 'linear-gradient(to bottom, #8fa8ba 0%, #dde3e6 50%)',
   sun: { from: [-45, 22, 40], shadows: 40 },
   road: { width: 8, from: -90, to: 215 },
-  // lindens strewn over the fields either side of the road, `aside` metres from its middle, from `from` to `to` along
-  // it, and here and there a grove of `grove.trees` within `grove.radius`; each `height` times its model's (owner,
-  // 2026-11-29)
-  fields: { trees: 40, aside: [6, 60], from: -90, to: 118, height: [.78, 1.12], groves: 4, grove: { trees: [5, 8], radius: 7 } },
+  // the fields either side of the road begin `aside` metres from its middle; their trees stand where
+  // [layout](layout.js) puts them
+  fields: { aside: 6 },
   // the insurgents' line round the tank's start, which the attack sets out from after months of siege: a parapet of
   // bags with a way through for the tank, closed by bags at both ends, and a pillbox on the left; no wire of their own
   // bars their way out (owner, 2026-11-29)
   camp: { z: -38, half: 14.9, gap: 2.2, bunker: { x: -19, z: -40 } },
-  // cover strewn at random over the open ground between the lines, so no one crosses it bare (owner, 2026-11-29):
-  // `count` pieces from `from` to `to` along the road, within `half` of its middle, of the `kinds` that fit there;
-  // each piece at least `apart` from the rest and `aside` from the road's middle, clear of the tank's way
-  scatter: {
-    apart: 4,
-    kinds: { bags: { aside: 3 }, lorry: { aside: 7.5 }, tree: { aside: 8 } },
-    // the open ground draws from these, a felled tree one time in six
-    mix: ['bags', 'bags', 'bags', 'bags', 'lorry', 'tree'],
-    // a month of fighting on the same ground: shell holes burnt black, `scorch` metres across, litter of barrels and
-    // ammunition boxes, and a `burnt` share of the trees nearer the front struck by shells, not all (owner, 2026-11-29)
-    scorches: 34, scorch: [2, 5], litter: 18, burnt: .2,
-    stretches: [{ from: -30, to: 42, count: 8, half: 16 }, { from: 48, to: 54, count: 1, half: 14 },
-      { from: 67, to: 128, count: 6, half: 16 }, { from: 146, to: 172, count: 2, half: 6.5, kinds: ['bags'] },
-      { from: 181, to: 212, count: 2, half: 6.5, kinds: ['bags'] }],
-  },
   wire: { z: 45, half: 40 },
   trench: { z: 58, half: 38, gap: 4.5 },
   nests: [{ x: -16, z: 62 }, { x: 18, z: 62 }],
   bunker: { x: -30, z: 72 },
   // the two German guns behind the trench, either side of the road, which fire at the tank (owner, 2026-11-28), every
-  // `interval` seconds, half as often as a gun elsewhere: the bot lost every game to them (owner, 2026-12-14)
-  guns: [{ x: 8, z: 76 }, { x: -8, z: 76 }], gunInterval: 12,
+  // `interval` seconds, half as often as a gun elsewhere: the bot lost every game to them (owner, 2026-12-14); laid
+  // down the road the tank comes up, they turn to it as it moves
+  guns: [{ x: 8, z: 76, yaw: Math.PI }, { x: -8, z: 76, yaw: Math.PI }], gunInterval: 12,
   // the two tanks the Germans send down the road against the attack, `after` seconds of the game, each along its `path`
   // of a lane of the road and stopping where it ends: the siege records two German tanks at the Ružić hill on 21
   // October, without their type, and the Germans used captured French ones in Serbia, so each is a Renault R35 of the
@@ -182,20 +169,22 @@ const courtKind = 'kraljevo-court'
  * A felled tree: the half-thickness of its trunk, in metres, which it lies raised by, its `scale` of its model and how
  * far, in radians, it lies off straight across the road.
  */
-const felled = { trunk: .3, scale: [.55, 1], slant: .7 }
-const fallenKinds = ['burnt-oak', 'oak', 'linden']
-/** The standing trees, each two pictures crossed, as light as a tree can be drawn; a felled one needs its body. */
-const standingKinds = ['broadleaf', 'young-broadleaf']
+const felled = { trunk: .3 }
 /** How far before a German post its own bags lie, and how far aside other cover may lie and still cover it, in metres. */
 const postCover = { before: 1.8, aside: 2.5 }
 
+/** Every kind of tree the [layout](layout.js) stands or fells; the standing ones are two pictures crossed, as light as a tree can be drawn. */
+const treeKinds = [...new Set([...fieldTrees, ...strewn.filter(({ kind }) => trees[kind])].map(({ kind }) => kind))]
+/** The lorry wrecks are all one Opel Blitz, the lighter model to load. */
+const lorryKind = 'truck'
+const lorryModel = warDebris[lorryKind].model
 const pillboxModel = { file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' }
 /** What to load before the way in is laid out: the German guns, which fight from the start. */
 export const gunModels = [...cannonModels, hitModel, wreckModel]
 /** Every model of the way in; each of its pieces loads its own. */
 export const models = [...gunModels, ...sandbagsModels, ...wireModels, townHouseModel(schoolKind), townHouseModel(courtKind),
   pillboxModel, ...monumentModels,
-  ...[...fallenKinds, ...standingKinds].map(kind => trees[kind].model), ...['truck', 'henschel-33', 'barrel', 'ammunition-box'].map(kind => warDebris[kind].model), ...barricadeModels, ...churchModels]
+  ...treeKinds.map(kind => trees[kind].model), lorryModel, warDebris.barrel.model, ...barricadeModels, ...churchModels]
 
 const facades = Object.keys(facadeKinds)
 /**
@@ -229,7 +218,7 @@ export const wreckMass = Math.round(800 * 2.1 / 6.5)
  */
 export function layKraljevo(physics, addSpot) {
   const { scene } = physics
-  const { road, fields, camp, scatter, wire, trench, nests, bunker, guns, school, street, barricades, square } = kraljevo
+  const { road, camp, wire, trench, nests, bunker, guns, school, street, barricades, square } = kraljevo
   const cover = [], wrecks = [], pieces = [], bags = new Map()
   /** Where the cover spots stand before their pieces are built, for the posts to look for theirs. */
   const spotsAt = []
@@ -294,8 +283,6 @@ export function layKraljevo(physics, addSpot) {
   const monumentAt = { x: 0, z: square.z }
   spotsAt.push(monumentAt)
   piece(monumentAt, monumentModels, () => spot(solid(new Milutin().mesh, { x: 10, y: 1.5, z: 10 }, monumentAt), 5))
-
-  const { randFloat } = THREE.MathUtils
 
   // the barbed wire before the trench, across the road too, light enough for the tank to knock over (owner, 2026-11-28)
   for (let x = -wire.half; x < wire.half; x += WireFence.width) {
@@ -435,12 +422,12 @@ export function layKraljevo(physics, addSpot) {
   }
 
   // the lorries and felled trees lie across the way to the Germans, their long side toward them
-  const strewn = {
-    bags: at => sandbags(at, randFloat(-.4, .4)),
-    lorry: at => {
-      const kind = Math.random() < .5 ? 'truck' : 'henschel-33', turn = Math.PI / 2 + randFloat(-.3, .3)
-      piece(at, [warDebris[kind].model], () => {
-        const lorry = new TruckDebris(kind)
+  const lay = {
+    bags: ({ x, z, turn }) => sandbags({ x, z }, turn),
+    lorry: ({ x, z, turn }) => {
+      const at = { x, z }
+      piece(at, [lorryModel], () => {
+        const lorry = new TruckDebris(lorryKind)
         lorry.setState('wreck')
         wrecks.push(lorry)
         const { mesh } = lorry
@@ -448,93 +435,48 @@ export function layKraljevo(physics, addSpot) {
         spot(loose(mesh, size, at, turn, wreckMass), size.x / 2)
       })
     },
-    tree: at => {
-      // each of its own kind and size, rolled on its trunk, lying from its stump outward, away from the road, at a slant
-      const kind = fallenKinds[Math.floor(Math.random() * fallenKinds.length)], scale = randFloat(...felled.scale)
-      const roll = Math.random() * Math.PI * 2
-      const out = Math.sign(at.x), yaw = randFloat(-felled.slant, felled.slant), length = trees[kind].model.size * scale
-      const middle = { x: at.x + out * Math.cos(yaw) * length / 2, z: at.z - out * Math.sin(yaw) * length / 2 }
-      piece(at, [trees[kind].model], () => {
+    felled: ({ kind, x, z, scale, roll, turn }) => {
+      const out = Math.sign(x), length = trees[kind].model.size * scale
+      const middle = { x: x + out * Math.cos(turn) * length / 2, z: z - out * Math.sin(turn) * length / 2 }
+      piece({ x, z }, [trees[kind].model], () => {
         const { mesh } = new Tree(kind)
         mesh.scale.multiplyScalar(scale)
         mesh.rotation.set(0, roll, -out * Math.PI / 2, 'ZYX')
         const fallen = new THREE.Group()
         fallen.add(mesh)
-        fallen.position.set(at.x, felled.trunk, at.z)
-        fallen.rotation.y = yaw
+        fallen.position.set(x, felled.trunk, z)
+        fallen.rotation.y = turn
         scene.add(fallen)
-        spot(solid(null, { x: length, y: felled.trunk * 4, z: felled.trunk * 4 }, middle, yaw), felled.trunk * 2)
+        spot(solid(null, { x: length, y: felled.trunk * 4, z: felled.trunk * 4 }, middle, turn), felled.trunk * 2)
       })
     },
   }
-  // each piece clear of the posts, the guns, the pillboxes, the trees and the other pieces
-  const taken = [...posts, ...guns, bunker, camp.bunker]
-  const clear = (at, apart) => !taken.some(other => Math.hypot(other.x - at.x, other.z - at.z) < apart)
-  // nothing grows across the lines, the wire or the road
-  const across = [camp, wire, trench].map(({ z, half }) => ({ z, half: half + 2 }))
-  const growsAt = at => Math.abs(at.x) >= fields.aside[0] && clear(at, 3)
-    && !across.some(({ z, half }) => Math.abs(at.z - z) < 3 && Math.abs(at.x) < half)
-    && !(at.x > school.x - 3 && Math.abs(at.z - school.z) < 15)
-  // a tree nearer the front may be struck by a shell
-  const plant = at => {
-    const kind = at.z > camp.z && Math.random() < scatter.burnt ? 'burnt-oak' : standingKinds[Math.random() < .7 ? 0 : 1]
-    const scale = randFloat(...fields.height), turn = Math.random() * Math.PI * 2
-    taken.push(at)
+  for (const cover of strewn) lay[trees[cover.kind] ? 'felled' : cover.kind](cover)
+
+  for (const { kind, x, z, scale, turn } of fieldTrees) {
+    const at = { x, z }
     piece(at, [trees[kind].model], () => {
       const tree = new Tree(kind).mesh
       tree.scale.multiplyScalar(scale)
       spot(solid(tree, { x: .6, y: 4, z: .6 }, at, turn), .3)
     })
   }
-  const field = () => ({ x: randFloat(...fields.aside) * (Math.random() < .5 ? -1 : 1), z: randFloat(fields.from, fields.to) })
-  for (let planted = 0, tries = 0; planted < fields.trees && tries < fields.trees * 10; tries++) {
-    const at = field()
-    if (!growsAt(at)) continue
-    plant(at)
-    planted++
-  }
-  for (let i = 0; i < fields.groves; i++) {
-    const middle = field()
-    const count = THREE.MathUtils.randInt(...fields.grove.trees)
-    for (let planted = 0, tries = 0; planted < count && tries < count * 10; tries++) {
-      const angle = Math.random() * Math.PI * 2, away = Math.random() * fields.grove.radius
-      const at = { x: middle.x + Math.cos(angle) * away, z: middle.z + Math.sin(angle) * away }
-      if (!growsAt(at)) continue
-      plant(at)
-      planted++
-    }
-  }
-  for (const { from, to, count, half, kinds = scatter.mix } of scatter.stretches)
-    for (let placed = 0, tries = 0; placed < count && tries < 50; tries++) {
-      const kind = kinds[Math.floor(Math.random() * kinds.length)]
-      const at = { x: randFloat(scatter.kinds[kind].aside, half) * (Math.random() < .5 ? -1 : 1), z: randFloat(from, to) }
-      if (taken.some(other => Math.hypot(other.x - at.x, other.z - at.z) < scatter.apart)) continue
-      strewn[kind](at)
-      taken.push(at)
-      placed++
-    }
 
-  const scorchMap = new THREE.TextureLoader().load(assets.images + scorchPicture)
-  const anywhere = () => {
-    const { from, to, half } = scatter.stretches[Math.floor(Math.random() * scatter.stretches.length)]
-    return { x: randFloat(-half, half), z: randFloat(from, to) }
-  }
-  for (let i = 0; i < scatter.scorches; i++) {
-    const mesh = createScorch(randFloat(...scatter.scorch), scorchMap)
-    const { x, z } = anywhere()
-    mesh.position.x = x
-    mesh.position.z = z
-    mesh.rotation.z = Math.random() * Math.PI * 2
-    scene.add(mesh)
-  }
-  for (let i = 0; i < scatter.litter; i++) {
-    const kind = i % 2 ? 'barrel' : 'ammunition-box'
-    const at = anywhere()
-    if (taken.some(other => Math.hypot(other.x - at.x, other.z - at.z) < 2)) continue
-    const turn = Math.random() * Math.PI * 2
-    piece(at, [warDebris[kind].model], () => {
-      const { mesh } = new WarDebris(kind)
-      mesh.position.set(at.x, 0, at.z)
+  // all the shell holes one mesh, drawn at once
+  const holes = scorches.map(({ x, z, size, turn }) => new THREE.PlaneGeometry(size, size)
+    .rotateZ(turn).rotateX(-Math.PI / 2).translate(x, 0, z))
+  const scorched = createScorch(1, new THREE.TextureLoader().load(assets.images + scorchPicture))
+  scorched.geometry.dispose()
+  scorched.geometry = mergeGeometries(holes)
+  scorched.rotation.x = 0
+  holes.forEach(hole => hole.dispose())
+  scene.add(scorched)
+
+  for (const { x, z, turn } of litter) {
+    const at = { x, z }
+    piece(at, [warDebris.barrel.model], () => {
+      const { mesh } = new WarDebris('barrel')
+      mesh.position.set(x, 0, z)
       mesh.rotation.y = turn
       scene.add(mesh)
     })

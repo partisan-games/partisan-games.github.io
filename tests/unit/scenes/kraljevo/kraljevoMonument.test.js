@@ -9,6 +9,7 @@ import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { props } from '/catalog/stories/props3d.js'
 import { kraljevo, layKraljevo, models } from '/scenes/kraljevo/kraljevo.js'
+import { trees as fieldTrees } from '/scenes/kraljevo/layout.js'
 
 test('Milutin loads with its embedded textures and stands on a solid base at the centre of the square; lindens line the road', async t => {
   const file = '/assets/models/building/monument/milutin.glb'
@@ -63,8 +64,8 @@ test('Milutin loads with its embedded textures and stands on a solid base at the
   const trunks = [...bodies.keys()].filter(mesh => !mesh.visible && mesh.geometry?.parameters?.height === 4)
   const trees = trunks.map(trunk => scene.children.find(child => child.visible && child.position.x === trunk.position.x
     && child.position.z === trunk.position.z))
-  assert.ok(trees.length >= kraljevo.fields.trees, `${trees.length} trees`)
-  assert.ok(trunks.every(trunk => bodies.get(trunk) === 0 && Math.abs(trunk.position.x) >= kraljevo.fields.aside[0]))
+  assert.equal(trees.length, fieldTrees.length)
+  assert.ok(trunks.every(trunk => bodies.get(trunk) === 0 && Math.abs(trunk.position.x) >= kraljevo.fields.aside))
   assert.ok(trunks.some(({ position }) => Math.abs(position.x) > 30), 'some far out in the fields')
   assert.ok(trees.every(Boolean), 'each trunk under its tree')
   // the bags of the trench and of the machine-gun nests, beside the road too, give way to the tank

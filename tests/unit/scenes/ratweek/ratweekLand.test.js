@@ -217,9 +217,9 @@ test('each destroyed kind scores its points, shown rising over it, a house costi
 
 test('the fighters come sooner the farther the bomber flies, never too soon', async() => {
   const { fighterWait } = await import('/scenes/ratweek/Main.js')
-  assert.equal(fighterWait(500), 25)
-  assert.equal(fighterWait(3000), 19)
-  assert.equal(fighterWait(50000), 12)
+  assert.equal(fighterWait(500), 12)
+  assert.equal(fighterWait(2000), 8)
+  assert.equal(fighterWait(50000), 6)
 })
 
 test('a fleeing train runs on for its tunnel and is gone in it with its mark, scoring nothing, unless hit first', async t => {

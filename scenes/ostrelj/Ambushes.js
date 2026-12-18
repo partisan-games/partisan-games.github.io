@@ -1,4 +1,5 @@
-import CoverFighter, { machineGunNest } from '/core/gameplay/controllers/CoverFighter.js'
+import { machineGunNest } from '/core/gameplay/controllers/CoverFighter.js'
+import FixedPostAI from '/core/gameplay/controllers/FixedPostAI.js'
 import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import CoverSoldierModel from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import makeBomber from '/core3d/actor/soldiers/Bomber.js'
@@ -57,7 +58,7 @@ export default class Ambushes {
       body.goal = { x, z, cover: shelterOf(man.cover) }
       body.inCover = true
       const soldier = man.soldier ? soldiers[man.soldier] : { ...soldiers.german, dress: germanDressOf(this.germans++) }
-      const fighter = new CoverFighter(body, { targets: scene.defenders, range: ostrelj.enemyRange, ...fight,
+      const fighter = new FixedPostAI(body, { id: scene.enemies.length, targets: scene.defenders, range: ostrelj.enemyRange, ...fight,
         sees: (body, target) => scene.sees(body, target), clearShot: (body, target) => scene.clearShot(body, target) })
       Object.assign(enemy, { body, parts: [new CoverSoldierModel(body, { ...looks, soldier })], controllers: [fighter],
         fighter, nest })
@@ -105,6 +106,7 @@ export default class Ambushes {
       const at = controllers.indexOf(controller)
       if (at >= 0) controllers.splice(at, 1)
     }
+    enemy.fighter?.end()
   }
 
   /** An enemy beyond the haze behind the train leaves the scene, with all his parts. */

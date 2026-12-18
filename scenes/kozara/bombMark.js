@@ -15,7 +15,8 @@ export function bombFall(plane, groundAt) {
   const { y } = bombFrom(plane), vy = Math.sin(plane.pitch) * plane.speed
   for (let t = step; t <= longest; t += step) {
     const x = plane.x + vx * t, z = plane.z + vz * t, height = y + vy * t - pull * t * t / 2
-    if (height <= groundAt(x, z)) return { x, y: groundAt(x, z), z }
+    const ground = groundAt(x, z)
+    if (height <= ground) return { x, y: ground, z }
   }
   return null
 }
@@ -25,8 +26,8 @@ export function bombFall(plane, groundAt) {
  * player can aim the hand bombs; shown only while the plane flies with bombs left.
  */
 export default class BombMark {
-  constructor(plane, groundAt, lethal) {
-    Object.assign(this, { plane, groundAt })
+  constructor(plane, groundAt, lethal, canDrop = () => true) {
+    Object.assign(this, { plane, groundAt, canDrop })
     const geometry = new THREE.RingGeometry(lethal * .8, lethal, 32).rotateX(-Math.PI / 2)
     const material = new THREE.MeshBasicMaterial({ color: 0xff3020, transparent: true, opacity: .8, depthTest: false })
     this.mesh = new THREE.Mesh(geometry, material)
@@ -36,7 +37,7 @@ export default class BombMark {
 
   update() {
     const { plane, mesh } = this
-    const fall = plane.alive && plane.airborne && plane.bombsLeft ? bombFall(plane, this.groundAt) : null
+    const fall = plane.alive && plane.airborne && plane.bombsLeft && this.canDrop() ? bombFall(plane, this.groundAt) : null
     mesh.visible = Boolean(fall)
     // a little above the ground, which the ring would sink into between the land's samples
     if (fall) mesh.position.set(fall.x, fall.y + .5, fall.z)

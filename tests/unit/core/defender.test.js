@@ -62,3 +62,11 @@ test('behind a low cover a defender fires crouched, never rising', () => {
   }
   assert.ok(body.shotsFired > 0 && !rose)
 })
+
+test('a soldier swings round to a target behind him at his own pace and may fire only once he faces it', async() => {
+  const { swingTo, soldierTurn } = await import('/core/gameplay/Firearm.js')
+  const body = { yaw: 0 }, from = { x: 0, z: 0 }, behind = { x: -10, z: 0 }
+  assert.equal(swingTo(body, from, behind, .5), false, 'half round takes him a second')
+  assert.ok(Math.abs(body.yaw - soldierTurn * .5) < 1e-9 || Math.abs(body.yaw + soldierTurn * .5) < 1e-9)
+  assert.equal(swingTo(body, from, behind, .5), true, 'then he faces it')
+})

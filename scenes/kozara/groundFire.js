@@ -36,23 +36,27 @@ export function offHeading(shooter, target) {
 export default class GroundFire {
   constructor(shooters, target, { random = Math.random, fire = groundFire, onShot = () => {}, ready = () => true } = {}) {
     Object.assign(this, { shooters, target, random, fire, onShot, ready })
-    this.waits = new Map(shooters.map(shooter => [shooter, random() * fire.interval]))
+    this.time = 0
+    this.reachSquared = fire.reach ** 2
+    this.readyAt = Float64Array.from(shooters, () => random() * fire.interval)
     this.shots = 0
   }
 
   update(dt) {
-    const { target, fire } = this
-    for (const shooter of this.shooters) {
-      if (!shooter.alive) continue
-      const wait = this.waits.get(shooter) - dt
-      this.waits.set(shooter, Math.max(0, wait))
-      if (wait > 0 || !target.alive || !target.airborne) continue
-      const distance = Math.hypot(target.x - shooter.x, target.y - shooter.y, target.z - shooter.z)
-      if (distance > fire.reach || offHeading(shooter, target) > (fire.arc ?? Math.PI) || !this.ready(shooter)) continue
-      this.waits.set(shooter, fire.interval)
+    const { shooters, target, fire } = this
+    this.time += dt
+    if (!target.alive || !target.airborne) return
+    for (let i = 0; i < shooters.length; i++) {
+      const shooter = shooters[i]
+      if (!shooter.alive || this.readyAt[i] > this.time) continue
+      const distance = (target.x - shooter.x) ** 2 + (target.y - shooter.y) ** 2 + (target.z - shooter.z) ** 2
+      if (distance > this.reachSquared || (fire.arc !== undefined && offHeading(shooter, target) > fire.arc)
+        || !this.ready(shooter)) continue
+      this.readyAt[i] = this.time + fire.interval
       this.shots++
       this.onShot(shooter)
-      if (this.random() < fire.chance * (1 - distance / fire.reach) ** 2) target.takeHit(fire.damage)
+      if (this.random() < fire.chance * (1 - Math.sqrt(distance) / fire.reach) ** 2) target.takeHit(fire.damage)
+      if (!target.alive || !target.airborne) return
     }
   }
 }

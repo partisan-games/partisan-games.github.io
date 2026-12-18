@@ -4,8 +4,8 @@
  * weapon's key drops a bomb.
  */
 export default class FreePlaneKeys {
-  constructor(body, input) {
-    Object.assign(this, { body, input })
+  constructor(body, input, { canDrop = () => true } = {}) {
+    Object.assign(this, { body, input, canDrop })
   }
 
   handleInput() {
@@ -15,6 +15,6 @@ export default class FreePlaneKeys {
     body.pitching = key('forward') - key('back')
     body.banking = key('strafeLeft') - key('strafeRight')
     body.throttling = key('lookUp') - key('lookDown')
-    if (input.attack2) body.dropBomb()
+    if (input.attack2 && this.canDrop()) body.dropBomb()
   }
 }

@@ -35,14 +35,18 @@ function range(soldierAt) {
   return { world, crate, tank, soldier, clock, gun }
 }
 
+/** Lets the shell in flight fly till it comes down. */
+function flyOut(gun) {
+  for (let i = 0; i < 600 && gun.shell.flying; i++) gun.update(1 / 60)
+}
+
 test('a shell bursts on the barricade ahead, throws its crate and hurts a soldier beside it', () => {
   const { world, crate, soldier, gun } = range({ x: 1.5, z: 19 })
   assert.equal(gun.fire(), true)
-  const { duration } = gun.lastShot
-  gun.update(duration / 2)
-  assert.equal(gun.blasts, 0)
+  gun.update(1 / 60)
+  assert.equal(gun.blasts, 0, 'it flies a while first')
   assert.equal(soldier.hitsTaken, 0)
-  gun.update(duration / 2)
+  flyOut(gun)
   assert.ok(gun.lastBlast.z > 15 && gun.lastBlast.z < 20, `it bursts at the crate: ${gun.lastBlast.z}`)
   assert.ok(soldier.hitsTaken > 0, 'the soldier near the burst is hurt')
   const velocity = crate.userData.body.getLinearVelocity()
@@ -62,18 +66,38 @@ test('a shell that strikes the body of a gun bursts on it with all its force, th
   const enemyGun = new EnemyGun({ x: 0, z: 12, target: soldier, world, mesh: body, clock })
   gun.targets.push(enemyGun)
   gun.fire()
-  gun.update(gun.lastShot.duration)
+  flyOut(gun)
   assert.equal(enemyGun.health.current, settings.health - tankGun.damage)
   world.dispose()
 })
 
+test('a burst beside a tank does not go through its armour, while it hurts a soldier as near', () => {
+  const { world, crate, gun } = range({ x: 1.5, z: 19 })
+  const struck = []
+  const tank = { x: -1.5, y: 1, z: 19, alive: true, armored: true, takeHit: damage => struck.push(damage) }
+  gun.targets.push(tank)
+  gun.fire()
+  flyOut(gun)
+  assert.ok(gun.lastBlast.distanceTo(crate.position) < 1.5, 'it bursts on the crate between them')
+  assert.deepEqual(struck, [])
+  assert.ok(gun.targets[0].hitsTaken > 0)
+  world.dispose()
+})
+
 test('a target wider than a soldier is struck by a shell passing farther from its middle', () => {
-  const { world, gun } = range({ x: 30, z: 0 })
-  const hull = { x: 1, y: 1, z: 10, alive: true, takeHit() {} }
+  const { world, crate, gun } = range({ x: 30, z: 0 })
+  world.remove(crate)
+  const struck = []
+  const hull = { x: 1, y: 1, z: 10, alive: true, takeHit: damage => struck.push(damage) }
   gun.targets.push(hull)
-  assert.equal(gun.aim().struck, null, 'a shell passing 1 m beside a soldier misses it')
+  gun.fire()
+  flyOut(gun)
+  assert.deepEqual(struck, [], 'a shell passing 1 m beside a soldier misses it')
   hull.hitWidth = 1.2
-  assert.equal(gun.aim().struck, hull)
+  gun.reload.start(0)
+  gun.fire()
+  flyOut(gun)
+  assert.deepEqual(struck, [tankGun.damage])
   world.dispose()
 })
 
@@ -122,9 +146,8 @@ test('a weak charge strikes a low wall near on the way, and a full one flies ove
   world.add(wall, 160)
   const burstAt = range => {
     gun.reload.start(0)
-    gun.lastShot = null
     gun.fire(range)
-    gun.update(gun.lastShot.duration)
+    flyOut(gun)
     return gun.lastBlast.z
   }
   assert.ok(Math.abs(burstAt(20) - 14.5) < .6, 'the weak shot bursts on the wall')
@@ -135,7 +158,7 @@ test('a weak charge strikes a low wall near on the way, and a full one flies ove
 test('a soldier in the line of fire is hit outright, before the barricade behind him', () => {
   const { world, soldier, gun } = range({ x: 0, z: 10 })
   gun.fire()
-  gun.update(gun.lastShot.duration)
+  flyOut(gun)
   assert.ok(Math.abs(gun.lastBlast.z - 10) < 1, `it bursts on the soldier: ${gun.lastBlast.z}`)
   assert.ok(soldier.dead)
   world.dispose()
@@ -155,9 +178,9 @@ test('holding charges the range and releasing fires once, subject to reload', ()
   frame(false)
   assert.equal(gun.shotsFired, 1, 'releasing fires')
   assert.equal(gun.power, min)
-  gun.update(gun.lastShot.duration)
-  assert.ok(Math.abs(gun.lastBlast.z - (2 + min + tankGun.charge * .5)) < .5)
-  assert.ok(Math.abs(gun.lastBlast.y) < 1e-6, 'it comes down on the ground')
+  flyOut(gun)
+  assert.ok(Math.abs(gun.lastBlast.z - (2 + min + tankGun.charge * .5)) < .5, `it comes down at the charged range: ${gun.lastBlast.z}`)
+  assert.ok(Math.abs(gun.lastBlast.y) < 1e-3, 'it comes down on the ground')
   frame(true, .1)
   frame(false)
   assert.equal(gun.shotsFired, 1, 'not before it has reloaded')
@@ -168,7 +191,7 @@ test('holding charges the range and releasing fires once, subject to reload', ()
   assert.equal(gun.shotsFired, 1, 'holding at full power still waits for release')
   frame(false)
   assert.equal(gun.shotsFired, 2)
-  gun.update(gun.lastShot.duration)
+  flyOut(gun)
   assert.ok(Math.abs(gun.lastBlast.z - (2 + max)) < .5)
   world.dispose()
 })
@@ -176,7 +199,7 @@ test('holding charges the range and releasing fires once, subject to reload', ()
 test('a shell scars a fixed wall it strikes, not a loose crate', () => {
   const { world, crate, gun, clock } = range({ x: 30, z: 0 })
   gun.fire()
-  gun.update(gun.lastShot.duration)
+  flyOut(gun)
   assert.equal(gun.lastScar, null, 'a crate that flies away keeps no mark')
   world.remove(crate)
   const wall = new THREE.Mesh(new THREE.BoxGeometry(10, 5, 1))
@@ -184,7 +207,7 @@ test('a shell scars a fixed wall it strikes, not a loose crate', () => {
   world.add(wall, 0)
   clock.advance(tankGun.reload)
   gun.fire()
-  gun.update(gun.lastShot.duration)
+  flyOut(gun)
   assert.equal(gun.lastScar?.object, wall)
   assert.ok(Math.abs(gun.lastScar.point.z - 29.5) < .01)
   world.dispose()
@@ -196,10 +219,10 @@ test('a shell laid on the ground the world gives is not lifted by a tall thing u
   const end = gun.line.muzzle.z + tankGun.range[0]
   trunk.position.set(0, 2, end)
   world.add(trunk, 0)
-  const lifted = gun.aim(tankGun.range[0])
-  assert.ok(lifted.at.y > 3, `laid on the first solid below, the trunk's top: ${lifted.at.y}`)
-  const laid = new TankGun({ tank, world, clock: new GameClock(), groundAt: () => 0 }).aim(tankGun.range[0])
-  assert.ok(laid.at.y < 1, `laid on the ground: ${laid.at.y}`)
+  const lifted = gun.aimPoint(tankGun.range[0])
+  assert.ok(lifted.y > 3, `laid on the first solid below, the trunk's top: ${lifted.y}`)
+  const laid = new TankGun({ tank, world, clock: new GameClock(), groundAt: () => 0 }).aimPoint(tankGun.range[0])
+  assert.ok(laid.y < 1, `laid on the ground: ${laid.y}`)
   world.dispose()
 })
 

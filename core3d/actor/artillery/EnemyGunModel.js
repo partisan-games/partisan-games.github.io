@@ -3,6 +3,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { Explosion, FlameUp, Smoke } from '/core3d/Particles.js'
 import GunImpactCloud from './GunImpactCloud.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
+import ShellTracer from '/core3d/actor/ShellTracer.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 import * as partNames from '/core3d/assets/partNames.js'
 
@@ -10,7 +11,7 @@ const recoilTime = .24
 const smokeTime = 2.4
 const smokeOpacity = .36
 
-/** The stationed gun recoils and flashes when it fires, shows hits and gives way to its wreck on destruction. */
+/** The stationed gun recoils and flashes when it fires, shows its shell in flight and hits and gives way to its wreck on destruction. */
 export default class EnemyGunModel {
   constructor(gun, { visual, damaged, wreck }) {
     Object.assign(this, { gun, visual, damaged, wreck })
@@ -36,6 +37,8 @@ export default class EnemyGunModel {
       effect.mesh.visible = false
       this.mesh.add(effect.mesh)
     }
+    this.tracer = new ShellTracer()
+    this.mesh.add(this.tracer.mesh)
   }
 
   updateMuzzle(dt) {
@@ -75,6 +78,7 @@ export default class EnemyGunModel {
       this.recoilAge = 0
     }
     this.updateMuzzle(dt)
+    this.tracer.update(gun.shell)
     if (gun.blasts > seen.blasts) {
       this.explosion.reset({ pos: gun.lastBlast, unitAngle: .2 })
       this.audioScene?.emit('explosion.mp3', { profile: 'explosion', spatial: { position: gun.lastBlast.clone() } })
@@ -110,5 +114,6 @@ export default class EnemyGunModel {
 
   end() {
     this.hit?.end()
+    this.tracer.end()
   }
 }

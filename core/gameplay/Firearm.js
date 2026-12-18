@@ -1,5 +1,6 @@
 import weaponStatistics from '../../data/weaponStatistics.json' with { type: 'json' }
 import { hits } from './durability.js'
+import { laidWithin, turn, turnToward } from './angles.js'
 
 const aircraftGuns = { 'Avionski mitraljez': hits.machineGun, 'Teški avionski mitraljez': hits.heavyMachineGun, 'Avionski top': hits.cannon20,
   'Teški avionski top': hits.shell37 }
@@ -35,6 +36,19 @@ export function firearmOf(key, { scale = 1, reach } = {}) {
  * (Rowland, RUSI Journal 1986; owner, 2026-11-29).
  */
 export const aimError = Math.PI / 180
+
+/** How fast a soldier swings round to a target, in radians a second: half round in a second, approximated. */
+export const soldierTurn = Math.PI
+
+/**
+ * Swings `body` round toward `target`, seen from `from`, by as far as it turns in `dt` seconds at `soldierTurn`, as a
+ * man brings his gun to bear; says whether he faces it within `laidWithin`, when he may fire (plan CEV-NISAN).
+ */
+export function swingTo(body, from, target, dt) {
+  const wanted = Math.atan2(from.z - target.z, target.x - from.x)
+  body.yaw = turnToward(body.yaw, wanted, soldierTurn * dt)
+  return Math.abs(turn(body.yaw, wanted)) < laidWithin
+}
 
 /** Turns `body` to fire from `from` at `target`, its yaw and pitch each off by up to `aimError`, as `random` picks. */
 export function aimAt(body, from, target, random = Math.random) {

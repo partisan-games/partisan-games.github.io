@@ -4,6 +4,7 @@ import Health from '/core/gameplay/Health.js'
 import { durability, hits } from '/core/gameplay/durability.js'
 import turretAim from '/core3d/actor/derived/turretAim.js'
 import * as partNames from '/core3d/assets/partNames.js'
+import FlyingShell from '/core3d/physics/FlyingShell.js'
 
 /**
  * How an enemy tank fights, in metres and seconds. It sees the target within `sight` metres, looking every `look`
@@ -11,9 +12,9 @@ import * as partNames from '/core3d/assets/partNames.js'
  * point of its way from `slowFrom` metres off, to a `crawl` at the points between and a stop at the last, and turns at
  * `turnRate` radians a second; it holds still within `closest` metres of the target. It fires from a halt of `halt`
  * seconds once its gun lies within `tolerance` radians of the target, gives up aiming after `aimLimit` seconds, and
- * fires again after `interval` seconds, first after `firstShot`; its shell lands within `spread` of a metre in each of
- * the distance away, so it misses more far off, and strikes the target within `hitRadius` metres of its middle for the
- * `damage` of its 37 mm shell. Hit, it turns its front to the shooter for `shield` seconds; below `retreatBelow` of its
+ * fires again after `interval` seconds, first after `firstShot`; its aim scatters up to `spread` radians, so it misses
+ * more far off, and its shell strikes the target passing within `hitRadius` metres of its middle for the `damage` of
+ * its 37 mm shell. Hit, it turns its front to the shooter for `shield` seconds; below `retreatBelow` of its
  * health it drives back the way it came. The numbers other than the shell's are chosen for play.
  */
 export const enemyTank = { sight: 75, look: .25, speed: 3, accel: 1.2, brake: 3, slowFrom: 12, crawl: .8, arrive: 1, turnRate: .6,
@@ -29,7 +30,7 @@ const wrap = angle => Math.atan2(Math.sin(angle), Math.cos(angle))
  * points the game gives it, fights `target`, which has `x`, `y`, `z`, `alive`, `takeHit` and the `mesh` that shells
  * pass through, and is a target itself: `takeHit` takes its health, of the `kind` of tank it is. It has no body in the
  * physics world, so it meets no other tank; the meshes of `solids`, which the game keeps up, stand in the way of its
- * sight and its shell. Its `yaw` is a character's: it faces `x = cos`, `z = -sin`. `clock` is the game clock;
+ * sight and stop its shell, which flies down to the ground too. Its `yaw` is a character's: it faces `x = cos`, `z = -sin`. `clock` is the game clock;
  * `canSee(from, to)` is the game's own limit of sight, in `from` and `to` points. It is in one of four states: `drive`, `aim`, `fire` or `wreck`. Views read the
  * shot, hit and blast counters.
  */
@@ -47,6 +48,8 @@ export default class EnemyTank {
     this.reload = new Cooldown({ seconds: enemyTank.interval, clock })
     this.reload.start(enemyTank.firstShot)
     this.raycaster = new THREE.Raycaster()
+    this.shell = new FlyingShell({ solids: () => this.solids, targets: [target], groundAt, ignored: [mesh],
+      hitWidth: enemyTank.hitRadius })
     this.route = path
     this.next = 1
     this.speed = 0
@@ -71,6 +74,11 @@ export default class EnemyTank {
 
   get dead() {
     return !this.alive
+  }
+
+  /** A shell's burst beside it does not go through its armour: only one that strikes it does. */
+  get armored() {
+    return true
   }
 
   get state() {
@@ -171,23 +179,25 @@ export default class EnemyTank {
     this.next = 0
   }
 
-  /** A shell at the target: it bursts on what stands in its way, or by the target, which it strikes if near enough. */
+  /** A shell at the target, from its muzzle. */
   fire() {
     const { target } = this
     this.muzzle.getWorldPosition(from)
-    const distance = Math.hypot(target.x - from.x, target.z - from.z)
-    const spread = enemyTank.spread * distance
-    const angle = this.random() * Math.PI * 2, off = Math.sqrt(this.random()) * spread
-    const at = new THREE.Vector3(target.x + Math.cos(angle) * off, target.y + enemyTank.sightRise, target.z + Math.sin(angle) * off)
-    const [wall] = this.blocked(from, at)
-    if (wall) at.copy(wall.point)
-    else if (off < enemyTank.hitRadius) target.takeHit(enemyTank.damage)
-    this.lastBlast.copy(at)
+    this.shell.fireAt(from, aimed.set(target.x, target.y + enemyTank.sightRise, target.z),
+      { spread: enemyTank.spread, random: this.random })
     this.shotsFired++
-    this.blasts++
     this.reload.start()
     this.mode = 'fire'
     this.fireUntil = this.clock.now + enemyTank.recoil
+  }
+
+  /** Its shell flies on `dt` seconds; where it comes down it bursts, and the target it strikes takes its damage. */
+  fly(dt) {
+    const burst = this.shell.update(dt)
+    if (!burst) return
+    if (burst.struck) burst.struck.takeHit(enemyTank.damage)
+    this.lastBlast.copy(burst.at)
+    this.blasts++
   }
 
   /** Aims from its halt and fires once the gun lies on the target, or gives the aim up for a while. */
@@ -201,7 +211,7 @@ export default class EnemyTank {
     if (this.speed < .05) this.haltedFor += dt
     const { turn, lift } = this.aim.offBy(this.gunPoint())
     const aligned = Math.abs(turn) < enemyTank.tolerance && Math.abs(lift) < enemyTank.tolerance
-    if (this.haltedFor >= enemyTank.halt && aligned) this.fire()
+    if (this.haltedFor >= enemyTank.halt && aligned && !this.shell.flying) this.fire()
     else if (this.aimedFor > enemyTank.aimLimit) {
       this.mode = 'drive'
       this.reload.start(2)
@@ -209,6 +219,7 @@ export default class EnemyTank {
   }
 
   update(dt) {
+    this.fly(dt)
     if (this.dead) this.throttle(0, dt)
     else {
       const looking = this.look()

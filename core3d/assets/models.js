@@ -1,5 +1,6 @@
 import { loadModel } from '/core3d/loaders.js'
 import { shareCache } from '/core/sharedCaches.js'
+import { isDev } from '/config.js'
 
 /**
  * Prepared models, shared by every game on the page. A model module only describes its model;
@@ -30,12 +31,28 @@ shareCache({
 // the whole description: one file prepared at two sizes (a propeller on different planes) is two models
 const keyOf = model => JSON.stringify(Object.keys(model).sort().map(key => [key, model[key]]))
 
+/** Check public catalogue membership without importing its stories or blocking existing model requests. */
+let catalogModels
+async function loadCatalogModel(model) {
+  catalogModels ??= import('/catalog/storyIndex.json', { with: { type: 'json' } }).then(({ default: kinds }) =>
+    new Map(kinds.flatMap(kind => kind.stories.filter(entry => entry.dimension === '3d').map(entry => [entry.id, entry]))))
+  const { catalogId } = model
+  const file = (model.prefix ?? '') + model.file
+  const story = (await catalogModels).get(catalogId)
+  if (!story) throw new Error(`Model "${file}" has no public catalogue entry "${catalogId}"`)
+  if (story.modelFile !== file)
+    throw new Error(`Catalogue entry "${catalogId}" must show "${file}". Rebuild it with npm run catalog-index.`)
+  return loadModel({ ...model })
+}
+
 /** Loads once: every later request of the same description gets the same load. */
 export function requestModel(model) {
   const key = keyOf(model)
   askedIn.set(key, game)
   if (!loads.has(key)) {
-    const load = loadModel({ ...model }) // loadModel rewrites the file of the object it gets
+    // loadModel rewrites the file of the object it gets.
+    const pending = isDev && model.catalogId !== undefined ? loadCatalogModel({ ...model }) : loadModel({ ...model })
+    const load = pending
       .then(mesh => {
         // a load forgotten while it ran serves only those who awaited it
         if (loads.get(key) === load) loaded.set(key, mesh)

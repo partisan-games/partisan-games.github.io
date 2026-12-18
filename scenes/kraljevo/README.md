@@ -8,9 +8,13 @@
 
 **Džakovi s peskom:** pri blagom udaru tenk ih gura kao pokretno telo. Jači udar ili više uzastopnih potisaka ruše zaklon. Jačina i smer stvarnog sudara određuju kako se džakovi razlete i slegnu uz spljošteni ostatak. Oboreni zaklon više ne zaustavlja vozila i metke. [Postavljanje zaklona i gaženje](kraljevo.js)
 
+**Raspored:** drveće, zakloni, olupine, tragovi granata i bure između linija stoje na stalnim mestima iz [layout.js](layout.js), izvučenim jednom nasumično po pravilima iz [kraljevo.js](kraljevo.js), pa je svaka partija i svako merenje bota na istom terenu. Olupine su samo Opel Blitz, oboreno drveće samo hrast i nagoreli hrast, a otpaci samo bure, da nivo učita manje modela; svi tragovi granata su jedan mesh.
+
+**Težina:** [bot](../../scripts/bot/kraljevo.js) dobija 7 od 19 partija (najbliži cilj 2/9, prvo topovi i tenkovi 5/10), u rasponu iz [IGRE](../../docs/IGRE.md#sastav-igara), otkad se vojnici okreću ka meti pre pucanja (pre toga 4 od 20). Tenk najviše uništavaju topovi i tenkovi, po trećinu oklopa pogotkom.
+
 **Nišan:** tenk se vozi na WASD, a strelice levo i desno okreću kupolu brzinom ručnog pogona; granata leti kuda je okrenuta cev, a kamera gleda u istom pravcu ([Tank](../../core3d/physics/Tank.js)).
 
-**Potisak** je napunjena snaga hica, prikazana trakom gore desno: držanje povećava domet, a puštanje opaljuje ako je top spreman. Bljesak kreće sa vrha cevi, granata ostavlja svetleći trag, a eksplozija i šteta nastaju pri dolasku ([logika](../../core3d/physics/TankGun.js), [prikaz](../../core3d/physics/TankGunModel.js)).
+**Potisak** je napunjena snaga hica, prikazana trakom gore desno: držanje povećava domet, a puštanje opaljuje ako je top spreman. Granata pada pod težom, pa slab potisak pogađa nisko i blizu, a pun preleće; bljesak kreće sa vrha cevi, granata ostavlja svetleći trag, a eksplozija i šteta nastaju gde ona stvarno udari. Nemački topovi i tenkovi ispaljuju istu granatu, koju tenk vidi i može da izbegne; topovi se prvo okrenu ka tenku. Eksplozija pored tenka ne prolazi kroz oklop ([logika](../../core3d/physics/TankGun.js), [prikaz](../../core3d/physics/TankGunModel.js)).
 
 **Prizor:** rano jutro sa izmaglicom; nisko toplo sunce prati tenk i na računaru baca senke, a telefon ih ne crta ([jutro](../../core3d/morning.js), deljeno sa Drvarom). Bela magla skriva daljinu i niko ne puca iz nje ([alat](../../core3d/visibility.js)). Dolina ima niske terase uz drum i brda u daljini; lipe su po poljima i šumarcima, vrbe u grupama uz obale, hrastovi na terasama, a poneka lipa bliže frontu je pogođena ([dolina](valley.js)).
 

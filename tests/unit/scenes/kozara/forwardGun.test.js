@@ -17,5 +17,14 @@ test('held, the pilot\'s gun hits what is before the nose and within reach, and 
   for (let i = 0; i < 10; i++) gun.update(forwardGun.interval)
   assert.equal(gun.shots, 10)
   assert.equal(ahead.hit.length, 10)
+  assert.equal(gun.hits, 10)
   assert.equal(aside.hit.length + far.hit.length, 0)
+})
+
+test('a round that bounces off armour does not trigger the confirmation', () => {
+  const gun = new ForwardGun(plane, [target(100, 0, 'lightTank')], () => 0)
+  gun.firing = true
+  gun.update(1)
+  assert.equal(gun.shots, 1)
+  assert.equal(gun.hits, 0)
 })

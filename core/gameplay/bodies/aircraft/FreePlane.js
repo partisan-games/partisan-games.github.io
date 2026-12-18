@@ -46,7 +46,7 @@ export const bombFrom = plane => ({ x: plane.x, y: plane.y + plane.size.height *
  * pushes and its drag and climbing slow; it turns by banking, as a real plane does, and noses up or down, to the
  * `aim` it is given, or, with none, banks and pitches as the hand on its stick tells it (`banking`, `pitching`). Under its stall speed its
  * wings lose their lift: it sinks, its nose drops and its controls go soft till it has its speed again. Shot down, it
- * falls nose first. Where it meets `groundAt(x, z)` it lands, touching it gently enough (`touchdown`), and rolls on its
+ * falls nose first. Where it meets `groundAt(x, z)` it lands if it satisfies `touchdownAt(x, z)`, and rolls on its
  * wheels, or crashes. On the ground, as it starts unless `airborne`, the throttle pulls it along, its tail wheel steers
  * it to the aim, or as the stick banks it, and, fast enough and told to climb, it takes off. `roll` is its bank, positive to its left. It carries
  * `bombs` of `bombDamage`, dropped one every `bombInterval` seconds at most, which leave it at its own speed and fall;
@@ -55,9 +55,10 @@ export const bombFrom = plane => ({ x: plane.x, y: plane.y + plane.size.height *
  */
 export default class FreePlane extends Body {
   constructor({ handling = potezHandling, groundAt = () => 0, airborne = true, speed = airborne ? handling.top * .8 : 0,
-    throttle = airborne ? .8 : 0, bombs = 0, bombDamage, bombInterval = 1, onBurst = null, ...rest } = {}) {
+    throttle = airborne ? .8 : 0, touchdownAt = () => touchdown, bombs = 0, bombDamage, bombInterval = 1, onBurst = null,
+    ...rest } = {}) {
     super({ ...rest, states: { idle: {}, dead: {} } })
-    Object.assign(this, { handling, groundAt, speed, throttle, airborne, bombInterval, onBurst })
+    Object.assign(this, { handling, groundAt, touchdownAt, speed, throttle, airborne, bombInterval, onBurst })
     this.bombsLeft = bombs
     const damage = bombDamage && { min: bombDamage, max: bombDamage }
     this.bombs = new ProjectilePool(() => new FallingBomb({ groundAt, life: bombLife, ...damage && { damage } }))
@@ -186,7 +187,7 @@ export default class FreePlane extends Body {
 
   /** It moves along its nose and sinks; where it meets the ground, it lands, touching it gently, or is wrecked. */
   fly(dt) {
-    const level = Math.cos(this.pitch) * this.speed, climb = Math.sin(this.pitch) * this.speed - this.sink
+    const level = Math.cos(this.pitch) * this.speed, climb = this.climbRate
     this.x += Math.cos(this.yaw) * level * dt
     this.z -= Math.sin(this.yaw) * level * dt
     this.y += climb * dt
@@ -202,9 +203,22 @@ export default class FreePlane extends Body {
     if (this.alive) this.setState('dead')
   }
 
+  get climbRate() {
+    return Math.sin(this.pitch) * this.speed - this.sink
+  }
+
+  /** The first thing to correct before touchdown, using the same limits as landing. */
+  landingIssue(climb = this.climbRate) {
+    const limits = this.touchdownAt(this.x, this.z)
+    if (!(this.speed <= this.handling.stall * limits.speed)) return 'speed'
+    if (!(Math.abs(this.roll) <= limits.bank)) return 'bank'
+    if (!(this.pitch >= limits.noseDown)) return 'nose'
+    if (!(climb >= -limits.sink)) return 'sink'
+    return null
+  }
+
   /** Whether it touches the ground gently enough to land, coming down `climb` metres a second. */
   gentle(climb) {
-    return climb >= -touchdown.sink && this.speed <= this.handling.stall * touchdown.speed
-      && Math.abs(this.roll) <= touchdown.bank && this.pitch >= touchdown.noseDown
+    return this.landingIssue(climb) === null
   }
 }

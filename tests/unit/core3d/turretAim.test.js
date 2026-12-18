@@ -153,7 +153,10 @@ test('a vehicle that fires turns its turret to its shooter\'s target, and stays 
   aims.update(1)
   assert.equal(tank.turret.rotation.y, 0, 'no target, no turning')
   shooter.target = { x: 30, y: 1.5, z: 0 }
+  aims.update(.1)
+  assert.equal(aims.laid(), false, 'not laid while it turns')
   for (let i = 0; i < 400; i++) aims.update(.1)
+  assert.ok(aims.laid(), 'laid once it points at the target')
   tank.hull.updateMatrixWorld(true)
   const toTarget = new THREE.Vector3(30, 1.5, 0).sub(tank.turret.getWorldPosition(new THREE.Vector3())).normalize()
   assert.ok(barrel(tank).dot(toTarget) > .99, 'the barrel points at it')

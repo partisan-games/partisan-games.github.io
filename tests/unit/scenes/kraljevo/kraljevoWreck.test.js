@@ -79,7 +79,8 @@ test('both player tanks of Kraljevo scatter sandbags and street barricades even 
   const { default: SandbagWall, models: walls } = await import('/core3d/actor/buildings/SandbagWall.js')
   const { default: Barricade, models: barriers } = await import('/core3d/actor/buildings/Barricade.js')
   const { requestModels } = await import('/core3d/assets/models.js')
-  const { Squad } = await import('/core/gameplay/controllers/Assault.js')
+  const { default: Assault, Squad } = await import('/core/gameplay/controllers/Assault.js')
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
   const { watchSandbagContacts } = await import('/scenes/kraljevo/kraljevo.js')
   await requestModels([...Object.values(tanks).map(({ model }) => model), ...walls, ...barriers])
   for (const kind of Object.keys(tanks)) {
@@ -105,6 +106,11 @@ test('both player tanks of Kraljevo scatter sandbags and street barricades even 
       cover.push(bag)
       squad.addSpot({ at: bag.position, radius: .6 })
     }
+    const rifleman = new Character()
+    const attacker = new Assault(rifleman, { squad, enemies: [] })
+    const [wallSpot] = squad.spots
+    attacker.take(wallSpot, { x: 0, z: 30 })
+    assert.equal(squad.cover.holder(wallSpot), attacker)
     // The ends of the trench wall are pinned, with enough room for the tank in the middle.
     for (const x of [-1.9, 1.9]) {
       const post = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.3, .5))
@@ -127,6 +133,9 @@ test('both player tanks of Kraljevo scatter sandbags and street barricades even 
     assert.equal(bags.size, 0)
     assert.deepEqual(cover, [])
     assert.deepEqual(squad.spots, [])
+    assert.equal(squad.cover.holder(wallSpot), undefined)
+    assert.equal(attacker.spot, null)
+    assert.deepEqual(attacker.place, { x: rifleman.x, z: rifleman.z })
     for (const bag of [wall, barricade]) {
       assert.ok(!world.rigidBodies.includes(bag))
       assert.equal(bag.parent, scene)

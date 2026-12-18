@@ -62,11 +62,11 @@ export const defence = {
   ],
   /**
    * The ambush at the water station, `waves` of Chetniks from both sides, each man `along` the line from it and `x`
-   * aside, as a group's: the first as the train stands, each next `lull` seconds after the last has fallen; the last
-   * with a machine gun in the barn.
+   * aside, as a group's: the first as the train stands, each next `lull` seconds after the last has fallen, 3
+   * since the bot won 14 games of 20 at 6 (owner, 2026-12-18); the last with a machine gun in the barn.
    */
   station: {
-    lull: 6,
+    lull: 3,
     waves: [
       [{ along: -20, x: 9, cover: 'fence' }, { along: -10, x: -10, cover: 'hay' }, { along: 10, x: 12, cover: 'logs' },
         { along: 25, x: -8, cover: 'fence' }],

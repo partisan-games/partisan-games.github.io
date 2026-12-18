@@ -55,6 +55,8 @@ Svaka zasebna lakša 3D mreža mora imati svoju dostupnu stavku u katalogu pre n
 
 Primer je [Kukuruz](../pages/catalog.html#3d/kukuruz), čiju mrežu katalog i Rajlovac uzimaju iz [zajedničkog opisa](../core3d/actor/buildings/Rural.js).
 
+Za nove i zamenjene 3D modele koji idu u nivo upiši `catalogId` u zajednički opis modela. Kataloška stavka navodi isti opis kao `model` i iz njega učitava mrežu. Posle `npm run catalog-index`, `requestModel()` lokalno proverava da stavka postoji i prikazuje isti fajl. Postojeći modeli prelaze na ovaj ugovor pri sledećoj izmeni. Animacije, kolizioni oblici i sastavni delovi modela koriste svoj postojeći način učitavanja.
+
 ## Upotreba
 
 Svi tenkovi u katalogu koriste [jedan kontroler](../catalog/tankPlayerControls.js), nezavisno od toga da li dolaze iz bazena modela ili igre (vlasnik). Strelice na tastaturi i ekranu okreću kupolu levo/desno i podižu ili spuštaju cev; WASD vozi i okreće trup, a Space i ekransko dugme pucaju. Q/E ostaju prečice za kupolu. [Zajedničko pomeranje kupole](../catalog/turretKeys.js) poštuje granice okretanja i elevacije svakog modela. Strelice ne pokreću trup, a WASD ne pomera kupolu i cev. Otpuštanje WASD zaustavlja ručnu vožnju, dok `MOVE` ostaje automatski pregled pokreta. Olupina ne reaguje na komande. Promena izgleda i Reset uklanjaju prethodni unos da se komande ne udvostruče.

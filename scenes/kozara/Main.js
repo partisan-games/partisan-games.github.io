@@ -1,19 +1,21 @@
 import * as THREE from 'three'
 import Scene3D from '/core/Scene3D.js'
 import Input from '/core/io/Input.js'
-import FreePlane, { potezHandling } from '/core/gameplay/bodies/aircraft/FreePlane.js'
+import FreePlane, { potezHandling, touchdown } from '/core/gameplay/bodies/aircraft/FreePlane.js'
 import FreePlaneKeys from '/core/gameplay/controllers/FreePlaneKeys.js'
 import WarplaneModel from '/core3d/actor/aircraft/WarplaneModel.js'
 import { aircraft } from '/core3d/actor/aircraft/ww2Aircraft.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
-import { loadedModel, requestModels } from '/core3d/assets/models.js'
+import { loadedModel, requestModel, requestModels } from '/core3d/assets/models.js'
 import { heightfield } from '/core3d/terrain/heightfield.js'
 import { createSun, hemLight } from '/core3d/light.js'
 import { texts } from '/scenes/texts.js'
 import { isLocalCoinHost } from '/ui/DevelopmentCoins.js'
-import { loadLand, places } from './land.js'
+import { healthBar } from '/ui/components.js'
+import { loadLand, meshStep, places } from './land.js'
 import { armoredTrainOn, batteryAt, Column, convoy, TargetView, targetModels } from './targets.js'
-import stripOn, { stripBetween } from './strip.js'
+import runwayAt, { runwayApproach, runwayGuidance } from './runway.js'
+import TargetShadows from './targetShadows.js'
 import blast from '/core/gameplay/blast.js'
 import { toughness } from '/core/gameplay/durability.js'
 import GroundFire, { trainFire, vehicleFire } from './groundFire.js'
@@ -22,12 +24,11 @@ import ForwardGun from './forwardGun.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 import Pursuer from './pursuer.js'
-import createVillages, { villageModels } from './villages.js'
+import createVillages, { villageHouses, villageModels } from './villages.js'
 import Tracks from './tracks.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import BombMark from './bombMark.js'
 import groundMaterial, { withElevation } from './groundMaterial.js'
-import InfantryView, { infantryAround, infantryFire, infantryModels, marcher } from './infantry.js'
 
 const text = texts.kozara
 
@@ -36,9 +37,6 @@ const potez = aircraft['potez-25'].looks[0].value.model
 /** The Focke-Wulf that chases it home. */
 const focke = aircraft['fw-189'].description.model
 
-/** The hills of Kozara the plane flies over: `size` metres square, in squares of `cell` metres. */
-/** Squares of the land's mesh, in its height samples: every other one, as far as the eye tells them apart. */
-const meshStep = 2
 /**
  * The bombs Mitracić throws by hand: about 10 kg, made of drain pipes in the Ljubija workshop (Leković, p. 35). Their
  * number in a flight, the seconds between two and their damage, between a 75 mm shell's and a rocket's, whole within
@@ -47,25 +45,28 @@ const meshStep = 2
 export const handBombs = { count: 8, interval: 1.5, damage: 600, lethal: 8, far: 25 }
 /**
  * The Potez is met already flying along the road from Bačvani, `above` metres over it and `behind` metres behind the
- * column of Leković's account, which drives `columnLeft` metres short of Knežica, where the ring's infantry gathers, so
+ * column of Leković's account, which drives `columnLeft` metres short of Knežica, so
  * the fight starts at once (owner). The column's place on its road is approximated.
  * The plane starts at `throttle` .4, at the speed that holds level, so it comes on the column slower (owner).
- * Its base, where it lands once its bombs are spent, is the field it is imagined to have taken off from: `base.back`
- * metres back along the road from where it starts and `base.aside` off the road, so it turns round and lands near
- * (owner), on the flattest ground there, about 7 m of rise along 800 m; the real Jelašinovačko polje, about 47 km
- * south, was too far for the game.
+ * The real Jelašinovačko polje, about 47 km south, was too far for the game.
  */
-const start = { above: 50, behind: 400, columnLeft: 2500, throttle: .4, base: { back: 3000, aside: 600 } }
-/** The base's runway, in metres, a mown meadow as the partisans' fields were; its size and colour are approximated. */
-const runway = { length: 700, width: 40, color: 0xb8b47a }
+const start = { above: 50, behind: 400, columnLeft: 2500, throttle: .4 }
 /**
  * The missions, one after another, each started as the first one is, already flying, and ended landed at the base
  * behind its start (owner): the column on the road from Bačvani, then the armoured train, met `trainAt` metres along
  * its railway from Prijedor, so the base lies on the flat ground of the Sana's plain.
  */
-export const missions = [{ name: 'convoy' }, { name: 'train', trainAt: 5900 }]
+export const missions = [
+  { name: 'convoy', base: { back: 1000, aside: 1150 } },
+  { name: 'train', trainAt: 5900, base: { back: 700, aside: 950 } },
+]
 /** Where the scene is found, to start it again for the next mission, and the seconds the story of a won one shows first. */
 const scenePath = 'kozara', nextMissionDelay = 3
+const trainBriefingTime = 8
+const landingHintHeight = 70
+const pursuerWarmup = 2
+const hitCueInterval = .45
+const returnKey = { codes: ['KeyR'] }
 /** The mission the next scene of this game starts with: the first, unless one was just won. */
 let missionToStart = 0
 
@@ -85,41 +86,48 @@ const missionToTry = () => {
 const courseAt = ({ start, yaw }, metres) => ({ x: start.x + Math.cos(yaw) * metres, z: start.z - Math.sin(yaw) * metres })
 /**
  * The ring of troops round Kozara, as the Germans and Ustaše closed it in June 1942: the column of Leković's account on
- * the road from Bačvani, made the endless `convoy` with its riflemen (owner), the others on the roads from Prijedor, Dubica and Novi Grad, each road straight between its
+ * the road from Bačvani, made the endless `convoy` (owner), the others on the roads from Prijedor, Dubica and Novi Grad, each road straight between its
  * ends, and the battery at Vranovac with others on every side of the hills, each shelling them; all but Leković's
  * column and battery are approximated, so the plain under the plane is full of troops (owner).
  */
 const convoyOrder = Array.from({ length: convoy.vehicles }, (_, i) => convoy.pattern[i % convoy.pattern.length])
-const roads = [[places.bacvani, places.knezica, { left: start.columnLeft, order: convoyOrder, escort: convoy.escort }],
+const roads = [[places.bacvani, places.knezica, { left: start.columnLeft, order: convoyOrder }],
   [places.prijedor, places.kozarac], [places.dubica, places.knezica], [places.noviGrad, places.knezica]]
-  .map(([from, to, column]) => ({ from, to, column, width: 5, color: 0x9a8c70 }))
+  .map(([from, to, column]) => ({ from, to, column, width: 5, color: 0x907d60 }))
 const batteries = [places.vranovac, places.kozaracBattery, places.dubicaBattery, places.orlovciBattery]
 const railway = { from: places.prijedor, to: places.noviGrad, width: 3, color: 0x4a4038 }
 /**
  * The goal: as many vehicles of the long column on the road from Bačvani as its bombs wreck, then home, landed within
- * `field` metres of its field with its bombs spent; home with none wrecked, the mission failed (owner). The distance is
+ * `field` metres of its field after turning home; home with none wrecked, the mission failed (owner). The distance is
  * approximated.
  */
 export const goal = { field: 1500 }
+const fieldTouchdown = { speed: 2.1, sink: 5, bank: .3, noseDown: -.2 }
+const nearHome = (x, z, home) => (x - home.x) ** 2 + (z - home.z) ** 2 < goal.field ** 2
+
+/** A keyboard approach to the field has room for a slightly faster and firmer touchdown. */
+export const touchdownAtHome = (x, z, home) => nearHome(x, z, home) ? fieldTouchdown : touchdown
 
 /** Seconds the "+1" shows by the count of wrecks. */
 const wreckShown = 1.5
 
 /** How many of the column's `vehicles` are wrecked. */
-export const wreckedOf = vehicles => vehicles.filter(({ alive }) => !alive).length
+export function wreckedOf(vehicles) {
+  let count = 0
+  for (const vehicle of vehicles) if (!vehicle.alive) count++
+  return count
+}
 
 /**
- * How far `home` is turned from the nose of `plane`, in radians, positive to its left, from −π to π: where the arrow
- * home points once the bombs are spent (owner).
+ * Bearing from the nose of `plane` to `home`, in radians, positive to its left, from −π to π.
  */
 export function homeBearing(plane, home) {
   const off = Math.atan2(-(home.z - plane.z), home.x - plane.x) - plane.yaw
   return Math.atan2(Math.sin(off), Math.cos(off))
 }
 
-/** Whether `plane` is home: standing unhurt on the ground near `home`, its bombs spent. */
-export const landedHome = (plane, home) => plane.parked && !plane.bombsLeft &&
-  Math.hypot(plane.x - home.x, plane.z - home.z) < goal.field
+/** Whether the plane has stopped near the field after beginning the return leg. */
+export const landedHome = (plane, home, returning) => returning && plane.parked && nearHome(plane.x, plane.z, home)
 /**
  * The chase camera: `behind` and `above` the plane, looking a point `ahead` along its nose, which it follows `lag`
  * seconds behind; looking along the aim instead, the view turned before the plane did, and the plane seemed to dive
@@ -150,7 +158,7 @@ export default class KozaraScene extends Scene3D {
   }
 
   async init() {
-    const [land] = await Promise.all([loadLand('kozara'), requestModels([potez, focke, ...targetModels, ...infantryModels, ...villageModels, trackModel])])
+    const [land] = await Promise.all([loadLand('kozara'), requestModels([potez, ...targetModels, trackModel])])
     if (this.ui.ended) return
     this.land = land
     this.scene.fog = new THREE.Fog(0xc9d6e2, 2000, 12000)
@@ -158,34 +166,19 @@ export default class KozaraScene extends Scene3D {
     this.camera.updateProjectionMatrix()
     hemLight({ scene: this.scene, skyColor: 0xdfe8f2, groundColor: 0x4a5a3a, intensity: 2 })
     this.addMesh(createSun({ pos: [800, 1500, 400], intensity: Math.PI * 1.5 }))
-    const geometry = withElevation(heightfield({ width: land.width, depth: land.depth, segments: (land.cols - 1) / meshStep,
-      depthSegments: (land.rows - 1) / meshStep, height: land.heightAt, step: land.cell * meshStep }))
-    const material = groundMaterial(land.width / 60)
-    this.ground = new THREE.Mesh(geometry, material)
-    this.ground.receiveShadow = true
-    this.addMesh(this.ground)
-    this.session.scope.add(() => {
-      geometry.dispose()
-      material.map.dispose()
-      material.dispose()
-    })
-
     const mesh = loadedModel(potez)
-    const strips = [...roads, railway].map(({ from, to, width, color }) => stripOn(land, from, to, width, color))
-    this.addMesh(...strips)
-    this.session.scope.add(() => strips.forEach(({ geometry, material }) => {
-      geometry.dispose()
-      material.dispose()
-    }))
     this.add(new Tracks(land, land.place(railway.from), land.place(railway.to), this.camera))
     // the villages the column drives through, by its roads and railway (owner)
-    const ways = [...roads, railway].map(({ from, to }) => ({ from: land.place(from), to: land.place(to) }))
-    this.addMesh(createVillages(land, [places.bacvani, places.knezica, places.kozarac], ways))
+    const ways = [...roads, railway].map(({ from, to, width, color }) => ({ from: land.place(from), to: land.place(to), width, color }))
+    const houses = [places.bacvani, places.knezica, places.kozarac].flatMap(place => villageHouses(land.place(place), ways))
     const columns = roads.map(({ from, to, column }) => new Column(land, from, to, column))
     this.add(...columns)
     this.missionIndex = missionToStart || missionToTry()
     missionToStart = 0
     this.mission = missions[this.missionIndex]
+    this.returning = false
+    this.wreckedSeen = 0
+    if (this.mission.trainAt) this.ui.goal = text.trainTask
     const [ledColumn] = columns
     const train = armoredTrainOn(land, railway.from, railway.to)
     if (this.mission.trainAt) {
@@ -197,30 +190,39 @@ export default class KozaraScene extends Scene3D {
     const startAt = this.mission.trainAt ? train.body.travelled - start.behind
       : ledColumn.vehicles.at(-1).travelled - start.behind
     const from = courseAt(course, startAt)
-    this.player = new FreePlane({ size: modelSize(mesh), ...from, y: land.heightAt(from.x, from.z) + start.above,
-      yaw: course.yaw, groundAt: land.heightAt,
+    const { base } = this.mission
+    const back = courseAt(course, startAt - base.back)
+    this.home = { x: back.x + Math.sin(course.yaw) * base.aside, z: back.z + Math.cos(course.yaw) * base.aside }
+    const { surface, markers } = runwayAt(land, this.home, course.yaw)
+    this.runway = surface
+    const geometry = withElevation(heightfield({ width: land.width, depth: land.depth, segments: (land.cols - 1) / meshStep,
+      depthSegments: (land.rows - 1) / meshStep, height: land.heightAt, step: land.cell * meshStep }))
+    const material = groundMaterial(land.width / 60, [...ways, surface])
+    this.ground = new THREE.Mesh(geometry, material)
+    this.ground.receiveShadow = true
+    this.addMesh(this.ground, markers)
+    this.session.scope.add(() => {
+      geometry.dispose()
+      material.map.dispose()
+      material.dispose()
+      markers.geometry.dispose()
+      markers.material.dispose()
+    })
+    this.player = new FreePlane({ size: modelSize(mesh), ...from, y: land.surfaceAt(from.x, from.z) + start.above,
+      yaw: course.yaw, groundAt: land.surfaceAt, touchdownAt: (x, z) => touchdownAtHome(x, z, this.home),
       throttle: start.throttle, speed: potezHandling.top * Math.sqrt(start.throttle),
       health: toughness('lightPlane').health,
       bombs: handBombs.count, bombInterval: handBombs.interval, bombDamage: handBombs.damage,
       onBurst: point => this.bombed(point) })
-    const back = courseAt(course, startAt - start.base.back)
-    this.home = { x: back.x + Math.sin(course.yaw) * start.base.aside, z: back.z + Math.cos(course.yaw) * start.base.aside }
-    // the base's runway, a mown strip along the road or railway, so the field is seen from afar (owner)
-    const along = { x: Math.cos(course.yaw) * runway.length / 2, z: -Math.sin(course.yaw) * runway.length / 2 }
-    const strip = stripBetween(land, { x: this.home.x - along.x, z: this.home.z - along.z },
-      { x: this.home.x + along.x, z: this.home.z + along.z }, runway.width, runway.color)
-    this.addMesh(strip)
-    this.session.scope.add(() => {
-      strip.geometry.dispose()
-      strip.material.dispose()
-    })
     this.convoy = ledColumn.vehicles
     this.targets = this.player.targets
     this.train = train.body
     this.enlist(train, this.targets)
+    this.add(new TargetShadows(this.mission.trainAt ? [this.train] : this.convoy))
     train.view.init()
     const guns = batteries.flatMap(place => batteryAt(land, place, places.kozara))
-    for (const target of [...guns, ...columns.flatMap(column => column.vehicles)]) {
+    const vehicles = columns.flatMap(column => column.vehicles)
+    for (const target of [...guns, ...vehicles]) {
       const view = new TargetView(target)
       this.enlist({ body: target, view }, this.targets)
       view.init()
@@ -243,15 +245,8 @@ export default class KozaraScene extends Scene3D {
       { fire: trainFire, onShot: () => train.view.shoot(), ready: () => train.view.laid() }))
     // the crews round the guns turn to the plane with their rifles; the machine guns of the vehicles fire ahead
     this.add(new GroundFire(guns, this.player, { onShot: heardFrom(gunSounds.burst.shot) }))
-    this.add(new GroundFire(columns.flatMap(column => column.vehicles).filter(({ armed }) => armed), this.player,
+    this.add(new GroundFire(vehicles.filter(({ armed }) => armed), this.player,
       { fire: vehicleFire, onShot: heardFrom(gunSounds.burst.shot) }))
-    const marchers = columns.flatMap(column => column.riflemen)
-    this.targets.push(...marchers)
-    this.add(new InfantryView(marchers, { figure: marcher, clip: 'run', moving: true }))
-    const soldiers = infantryAround(land, places.knezica, places.kozara)
-    this.targets.push(...soldiers)
-    const infantryView = new InfantryView(soldiers)
-    this.add(infantryView, new GroundFire(soldiers, this.player, { fire: infantryFire, onShot: heardFrom(gunSounds.rifle.shot) }))
     this.rearGun = new RearGun(this.player, [...this.targets])
     this.add(this.rearGun)
     const model = new WarplaneModel(this.player, { mesh })
@@ -260,20 +255,34 @@ export default class KozaraScene extends Scene3D {
     const gunAt = new THREE.Vector3()
     const gunSound = new Sound(gunSounds.aircraftGun.shot, { profile: 'rifle',
       spatial: { getPosition: () => gunAt.set(this.player.x, this.player.y, this.player.z) } })
-    model.sounds.push(gunSound, ...groundSounds)
-    let heard = 0
+    this.hitCue = new Sound('metal-impact.mp3', { profile: 'ui', volume: .3 })
+    this.nextHitCue = 0
+    model.sounds.push(gunSound, this.hitCue, ...groundSounds)
+    let heard = 0, heardHits = 0
     this.add(this.gun, { update: () => {
       if (this.gun.shots > heard) gunSound.play()
+      if (this.gun.hits > heardHits) this.confirmHit()
       heard = this.gun.shots
+      heardHits = this.gun.hits
     } })
     const input = new Input({ useKeyboard: true })
-    this.controllers.push(new FreePlaneKeys(this.player, input), { handleInput: () => {
+    const canDrop = () => !this.returning
+    let returnHeld = false
+    this.session.scope.add(() => input.end())
+    this.controllers.push({ handleInput: () => {
+      const held = input.keyboard.isDown(returnKey)
+      if (held && !returnHeld) this.returnFromConvoy()
+      returnHeld = held
       this.gun.firing = input.attack
-    } })
+    } }, new FreePlaneKeys(this.player, input, { canDrop }))
     this.view = { yaw: this.player.yaw, pitch: 0 }
-    this.add(this.player, model, new BombMark(this.player, land.heightAt, handBombs.lethal), { update: dt => this.follow(dt) })
+    this.add(this.player, model, new BombMark(this.player, land.surfaceAt, handBombs.lethal, canDrop), { update: dt => this.follow(dt) })
     this.follow(0)
-    if (this.mission.trainAt) this.ui.showMessage(text.trainTask)
+    requestModels(villageModels).then(() => {
+      if (this.session.active) this.addMesh(createVillages(land, houses))
+    }).catch(error => {
+      if (this.session.active) console.warn('Kozara: could not load the villages', error)
+    })
   }
 
   /** The last mission wins the game; the first tells how it went and starts the next. */
@@ -296,24 +305,61 @@ export default class KozaraScene extends Scene3D {
     // above it as the view is tilted, not straight up, so the plane stays under the sight in a dive too
     const over = direction({ yaw: view.yaw, pitch: view.pitch + Math.PI / 2 })
     camera.position.copy(at).addScaledVector(looking, -chase.behind).addScaledVector(over, chase.above)
-    camera.position.y = Math.max(camera.position.y, this.land.heightAt(camera.position.x, camera.position.z) + chase.clearance)
+    camera.position.y = Math.max(camera.position.y, this.land.surfaceAt(camera.position.x, camera.position.z) + chase.clearance)
     camera.up.copy(over)
     camera.lookAt(at.addScaledVector(looking, chase.ahead).addScaledVector(over, -chase.below))
   }
 
   /** What a bomb's burst at `point` reaches on the ground, as near to it as it is. */
   bombed(point) {
-    for (const { body, damage } of blast(point, this.targets, 'bomb', { damage: handBombs.damage, radius: handBombs.lethal,
-      reach: 'edge', falls: true, far: handBombs.far })) body.takeHit(damage)
+    const strikes = blast(point, this.targets, 'bomb', { damage: handBombs.damage, radius: handBombs.lethal,
+      reach: 'edge', falls: true, far: handBombs.far })
+    for (const { body, damage } of strikes) body.takeHit(damage)
+    if (strikes.some(({ damage }) => damage > 0)) this.confirmHit()
   }
 
-  /** On the way back, its bombs spent, a Focke-Wulf sets off after the Potez, and Mitracić fires at it too. */
+  confirmHit() {
+    const { now } = this.session.clock
+    if (now < this.nextHitCue || !this.player.alive) return
+    this.hitCue.play()
+    this.nextHitCue = now + hitCueInterval
+  }
+
+  get canReturnFromConvoy() {
+    return !this.mission.trainAt && this.wreckedSeen > 0 && this.player.bombsLeft > 0
+      && this.player.alive && this.player.airborne && !this.returning
+  }
+
+  returnFromConvoy() {
+    if (this.canReturnFromConvoy) this.beginReturn(text.returning)
+  }
+
+  beginReturn(message) {
+    this.approach = runwayApproach(this.player, this.runway)
+    this.returning = true
+    this.ui.showMessage(message)
+  }
+
+  preparePursuer() {
+    if (!this.pursuerLoad || this.returning && this.pursuerLoadFailed && !this.pursuerRetried) {
+      this.pursuerRetried = Boolean(this.pursuerLoad)
+      this.pursuerLoadFailed = false
+      this.pursuerLoad = requestModel(focke).then(mesh => {
+        if (!this.ui.ended) this.pursuerMesh = mesh
+      }, error => {
+        this.pursuerLoadFailed = true
+        console.warn('Kozara: could not load the pursuer', error)
+      })
+    }
+    return this.pursuerLoad
+  }
+
+  /** On the way back a Focke-Wulf sets off after the Potez, and Mitracić fires at it too. */
   chase() {
-    const mesh = loadedModel(focke)
-    this.pursuer = Pursuer.behind(this.player, { size: modelSize(mesh), groundAt: this.land.heightAt })
+    const mesh = this.pursuerMesh
+    this.pursuer = Pursuer.behind(this.player, { size: modelSize(mesh), groundAt: this.land.surfaceAt })
     this.rearGun.targets.push(this.pursuer)
     this.add(this.pursuer, new WarplaneModel(this.pursuer, { mesh }))
-    this.ui.showMessage(text.homeward)
   }
 
   update(dt, t) {
@@ -324,33 +370,53 @@ export default class KozaraScene extends Scene3D {
     if (wrecked > (this.wreckedSeen ?? 0)) this.wreckedAgo = 0
     this.wreckedSeen = wrecked
     this.wreckedAgo = (this.wreckedAgo ?? Infinity) + dt
-    if (!this.pursuer && this.player.airborne && !this.player.bombsLeft) this.chase()
     const { player, home } = this
+    const trainDestroyed = this.mission.trainAt && !this.train.alive
+    if (!this.returning && player.alive && (trainDestroyed || !player.bombsLeft))
+      this.beginReturn(trainDestroyed ? text.trainReturn : text.homeward)
+    if (player.alive && player.airborne && (this.returning || this.session.clock.now >= pursuerWarmup)) this.preparePursuer()
+    if (this.returning && player.alive && player.airborne && !this.pursuer && this.pursuerMesh) this.chase()
     if (!player.alive && !player.airborne) this.lose(text.crashed)
-    else if (!landedHome(player, home)) return
+    else if (!landedHome(player, home, this.returning)) return
     else if (this.mission.trainAt && this.train.alive) this.defeat(text.trainMissed)
     else if (this.mission.trainAt) this.completeMission(text.trainWon)
-    else if (wreckedOf(this.convoy)) this.completeMission(text.won(wreckedOf(this.convoy)))
+    else if (wrecked) this.completeMission(text.won(wrecked))
     else this.defeat(text.none)
   }
 
   sceneUI() {
     const { player } = this
     if (!player) return ''
+    const height = Math.max(0, player.y - this.land.surfaceAt(player.x, player.z))
+    const returning = this.returning && player.alive && !player.parked
+    const distance = returning ? Math.hypot(this.home.x - player.x, this.home.z - player.z) : Infinity
+    const guide = returning && player.airborne ? runwayGuidance(player, this.approach) : null
+    const briefTrain = this.mission.trainAt && this.train.alive && player.bombsLeft && this.session.clock.now < trainBriefingTime
+    const correction = distance < goal.field && height < landingHintHeight
+      ? player.airborne ? text.landing[player.landingIssue()] : player.throttle > 0 ? text.landing.throttle : null
+      : null
     return /* html */`
       <div class="top-left">
         ${text.speed}: ${Math.round(player.speed * 3.6)} km/h<br>
-        ${text.height}: ${Math.round(player.y - this.land.heightAt(player.x, player.z))} m<br>
+        ${text.height}: ${Math.round(height)} m<br>
         ${text.throttle}: ${Math.round(player.throttle * 100)}%<br>
         ${text.bombs}: ${player.bombsLeft}<br>
-        ${this.mission.trainAt ? `${text.train}: ${this.train.alive ? text.trainRuns : text.trainWrecked}` : `${text.wrecked}: ${wreckedOf(this.convoy)}`}
+        ${this.mission.trainAt ? `${text.train}: ${this.train.alive ? text.trainRuns : text.trainWrecked}` : `${text.wrecked}: ${this.wreckedSeen}`}
         ${!this.mission.trainAt && this.wreckedAgo < wreckShown ? `<b style="opacity: ${1 - this.wreckedAgo / wreckShown}">+1</b>` : ''}
+        ${briefTrain ? `<br><small>${text.trainTask}</small>` : ''}
+        ${this.canReturnFromConvoy ? `<br><small>${text.returnHint}</small>` : ''}
+        ${player.alive && player.power < 1 ? `<br><b>${text.engineDamaged}</b>` : ''}
         ${player.stalled && player.alive ? `<br><b>${text.stall}</b>` : ''}
       </div>
-      ${player.bombsLeft || !player.alive || player.parked ? '' : /* html */`
+      ${healthBar(player.alive ? player.health.current / player.health.maximum : 0, 'top-right')}
+      ${!returning ? '' : /* html */`
         <div class="top-center">
-          ${text.base}: ${(Math.hypot(this.home.x - player.x, this.home.z - player.z) / 1000).toFixed(1)} km
-          <b style="display: inline-block; transform: rotate(${-homeBearing(player, this.home)}rad)">↑</b>
+          ${text.base}: ${(distance / 1000).toFixed(1)} km
+          ${guide ? /* html */`
+            <br><span>${guide.final ? text.runwayHeading : `${text.approach}: ${(guide.distance / 1000).toFixed(1)} km`}</span>
+            <b style="display: inline-block; transform: rotate(${-homeBearing(player, guide.target)}rad)">↑</b>
+          ` : ''}
+          ${correction ? `<br><small>${correction}</small>` : ''}
         </div>`}
     `
   }

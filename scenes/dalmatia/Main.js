@@ -213,8 +213,8 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     for (const mesh of [visual, damaged, wreck]) mesh.position.set(x, y, z)
     damaged.visible = wreck.visible = false
     this.addMesh(visual, damaged, wreck)
-    const gun = new EnemyGun({ x, y, z, target: this.target, world: this.physics, clock: this.session.clock, mesh: body })
-    gun.yaw = Math.atan2(front.x - x, front.z - z)
+    const gun = new EnemyGun({ x, y, z, target: this.target, world: this.physics, clock: this.session.clock, mesh: body,
+      yaw: Math.atan2(front.x - x, front.z - z) })
     this.add(gun, new EnemyGunModel(gun, { visual, damaged, wreck }))
     return gun
   }

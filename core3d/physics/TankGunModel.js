@@ -3,11 +3,11 @@ import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
-import { tracerMesh, trailLength } from '/core3d/actor/ProjectilesModel.js'
+import ShellTracer from '/core3d/actor/ShellTracer.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
-const shotLook = { shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1, trail: 12 }
+const shotLook = { shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1 }
 const textureLoader = new THREE.TextureLoader()
 
 function sprite(map, color, blending = THREE.NormalBlending) {
@@ -23,7 +23,7 @@ function show(sprite, origin, size, opacity) {
   sprite.visible = true
 }
 
-/** A brief muzzle flash, a gun's as every big barrel has, a moving shell and trail, then a fireball and rising dust at the impact. */
+/** A brief muzzle flash, a gun's as every big barrel has, its shell in flight, then a fireball and rising dust at the impact. */
 export default class TankGunModel {
   constructor(gun) {
     this.gun = gun
@@ -38,15 +38,8 @@ export default class TankGunModel {
     this.fireball = sprite(fire, 0xffa348, THREE.AdditiveBlending)
     this.dust = [sprite(smoke, 0x61564b), sprite(smoke, 0xa38c70), sprite(smoke, 0x7c6a55)]
 
-    this.shell = tracerMesh.clone(true)
-    const [head, trail] = this.shell.children
-    head.scale.set(.7, .7, .16)
-    head.material = new THREE.MeshBasicMaterial({ color: 0xffecb5, fog: false, toneMapped: false })
-    head.material.userData.outlineParameters = { visible: false }
-    trail.scale.set(.75, .75, 0)
-    this.trail = trail
-    this.shell.visible = false
-    this.mesh.add(this.shell, this.flash.mesh, this.smoke, this.fireball, ...this.dust)
+    this.tracer = new ShellTracer()
+    this.mesh.add(this.tracer.mesh, this.flash.mesh, this.smoke, this.fireball, ...this.dust)
     this.seen = { shot: gun.lastShot, blasts: gun.blasts }
     this.impactAge = Infinity
   }
@@ -58,8 +51,8 @@ export default class TankGunModel {
     if (scar && this.mesh.parent) shootDecals(scar, { scene: this.mesh.parent, size: [1.2, 1.8] })
   }
 
-  showShot({ from, to, way, age, duration }) {
-    const { smoke, shell, trail } = this
+  showShot({ from, way, age }) {
+    const { smoke, tracer } = this
     smoke.visible = age < shotLook.muzzleSmoke
     if (smoke.visible) {
       const progress = age / shotLook.muzzleSmoke
@@ -67,13 +60,9 @@ export default class TankGunModel {
       smoke.position.addScaledVector(way, .25 + progress * .75)
       smoke.position.y += progress * .55
     }
-    shell.visible = age >= shotLook.shellReveal && age < duration
-    if (shell.visible) {
-      const progress = age / duration
-      shell.position.lerpVectors(from, to, progress)
-      shell.lookAt(to)
-      trail.scale.z = Math.min(shotLook.trail, from.distanceTo(to) * progress) / trailLength
-    }
+    tracer.update(this.gun.shell)
+    // out of the flash first
+    tracer.mesh.visible &&= age >= shotLook.shellReveal
   }
 
   showImpact() {
@@ -113,5 +102,9 @@ export default class TankGunModel {
       this.announceImpact()
     }
     this.showImpact()
+  }
+
+  end() {
+    this.tracer.end()
   }
 }

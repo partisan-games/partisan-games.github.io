@@ -11,7 +11,7 @@ import { rurals } from '/core3d/actor/buildings/Rural.js'
 export const village = { houses: 14, spread: 220, clear: 18, apart: 16, tries: 400,
   kinds: { 'wooden-house': 5, 'log-cabin': 4, 'metal-roof-barn': 2, 'open-barn': 2, haystack: 1 } }
 
-/** The models of the villages, to load before the flight. */
+/** The models loaded separately from the essentials of the flight. */
 export const villageModels = Object.keys(village.kinds).map(kind => rurals[kind].model)
 
 const weighted = Object.entries(village.kinds).flatMap(([kind, weight]) => Array(weight).fill(kind))
@@ -40,14 +40,13 @@ export function villageHouses(at, roads, random = Math.random) {
 
 const up = new Vector3(0, 1, 0), turn = new Quaternion(), one = new Vector3(1, 1, 1)
 
-/** The villages at `places` on `land`, each kind of building one batch of copies, so they cost a few draws. */
-export default function createVillages(land, places, roads, random = Math.random) {
-  const houses = places.flatMap(place => villageHouses(land.place(place), roads, random))
+/** The prepared village layout, divided into batches close enough to share a view. */
+export default function createVillages(land, houses) {
   const group = new Group()
   for (const [kind, ones] of Map.groupBy(houses, ({ kind }) => kind)) {
-    const placements = ones.map(({ x, z, yaw }) => new Matrix4().compose(new Vector3(x, land.heightAt(x, z), z),
+    const placements = ones.map(({ x, z, yaw }) => new Matrix4().compose(new Vector3(x, land.surfaceAt(x, z), z),
       turn.setFromAxisAngle(up, yaw), one))
-    group.add(instancedCopies(loadedModel(rurals[kind].model), placements))
+    group.add(instancedCopies(loadedModel(rurals[kind].model), placements, { tile: village.spread * 3 }))
   }
   return group
 }

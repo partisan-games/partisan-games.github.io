@@ -1,4 +1,4 @@
-import { aimAt } from '../Firearm.js'
+import { aimAt, swingTo } from '../Firearm.js'
 
 /** Where a man who can crouch sees from once up, crouched or not. */
 export const standingEye = body => ({ x: body.x, y: body.feet + body.standingHeight * body.strikeHeight, z: body.z })
@@ -56,7 +56,7 @@ export default class Defender {
     }
     const firing = Boolean((this.target || body.swing) && !body.hurt)
     body.crouched = !(this.rises && firing)
-    if (!body.heightSettled || !firing || !this.target || body.swing || this.shotWait > 0) return
+    if (!body.heightSettled || !firing || !this.target || body.swing || this.shotWait > 0 || !swingTo(body, eye, this.target, dt)) return
 
     aimAt(body, eye, this.target, this.random)
     body.attack()

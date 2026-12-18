@@ -47,9 +47,10 @@ const land = { piece: 100, ahead: 460, behind: 260 }
 const endDelay = 2.5 // seconds between the end of the flight and the end screen
 /**
  * Seconds of game time before the first enemy fighter, and between one shot down and the next: `next`, `sooner` for
- * each kilometre flown, never under `least` (owner, 2026-12-07; sooner since 2026-12-15, as the bot won four flights of five).
+ * each kilometre flown, never under `least` (owner, 2026-12-07; sooner since 2026-12-15, and twice as often since 2026-12-18, as the bot won nineteen flights of
+ * twenty once the ground guns fired only when laid).
  */
-const fighterWaits = { first: 30, next: 25, sooner: 2, least: 12 }
+const fighterWaits = { first: 30, next: 12, sooner: 2, least: 6 }
 /** A `gun` that reaches only half as far along the ground, firing up at a plane `height` metres above it. */
 export const firingBehind = (gun, height) => {
   const along = Math.sqrt(Math.max(0, gun.range ** 2 - height ** 2)) / 2
@@ -59,11 +60,11 @@ export const firingBehind = (gun, height) => {
 export const fighterWait = travelled => Math.max(fighterWaits.least, fighterWaits.next - fighterWaits.sooner * Math.floor(travelled / 1000))
 /**
  * The points of each destroyed kind, a civil house or cart, a civilian and a refugee's horse costing them; the flight goes on until the plane falls or has
- * `scoreGoal` points (owner, 2026-12-07).
+ * `scoreGoal` points (owner, 2026-12-07; 900 since 2026-12-18, a longer flight, for the bot won nineteen of twenty).
  */
 const points = { 'fleeing-train': 60, factory: 50, bridge: 40, train: 30, fighter: 25, flak: 20, 'armored-car': 20, tank: 25, tower: 15,
   truck: 10, rifleman: 5, civil: -20, civilian: -10, horse: -10 }
-const scoreGoal = 600
+const scoreGoal = 900
 /** The enemy fighter: a Bf 109 G-6, its guns the weakest of the German fighters (owner, 2026-12-07). */
 const { description: fighterPlane, models: fighterModels } = aircraft['bf-109-lowpoly-2']
 /** The bomber smokes only once it is down to this share of its health (owner, 2026-12-07). */

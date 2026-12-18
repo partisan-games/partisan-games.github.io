@@ -109,10 +109,10 @@ const pilot = height => (scene, keys, look) => {
     return
   }
   const ring = bombFall(player, player.groundAt)
-  // with nothing left to hunt he lets the rest go, as the base takes him back only with his bombs spent
-  holds.attack2 = !targets.length || ring && targets.some(target => ringOff(ring, target) < ringOn) ? reaction : 0
+  if (!targets.length && !scene.mission.trainAt) scene.returnFromConvoy()
+  holds.attack2 = !scene.returning && ring && targets.some(target => ringOff(ring, target) < ringOn) ? reaction : 0
   let toward = null, wanted = groundAhead(player) + height, { throttle } = look, steepest = .3
-  if (player.bombsLeft) {
+  if (!scene.returning) {
     const fall = ring ? Math.hypot(ring.x - player.x, ring.z - player.z) : 0
     const ahead = target => {
       const dx = target.x - player.x, dz = target.z - player.z
@@ -203,19 +203,24 @@ export async function play({ tactic: { mission, fly } }) {
   // the tactic holds the keys in place of the keyboard
   const keys = { end() {} }
   for (const controller of scene.controllers) controller.input?.end?.()
-  scene.controllers.splice(0, Infinity, new FreePlaneKeys(scene.player, keys), { handleInput: () => {
+  scene.controllers.splice(0, Infinity, new FreePlaneKeys(scene.player, keys, { canDrop: () => !scene.returning }), { handleInput: () => {
     scene.gun.firing = keys.attack
   } })
   scene.start()
   const look = { wait: 0, holds: {}, throttle: scene.player.throttle }
 
   let time = 0
+  let waitedForPursuer = false
   for (; time < limit; time += dt) {
     if (outcome) break
     fly(scene, keys, look)
     scene.session.update(dt)
     scene.world.handleInput(dt)
     scene.update(dt, time)
+    if (scene.pursuerLoad && !waitedForPursuer) {
+      await scene.pursuerLoad
+      waitedForPursuer = true
+    }
     if (Math.round(time / dt) % 30 === 0)
       await new Promise(resolve => {
         setImmediate(resolve)

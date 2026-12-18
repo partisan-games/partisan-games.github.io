@@ -8,6 +8,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { paintVehicleCondition } from '/core3d/actor/derived/tankCondition.js'
 import { paints } from '/core3d/actor/derived/ww2/paints.js'
 import turretAim from '/core3d/actor/derived/turretAim.js'
+import barrelLaid from '/core3d/physics/barrelLaid.js'
 import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
 import wreckFire from '/core3d/actor/characters/wreckFire.js'
 import Train, { modelsOf } from '/core3d/actor/derived/Train.js'
@@ -60,18 +61,14 @@ export const column = {
 }
 
 /**
- * The endless column the Potez meets on the road from Bačvani (owner): `vehicles` of them, `pattern` over and over, and
- * by each vehicle `escort` riflemen on foot, in pairs on both edges of the road, `behind` it and `aside` from its
- * middle. Its make-up is approximated; only a few of it, its half-tracks, fire at the plane.
+ * The endless column the Potez meets on the road from Bačvani (owner): `vehicles` in a repeating `pattern`.
+ * Its make-up is approximated. Its half-tracks fire at the plane.
  */
 export const convoy = {
   vehicles: 48,
   pattern: ['halftrack', 'opel', 'opel', 'kubelwagen', 'panzerIII', 'opel', 'horch', 'panzer38t', 'opel', 'armoredCar',
     'opel', 'panzerII', 'opel', 'panzerI'],
-  escort: { behind: [8, 14], aside: 3.5 },
 }
-/** A rifleman's footprint, standing. */
-export const riflemanSize = { length: .6, width: .6, height: 1.8 }
 
 /**
  * The armoured train on the railway along the Sana and the Una, as in the attacks on armoured trains around Kozara in
@@ -105,38 +102,36 @@ export function batteryAt(land, place, toward) {
   return Array.from({ length: battery.count }, (_, i) => {
     const side = (i - (battery.count - 1) / 2) * battery.apart
     const x = at.x + across.x * side, z = at.z + across.z * side
-    return Object.assign(new Target({ kind: 'gun', x, y: land.heightAt(x, z), z, yaw, size: battery.size }),
+    return Object.assign(new Target({ kind: 'gun', x, y: land.surfaceAt(x, z), z, yaw, size: battery.size }),
       { model: howitzer })
   })
 }
 
 /**
  * A column driving on `land` along the straight road from `from` to `to`, its head at the start or, given, `left`
- * metres short of the end, of the vehicles named in `order`, and on foot by each the riflemen of `escort`, if given;
- * `update` moves it on. Each vehicle keeps `travelled`, its metres along the road, and its `armed`; each rifleman walks
- * on with the vehicle he follows, his `leader`, and stops where he falls.
+ * metres short of the end, made up of the vehicles named in `order`. Each vehicle tracks its distance along the road
+ * in `travelled` and whether it can fire in `armed`.
  */
 export class Column {
-  constructor(land, from, to, { left = Infinity, order = column.order, escort } = {}) {
+  constructor(land, from, to, { left = Infinity, order = column.order } = {}) {
     Object.assign(this, { land })
     this.start = land.place(from)
     const end = land.place(to)
     this.length = Math.hypot(end.x - this.start.x, end.z - this.start.z)
     this.yaw = Math.atan2(this.start.z - end.z, end.x - this.start.x)
+    this.cos = Math.cos(this.yaw)
+    this.sin = Math.sin(this.yaw)
     this.vehicles = order.map((name, i) => {
       const { kind, size, model, armed = false } = columnVehicles[name]
       return Object.assign(new Target({ kind, size, yaw: this.yaw }), { model, armed,
         travelled: Math.max(0, this.length - left) - i * column.apart })
     })
-    this.riflemen = escort ? this.vehicles.flatMap(leader => escort.behind.flatMap(behind => [-1, 1].map(side =>
-      Object.assign(new Target({ kind: 'soldier', size: riflemanSize, yaw: this.yaw }), { leader, behind,
-        aside: side * escort.aside })))) : []
     this.place(0)
   }
 
   /** The point `metres` along the road from its start, before it when less than none. */
   at(metres) {
-    return { x: this.start.x + Math.cos(this.yaw) * metres, z: this.start.z - Math.sin(this.yaw) * metres }
+    return { x: this.start.x + this.cos * metres, z: this.start.z - this.sin * metres }
   }
 
   /** Drives on for `dt` seconds: the living ones that have room ahead and road left. */
@@ -145,16 +140,12 @@ export class Column {
       const ahead = this.vehicles[i - 1]
       const room = ahead ? ahead.travelled - column.apart : this.length
       if (vehicle.alive) vehicle.travelled = Math.min(room, this.length, vehicle.travelled + column.speed * dt)
-      Object.assign(vehicle, this.at(Math.max(0, vehicle.travelled)))
-      vehicle.y = this.land.heightAt(vehicle.x, vehicle.z)
+      const travelled = Math.max(0, vehicle.travelled)
+      if (vehicle.lastPlacement === travelled) return
+      vehicle.lastPlacement = travelled
+      Object.assign(vehicle, this.at(travelled))
+      vehicle.y = this.land.surfaceAt(vehicle.x, vehicle.z)
     })
-    const across = { x: Math.sin(this.yaw), z: Math.cos(this.yaw) }
-    for (const rifleman of this.riflemen) {
-      if (!rifleman.alive) continue
-      const { x, z } = this.at(Math.max(0, rifleman.leader.travelled - rifleman.behind))
-      Object.assign(rifleman, { x: x + across.x * rifleman.aside, z: z + across.z * rifleman.aside })
-      rifleman.y = this.land.heightAt(rifleman.x, rifleman.z)
-    }
   }
 
   update(dt) {
@@ -175,9 +166,11 @@ export class RailTarget extends Target {
   }
 
   place() {
+    if (this.lastPlacement === this.travelled) return
+    this.lastPlacement = this.travelled
     this.x = this.start.x + Math.cos(this.yaw) * this.travelled
     this.z = this.start.z - Math.sin(this.yaw) * this.travelled
-    this.y = this.land.heightAt(this.x, this.z)
+    this.y = this.land.surfaceAt(this.x, this.z)
   }
 
   update(dt) {
@@ -226,9 +219,7 @@ export class TargetView {
 }
 
 /** How the armoured train looks: its cars coupled, their wheels turning as it runs. */
-const point = new THREE.Vector3(), barrelFrom = new THREE.Vector3(), barrelTo = new THREE.Vector3()
-/** How near the way to its target a gun's barrel must point to fire at it, in radians: 3°. */
-const laidWithin = THREE.MathUtils.degToRad(3)
+const point = new THREE.Vector3()
 
 /**
  * The real speeds of the armoured wagon's turrets, in radians a second, by their guns (owner): the Panzer IV's `gun`
@@ -252,14 +243,9 @@ export class TrainView extends TargetView {
     this.target = null
   }
 
-  /** Whether a gun of it is laid on its target: its barrel within `laidWithin` of the way to it (owner). */
+  /** Whether a gun of it is laid on its target (owner). */
   laid() {
-    if (!this.target) return false
-    point.set(this.target.x, this.target.y, this.target.z)
-    return this.train.guns.some(({ gun, muzzle }) => {
-      const from = gun.getWorldPosition(barrelFrom), to = muzzle.getWorldPosition(barrelTo)
-      return to.clone().sub(from).angleTo(point.clone().sub(to)) < laidWithin
-    })
+    return Boolean(this.target) && barrelLaid(this.train.guns, point.set(this.target.x, this.target.y, this.target.z))
   }
 
   /** Its guns fire along their barrels, with a flash and a report, as `GroundFire` tells it they do (owner). */

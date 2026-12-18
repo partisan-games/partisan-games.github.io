@@ -26,7 +26,7 @@ export default class CoverFighter {
     if (this.body.state === 'aim' || this.body.state === 'attack') this.body.ceaseFire()
   }
 
-  update(dt) {
+  update(dt, target) {
     const { body } = this
     if (body.dead) return
     this.pinned = Math.max(0, this.pinned - dt)
@@ -35,7 +35,8 @@ export default class CoverFighter {
     if (firing && (!body.target?.alive || !this.clearShot(body, body.target))) return body.ceaseFire()
     if (body.state === 'attack' && body.stateTime >= this.burst) return body.ceaseFire()
     if (body.state !== 'idle' || this.random() >= this.rise * dt) return
-    this.openFire()
+    if (target === undefined) this.openFire()
+    else if (target?.alive) body.fireAt(target)
   }
 
   /** He rises at once to fire at one of the living targets within range that he sees, unless he is busy or pinned. */

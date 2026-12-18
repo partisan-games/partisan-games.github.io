@@ -11,7 +11,7 @@ export const forwardGun = { reach: 600, cone: .05, interval: .15, chance: .5, da
 /** The pilot's gun on `plane`, fired at `targets` while `firing`; `shots` counts its rounds, for a view to hear. */
 export default class ForwardGun {
   constructor(plane, targets, random = Math.random) {
-    Object.assign(this, { plane, targets, random, wait: 0, shots: 0, firing: false })
+    Object.assign(this, { plane, targets, random, wait: 0, shots: 0, hits: 0, firing: false })
   }
 
   /** The nearest living target before the nose, and its distance. */
@@ -39,7 +39,9 @@ export default class ForwardGun {
     this.wait = forwardGun.interval
     this.shots++
     const aimed = this.aimed()
-    if (aimed && this.random() < forwardGun.chance * (1 - aimed.distance / forwardGun.reach) ** 2)
-      aimed.target.takeHit(bulletDamage(aimed.target, forwardGun.damage), plane)
+    if (!aimed || this.random() >= forwardGun.chance * (1 - aimed.distance / forwardGun.reach) ** 2) return
+    const damage = bulletDamage(aimed.target, forwardGun.damage)
+    aimed.target.takeHit(damage, plane)
+    if (damage > 0) this.hits++
   }
 }

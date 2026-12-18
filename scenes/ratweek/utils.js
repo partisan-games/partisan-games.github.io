@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 import { createWarehouse } from '/core3d/city.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Building from '/core/gameplay/bodies/buildings/Building.js'
@@ -63,7 +64,17 @@ const createVehicle = kind => loadedModel(columnModels[kind]).clone()
 const flakSight = { scale: 2, radius: 5.5, thickness: .8, color: 0x9c8a62 }
 let sandbagRing = null
 
-/** A Flakvierling turned by `turn`, larger than life, in its ring of sandbags. */
+/**
+ * Where the Flakvierling's barrels turn on its mount, in metres of its model, which points them along +z: the mount
+ * rises from -10 to 100 degrees (Flakvierling 38, approximated). The model's barrels do not rise; an unseen pivot does,
+ * for the gun to fire only once laid on the plane.
+ */
+const flakMount = { pivot: [0, 1.5, 0], muzzle: 2.2, elevation: [-10, 100] }
+
+/**
+ * A Flakvierling turned by `turn`, larger than life, in its ring of sandbags; the whole gun turns on its mount as the
+ * `turret` of its model, toward the plane its body fires at.
+ */
 function createFlak(turn) {
   const { scale, radius, thickness, color } = flakSight
   sandbagRing ??= {
@@ -73,6 +84,15 @@ function createFlak(turn) {
   const gun = loadedModel(guns['flakvierling-38'].model).clone()
   gun.scale.multiplyScalar(scale)
   gun.rotation.y = turn
+  gun.name = partNames.turret
+  const pivot = new THREE.Object3D(), muzzle = new THREE.Object3D()
+  pivot.name = partNames.gun
+  pivot.position.set(...flakMount.pivot)
+  pivot.userData.elevation = flakMount.elevation
+  muzzle.name = partNames.muzzle
+  muzzle.position.z = flakMount.muzzle
+  pivot.add(muzzle)
+  gun.add(pivot)
   const group = new THREE.Group()
   group.add(gun, new THREE.Mesh(sandbagRing.geometry, sandbagRing.material))
   return group
@@ -132,7 +152,10 @@ function make(Body, kind, mesh, { base = 0, look = {}, ...options } = {}) {
   const { length, height, width } = modelSize(mesh)
   const size = { length: width, height, width: length }
   const body = new Body({ kind, size, y: base + size.height / 2, ...options })
-  return { body, model: new BuildingModel(body, { mesh, ...look }) }
+  const model = new BuildingModel(body, { mesh, ...look })
+  // a gun whose turret is seen fires once its barrel is laid on the plane (plan CEV-NISAN)
+  if (model.aim) body.ready = () => model.aim.laid()
+  return { body, model }
 }
 
 /**

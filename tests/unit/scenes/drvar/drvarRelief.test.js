@@ -26,6 +26,8 @@ test('Drvar advances with game time and wins when the Ličani reach the churchya
     gameLoop: { start() {} },
     ui: { clearGoal() {}, showMessage() {} },
     world: { update() {} },
+    landedControllers: new Map(),
+    groundGroup: { update() {} },
     comrades: [gunner],
     weapon: { firearm: 'mp40' },
     weaponView: { equip() {}, update() {} },

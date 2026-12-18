@@ -120,6 +120,7 @@ test('a shell bursts on a wall that rises between the tank and its target, which
   const blocking = wall(25)
   tank.solids.push(blocking)
   tank.fire()
+  for (let i = 0; i < 300 && tank.shell.flying; i++) tank.fly(1 / 60)
   assert.equal(taken(), 0)
   assert.ok(Math.abs(tank.lastBlast.x - 24.5) < .1, 'it bursts on the face of the wall')
   assert.equal(tank.shotsFired, 1)

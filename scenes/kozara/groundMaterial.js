@@ -1,4 +1,4 @@
-import { Float32BufferAttribute, MeshLambertMaterial } from 'three'
+import { Color, Float32BufferAttribute, MeshLambertMaterial } from 'three'
 import { groundTexture } from '/core3d/helpers.js'
 import { groundLayers } from '/core3d/terrain/groundLayers.js'
 
@@ -22,13 +22,30 @@ export function withElevation(geometry) {
 
 const glsl = value => Number.isInteger(value) ? `${value}.` : `${value}`
 
-/** The material of the land: the meadow picture of `repeat` gives its grain, the rest is painted over it. */
-export default function groundMaterial(repeat) {
+/** Paint a strip in world coordinates directly on the terrain, including slopes and triangle edges. */
+function paintStrip({ from, to, width, color }) {
+  const dx = to.x - from.x, dz = to.z - from.z
+  const length = Math.hypot(dx, dz)
+  const { r, g, b } = new Color(color)
+  return `{
+    vec2 axis = vec2(${glsl(dx / length)}, ${glsl(dz / length)});
+    vec2 offset = g - vec2(${glsl(from.x)}, ${glsl(from.z)});
+    float along = dot(offset, axis);
+    float across = dot(offset, vec2(-axis.y, axis.x));
+    float edge = max(abs(across) - ${glsl(width / 2)}, max(-along, along - ${glsl(length)}));
+    float feather = max(.25, fwidth(edge) * .5);
+    ground = mix(ground, vec3(${glsl(r)}, ${glsl(g)}, ${glsl(b)}) * (.85 + .3 * lum),
+      1. - smoothstep(-feather, feather, edge));
+  }`
+}
+
+/** The material of the land, with roads and the runway painted over the fields and woods. */
+export default function groundMaterial(repeat, strips) {
   const map = groundTexture({ file: 'terrain/meadow.jpg', repeat })
   const rocks = groundTexture({ file: 'terrain/rocks.jpg' }), earth = groundTexture({ file: 'terrain/dirt.jpg' })
   const { field, block, forest, grove, groveOver, rock } = groundPaint
   return groundLayers(new MeshLambertMaterial({ map }), {
-    key: 'kozara-ground',
+    key: `kozara-ground:${JSON.stringify(strips)}`,
     textures: { rockMap: rocks, earthMap: earth },
     attributes: { elevation: 'float' },
     fragment: `
@@ -55,9 +72,11 @@ export default function groundMaterial(repeat) {
       else if (pick < .74) crop = vec3(.42, .56, .26);   // meadow
       else if (pick < .86) crop = vec3(.70, .66, .44);   // mown hay
       else crop = vec3(.50, .40, .29);                   // ploughed earth
+      crop = mix(vec3(.49, .51, .30), crop, .78);
       crop *= .9 + .2 * HASH(cell + 3.);
       // rows along the field, and the grain of the meadow picture
-      float rows = .94 + .06 * sin(q.x / size.x * 6.2832 * 18.);
+      float row = q.x / size.x * 18.;
+      float rows = 1. - .045 * (1. - smoothstep(.12, .48, fwidth(row))) * (1. - sin(row * 6.2832));
       vec3 fields = crop * rows * (.7 + .6 * lum);
       if (pick >= .86) fields = mix(fields, texture2D(earthMap, g / 7.).rgb * vec3(.95, .85, .72), .5);
       // hedges and balks between the fields
@@ -79,6 +98,7 @@ export default function groundMaterial(repeat) {
       ground = mix(ground, texture2D(rockMap, g / 25.).rgb * vec3(.75, .73, .68), bare);
       // the land a little lighter and darker in broad patches, as the soil and the light change
       ground *= .9 + .2 * NOISE(g / 1500.);
+      ${strips.map(paintStrip).join('\n')}
       diffuseColor.rgb *= ground;`,
   })
 }

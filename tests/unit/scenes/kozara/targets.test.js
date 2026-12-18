@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Land } from '/scenes/kozara/land.js'
-import { armoredTrain, batteryAt, battery, Column, column, convoy, RailTarget } from '/scenes/kozara/targets.js'
+import { armoredTrain, batteryAt, battery, Column, column, RailTarget } from '/scenes/kozara/targets.js'
 import KozaraScene from '/scenes/kozara/Main.js'
 
 const metresPerLat = 111320
@@ -24,7 +24,11 @@ test('a battery stands on the ground in a line across its aim, turned to it', ()
 test('a hand bomb wrecks the gun it bursts by, and not one a battery\'s width off', () => {
   const [near, , , far] = batteryAt(land, { lat: 45 + 1000 / metresPerLat, lon: 16 + 1000 * lonPerMetre },
     { lat: 45 + 1000 / metresPerLat, lon: 16 + 1900 * lonPerMetre })
-  KozaraScene.prototype.bombed.call({ targets: [near, far] }, { x: near.x + 2, y: 100, z: near.z })
+  let cues = 0
+  const scene = { targets: [near, far], confirmHit: () => ++cues }
+  KozaraScene.prototype.bombed.call(scene, { x: near.x + 2, y: 100, z: near.z })
+  KozaraScene.prototype.bombed.call(scene, { x: near.x - 1000, y: 100, z: near.z })
+  assert.equal(cues, 1, 'a miss has no confirmation')
   assert.ok(!near.alive, 'wrecked')
   assert.ok(far.alive, 'untouched')
 })
@@ -45,22 +49,12 @@ test('a column drives on along its road, each vehicle behind the one ahead, and 
   assert.ok(Math.abs(head.travelled - road.length) < 1e-6, 'and the head at the road\'s end')
 })
 
-test('the riflemen of the convoy walk on both edges of the road behind their vehicle, and a fallen one stays', () => {
+test('only the half-track is armed in a column with a truck and a half-track', () => {
   const from = { lat: 45 + 1000 / metresPerLat, lon: 16 + 100 * lonPerMetre }
   const to = { lat: 45 + 1000 / metresPerLat, lon: 16 + 1900 * lonPerMetre }
-  const road = new Column(land, from, to, { order: ['halftrack', 'opel'], escort: convoy.escort })
+  const road = new Column(land, from, to, { order: ['halftrack', 'opel'] })
   const [halftrack, truck] = road.vehicles
   assert.ok(halftrack.armed && !truck.armed, 'only the half-track fires')
-  assert.equal(road.riflemen.length, 2 * convoy.escort.behind.length * 2)
-  const [first, second] = road.riflemen
-  road.update(10)
-  assert.ok(Math.abs(halftrack.x - first.x - convoy.escort.behind[0]) < 1e-6, 'behind his vehicle, walking on with it')
-  assert.ok(Math.abs(Math.abs(first.z - second.z) - 2 * convoy.escort.aside) < 1e-6 && first.x === second.x, 'a pair, one on each edge')
-  first.takeHit(1e6)
-  const fallen = first.x
-  road.update(10)
-  assert.equal(first.x, fallen, 'the fallen one stays')
-  assert.ok(second.x > fallen, 'the other walks on')
 })
 
 test('the armoured train runs along its line, on the ground, and stops wrecked and at the end', () => {
@@ -86,7 +80,7 @@ test('the whole armoured train is grey: its engine and tender bare of their camo
   const { requestModels } = await import('/core3d/assets/models.js')
   const { modelsOf } = await import('/core3d/actor/derived/Train.js')
   await requestModels(modelsOf(armoredTrain.cars))
-  const land = { place: ({ x, z }) => ({ x, z }), heightAt: () => 0 }
+  const land = { place: ({ x, z }) => ({ x, z }), surfaceAt: () => 0 }
   const { view } = armoredTrainOn(land, { x: 0, z: 0 }, { x: 1000, z: 0 })
   const pictured = []
   view.mesh.traverse(part => {
@@ -100,7 +94,7 @@ test('the armoured train fires only once a turret has laid its gun on the plane'
   const { requestModels } = await import('/core3d/assets/models.js')
   const { modelsOf } = await import('/core3d/actor/derived/Train.js')
   await requestModels(modelsOf(armoredTrain.cars))
-  const land = { place: ({ x, z }) => ({ x, z }), heightAt: () => 0 }
+  const land = { place: ({ x, z }) => ({ x, z }), surfaceAt: () => 0 }
   const { view } = armoredTrainOn(land, { x: 0, z: 0 }, { x: 1000, z: 0 })
   view.target = { x: -300, y: 120, z: 400 }
   assert.equal(view.laid(), false, 'not with its guns turned away')

@@ -2,6 +2,8 @@ import { assets } from '/config.js'
 
 /** Metres a degree of latitude spans, as the heights were sampled with (`scripts/dem-heightfield.mjs`). */
 const metresPerLat = 111320
+/** The rendered mesh uses every other elevation sample. */
+export const meshStep = 2
 
 /** The places of the flight, by their latitude and longitude. */
 export const places = {
@@ -40,10 +42,27 @@ export class Land {
   /** Metres of the land's height at `x`, `z`, between its four nearest heights; at its edge beyond it. */
   heightAt = (x, z) => {
     const { cols, rows, cell, heights } = this
-    const col = Math.max(0, Math.min(cols - 1.001, (x + this.width / 2) / cell))
-    const row = Math.max(0, Math.min(rows - 1.001, (z + this.depth / 2) / cell))
-    const c = Math.floor(col), r = Math.floor(row), fc = col - c, fr = row - r, at = (dc, dr) => heights[(r + dr) * cols + c + dc]
+    const col = Math.max(0, Math.min(cols - 1, (x + this.width / 2) / cell))
+    const row = Math.max(0, Math.min(rows - 1, (z + this.depth / 2) / cell))
+    const c = Math.min(cols - 2, Math.floor(col)), r = Math.min(rows - 2, Math.floor(row))
+    const fc = col - c, fr = row - r, at = (dc, dr) => heights[(r + dr) * cols + c + dc]
     return (at(0, 0) * (1 - fc) + at(1, 0) * fc) * (1 - fr) + (at(0, 1) * (1 - fc) + at(1, 1) * fc) * fr
+  }
+
+  /** The height of the same triangle the player sees in the ground mesh. */
+  surfaceAt = (x, z) => {
+    const { cols, rows, cell, heights, width, depth } = this
+    const step = cell * meshStep
+    const segments = (cols - 1) / meshStep, depthSegments = (rows - 1) / meshStep
+    const col = Math.max(0, Math.min(segments, (x + width / 2) / step))
+    const row = Math.max(0, Math.min(depthSegments, (z + depth / 2) / step))
+    const c = Math.min(segments - 1, Math.floor(col)), r = Math.min(depthSegments - 1, Math.floor(row))
+    const u = col - c, v = row - r
+    const i = (r * cols + c) * meshStep
+    const nw = heights[i], ne = heights[i + meshStep]
+    const sw = heights[i + cols * meshStep], se = heights[i + (cols + 1) * meshStep]
+    return u + v <= 1 ? nw + (ne - nw) * u + (sw - nw) * v
+      : se + (sw - se) * (1 - u) + (ne - se) * (1 - v)
   }
 
   /** Where a place, `{ lat, lon }`, is on the land. */

@@ -15,6 +15,7 @@ before(async() => {
 /** A tank target at `z` metres down the road from a gun at the origin, and the walls between them. */
 function range(z, walls = []) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 6))
+  mesh.position.set(0, 1, z)
   let taken = 0
   const target = { x: 0, y: 1, z, mesh, alive: true, takeHit: damage => {
     taken += damage
@@ -26,28 +27,54 @@ function range(z, walls = []) {
 
 const wait = (clock, seconds) => clock.advance(seconds)
 
+/** Lets the shell the gun fired fly till it comes down, while the game's clock stands. */
+function flyOut(gun) {
+  for (let i = 0; i < 300 && gun.shell.flying; i++) gun.update(1 / 60)
+}
+
 test('a German gun turns to the tank in reach and hits it each time it has reloaded, not before its first shot', () => {
   const { gun, clock, taken } = range(40)
   gun.update()
   assert.equal(gun.shotsFired, 0, 'not before its first shot')
   wait(clock, enemyGun.firstShot)
   gun.update()
+  assert.equal(taken(), 0, 'its shell flies a while first')
+  flyOut(gun)
   assert.equal(taken(), enemyGun.damage)
   assert.ok(Math.abs(gun.yaw) < 1e-9, 'turned down the road to it')
   gun.update()
   assert.equal(gun.shotsFired, 1, 'once per reload')
   wait(clock, enemyGun.interval)
   gun.update()
+  flyOut(gun)
   assert.equal(taken(), enemyGun.damage * 2)
+})
+
+test('a gun laid the other way turns to the tank at a turret\'s speed and fires only once laid on it', async() => {
+  const { turretSpeed } = await import('/core3d/actor/derived/turretAim.js')
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 6))
+  mesh.position.set(0, 1, 40)
+  const target = { x: 0, y: 1, z: 40, mesh, alive: true, takeHit() {} }
+  const clock = new GameClock()
+  const gun = new EnemyGun({ x: 0, z: 0, target, world: { rigidBodies: [mesh] }, clock, random: () => 0, yaw: Math.PI })
+  wait(clock, enemyGun.firstShot)
+  gun.update(1)
+  assert.equal(gun.shotsFired, 0, 'it does not fire the way it does not point')
+  assert.ok(Math.abs(Math.abs(gun.yaw) - (Math.PI - turretSpeed)) < 1e-9, 'it turns no faster than a turret')
+  for (let i = 0; i < 20 && !gun.shotsFired; i++) gun.update(1)
+  assert.equal(gun.shotsFired, 1)
+  assert.ok(Math.abs(gun.yaw) < .06, 'it fires once laid on the tank')
 })
 
 test('a level may have its gun fire less often, every interval of its own', () => {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 6))
+  mesh.position.set(0, 1, 40)
   const target = { x: 0, y: 1, z: 40, mesh, alive: true, takeHit() {} }
   const clock = new GameClock()
   const gun = new EnemyGun({ x: 0, z: 0, target, world: { rigidBodies: [mesh] }, clock, random: () => 0, interval: 12 })
   wait(clock, enemyGun.firstShot)
   gun.update()
+  flyOut(gun)
   wait(clock, 11)
   gun.update()
   assert.equal(gun.shotsFired, 1, 'not again before its own interval')
@@ -67,6 +94,7 @@ test('it holds fire beyond its reach, and a wall in the way takes its shell', ()
   const blocked = range(40, [wall])
   wait(blocked.clock, enemyGun.firstShot)
   blocked.gun.update()
+  flyOut(blocked.gun)
   assert.equal(blocked.taken(), 0)
   assert.ok(Math.abs(blocked.gun.lastBlast.z - 19.5) < .01, 'it bursts on the wall')
 })
@@ -74,6 +102,7 @@ test('it holds fire beyond its reach, and a wall in the way takes its shell', ()
 test('a gun on a height fires from its barrel there, over the ground between it and a target as high', () => {
   const height = 10
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 6))
+  mesh.position.set(0, height + 1, 40)
   let taken = 0
   const target = { x: 0, y: height + 1, z: 40, mesh, alive: true, takeHit: damage => {
     taken += damage
@@ -85,6 +114,7 @@ test('a gun on a height fires from its barrel there, over the ground between it 
   const gun = new EnemyGun({ x: 0, y: height, z: 0, target, world: { rigidBodies: [mesh, ground] }, clock, random: () => 0 })
   wait(clock, enemyGun.firstShot)
   gun.update()
+  flyOut(gun)
   assert.equal(taken, enemyGun.damage)
 })
 

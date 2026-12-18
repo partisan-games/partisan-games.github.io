@@ -1,4 +1,5 @@
 import CharacterAI from './CharacterAI.js'
+import { ContactMemory, visibleContact } from './SoldierAI.js'
 
 /**
  * A crouching target is seen only within `crouched` metres, unless `litAt` its eye; footsteps of one walking upright
@@ -23,8 +24,7 @@ export default class PursuitAI extends CharacterAI {
       throw new TypeError('PursuitAI requires navigation.route and navigation.clear')
     this.candidates = candidates ?? [this.target].filter(Boolean)
     this.navigation = navigation
-    this.lastSeen = null
-    this.searchLeft = 0
+    this.memory = new ContactMemory(alarm.search)
     this.looked = 0
     this.route = []
     this.repath = 0
@@ -33,6 +33,10 @@ export default class PursuitAI extends CharacterAI {
   get spotted() {
     const { target } = this
     return super.spotted && (!target.crouched || this.distance < stealth.crouched || this.litAt(target.eye))
+  }
+
+  get lastSeen() {
+    return this.memory.last
   }
 
   chaseIfSpotted() {
@@ -46,8 +50,7 @@ export default class PursuitAI extends CharacterAI {
   /** Hearing another's shout at `point` while it sees no one itself, it runs there and searches for `target`. */
   alarm(point, target) {
     if (this.body.dead || this.spotted || this.lastSeen) return
-    this.lastSeen = { x: point.x, z: point.z, target }
-    this.searchLeft = alarm.search
+    this.memory.remember(target, point)
     this.set('search')
   }
 
@@ -56,34 +59,29 @@ export default class PursuitAI extends CharacterAI {
     this.repath -= dt
     if (!this.body.swing || !this.target?.alive) {
       const previous = this.target
-      const visible = this.candidates.filter(target => {
+      const visible = visibleContact(this.candidates, previous, this.body, target => {
         this.target = target
         return this.spotted
-      }).sort((a, b) => Math.hypot(a.x - this.body.x, a.z - this.body.z)
-        - Math.hypot(b.x - this.body.x, b.z - this.body.z))
-      const nearest = visible[0]
-      const distance = target => Math.hypot(target.x - this.body.x, target.z - this.body.z)
-      const keep = visible.includes(previous) && (!nearest || distance(nearest) >= distance(previous) * .7)
-      this.target = keep ? previous : nearest ?? (previous?.alive ? previous : null)
+      })
+      this.target = visible ?? (previous?.alive ? previous : null)
       this.body.targets = this.candidates
     }
     if (this.spotted) {
-      this.lastSeen = { x: this.target.x, z: this.target.z, target: this.target }
-      this.searchLeft = 12
+      this.memory.remember(this.target)
       this.looked = 0
       if (this.doing === 'search') this.set('pursue')
     } else if (this.lastSeen) {
       // The base hit reaction must not turn toward a hidden target's current position.
       this.hits = this.body.hitsTaken
-      this.searchLeft -= dt
-      if (this.searchLeft <= 0 || this.lastSeen.target.dead) this.endSearch()
+      this.memory.update(dt)
+      if (!this.lastSeen) this.endSearch()
       else this.set('search')
     }
     super.update(dt)
   }
 
   endSearch() {
-    this.lastSeen = null
+    this.memory.last = null
     this.route = []
     this.destination = null
     this.repath = 0

@@ -146,6 +146,13 @@ export default class FrontSoldier extends Body {
     if (this.state === 'aim' || this.state === 'attack') this.setState('idle')
   }
 
+  stopMoving() {
+    if (this.state !== 'move') return
+    this.goal = null
+    this.route.length = 0
+    this.setState('idle')
+  }
+
   throwGrenade(target, duration) {
     if (!this.alive || this.state !== 'idle' || !this.states.includes('throw')) return false
     this.target = target

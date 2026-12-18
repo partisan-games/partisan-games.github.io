@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
+import CoverPlaces from '/core/gameplay/controllers/CoverPlaces.js'
 import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
 import Gunner from './Gunner.js'
@@ -57,6 +58,7 @@ export default class Defenders {
     this.contacts = new Map()
     this.members = []
     this.posts = []
+    this.positions = new CoverPlaces()
     this.slits = slits
     this.stones = stones
     this.nextRelief = 0
@@ -76,6 +78,7 @@ export default class Defenders {
         slit, rounds: look.weapon.rounds }
       this.members.push(member)
       this.posts.push(member)
+      if (slit) this.positions.claim(slit, member)
       const segments = fighter.limbs.map(({ line, width, depth }) => [line.start.clone(), line.end.clone(), width, depth])
       segments.push([fighter.gun.grip.rifle.getWorldPosition(new THREE.Vector3()), member.position, .09, .09])
       member.collider = hitBody(physics, segments[0][0], segments)
@@ -108,6 +111,7 @@ export default class Defenders {
 
   kill(member) {
     member.fighter.fall()
+    this.positions.release(member.slit ?? member.destination, member)
     this.contacts.delete(Ammo.getPointer(member.collider.userData.body))
     this.physics.remove(member.collider)
     this.posts.splice(this.posts.indexOf(member), 1)
@@ -120,6 +124,7 @@ export default class Defenders {
     survivors.forEach((member, index) => {
       this.contacts.delete(Ammo.getPointer(member.collider.userData.body))
       this.physics.remove(member.collider)
+      this.positions.release(member.slit ?? member.destination, member)
       member.destination = null
       member.fighter.surrender()
       member.surrenderDelay = index * .3
@@ -155,13 +160,13 @@ export default class Defenders {
 
   assignRelief() {
     for (const slit of this.slits) {
-      if (this.posts.some(member => member.slit === slit || member.destination === slit)) continue
+      if (!this.positions.free(slit)) continue
       const reserves = this.posts.filter(member => !member.slit && !member.destination)
       reserves.sort((a, b) => a.position.distanceToSquared(slit.position) - b.position.distanceToSquared(slit.position))
       for (const reserve of reserves) {
         const head = reserve.collider.position
         const arrival = slit.position.clone().sub(reserve.position).add(head)
-        if (!clearFortPath(head, arrival, this.stones, .14)) continue
+        if (!clearFortPath(head, arrival, this.stones, .14) || !this.positions.claim(slit, reserve)) continue
         reserve.destination = slit
         break
       }
@@ -176,6 +181,7 @@ export default class Defenders {
     const { collider } = member
     const next = collider.position.clone().add(step)
     if (!clearFortPath(collider.position, next, this.stones, .14)) {
+      this.positions.release(slit, member)
       member.destination = null
       return
     }

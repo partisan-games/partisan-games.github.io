@@ -1,4 +1,6 @@
-import { aimAt } from '../Firearm.js'
+import { aimAt, swingTo } from '../Firearm.js'
+import CoverPlaces from './CoverPlaces.js'
+import SoldierAI, { distance } from './SoldierAI.js'
 
 /**
  * How an attacker fights, in metres and seconds: he takes cover within `bound` of himself, stands `behind` beyond it
@@ -9,8 +11,6 @@ import { aimAt } from '../Firearm.js'
  * them there (owner, 2026-11-29).
  */
 export const assault = { bound: 25, behind: .8, arrive: .6, rest: [1, 2.5], dash: 5, close: 20, holds: 1 / 3 }
-
-const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
 /** The middle of `bodies`, `{ x, z }`. */
 const middle = bodies => ({
@@ -27,6 +27,7 @@ const middle = bodies => ({
 export class Squad {
   constructor({ lines, spots }) {
     this.lines = lines
+    this.cover = new CoverPlaces()
     this.spots = []
     spots.forEach(spot => this.addSpot(spot))
     this.members = []
@@ -34,7 +35,7 @@ export class Squad {
 
   /** Adds a cover `spot`, such as one whose model has just loaded. */
   addSpot(spot) {
-    this.spots.push({ ...spot, holder: null })
+    this.spots.push({ ...spot })
   }
 
   /** Releases the cover at this position and the attacker who was using it. */
@@ -42,7 +43,8 @@ export class Squad {
     const index = this.spots.findIndex(spot => spot.at === at)
     if (index < 0) return
     const [spot] = this.spots.splice(index, 1)
-    spot.holder?.take(null, null)
+    this.cover.holder(spot)?.take(null, null)
+    this.cover.invalidate(spot)
   }
 
   /** Takes in `member`, an attacker, in the half after the last one's. */
@@ -85,13 +87,26 @@ export class Squad {
  */
 export default class Assault {
   constructor(body, { squad, enemies, sees = () => true, random = Math.random }) {
-    Object.assign(this, { body, squad, enemies, sees, random })
+    Object.assign(this, { body, squad, enemies, random })
     this.front = -1
     this.storming = false
     this.place = null
     this.spot = null
     this.resting = null
     squad.join(this)
+    const seesEnemy = (_, enemy) => distance(body, enemy) < body.reach && sees(body.eye, enemy)
+    this.fight = new SoldierAI(body, {
+      id: squad.members.length - 1,
+      profile: { range: body.reach },
+      scene: { candidates: () => this.enemies, sees: seesEnemy, clearShot: seesEnemy, allowFire: () => true },
+      actions: {
+        fight: (dt, target) => {
+          if (!target || body.swing || body.gun?.wait > 0 || !swingTo(body, body.eye, target, dt)) return
+          aimAt(body, body.eye, target, random)
+          body.attack()
+        },
+      },
+    })
   }
 
   /** Whether he is on his way to his place. */
@@ -115,26 +130,15 @@ export default class Assault {
     if ('crouched' in this.body) this.body.crouched = down
   }
 
-  /** The nearest living enemy in reach and in view, or null. */
-  get target() {
-    const { body } = this
-    let nearest = null, nearestDistance = body.reach
-    for (const enemy of this.enemies) {
-      const away = distance(enemy, body)
-      if (enemy.alive && away < nearestDistance && this.sees(body.eye, enemy)) [nearest, nearestDistance] = [enemy, away]
-    }
-    return nearest
-  }
-
   /** Takes `spot`, or none, and the place behind it from `from`, or `place` in the open. */
   take(spot, from, place = this.body) {
-    if (this.spot) this.spot.holder = null
+    if (spot && !this.squad.cover.claim(spot, this)) return
+    if (this.spot && this.spot !== spot) this.squad.cover.release(this.spot, this)
     this.spot = spot
     if (!spot) {
       this.place = { x: place.x, z: place.z }
       return
     }
-    spot.holder = this
     const { at, radius } = spot
     const away = distance(at, from) || 1
     const out = radius + assault.behind
@@ -155,7 +159,7 @@ export default class Assault {
     const { body } = this
     let best = null
     for (const spot of this.squad.spots)
-      if ((!spot.holder || spot.holder === this) && distance(spot.at, body) <= assault.bound && better(spot)
+      if (this.squad.cover.free(spot, this) && distance(spot.at, body) <= assault.bound && better(spot)
         && (!best || score(spot) < score(best))) best = spot
     return best
   }
@@ -180,7 +184,7 @@ export default class Assault {
 
   update(dt) {
     const { body, squad } = this
-    if (body.dead) return this.take(null, null)
+    if (body.dead) return this.end()
     const { front, objective, taken } = squad
     if (front !== this.front) {
       // the line before him broke: he storms the ground it held
@@ -193,17 +197,14 @@ export default class Assault {
 
     if (this.running) {
       this.resting = null
+      this.fight.reconsider('moving-to-cover')
       this.crouch(false)
       body.face(this.place)
       return body.steer({ ahead: 1, running: true })
     }
     body.steer()
     this.crouch(true)
-    const { target } = this
-    if (target && !body.swing && !(body.gun?.wait > 0)) {
-      aimAt(body, body.eye, target, this.random)
-      body.attack()
-    }
+    this.fight.update(dt)
     if (this.resting === null) {
       const [least, most] = assault.rest
       this.resting = least + this.random() * (most - least)
@@ -216,5 +217,11 @@ export default class Assault {
     if (this.storming) {
       if (this.nextBound(taken, objective ?? taken)) this.storming = false
     } else if (objective) this.nextBound(objective, objective, assault.close)
+  }
+
+  end() {
+    if (this.fight.ended) return
+    this.fight.end()
+    this.take(null, null)
   }
 }

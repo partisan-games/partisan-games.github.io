@@ -350,6 +350,7 @@ const airfieldProps = Object.entries(airfieldModule.airfieldThings).map(([kind, 
 const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }]) => ({
   id: `selo-${kind}`, name, block: ruralModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Selo'],
+  model,
   create: async stage => {
     await requestModels([model])
     const block = new Rural(kind)

@@ -12,7 +12,7 @@
 import { register } from 'node:module'
 import { readFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
-import { availableParallelism } from 'node:os'
+import { availableParallelism, freemem } from 'node:os'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
@@ -98,8 +98,23 @@ function playApart(seed) {
 
 const results = [], stalled = []
 const seeds = Array.from({ length: Number(runs) }, (_, i) => i + 1)
-const workers = Array.from({ length: Math.min(seeds.length, Math.max(1, availableParallelism() - 2)) }, async() => {
+/**
+ * Megabytes a game's process takes, some 300, with room to spare, and the free memory a game waits for before it
+ * starts: runs started side by side must not eat the computer's memory (owner, 2026-12-18).
+ */
+const memory = { game: 400, spare: 4096 }
+const roomForGame = () => freemem() / 2 ** 20 > memory.spare + memory.game
+const pause = seconds => new Promise(resolve => {
+  setTimeout(resolve, seconds * 1000)
+})
+const waitForRoom = async() => {
+  while (!roomForGame()) await pause(1)
+}
+// the games start a second apart, so each sees the memory the ones before it took
+const workers = Array.from({ length: Math.min(seeds.length, Math.max(1, availableParallelism() - 2)) }, async(_, i) => {
+  await pause(i)
   for (let seed = seeds.shift(); seed; seed = seeds.shift()) {
+    await waitForRoom()
     const result = await playApart(seed)
     if (!result) {
       stalled.push(seed)

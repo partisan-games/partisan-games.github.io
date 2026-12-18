@@ -31,11 +31,18 @@ test('a Flakvierling stands out, twice its size in a ring of sandbags, and wears
   assert.ok(Math.abs(height(gun) - 2 * height(loadedModel(guns['flakvierling-38'].model))) < .01, 'twice its size')
   assert.ok(new THREE.Box3().setFromObject(ring).getSize(new THREE.Vector3()).x > 10, 'its sandbags round it')
 
-  const full = plane.health.current
-  for (let i = 0; i < 90; i++) {
+  const step = () => {
     clock.advance(1 / 30)
     body.update(1 / 30)
+    model.update(1 / 30, 0)
   }
+  // it turns on its mount to the plane before it fires
+  step()
+  assert.equal(body.shotsFired, 0, 'not before it is laid')
+  for (let i = 0; i < 30 * 20 && !body.shotsFired; i++) step()
+  assert.ok(body.shotsFired > 0, 'once laid on the plane')
+  const full = plane.health.current
+  for (let i = 0; i < 90; i++) step()
   assert.ok(plane.health.current < full, 'it hits the bomber overhead')
   assert.ok(plane.alive, 'which lives through three seconds of its fire')
 })

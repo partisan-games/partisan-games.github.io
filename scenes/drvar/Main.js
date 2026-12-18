@@ -1,4 +1,5 @@
-import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
+import CoverPlaces from '/core/gameplay/controllers/CoverPlaces.js'
+import SoldierGroup from '/core/gameplay/controllers/SoldierGroup.js'
 import { grenadier } from '/core/gameplay/controllers/Grenadier.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import blast from '/core/gameplay/blast.js'
@@ -22,7 +23,7 @@ import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
 import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
-import fightingPlace from './fightingPlace.js'
+import ParatrooperAI from './ParatrooperAI.js'
 import landedSoldier from './landing.js'
 import buildTown, { models as townHouseModels, roads } from './town.js'
 import { createCave, createTerrain, createUnac, craterPlots, craters, groundAt, riverBanks } from './terrain.js'
@@ -103,8 +104,11 @@ const fireRange = 50
 const stronghold = { x: 0, z: 0 }
 const firingRings = [covers.near, 30, 40]
 const positionsPerRing = 24
-/** Allow time to react between throws even when several drops reach the yard together. */
-const grenadePause = 22
+/**
+ * Seconds between two throws, time to react even when several drops reach the yard together: 12 since the bot won 15
+ * games of 20 at 22 (owner, 2026-12-18).
+ */
+const grenadePause = 12
 /** The height a man up from cover sees and is seen from, in metres. */
 const eyeHeight = 1.5
 const strikeHeight = .82
@@ -269,6 +273,13 @@ export default class DrvarScene extends Scene3D {
     this.ruinRay = new THREE.Raycaster()
     this.coverSpots = this.placeCovers()
     this.openSpots = this.openFiringPositions()
+    this.firingPlaces = new CoverPlaces()
+    this.groundGroup = new SoldierGroup()
+    this.landedControllers = new Map()
+    this.session.scope.add(() => {
+      for (const controller of this.landedControllers.values()) controller.end()
+      this.landedControllers.clear()
+    })
     /** The ways of the Germans on foot round the houses and the churchyard. */
     this.streets = new Streets([...this.footprints, yardBlock])
     this.placePlayer(churchBox, yardTrunks, aimClip)
@@ -428,7 +439,7 @@ export default class DrvarScene extends Scene3D {
   openFiringPositions() {
     return firingRings.flatMap(radius => Array.from({ length: positionsPerRing }, (_, index) => {
       const angle = index * Math.PI * 2 / positionsPerRing
-      return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, taken: false }
+      return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius }
     })).filter(({ x, z }) => !this.houseAt(x, z, 1) && !(
       x > riverBanks.min.x && x < riverBanks.max.x && z > riverBanks.min.z && z < riverBanks.max.z))
   }
@@ -450,7 +461,7 @@ export default class DrvarScene extends Scene3D {
       const heap = createRockPile({ width: randFloat(...covers.width), height, material: this.rock })
       heap.position.set(x, groundAt(x, z), z)
       heaps.push(heap)
-      return { x, z, height, taken: false }
+      return { x, z, height }
     })
     this.addMesh(...mergedInSquares(heaps))
     return spots
@@ -621,7 +632,7 @@ export default class DrvarScene extends Scene3D {
   }
 
   /**
-   * A paratrooper on the ground goes on as a soldier on foot, the living one to his `fightingPlace`; the paratrooper
+   * A paratrooper on the ground goes on as a soldier on foot, the living one to a fighting position; the paratrooper
    * himself, his part over, leaves the game.
    */
   landJumpers() {
@@ -646,23 +657,20 @@ export default class DrvarScene extends Scene3D {
       this.add(soldier, view)
       if (body.dead) continue
       const { burst, rise } = waves[this.wave]
-      const rifleman = new CoverFighter(soldier, { targets: this.partisans, range: fireRange, burst, rise,
-        sees: this.canOpenFire, clearShot: this.clearEnemyShot })
       soldier.carriesGrenade = body.carriesGrenade
-      if (soldier.carriesGrenade) this.controllers.push({ update: dt => {
-        if (!this.tryGrenade(soldier, view)) rifleman.update(dt)
-      } })
-      else this.controllers.push(rifleman)
       const range = soldier.carriesGrenade ? grenades.stick.distance : fireRange
-      const place = fightingPlace(soldier, { spots: this.coverSpots, openSpots: this.openSpots, target: stronghold,
-        range, reach: covers.reach, behind: covers.behind, canFireFrom: this.hasFiringPosition,
-        onReserve: spot => {
-          soldier.firingSpot = spot
-        } })
-      if (!place) continue
-      const route = this.streets.route(soldier, place)
-      if (route) soldier.moveTo(place, route)
-      else this.releaseFiringSpot(soldier)
+      const controller = new ParatrooperAI(soldier, {
+        id: this.landed, targets: this.partisans, places: this.firingPlaces,
+        rubble: this.coverSpots, open: this.openSpots, objective: stronghold, covers, range, fireRange, rise, burst,
+        route: (from, to) => this.streets.route(from, to),
+        clear: (from, to) => this.streets.clear(from, to),
+        allowed: ({ x, z }) => Math.hypot(x, z) >= covers.near - .001 && !this.houseAt(x, z, .6),
+        sees: this.clearEnemyShot, firingPosition: this.hasFiringPosition, allowFire: this.canOpenFire,
+        throwGrenade: () => this.tryGrenade(soldier, view),
+        group: this.groundGroup,
+      })
+      this.landedControllers.set(soldier, controller)
+      this.controllers.push(controller)
     }
   }
 
@@ -694,14 +702,14 @@ export default class DrvarScene extends Scene3D {
       if (this.sees(origin, body)) body.takeHit(damage, thrower)
   }
 
-  canOpenFire = (from, to) => {
+  canOpenFire = () => {
     const { fireLimit } = waves[this.wave]
     let firing = 0
     for (const enemy of this.enemies) {
       if (enemy.alive && (enemy.state === 'aim' || enemy.state === 'attack')) firing++
       if (firing >= fireLimit) return false
     }
-    return this.clearEnemyShot(from, to)
+    return true
   }
 
   clearEnemyShot = (from, to) =>
@@ -712,12 +720,6 @@ export default class DrvarScene extends Scene3D {
     const from = { x, y: groundAt(x, z) + eyeHeight, z }
     return this.partisans.some(partisan => partisan.alive && Math.hypot(x - partisan.x, z - partisan.z) <= fireRange
       && this.sees(from, standingEye(partisan)))
-  }
-
-  releaseFiringSpot(soldier) {
-    if (!soldier.firingSpot) return
-    soldier.firingSpot.taken = false
-    soldier.firingSpot = null
   }
 
   equipWeapon(weapon) {
@@ -743,10 +745,16 @@ export default class DrvarScene extends Scene3D {
       shots - this.shotsAtEquip, automatic ? gunSounds.burst.reports : 1)
     this.shotsHeard = shots
     this.reliefColumn?.update(dt)
-    for (const enemy of this.enemies)
-      if (enemy.dead) this.releaseFiringSpot(enemy)
+    for (const [soldier, controller] of this.landedControllers) {
+      if (!soldier.dead) continue
+      controller.end()
+      const index = this.controllers.indexOf(controller)
+      if (index >= 0) this.controllers.splice(index, 1)
+      this.landedControllers.delete(soldier)
+    }
     this.dropJumpers()
     this.landJumpers()
+    this.groundGroup.update(dt, this.landedControllers.values())
     for (const view of this.landedCanopies)
       if (view.collapseFinished) {
         this.remove(view)
