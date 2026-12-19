@@ -14,7 +14,7 @@ export default class BurntOakSmoke {
 
   update(dt) {
     if (!this.trail) {
-      const parent = this.tree.parent
+      const { parent } = this.tree
       this.source = parent.worldToLocal(this.tree.localToWorld(new Vector3(.12, 3.35, .16)))
       const scale = this.tree.getWorldScale(new Vector3()).y
       this.trail = new SmokeTrail(parent, scale, plume)

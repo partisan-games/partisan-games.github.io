@@ -1,7 +1,7 @@
 import { addressOf, choicesOf, createCatalog, dimensionOf, findStory, frameOf, slug, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { zoomStep } from './scales.js'
-import { attackControls } from './attackControls.js'
+import pressButton, { isPressed } from './pressButton.js'
 import standardControls from './standardControls.js'
 import keepStocked from './keepStocked.js'
 import { startingValues } from './tuningControls.js'
@@ -238,27 +238,19 @@ async function show(options) {
   }
 }
 
-/** A tenth of its health off a block that can be hit, to show it damaged after a few. */
-const hitShare = .1
-
 /** The folds of tuning open, by name, which stay as the viewer left them while the panel is drawn anew. */
 const openFolds = new Set()
 /** The Info, open at first, stays as the viewer left it while the panel is drawn anew. */
 let infoOpen = true
 
-/** The panel's state buttons and health bar, and the state and health they show, kept while the panel stays drawn. */
-let marks = { stateButtons: [], health: null }
+/** The panel's state, act and hit buttons, its health bar and the block's view, kept while the panel stays drawn. */
+let marks = { buttons: [], health: null }
 
 function drawPanel() {
   panel.innerHTML = panelHtml(shown, { way, speed, untextured, otherLook, infoOpen, openFolds, figure: shownFigure(), chosenOf, tuningOf,
     chosenPart })
-  marks = { stateButtons: [...panel.querySelectorAll('[data-state]')], health: panel.querySelector('[data-health]') }
-}
-
-/** Aims `block` at the point of its `shot`, ahead of it the way it faces. */
-function aim(block, shot) {
-  const { x, y, z = 0 } = block.shots[shot]
-  block.aimAt({ x: block.x + block.forward * x, y: block.y + y, z: (block.z ?? 0) + z })
+  marks = { buttons: [...panel.querySelectorAll('[data-state], [data-act], [data-hit]')], health: panel.querySelector('[data-health]'),
+    view: shown.stage.children?.find(child => child.body === shown.block) }
 }
 
 /**
@@ -305,7 +297,7 @@ panel.addEventListener('click', event => {
     return show({ restart: true })
   }
   const { block, stage } = shown
-  if ('hit' in button.dataset) return block.takeHit(block.health.maximum * hitShare)
+  if ('hit' in button.dataset) return pressButton(block, button.dataset)
   // another look or weapon is chosen on the story shown, at its own address
   if ('texture' in button.dataset) {
     untextured = !untextured
@@ -392,21 +384,8 @@ panel.addEventListener('click', event => {
     button.setAttribute('aria-pressed', String(Boolean(stage.followed)))
     return
   }
-  const { state, act } = button.dataset
   if (event.isTrusted && stage instanceof Stage2D) stage.sceneAudio.unlock().catch(() => {})
-  // a block set to fire fires where its barrel points, or else first aims at its straight shot, as its button would
-  if (state === 'attack') {
-    const { primary } = attackControls(block)
-    if (shown.barrel) shown.barrel.aim()
-    else if (primary) aim(block, primary)
-  }
-  if (state) block.setState(state)
-  if (act) block.act(act)
-  const { shot } = button.dataset
-  if (!shot) return
-  aim(block, shot)
-  // a gun that fires on its own once aimed, as an observer's, is only aimed, so the block's other guns keep quiet
-  if (!block.shots[shot].automatic) block.setState('attack')
+  pressButton(block, button.dataset, shown.barrel)
 })
 
 /** Sets `key` of the part of the shown story's tuning whose control is `control` to `value` and shows its block so. */
@@ -454,15 +433,15 @@ panel.addEventListener('change', event => {
   drawPanel()
 })
 
-// the current state and health are the block's own news, read each frame without redrawing the buttons under the pointer,
-// and written only when they change or the panel is drawn anew
+// what the block is doing and its health are its own news, read each frame without redrawing the buttons under the
+// pointer, and written only when they change or the panel is drawn anew
 const markBlock = () => {
   requestAnimationFrame(markBlock)
   if (!shown) return
-  const { state, health } = shown.block
-  if (marks.state !== state) {
-    for (const button of marks.stateButtons) button.setAttribute('aria-pressed', String(button.dataset.state === state))
-    marks.state = state
+  const { health } = shown.block
+  for (const button of marks.buttons) {
+    const pressed = String(isPressed(shown.block, button.dataset, marks.view))
+    if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed)
   }
   if (marks.health && marks.healthValue !== health.current) marks.health.value = marks.healthValue = health.current
 }

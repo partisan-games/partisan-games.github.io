@@ -60,12 +60,16 @@ export const put = (stage, block) => {
   return block
 }
 
-/** A soldier drawn both walking and running walks or runs at the catalogue's command, at `speeds` metres a second. */
+/**
+ * A soldier drawn both walking and running walks or runs at the catalogue's command, at `speeds` metres a second; its
+ * `gait` is the one it was last told.
+ */
 export const walksAndRuns = (body, speeds) => {
   body.acts = ['walk', 'run']
   body.act = name => {
     if (!body.alive || !body.acts.includes(name)) return
     body.speed = speeds[name]
+    body.gait = name
     body.setState('move')
   }
 }

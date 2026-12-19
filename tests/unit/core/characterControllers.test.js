@@ -44,6 +44,20 @@ test('a character crouches while crouch is held and gets up when it is let go', 
   assert.equal(body.crouched, false)
 })
 
+test('free walk keys leave a walk another set, as a catalogue button, and stop it once they walked', () => {
+  const input = {}
+  const body = new Character()
+  const walk = new WalkKeys(body, input)
+  body.setState('move')
+  play(.2, [walk], [body])
+  assert.equal(body.state, 'move', 'the keys untouched, it keeps walking')
+  input.forward = true
+  play(.2, [walk], [body])
+  input.forward = false
+  play(.2, [walk], [body])
+  assert.equal(body.state, 'idle', 'let go, the keys stop it')
+})
+
 test('a free crouch key leaves a crouch another set', () => {
   const body = new Character({ crouch: true, crouched: true })
   const walk = new WalkKeys(body, {})

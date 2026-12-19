@@ -14,7 +14,7 @@ export const townHouses = {
   cornershop: { name: 'Kuća (radnja)', height: 9 },
   'storey-house': { name: 'Spratnica', height: 9 },
   building: { name: 'Zgrada', height: 10, obj: true },
-  'kraljevo-court': { name: 'Sud u Kraljevu', height: 10, obj: true },
+  'kraljevo-court': { name: 'Sud u Kraljevu', height: 10, format: 'glb', catalogId: 'grad-kraljevo-court' },
   apartment: { name: 'Stambena zgrada', height: 13 },
   'european-building': { name: 'Gradska zgrada', height: 13, format: 'glb', catalogId: 'grad-european-building' },
   cabin: { name: 'Brvnara', height: 5 },

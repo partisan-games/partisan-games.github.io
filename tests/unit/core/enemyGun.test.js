@@ -205,7 +205,9 @@ test('the catalog crew loads and reacts, and the gun keeps its damage and cold w
   assert.equal(model.damaged.rotation.y, restingYaw)
   assert.equal(model.elevation.position.z, model.restZ)
   const dimensions = new THREE.Box3().setFromObject(model.visual, true)
-  assert.ok(dimensions.equals(new THREE.Box3().setFromObject(model.damaged, true)))
+  // the damaged gun is another file, rounded apart by hundredths of a millimetre
+  const damagedBox = new THREE.Box3().setFromObject(model.damaged, true)
+  for (const end of ['min', 'max']) assert.ok(dimensions[end].distanceTo(damagedBox[end]) < .001, `the damaged gun keeps its size: ${end}`)
   model.update(2)
   assert.ok(!model.hit.mesh.visible && model.damaged.visible, 'damage stays visible after the particles clear')
   assert.ok(model.damaged.getObjectByName('Barrel').material.map, 'the barrel has a painted impact map')

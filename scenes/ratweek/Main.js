@@ -198,7 +198,8 @@ export default class WarplaneScene extends Scene3D {
     this.fighters = []
     this.fighterParts = []
     this.fighterWait = new Cooldown({ seconds: fighterWaits.next, clock: this.session.clock })
-    await requestModels([trackModel, trees[woodFir].model])
+    // what flies and stands on the route whichever plane is chosen loads while the report is read
+    await requestModels([trackModel, trees[woodFir].model, ...fighterModels, ...landmarkModels])
     if (this.ui.ended) return
     this.extendLand()
     this.scene.updateMatrixWorld()
@@ -243,7 +244,7 @@ export default class WarplaneScene extends Scene3D {
 
   async prepare(plane) {
     const { models, description, looks, paint } = await import(`/core3d/actor/aircraft/${plane}.js`)
-    await requestModels([...models, ...fighterModels, ...landmarkModels])
+    await requestModels(models)
     if (this.ui.ended) return
     const { impactAt } = worldQueries(this.grounds)
     const groundAt = (x, z) => {
