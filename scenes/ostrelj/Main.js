@@ -187,6 +187,11 @@ export default class OstreljScene extends Scene3D {
   /**
    * The start screen follows the station film. A replay opens at the gun, where the film normally ends.
    */
+  // the station film plays the loaded world before the start screen
+  get choiceWhileLoading() {
+    return false
+  }
+
   introduce() {
     if (this.replay) this.film.skip()
     else this.film.offerSkip()

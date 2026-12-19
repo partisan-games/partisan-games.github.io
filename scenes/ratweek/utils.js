@@ -33,8 +33,8 @@ const columnModels = { truck: warDebris.truck.model, 'armored-car': vehicles['sd
 const walkingHorse = { length: 2.4, height: 1.7, width: .7 }
 
 /** The German rifleman of cover as the lowpoly one, in his unit of the mountain troops. */
-const rifleman = dressedAs({ ...coverSoldiers.german, model: { ...coverSoldiers.german.model, file: lowpolyGerman.file } },
-  'germanLowpoly', 'feldgrau', { unit: 'brdske-jedinice' })
+const riflemanModel = { ...coverSoldiers.german.model, file: lowpolyGerman.file, ownPictures: lowpolyGerman.ownPictures }
+const rifleman = dressedAs({ ...coverSoldiers.german, model: riflemanModel }, 'germanLowpoly', 'feldgrau', { unit: 'brdske-jedinice' })
 
 /** What the route's landmarks are drawn with, to load before the flight. */
 export const landmarkModels = [factoryModel, towerLowpolyModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),

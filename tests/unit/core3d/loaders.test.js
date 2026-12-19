@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
-import { loadGlb } from '/core3d/loaders.js'
+import { loadFbx, loadGlb } from '/core3d/loaders.js'
 
 test('a GLB model with Draco-compressed geometry loads with its own decoder', async t => {
   let decoder
@@ -47,4 +47,28 @@ test('game GLB and texture URLs resolve together while ordinary loads keep the o
     ['/assets/models/props/sandbags/sandbags-256-phone.glb', '/assets/models/props/sandbags/color-256-phone.webp', 'blob:embedded'],
     [original, external, 'blob:embedded'],
   ])
+})
+
+test('an FBX model whose figures are all dressed loads without the pictures it names', async t => {
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const THREE = await import('three')
+  const pictures = []
+  const bytes = await readFile(new URL('../../../assets/models/character/soldier/german-lowpoly/model.fbx', import.meta.url))
+  const loaders = {
+    load(url) {
+      pictures.push(this.manager.resolveURL(url))
+      return new THREE.Texture()
+    },
+    loadAsync() {
+      return this.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+    },
+  }
+  t.mock.method(THREE.TextureLoader.prototype, 'load', loaders.load)
+  t.mock.method(FBXLoader.prototype, 'loadAsync', loaders.loadAsync)
+  const file = 'character/soldier/german-lowpoly/model.fbx'
+  await loadFbx({ file, ownPictures: false })
+  assert.ok(pictures.length && pictures.every(url => url.startsWith('data:')), 'no picture is requested')
+  pictures.length = 0
+  await loadFbx({ file })
+  assert.deepEqual(pictures, ['1507eda0.webp'], 'a model shown as it is keeps its picture')
 })

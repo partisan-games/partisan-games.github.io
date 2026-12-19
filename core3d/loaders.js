@@ -221,13 +221,19 @@ function parsedOnce(key, parse) {
   return entry.promise.then(model => --entry.waiting ? ownCopy(model) : model)
 }
 
-/** An FBX model, its pictures found by `texture`, else in its own folder. */
-async function parseFbx(file, texture, gameAssets) {
+// one blank pixel, read from memory, in place of a picture no figure shows
+const blankPicture = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+
+/**
+ * An FBX model, its pictures found by `texture`, else in its own folder; without them, when `ownPictures` is false, as
+ * every figure of it is dressed in pictures of its own.
+ */
+async function parseFbx(file, texture, gameAssets, ownPictures) {
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const manager = new THREE.LoadingManager()
-  const resolve = texture
-    ? url => /\.(jpe?g|png|tga)$/i.test(url) ? assets.textures + texture : url
-    : fromOwnFolder(assets.models + file.slice(0, file.lastIndexOf('/') + 1))
+  const resolve = !ownPictures ? url => /\.(jpe?g|png|tga|webp)$/i.test(url) ? blankPicture : url
+    : texture ? url => /\.(jpe?g|png|tga)$/i.test(url) ? assets.textures + texture : url
+      : fromOwnFolder(assets.models + file.slice(0, file.lastIndexOf('/') + 1))
   manager.setURLModifier(url => modelAsset(resolve(url), gameAssets))
   return new FBXLoader(manager).loadAsync(`${assets.models}${file}`)
 }
@@ -249,8 +255,9 @@ function ownCopy(model) {
 }
 
 export async function loadFbx(params) {
-  const { file = 'model.fbx', texture, doubleSide, alphaTest, gameAssets } = params
-  const model = await parsedOnce(JSON.stringify([file, texture, gameAssets?.width]), () => parseFbx(file, texture, gameAssets))
+  const { file = 'model.fbx', texture, doubleSide, alphaTest, gameAssets, ownPictures = true } = params
+  const model = await parsedOnce(JSON.stringify([file, texture, gameAssets?.width, ownPictures]),
+    () => parseFbx(file, texture, gameAssets, ownPictures))
 
   // fix holes in model, in every material of a part that has several
   if (doubleSide) model.traverse(child => {
@@ -410,6 +417,7 @@ export const sharedClips = ({ prefix, clipStarts, forearmTwist }, names) =>
   * param.animDict is needed for separate fbx animations; param.clipStarts cuts some of them to begin later (`startClips`);
   * param.forearmTwist turns the forearms with the hands (`spreadTwist`); param.motionHips, the height of the hips of
   * the rig the shared motions were made for, in its own units, fits them to a body of other proportions (`scaleHips`)
+  * param.ownPictures false loads an FBX without the pictures it names, for a model every figure of which is dressed
   * param.size sometimes not working, so you must use 'scale'
 * returns a promise that resolves with the { mesh, animations }
 */

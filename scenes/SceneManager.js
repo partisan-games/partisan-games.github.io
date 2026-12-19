@@ -1,4 +1,5 @@
 import Spinner from '/ui/Spinner.js'
+import Haze from '/ui/Haze.js'
 import { gameClosing, gameOpening, gameOpened } from '/core/sharedCaches.js'
 import { gameAssetContext } from '/core/io/phoneAssets.js'
 
@@ -34,6 +35,10 @@ class SceneManager {
     this.spinner ??= new Spinner()
   }
 
+  initHaze() {
+    this.haze ??= new Haze()
+  }
+
   endScene() {
     const release = this.pendingReplay
     this.pendingReplay = null
@@ -48,6 +53,7 @@ class SceneManager {
   leave() {
     this.startId++
     this.spinner?.hide()
+    this.haze?.hide()
     this.endScene()
   }
 
@@ -80,6 +86,7 @@ class SceneManager {
       }
       if (showSpinner && presentAfter) presentAfter.then(showLoading)
       else if (showSpinner) showLoading()
+      this.haze?.hide()
       this.endScene()
       if (retained) this.pendingReplay = release
 
@@ -106,12 +113,27 @@ class SceneManager {
         scene.session.scope.add(release)
         this.pendingReplay = null
       }
-      await (retained ? scene.init(retained.assets) : scene.init())
-      release()
-      // a newer start ended this scene while init was still running; end what init set up after that
-      if (!isCurrent()) return scene.end()
-      gameOpened()
-      await scene.imagesLoaded()
+      const load = async() => {
+        await (retained ? scene.init(retained.assets) : scene.init())
+        release()
+        // a newer start ended this scene while init was still running; end what init set up after that
+        if (!isCurrent()) {
+          scene.end()
+          return false
+        }
+        gameOpened()
+        await scene.imagesLoaded()
+        return isCurrent() && this.scene === scene
+      }
+      const loaded = load()
+      // a game that lets the player choose while it loads shows its start screen at once; its Start waits for the load.
+      // The next mission of a paid game has no start screen, so the loading sign stays for it.
+      const early = scene.choiceWhileLoading && scene.hasStartScreen && !prepaid
+      if (early) {
+        scene.loaded = loaded
+        scene.loading = true
+        loaded.catch(() => {})
+      } else if (!await loaded) return
       loading = false
       if (!isCurrent() || this.scene !== scene) return
       onPrepared?.()
@@ -120,8 +142,32 @@ class SceneManager {
       scene.session.ready()
       scene.ui.loaded()
       scene.syncSounds?.()
+      let settled = false
+      if (early) {
+        this.spinner?.hide()
+        loaded.finally(() => {
+          settled = true
+        }).catch(() => {})
+      }
 
       await this.handleIntro()
+      if (early && scene.hazeWhileLoading && !settled && isCurrent() && this.scene === scene) {
+        this.initHaze()
+        this.haze.show()
+      }
+      if (early) {
+        // the start screen, shown at once, gets behind it the view init() begins with, then the world once that is in
+        const drawBehind = () => isCurrent() && this.scene === scene && scene.session.state === 'ready' && !scene.starting
+          && scene.draw()
+        if (scene.firstView) {
+          await scene.firstView
+          drawBehind()
+        }
+        if (!await loaded) return
+        scene.loading = false
+        drawBehind()
+        if (isCurrent()) this.haze?.clear()
+      }
     } catch (error) {
       if (!isCurrent()) return
       this.endScene()
@@ -131,6 +177,7 @@ class SceneManager {
       loading = false
       release()
       if (isCurrent()) this.spinner?.hide()
+      if (isCurrent() && this.haze?.visible) this.haze.hide()
     }
   }
 }

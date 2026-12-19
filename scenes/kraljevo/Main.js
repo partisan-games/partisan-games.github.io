@@ -26,6 +26,7 @@ import { healthBar, powerBar } from '/ui/components.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { tankControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
+import BurntOakSmoke from '/core3d/actor/nature/BurntOakSmoke.js'
 import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken, watchSandbagContacts } from './kraljevo.js'
 import { buildValleyFloor, createValleyFloor, groundHeight, layValley } from './valley.js'
 import { defenderFaces, defenders, throwClip } from './defenders.js'
@@ -86,26 +87,16 @@ export default class Tank3DScene extends Scene3D {
   }
 
   async init(retained) {
+    // the sky and the valley stand behind the choice before anything else loads
+    this.firstView = this.showValley(retained)
     // the tank, every man and the German guns fight from the start; the way in loads piece by piece
     await Promise.all([requestModels([...Object.values(tanks).map(({ model }) => model), ...Object.values(allies).map(({ model }) => model),
-      ...modelsOf(Object.values(defenders)), ...insurgentModels, ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
+      ...modelsOf(Object.values(defenders)), ...insurgentModels, ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]),
+    ammoReady, this.firstView])
     if (this.ui.ended) return
-    hemLight({ ...morning.hemisphere, scene: this.scene })
-    // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
-    this.sun = dirLight({ scene: this.scene, target: new Object3D(), ...morning.sun, area: kraljevo.sun.shadows, mapSize: 2048 })
-    this.sun.castShadow = !isTouchScreen
-    this.sun.shadow.normalBias = .035
-    this.sun.shadow.camera.far = 150
-    this.sun.shadow.camera.updateProjectionMatrix()
-    this.scene.add(this.sun.target)
-    // a misty October day: no one sees, and so no one fires, farther than the fog lets him (owner, 2026-11-30)
-    const sees = limitVisibility({ scene: this.scene, camera: this.camera, ...kraljevo.visibility })
 
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
-
-    this.valleyFloor = retained ?? createValleyFloor()
-    this.addMesh(this.valleyFloor.ground)
     this.trackGround = buildValleyFloor(this.physics, this.valleyFloor).trackGround
     this.trackMarks = new TrackMarks({ scene: this.scene })
     this.session.scope.add(() => this.trackMarks.end())
@@ -113,7 +104,8 @@ export default class Tank3DScene extends Scene3D {
     const lineBodies = lines.map(() => [])
     // the insurgents take each cover as soon as it stands
     const squad = new Squad({ lines: lineBodies, spots: [] })
-    const { gunVisuals, cover, wrecks, pieces, bags } = layKraljevo(this.physics, spot => squad.addSpot(spot))
+    const { gunVisuals, cover, wrecks, pieces, bags } = layKraljevo(this.physics,
+      spot => squad.addSpot(spot), tree => this.addToWorld(new BurntOakSmoke(tree)))
     this.session.scope.add(() => wrecks.forEach(wreck => wreck.end()))
     // a shot stops at the first bag, barricade or house in its way
     const obstacleAt = shotCover(cover)
@@ -122,15 +114,75 @@ export default class Tank3DScene extends Scene3D {
     this.distantPieces = await buildNear(pieces, { from: kraljevo.start, within: kraljevo.nearby, scope: this.session.scope })
     if (this.ui.ended) return
 
-    this.layout = { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags }
+    this.layout = { cover, gunVisuals, obstacleAt, sees: this.sees, squad, bags }
+    this.raiseFighters({ obstacleAt, sees: this.sees, squad, lineBodies })
+  }
+
+  /**
+   * Every fighter of the battle, who stands at his post from the start whichever tank the player takes: made while the
+   * player chooses, it is most of what the game prepares (owner). The Germans fire at the tanks once there (prepare).
+   */
+  raiseFighters({ obstacleAt, sees, squad, lineBodies }) {
+    this.enemies = []
+    // each holds his fire as a rifleman until the throw has loaded
+    this.grenadiers = []
+    // they fight on their own, line after line, and go no faster than the ground they clear lets them
+    const attackers = formation.map(({ description, x, z }) => {
+      // they run 6 m/s, as fast as a man can
+      const { body, model } = makeCharacter(description,
+        { x, z, speed: 3, targets: this.enemies, groundAt: groundHeight, obstacleAt })
+      this.addFighter(body, model)
+      return new Assault(body, { squad, enemies: this.enemies, sees })
+    })
+    this.controllers.push(...attackers)
+    this.comrades = attackers.map(({ body }) => body)
+    // the German riflemen fire at the insurgents, and at both tanks once they stand (prepare)
+    this.germanTargets = [...this.comrades]
+    // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
+    // stands: a squad with no line to take
+    const holding = new Squad({ lines: [], spots: [] })
+    const faced = defenderFaces()
+    lines.forEach((line, i) => {
+      for (const { arm, kind = arm, ...post } of line) {
+        const { body, model } = makeCharacter(faced(defenders[kind]),
+          { ...post, yaw: Math.PI / 2, targets: this.germanTargets, groundAt: groundHeight, obstacleAt })
+        this.controllers.push(new Assault(body, { squad: holding, enemies: this.germanTargets, sees }))
+        if (kind === 'grenadier') this.grenadiers.push({ body, model })
+        this.addFighter(body, model)
+        this.enemies.push(body)
+        lineBodies[i].push(body)
+      }
+    })
+    // the insurgents wait for the attack already behind their parapet
+    for (const attacker of attackers) attacker.takePosition()
+  }
+
+  /**
+   * The light, the fog and the valley floor under the sky, seen as the first tank's chase camera will see it: the
+   * first view, which needs only that tank's model.
+   */
+  async showValley(retained) {
+    hemLight({ ...morning.hemisphere, scene: this.scene })
+    // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
+    this.sun = dirLight({ scene: this.scene, target: new Object3D(), ...morning.sun, area: kraljevo.sun.shadows, mapSize: 2048 })
+    this.sun.castShadow = !isTouchScreen
+    this.sun.shadow.normalBias = .035
+    this.sun.shadow.camera.far = 150
+    this.sun.shadow.camera.updateProjectionMatrix()
+    this.scene.add(this.sun.target)
+    const { x, z } = kraljevo.start
+    const [aside, above, along] = kraljevo.sun.from
+    this.sun.target.position.set(x, groundHeight(x, z), z)
+    this.sun.position.set(x + aside, above, z + along)
+    // a misty October day: no one sees, and so no one fires, farther than the fog lets him (owner, 2026-11-30)
+    this.sees = limitVisibility({ scene: this.scene, camera: this.camera, ...kraljevo.visibility })
+    this.valleyFloor = retained ?? createValleyFloor()
+    this.addMesh(this.valleyFloor.ground)
     // the choice screen looks down the approach as the first tank's chase camera will, so the game begins on the same
     // view (owner)
+    await requestModels([tanks[tankChoices[0]].model])
+    if (this.ui.ended) return
     placeChase(this.camera, { position: tankStart, quaternion: new Quaternion() }, chaseView(tankSize(tankChoices[0])))
-    const { x, z } = kraljevo.start
-    const y = groundHeight(x, z)
-    const [aside, above, along] = kraljevo.sun.from
-    this.sun.target.position.set(x, y, z)
-    this.sun.position.set(x + aside, above, z + along)
   }
 
   handleClick(e) {
@@ -139,10 +191,10 @@ export default class Tank3DScene extends Scene3D {
 
   /**
    * Puts the tank the player chose at the start and the other beside it as an ally (history: the platoon of two), and
-   * every fighter of the battle, which fights the tanks from the start.
+   * the German guns and fighters fight both from the start.
    */
   async prepare(choice) {
-    const { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags } = this.layout
+    const { cover, gunVisuals, obstacleAt, sees, squad, bags } = this.layout
     // a tank has no jump, so it fires on Space and brakes by driving back
     this.player = new Tank({ kind: choice, world: this.physics, camera: this.camera, pos: tankStart, attackKey: 'Space' })
     this.session.scope.add(watchSandbagContacts(this.physics, this.player.body, bags, cover, at => squad.removeSpot(at)))
@@ -174,44 +226,14 @@ export default class Tank3DScene extends Scene3D {
       this.add(gun, new EnemyGunModel(gun, gunVisuals[i]))
       return gun
     })
-    this.enemies = []
-    // each holds his fire as a rifleman until the throw has loaded
-    this.grenadiers = []
     this.armGrenadiers = () => this.grenadiers.forEach(({ body, model }) => this.arm(body, model, armored, obstacleAt))
-    // they fight on their own, line after line, and go no faster than the ground they clear lets them
-    const attackers = formation.map(({ description, x, z }) => {
-      // they run 6 m/s, as fast as a man can
-      const { body, model } = makeCharacter(description,
-        { x, z, speed: 3, targets: this.enemies, groundAt: groundHeight, obstacleAt })
-      this.addFighter(body, model)
-      return new Assault(body, { squad, enemies: this.enemies, sees })
-    })
-    this.controllers.push(...attackers)
-    this.comrades = attackers.map(({ body }) => body)
     const ally = allies[tankChoices.find(kind => kind !== choice)]
     this.ally = new EnemyTank({ mesh: loadedModel(ally.model).clone(), path: kraljevo.ally.path, target: this.guns[0],
       solids: cover, clock: this.session.clock, groundAt: groundHeight, canSee: sees })
     if (ally.army) wearMarkings(this.ally.mesh, ally.model.file, ally.army)
     this.add(this.ally, new EnemyTankModel(this.ally, { partMotion: ally.partMotion }))
     // the German riflemen fire at both tanks too, which their bullets do not harm
-    const germanTargets = [tank, meshTarget(this.ally.mesh, { alive: () => this.ally.alive }), ...this.comrades]
-    // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
-    // stands: a squad with no line to take
-    const holding = new Squad({ lines: [], spots: [] })
-    const faced = defenderFaces()
-    lines.forEach((line, i) => {
-      for (const { arm, kind = arm, ...post } of line) {
-        const { body, model } = makeCharacter(faced(defenders[kind]),
-          { ...post, yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
-        this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets, sees }))
-        if (kind === 'grenadier') this.grenadiers.push({ body, model })
-        this.addFighter(body, model)
-        this.enemies.push(body)
-        lineBodies[i].push(body)
-      }
-    })
-    // the insurgents wait for the attack already behind their parapet
-    for (const attacker of attackers) attacker.takePosition()
+    this.germanTargets.unshift(tank, meshTarget(this.ally.mesh, { alive: () => this.ally.alive }))
     // its shells are laid on the ground, not on the trees and wrecks of the fields
     this.tankGun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
       groundAt: groundHeight })

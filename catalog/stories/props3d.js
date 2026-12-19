@@ -21,6 +21,7 @@ import TownHouse, * as townHouseModule from '/core3d/actor/buildings/TownHouse.j
 import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/WarDebris.js'
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
+import BurntOakSmoke from '/core3d/actor/nature/BurntOakSmoke.js'
 import * as horseModule from '/core3d/actor/animals/Horse.js'
 import HorseCart, * as horseCartModule from '/core3d/actor/animals/HorseCart.js'
 import HorseModel from '/core3d/actor/animals/HorseModel.js'
@@ -63,7 +64,7 @@ const camp = [
 }))
 
 const church = {
-  id: 'drvar-crkva', name: 'Crkva', block: churchModule, stage: Stage3D,
+  id: churchModule.churchModel.catalogId, name: 'Crkva', model: churchModule.churchModel, block: churchModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Građevine'],
   create: async stage => {
     await requestModels(churchModule.models)
@@ -75,6 +76,7 @@ const church = {
 
 const milutin = {
   id: 'kraljevo-milutin', name: 'Spomenik ratnicima', block: monumentModule, stage: Stage3D,
+  model: monumentModule.monument,
   catalogGroup: ['Scenografija', 'Spomenici'],
   create: async stage => {
     await requestModels(monumentModule.models)
@@ -188,7 +190,7 @@ const facadeHouse = {
 /** The houses and ruins of a small town, each alone. */
 const townRuins = ['ruins-building', 'ruined-building']
 const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) => ({
-  id: `grad-${kind}`, name, block: townHouseModule, stage: Stage3D,
+  id: `grad-${kind}`, name, model: townHouseModule.modelOf(kind), block: townHouseModule, stage: Stage3D,
   catalogGroup: ['Scenografija', townRuins.includes(kind) ? 'Ruine' : 'Kuće grada'],
   create: async stage => {
     await requestModels([townHouseModule.modelOf(kind)])
@@ -202,7 +204,7 @@ const debrisGroups = { truck: vehicleGroup('truck'), 'henschel-33': vehicleGroup
 
 /** What the war leaves on the ground, each alone. */
 const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model }]) => ({
-  id: `rat-${kind}`, name, block: warDebrisModule, stage: Stage3D,
+  id: `rat-${kind}`, name, model, block: warDebrisModule, stage: Stage3D,
   catalogGroup: model.file.startsWith('vehicle/') ? debrisGroups[kind] ?? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
   create: async stage => {
     await requestModels([model])
@@ -227,15 +229,39 @@ const firShade = { id: 'shade', name: 'Nijansa', choices: [
     .map(([id, name, h, l]) => ({ id, name, value: treeModule.shadeOf(h, l) })),
 ] }
 
+/** The burnt oak shown just after a hit, with smoke rising from the split in the trunk. */
+class BurntOakPreview extends Tree {
+  states = ['idle', 'hit']
+  state = 'idle'
+
+  constructor() {
+    super('burnt-oak')
+    this.smoke = new BurntOakSmoke(this.mesh)
+  }
+
+  setState(state) {
+    this.state = state
+    if (state === 'idle') this.smoke.clear()
+  }
+
+  update(dt) {
+    if (this.state === 'hit') this.smoke.update(dt)
+  }
+
+  end() {
+    this.smoke.end()
+  }
+}
+
 /** The trees of the countryside, each alone. */
 const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => ({
-  id: `drvo-${kind}`, name, block: treeModule,
+  id: `drvo-${kind}`, name, model, block: treeModule,
   stage: Stage3D, secondBand: conifers.has(kind),
   catalogGroup: ['Scenografija', 'Drveće'],
   ...kind === 'lowpoly-fir' && { lookOptions: [firShade] },
   create: async(stage, way, look, weapon, { shade } = {}) => {
     await requestModels([model])
-    const block = new Tree(kind, { shade })
+    const block = kind === 'burnt-oak' ? new BurntOakPreview() : new Tree(kind, { shade })
     stage.add(block)
     return block
   },

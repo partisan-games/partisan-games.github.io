@@ -16,7 +16,7 @@ export const townHouses = {
   building: { name: 'Zgrada', height: 10, obj: true },
   'kraljevo-court': { name: 'Sud u Kraljevu', height: 10, obj: true },
   apartment: { name: 'Stambena zgrada', height: 13 },
-  'european-building': { name: 'Gradska zgrada', height: 13 },
+  'european-building': { name: 'Gradska zgrada', height: 13, format: 'glb', catalogId: 'grad-european-building' },
   cabin: { name: 'Brvnara', height: 5 },
   'ruins-building': { name: 'Ruševina zgrade', height: 9, alphaTest: .5 },
   'ruined-building': { name: 'Porušena kuća', height: 6 },
@@ -24,11 +24,11 @@ export const townHouses = {
 
 /** What to load for one `kind` of `townHouses`. */
 export function modelOf(kind) {
-  const { height, obj, alphaTest } = townHouses[kind]
+  const { height, obj, format = obj ? 'obj' : 'fbx', alphaTest, catalogId } = townHouses[kind]
   const path = `building/town/${kind}/${kind}`
   // its pictures are pixel art (AR-51), drawn sharp
-  const model = { file: `${path}.${obj ? 'obj' : 'fbx'}`, size: height, fitVisible: true, receiveShadow: true,
-    pixelated: true, ...alphaTest && { alphaTest } }
+  const model = { file: `${path}.${format}`, size: height, fitVisible: true, receiveShadow: true,
+    pixelated: true, ...alphaTest && { alphaTest }, ...catalogId && { catalogId } }
   return obj ? { ...model, mtl: `${path}.mtl` } : model
 }
 

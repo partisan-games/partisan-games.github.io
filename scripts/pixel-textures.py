@@ -25,10 +25,10 @@ PICTURES = {'terrain/beton.gif': 8, 'terrain/concrete.jpg': 8, 'walls/concrete_w
             'walls/stone-wall.jpg': 12}
 OWN_PICTURES = {'building/factory/factory_tex.webp': 14, 'building/crveni-krst/materials.webp': 16,
                 'vehicle/truck/henschel-33/44a06d37-fadd-4986-8b9e-99761cd7bbf1.webp': 16,
-                'item/barrel/None_baseColor.webp': 10, 'item/first-aid-kit/texture.webp': 10}
+                'item/first-aid-kit/texture.webp': 10}
 # the town's houses, each folder's pictures in as many colours
 OWN_FOLDERS = {f'building/town/{house}': 12 for house in (
-    'european-building', 'apartment', 'building', 'cornershop', 'storey-house', 'simple-house', 'common-house', 'house',
+    'apartment', 'building', 'cornershop', 'storey-house', 'simple-house', 'common-house', 'house',
     'rock-house', 'cabin', 'old-house', 'kraljevo-court', 'ruins-building', 'ruined-building')}
 
 

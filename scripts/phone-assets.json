@@ -106,7 +106,6 @@
   },
   {
     "files": [
-      "models/building/drvar-church/church.glb",
       "models/aircraft/ju52/model.glb",
       "models/nature/trees/oak.glb",
       "models/vehicle/truck/opel-blitz/model.glb"

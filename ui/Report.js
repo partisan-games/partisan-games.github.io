@@ -169,6 +169,9 @@ const mutedKey = 'reportMuted'
 /** The most characters of a report: a longer one stretches its paper down and the start screen grows too tall (owner). */
 export const maxReportLength = 188
 
+/** The strokes of the line under the heading per letter typed: one key struck fast over and over (owner). */
+const underlineStrokes = 2
+
 export default class Report {
   constructor({ text = 'Destroy all enemy aircraft.', containerId, container = document.getElementById(containerId) } = {}) {
     if (!container) throw new Error('Report requires its start-screen container')
@@ -252,12 +255,20 @@ export default class Report {
 
   typeNext = () => {
     const step = this.characters[this.i++]
-    if (step?.underline) step.underline.classList.add('report-underlined')
+    if (step?.underline) this.underline(step)
     else if (step) step.style.visibility = 'visible'
     // a report shorter than its text, as on a phone, follows the typing
     const report = this.p.parentNode
     report.scrollTop = report.scrollHeight
     if (this.i >= this.characters.length) this.stop()
+  }
+
+  /** The line under the heading, `underlineStrokes` at a time, its typing heard as fast; then the text at its pace. */
+  underline(step) {
+    step.underline.classList.add('report-underlined')
+    for (let stroke = 1; stroke < underlineStrokes && this.characters[this.i]?.underline; stroke++)
+      this.characters[this.i++].underline.classList.add('report-underlined')
+    this.audio.pitch = this.characters[this.i]?.underline ? underlineStrokes : 1
   }
 
   stop() {

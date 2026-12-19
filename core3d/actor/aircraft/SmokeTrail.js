@@ -25,8 +25,9 @@ function nearCamera(puff, camera) {
 
 /** Puffs given off at a point of a plane, left behind in its `parent` as it flies on, as smoke trails in the air. */
 export default class SmokeTrail {
-  constructor(parent, scale = 1) {
+  constructor(parent, scale = 1, options = {}) {
     Object.assign(this, { parent, scale })
+    this.settings = { ...smokeTrail, ...options }
     this.texture = new THREE.TextureLoader().load(`${assets.textures}particles/smoke.png`)
     this.puffs = []
     this.wait = 0
@@ -40,7 +41,7 @@ export default class SmokeTrail {
     for (const puff of this.puffs) this.age(puff, dt)
     const from = this.last ?? point
     this.wait -= dt
-    for (; this.wait <= 0; this.wait += smokeTrail.every) {
+    for (; this.wait <= 0; this.wait += this.settings.every) {
       const late = dt ? Math.min(1, -this.wait / dt) : 0
       this.age(this.puff(along.lerpVectors(point, from, late), harm), -this.wait)
     }
@@ -49,13 +50,14 @@ export default class SmokeTrail {
   }
 
   puff(point, harm) {
+    const { life, opacity, clear } = this.settings
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.texture, transparent: true, depthWrite: false,
       color: light.clone().lerp(dark, harm) }))
     sprite.position.copy(point)
     // each turned its own way, so the puffs do not look stamped
     sprite.material.rotation = Math.random() * Math.PI * 2
-    Object.assign(sprite.userData, { age: 0, life: lerp(smokeTrail.life, harm), opacity: lerp(smokeTrail.opacity, harm),
-      clear: smokeTrail.clear * this.scale })
+    Object.assign(sprite.userData, { age: 0, life: lerp(life, harm), opacity: lerp(opacity, harm),
+      clear: clear * this.scale })
     sprite.onBeforeRender = (renderer, scene, camera) => nearCamera(sprite, camera)
     this.parent.add(sprite)
     this.puffs.push(sprite)
@@ -64,11 +66,12 @@ export default class SmokeTrail {
   }
 
   age(sprite, dt) {
+    const { rise, startSize, endSize } = this.settings
     const { userData } = sprite
     userData.age += dt
     const done = Math.min(1, userData.age / userData.life)
-    sprite.position.y += smokeTrail.rise * dt
-    sprite.scale.setScalar(this.scale * lerp([smokeTrail.startSize, smokeTrail.endSize], Math.sqrt(done)))
+    sprite.position.y += rise * dt
+    sprite.scale.setScalar(this.scale * lerp([startSize, endSize], Math.sqrt(done)))
     userData.shown = userData.opacity * (1 - done)
     sprite.material.opacity = userData.shown
   }

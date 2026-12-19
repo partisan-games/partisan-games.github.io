@@ -53,12 +53,13 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
       const paths = enemies.map(body => {
         const { model } = fighterViews.find(view => view.model.body === body)
         const { material } = model.mesh.getObjectByProperty('isSkinnedMesh', true)
-        return [material].flat().find(each => each.name === 'mat_0-1507eda0.jpg')?.map?.image?.src
+        const cloth = [material].flat().find(each => each.name === 'mat_0-1507eda0.jpg')
+        return (cloth?.uniforms?.germanFace.value ?? cloth?.map)?.image?.src
       })
       return paths.every(Boolean) && paths.map(path => new URL(path).pathname.split('/').pop())
     })
     const faceOrder = await faces.jsonValue()
-    const faceFiles = ['lice-uglasto.webp', 'lice-usko.webp', 'lice-starije.webp', 'uniform.webp', 'uniform-face-1943.webp']
+    const faceFiles = ['angular.webp', 'narrow.webp', 'older.webp', 'uniform.webp', 'young-1943.webp']
     expect(faceOrder).toEqual(Array.from({ length: 30 }, (_, index) => faceFiles[index % faceFiles.length]))
 
     const result = await page.evaluate(() => {

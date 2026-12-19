@@ -147,6 +147,21 @@ export default class Scene {
     return false
   }
 
+  /**
+   * Whether the start screen shows while init() still loads, in place of the loading sign, so the player reads it and
+   * chooses meanwhile (owner); the Start then waits for `loaded`, the load SceneManager gives the scene, and the world
+   * is drawn behind the screen once it is in. `firstView`, a promise init() may set at its start, is drawn before it.
+   * A game whose introduction needs its loaded world, such as a film, says no.
+   */
+  get choiceWhileLoading() {
+    return true
+  }
+
+  /** Whether smoke hides the world behind the start screen while it loads: a 3D world, which stands empty till then (owner). */
+  get hazeWhileLoading() {
+    return false
+  }
+
   /** A click anywhere on the page, for games that react to it; the start and pause screens handle their own buttons. */
   handleClick() {}
 
@@ -160,7 +175,8 @@ export default class Scene {
    * every frame is, at the scale of the screen. A game that plays a picture first shows the start screen at its end.
    */
   introduce() {
-    this.draw()
+    // a game still loading behind its start screen is drawn once it has loaded (SceneManager)
+    if (!this.loading) this.draw()
     this.ui.renderStartScreen()
   }
 
@@ -186,6 +202,8 @@ export default class Scene {
     try {
       await this.ui.showPreparing(choice)
       if (this.ui.ended) return
+      // a game that lets the player choose while it loads goes on once it has loaded (SceneManager)
+      if (this.loaded && !await this.loaded.then(Boolean, () => false) || this.ui.ended) return
       await this.prepare(choice)
       if (this.ui.ended) return
       await this.readyFirstFrame()

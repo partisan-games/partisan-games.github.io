@@ -236,6 +236,26 @@ test('a puff of smoke fades away as the camera nears it, and not out of its way'
   assert.ok(sprite.material.opacity < sprite.userData.shown / 10, 'all but gone by the lens')
 })
 
+test('stationary smoke rises vertically as its puffs grow and fade', () => {
+  const scene = new THREE.Scene()
+  const smoke = new SmokeTrail(scene, 1, {
+    every: 1, rise: 2, startSize: .2, endSize: 1.5, life: [2, 2], opacity: [.4, .4],
+  })
+  const source = new THREE.Vector3()
+  smoke.update(0, source, 0)
+  const [puff] = smoke.puffs
+  assert.equal(puff.scale.x, .2)
+  smoke.update(.5, source, 0)
+  assert.equal(smoke.puffs.length, 1)
+  assert.deepEqual(puff.position.toArray(), [0, 1, 0])
+  assert.ok(puff.scale.x > .2)
+  assert.ok(puff.material.opacity < .4)
+  smoke.update(2, source, 0)
+  assert.equal(puff.parent, null)
+  smoke.dispose()
+  assert.equal(scene.children.length, 0)
+})
+
 test('a plane flown with a throttle sounds louder and higher as it opens it', () => {
   createPageElements()
   const body = new FreePlane({ size: { length: 9, height: 3, width: 10 }, y: 300 })

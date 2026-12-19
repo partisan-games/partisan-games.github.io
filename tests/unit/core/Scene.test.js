@@ -567,6 +567,56 @@ test('a chosen picture shows the loading sign on the screen before preparing its
   assert.equal(scene.session.state, 'running')
 })
 
+test('a choice made while the game still loads is prepared, paid for and started once, after the load', async t => {
+  const frames = installFakeFrames()
+  const { admission } = await import('/core/io/admission.js')
+  const charge = t.mock.method(admission, 'charge', async() => ({ day: 'today' }))
+  const scene = new Scene({ canvas: document.createElement('canvas'), goal: 'Start' })
+  t.after(() => scene.end())
+  let finishLoad
+  scene.loaded = new Promise(resolve => {
+    finishLoad = resolve
+  })
+  scene.session.ready()
+  scene.introduce()
+  const steps = []
+  scene.prepare = async choice => steps.push(choice)
+
+  const playing = scene.play('tank')
+  scene.play('car')
+  frames.step()
+  frames.step()
+  await new Promise(resolve => {
+    setTimeout(resolve)
+  })
+  assert.deepEqual(steps, [], 'the choice waits for the load')
+  assert.equal(charge.mock.callCount(), 0)
+  finishLoad(true)
+  await playing
+  assert.deepEqual(steps, ['tank'])
+  assert.equal(charge.mock.callCount(), 1)
+  assert.equal(scene.session.state, 'running')
+})
+
+test('a choice made while the game loads costs nothing when the game is left or fails to load', async t => {
+  const frames = installFakeFrames()
+  const { admission } = await import('/core/io/admission.js')
+  const charge = t.mock.method(admission, 'charge', async() => ({ day: 'today' }))
+  for (const load of [Promise.resolve(false), Promise.reject(new Error('model'))]) {
+    const scene = new Scene({ canvas: document.createElement('canvas'), goal: 'Start' })
+    scene.loaded = load
+    scene.session.ready()
+    scene.introduce()
+    const prepare = t.mock.fn()
+    scene.prepare = prepare
+    await painted(frames, scene.play('tank'))
+    assert.equal(prepare.mock.callCount(), 0)
+    assert.notEqual(scene.session.state, 'running')
+    scene.end()
+  }
+  assert.equal(charge.mock.callCount(), 0)
+})
+
 test('the first frame of what was chosen is readied after it is prepared and before the game starts', async t => {
   const frames = installFakeFrames()
   class FreeScene extends Scene {

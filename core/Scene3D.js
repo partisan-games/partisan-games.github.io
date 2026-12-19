@@ -42,6 +42,11 @@ const rendererFor = canvas => {
 }
 
 export default class Scene3D extends Scene {
+  // a phone's start screen covers nearly all of it, so the smoke would only spend its battery there (owner)
+  get hazeWhileLoading() {
+    return !isHandheld
+  }
+
   constructor({
     canvas = document.getElementById('canvas-3d'),
     canvasWidth = window.innerWidth,

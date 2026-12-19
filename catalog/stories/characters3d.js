@@ -441,8 +441,8 @@ function withPartisanAccessories(story, without = []) {
  * clothes draw it (`capLook`), as Peko's in pixel art; or a figure's own modelled cap, without one; moved and sized by
  * hand to try how it sits (owner, 2026-12-02).
  */
-const capTuning = look => ({
-  id: 'kapa', name: 'Kapa', accessory: 'kapa',
+const capTuning = (look, { id = 'kapa', name = 'Kapa' } = {}) => ({
+  id, name, accessory: id,
   controls: [
     ...look ? [{ key: 'look', value: look, options: capLooks.map(({ id, name }) => ({ value: id, name })) }] : [],
     { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
@@ -454,7 +454,7 @@ const capTuning = look => ({
   ],
   apply(stage, values) {
     const cap = stage.scene.getObjectByName(wornCapName)
-    if (!cap) return
+    if (!cap || id !== 'kapa' && cap.userData.accessory !== id) return
     const own = values.look === look && cap.userData.worn.mesh.userData.capLook
     tuneWornCap(cap, { ...values, ...own && { look: own }, tilt: values.tilt * Math.PI / 180 })
   },
@@ -730,14 +730,16 @@ const ww2Stories = [
       createHeavyInfantry(stage, subaraModule, dressOf('chetnikGunner', lookId, choices)),
   },
   {
-    ...bookStory('cetnik-lowpoly-3d', 'Strelac', chetnikLowpolyModule, 'chetnikLowpoly'), uniform: lookBook.chetnikLowpoly.uniform,
-    // each look its own model
-    async create(stage, way, lookId) {
-      const { model } = figureOf('chetnikLowpoly', lookId)
-      const description = { ...chetnikLowpolyModule.description, model }
-      await requestModels(soldierModels(stage, [model, description.twoHandedWeapon], description))
-      const { body, model: view } = makeCharacter(soldierOf(stage, description))
-      stage.add(body, view)
+    ...characterStory('cetnik-lowpoly-3d', 'Strelac', chetnikLowpolyModule), uniform: lookBook.chetnikLowpoly.uniform,
+    model: chetnikLowpolyModule.meshModel,
+    accessories: [chetnikLowpolyModule.subara, chetnikLowpolyModule.sajkaca],
+    tuning: [gunTuning, capTuning(undefined, chetnikLowpolyModule.subara), capTuning(undefined, chetnikLowpolyModule.sajkaca)],
+    async create(stage) {
+      const { description, models, subara } = chetnikLowpolyModule
+      await requestModels(soldierModels(stage, models, description))
+      const { body, model } = makeCharacter(soldierOf(stage, description))
+      wearAccessory(model.mesh, subara)
+      stage.add(body, model)
       return body
     },
   },

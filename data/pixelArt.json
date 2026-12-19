@@ -61,11 +61,6 @@
    "hangar": "models/building/airfield/t2-hangar/art-source/hangar.webp"
   },
   "models/building/crveni-krst/materials.webp": "models/building/crveni-krst/art-source/materials.webp",
-  "models/building/drvar-church/church.glb": {
-   "foundation": "models/building/drvar-church/art-source/church-stone.jpg",
-   "stone": "models/building/drvar-church/art-source/church-stone.jpg",
-   "trim": "models/building/drvar-church/art-source/church-stone.jpg"
-  },
   "models/building/factory/factory_tex.webp": "models/building/factory/art-source/factory_tex.webp",
   "models/building/monument/milutin.glb": {
    "Material_10": "models/building/monument/art-source/milutin-material-10.jpg",
@@ -120,7 +115,6 @@
   "models/building/town/cabin/pine_yellow.webp": "models/building/town/cabin/art-source/pine_yellow.webp",
   "models/building/town/common-house/house_tex.webp": "models/building/town/common-house/art-source/house_tex.webp",
   "models/building/town/cornershop/cornershop_texture.webp": "models/building/town/cornershop/art-source/cornershop_texture.webp",
-  "models/building/town/european-building/Material.webp": "models/building/town/european-building/art-source/Material.webp",
   "models/building/town/house/house_diff.webp": "models/building/town/house/art-source/house_diff.webp",
   "models/building/town/kraljevo-court/facade.webp": "models/building/town/kraljevo-court/art-source/facade.webp",
   "models/building/town/old-house/66.webp": "models/building/town/old-house/art-source/66.webp",
@@ -147,7 +141,9 @@
    "001-1": "models/item/ammunition-box/art-source/001-1.webp",
    "002-latches_removed": "models/item/ammunition-box/art-source/002-latches-removed.webp"
   },
-  "models/item/barrel/None_baseColor.webp": "models/item/barrel/art-source/None_baseColor.webp",
+  "models/item/barrel/model.glb": {
+   "None": "models/item/barrel/art-source/None_baseColor.webp"
+  },
   "models/item/first-aid-kit/texture.webp": "models/item/first-aid-kit/art-source/texture.webp",
   "models/nature/trees/broadleaf/model.glb": {
    "tree2": "models/nature/trees/broadleaf/art-source/tree2.webp"

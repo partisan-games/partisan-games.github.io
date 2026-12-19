@@ -66,7 +66,7 @@ Test stoji u podfolderu kao kod koji proverava: `core`, `core3d`, `ui`, `catalog
 
 ## Smoke i probe
 
-[Smoke](../tests/smoke/) proverava curenje pri smeni igara, pripremljeni art i druge stvari koje traže pravi browser; nije prolaz kroz svaku partiju. Poznate nedostajuće teksture vodi [known-issues](../tests/smoke/known-issues.js). Kad se iz igre ukloni ili zameni oruđe, crtež ili dugme, pretražiti i `tests/smoke` po imenu fajla i selektoru, jer se smoke ne pokreće sa unit testovima.
+[Smoke](../tests/smoke/) proverava curenje pri smeni igara, učitavanje, ponovnu partiju i druge tokove koje traže pravi browser, ne izgled pojedinih sličica ili piksela, koji pod opterećenjem nasumično pada (vlasnik); nije prolaz kroz svaku partiju. Poznate nedostajuće teksture vodi [known-issues](../tests/smoke/known-issues.js). Kad se iz igre ukloni ili zameni oruđe, crtež ili dugme, pretražiti i `tests/smoke` po imenu fajla i selektoru, jer se smoke ne pokreće sa unit testovima.
 
 Broj šejdera nije mera curenja: deljeni renderer ih čuva i prevodi materijal tek kad model prvi put uđe u kadar. Curenje pokazuju teksture i baferi.
 

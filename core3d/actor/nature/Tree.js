@@ -13,7 +13,7 @@ export const trees = {
   'lowpoly-fir': { name: 'Jela low poly', model: { file: 'nature/trees/lowpoly-fir/model.glb', size: 12, fitVisible: true, mergeStill: true } },
   'painted-pine': { name: 'Jelka', model: { file: 'nature/trees/painted-pine/model.glb', size: 12, fitVisible: true, mergeStill: true } },
   'painted-broadleaf': { name: 'Slikano listopadno drvo', model: { file: 'nature/trees/painted-broadleaf/model.glb', size: 9, fitVisible: true, mergeStill: true } },
-  'willow-15': { name: 'Vitka vrba', model: { file: 'nature/trees/willow-15/model.glb', scale: 1, mergeStill: true } },
+  'willow-15': { name: 'Vitka vrba', model: { file: 'nature/trees/willow-15/model.glb', catalogId: 'drvo-willow-15', scale: 1, mergeStill: true } },
   'willow-04': { name: 'Niska vrba', model: { file: 'nature/trees/willow-04/model.glb', scale: 1, mergeStill: true } },
   'willow-06': { name: 'Visoka vrba', model: { file: 'nature/trees/willow-06/model.glb', scale: 1, mergeStill: true } },
   'willow-11': { name: 'Razgranata vrba', model: { file: 'nature/trees/willow-11/model.glb', scale: 1, mergeStill: true } },

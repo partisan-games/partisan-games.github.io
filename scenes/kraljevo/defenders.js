@@ -1,4 +1,4 @@
-import { catalogueFaces, dressOf, grenadier, youngFaces } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
+import { faces as lowpolyFaces, dressOf, grenadier } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
 import { description as machineGun } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as officer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import { description as ss } from '/core3d/actor/derived/ww2/SSSoldier.js'
@@ -20,7 +20,7 @@ export const throwClip = grenadier.animDict.throw
 // The field uniform fits the low-poly mesh. Reuse the SS collar patches on it in place of the army's badges.
 const ssUniform = { insignia: { ...prinzEugen.insignia, breast: '', leftCollar: 'insignia/plain-collar-patch.webp' } }
 const officerUniform = { insignia: { ...ssUniform.insignia, leftCollar: 'insignia/officer-collar-patch.webp' } }
-const faces = [...catalogueFaces.map(({ value }) => value.feldgrau), undefined, youngFaces.feldgrau]
+const faces = [lowpolyFaces.angular, lowpolyFaces.narrow, lowpolyFaces.older, undefined, lowpolyFaces.young]
 const facesFor = unit => faces.map(face => dressOf({ unit, face }))
 const armyFaces = facesFor()
 const ssFaces = facesFor(ssUniform)

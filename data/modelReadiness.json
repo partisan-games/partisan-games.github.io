@@ -613,7 +613,7 @@
     "renault-r35": [
       {
         "file": "tank/renault-r35/model.glb",
-        "triangles": 5922,
+        "triangles": 3954,
         "enemyReady": true
       }
     ],

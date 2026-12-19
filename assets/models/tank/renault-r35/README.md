@@ -4,4 +4,4 @@
 
 Oznake su dodaci u [markings.json](../../../../data/markings.json), na kupoli jer je bok trupa preuzak: nemački krstovi pri učitavanju, a katalog nudi i partizanske zvezde, ustaničke i četničke ([oznake](../../../../pages/oznake.html)); u Kraljevu nosi partizanske, po [istoriji](../../../../scenes/kraljevo/README.md#siege-of-kraljevo).
 
-Smanjen je [skriptom](../../../../scripts/glb-decimate.py) sa 8.736 na 5.922 trougla, samo u materijalima `track` (5.876 → 3.400, `--texels 1 --shading 3 --tolerance .03`) i `belt` (936 → 598); trup i kupola ostaju celi, jer im svako smanjenje lomi masku topa i kupolu. Na 3.150 trouglova u `track` opruge vešanja gube navoje.
+Model ima 3.954 trougla u 49.020 B, a sa podrazumevanim oznakama u [katalogu](../../../../pages/catalog.html#3d/tenkovi/tenkovi/renault-r35) 3.992 trougla. Dvadeset pokretnih točkova deli četiri mreže, a vešanje je nepokretno. Pogonski i zatezni točkovi dele crtež sa šest krakova u ugrađenom WebP atlasu od 256 × 128 px.

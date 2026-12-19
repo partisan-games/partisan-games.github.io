@@ -144,7 +144,8 @@ function shiftCap(cap, { size = 1, up = 0, forward = 0, aside = 0, tilt = 0 } = 
     .add(new Vector3(aside, up, forward).multiplyScalar(metre))
   cap.quaternion.copy(quaternion).premultiply(turn)
   cap.scale.copy(scale).multiplyScalar(size)
-  for (const skin of mesh.getObjectsByProperty('isSkinnedMesh', true)) tuckUnderCap(skin, cap)
+  if (cap.userData.worn.seat.tuck !== false)
+    for (const skin of mesh.getObjectsByProperty('isSkinnedMesh', true)) tuckUnderCap(skin, cap)
 }
 
 /** The points of the open edge of the shell `geometry`, its rim: those of the edges that only one triangle has. */

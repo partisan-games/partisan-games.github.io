@@ -30,7 +30,7 @@ for (const device of [
       await context.close()
     }
   })
-test('Drvar loads the smaller church and Ju 52 on a phone', async({ browser, baseURL }) => {
+test('Drvar loads the shared church and mobile Ju 52 on a phone', async({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width: 640, height: 360 }, hasTouch: true, isMobile: true })
   try {
     const page = await context.newPage()
@@ -43,7 +43,7 @@ test('Drvar loads the smaller church and Ju 52 on a phone', async({ browser, bas
     await page.goto(`${baseURL}/#drvar`)
     await expect(page.locator('#start-screen input[type="image"]').first()).toBeVisible({ timeout: 15_000 })
     await expect.poll(() => [...models].sort()).toEqual([
-      ['church-256-phone.glb', 200],
+      ['church.glb', 200],
       ['model-256-phone.glb', 200],
     ])
   } finally {

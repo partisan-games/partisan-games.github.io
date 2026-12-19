@@ -86,19 +86,13 @@ const germanLowpoly = {
   uniform: jaegerGefreiter,
   looks: [
     // his pixel art cloth in the Wehrmacht's standard feldgrau, RAL 6006, the first he is seen in (owner, 2026-12-03)
-    { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter, dressOf: ({ face, ...choices }) =>
-      lowpolyModule.dressOf({ ...choices, face: face?.feldgrau }) },
+    { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter, dressOf: lowpolyModule.dressOf },
     { id: 'maskirna', name: 'Maskirna', uniform: jaegerSplinter,
-      dressOf: ({ face }) => face?.splinterDress ?? lowpolyModule.splinterDress },
+      dressOf: ({ face }) => lowpolyModule.splinterDressOf(face) },
     { id: 'zimska', name: 'Zimska', uniform: jaegerSnow,
-      dressOf: ({ face }) => face?.snowDress ?? lowpolyModule.snowDress },
+      dressOf: ({ face }) => lowpolyModule.snowDressOf(face) },
   ].map(on(lowpolyModule.description)),
-  options: [jaegerUnits, faceOption([
-    { id: 'prvobitno', name: 'Prvobitno' },
-    { id: 'mladji', name: 'Mlađi', value: { feldgrau: lowpolyModule.youngFaces.feldgrau,
-      splinterDress: lowpolyModule.youngSplinterDress, snowDress: lowpolyModule.youngSnowDress } },
-    ...lowpolyModule.catalogueFaces,
-  ])],
+  options: [jaegerUnits, faceOption([{ id: 'prvobitno', name: 'Prvobitno' }, ...lowpolyModule.catalogueFaces])],
 }
 
 /**

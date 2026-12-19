@@ -1,6 +1,6 @@
 import { loadedModel } from '/core3d/assets/models.js'
 
-const monument = { file: 'building/monument/milutin.glb', scale: 1, receiveShadow: true }
+export const monument = { file: 'building/monument/milutin.glb', catalogId: 'kraljevo-milutin', scale: 1, receiveShadow: true }
 
 export const models = [monument]
 

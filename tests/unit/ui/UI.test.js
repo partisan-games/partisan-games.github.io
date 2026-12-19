@@ -208,10 +208,13 @@ test('a report underlines its heading only once the heading is typed, before the
 
   while (shown() < 'Uzice,1941'.length) report.typeNext()
   assert.equal(underlined(), 0, 'the heading typed, not yet underlined')
+  let strokes = 0
   while (underlined() < 'Uzice, 1941'.length) {
     report.typeNext()
+    strokes++
     assert.equal(shown(), 'Uzice,1941'.length, 'the text waits for the line under the heading')
   }
+  assert.equal(strokes, 6, 'the line runs twice as fast as the letters, one key struck over and over')
   report.typeNext()
   report.typeNext()
   assert.equal(shown(), 'Uzice,1941G'.length)

@@ -63,8 +63,6 @@ SUBJECTS = {
     'flakvierling-38': ('weapon/cannon/flakvierling-38', {'VT_Flak38_gun': ('gun', 8), 'VT_Flak38_panel': ('panel', 8),
                                                          'VT_Flak38_base': ('base', 8), 'VT_Flak38_seat': ('seat', 6)}, False),
     'tower-lowpoly': ('building/tower/lowpoly', {'guard_tower': ('tower', 20)}, False),
-    'drvar-church': ('building/drvar-church/church.glb', {'stone': ('stone', 12), 'foundation': ('stone', 12), 'trim': ('stone', 12)},
-                     False),
     # sharpening split its plaster into hard patches (owner), so the fragment keeps its own soft shades
     # its door crosses are add-ons (data/markings.json), erased from art-source/
     # no sdkfz-222: its pixel art looked very bad (owner), so it wears its original

@@ -217,7 +217,7 @@ export const wreckMass = Math.round(800 * 2.1 / 6.5)
  * as a `Squad` takes them: the bags, the barricades, the wrecks, the felled trees, the pillboxes and the monument.
  * Every random choice is made here, not as a piece is built, so the way in is the same whenever its models arrive.
  */
-export function layKraljevo(physics, addSpot) {
+export function layKraljevo(physics, addSpot, onSmokingTree) {
   const { scene } = physics
   const { road, camp, wire, trench, nests, bunker, guns, school, street, barricades, square } = kraljevo
   const cover = [], wrecks = [], pieces = [], bags = new Map()
@@ -447,12 +447,13 @@ export function layKraljevo(physics, addSpot) {
   }
   for (const cover of strewn) lay[trees[cover.kind] ? 'felled' : cover.kind](cover)
 
-  for (const { kind, x, z, scale, turn } of fieldTrees) {
+  for (const { kind, x, z, scale, turn, smoking } of fieldTrees) {
     const at = { x, z }
     piece(at, [trees[kind].model], () => {
       const tree = new Tree(kind).mesh
       tree.scale.multiplyScalar(scale)
       spot(solid(tree, { x: .6, y: 4, z: .6 }, at, turn), .3)
+      if (smoking) onSmokingTree?.(tree)
     })
   }
 

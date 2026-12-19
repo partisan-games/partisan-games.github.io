@@ -47,7 +47,7 @@ export const warDebris = {
   truck: { name: 'Opel Blitz', model: { file: 'vehicle/truck/opel-blitz/model.glb', size: 2.802, angle: Math.PI, fitVisible: true } },
   'henschel-33': { name: 'Henschel 33', model: { file: 'vehicle/truck/henschel-33/model.fbx', size: 3, fitVisible: true,
     pixelated: true } },
-  barrel: { name: 'Bure', model: { file: 'item/barrel/model.fbx', size: .9, fitVisible: true, pixelated: true } },
+  barrel: { name: 'Bure', model: { file: 'item/barrel/model.glb', catalogId: 'rat-barrel', size: .9, fitVisible: true, pixelated: true } },
   'ammunition-box': { name: 'Sanduk municije', model: { file: 'item/ammunition-box/model.glb', size: .4, fitVisible: true } },
   // the Italian armoured car of the Great War, still with Italian units in Yugoslavia in 1941-1943
   'lancia-1zm': { name: 'Lancia 1ZM', game: 'Zajednička biblioteka',

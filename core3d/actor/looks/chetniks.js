@@ -54,14 +54,10 @@ const chetnikGunner = {
   ])],
 }
 
-// the simple figure the Chetniks of Oštrelj are, seen only from afar: the rifleman, and the machine gunner in his šubara
+// The simple figure the Chetniks of Oštrelj share. Caps attach separately.
 const chetnikLowpoly = {
   uniform: chetnikField,
-  looks: [
-    { id: 'sajkaca', name: 'Šajkača', uniform: chetnikField, ...figureOf(lowpolyModule.description) },
-    { id: 'subara', name: 'Šubara', uniform: { ...chetnikField, name: 'Poljska uniforma bivše Jugoslovenske vojske, crna šubara s kokardom' },
-      ...figureOf({ ...lowpolyModule.description, model: lowpolyModule.subaraModel }) },
-  ],
+  looks: [{ id: 'original', name: 'Osnovna', uniform: chetnikField, ...figureOf(lowpolyModule.description) }],
   options: [],
 }
 

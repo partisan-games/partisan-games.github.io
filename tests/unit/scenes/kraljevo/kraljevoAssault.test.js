@@ -40,13 +40,14 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
     scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), controllers: [],
     session: { scope: { add: cleanup => cleanups.push(cleanup) }, clock: new GameClock(), active: true,
       gameplay: { after: (seconds, action) => entries.push({ seconds, action }) } },
-    add: (...items) => objects.push(...items), addMesh(mesh) {
+    add: (...items) => objects.push(...items), addToWorld: (...items) => objects.push(...items), addMesh(mesh) {
       this.scene.add(mesh)
     },
     ui: { scoreUI: (label, value) => `${label} ${value}` },
     arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst, loadThrow: Kraljevo.prototype.loadThrow,
-    addFighter: Kraljevo.prototype.addFighter,
+    addFighter: Kraljevo.prototype.addFighter, showValley: Kraljevo.prototype.showValley,
     sendPanzers: Kraljevo.prototype.sendPanzers, prepare: Kraljevo.prototype.prepare,
+    raiseFighters: Kraljevo.prototype.raiseFighters,
   }
   t.after(() => {
     for (const object of objects) object.end?.()
@@ -56,8 +57,10 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   assert.ok(scene.camera.position.z < kraljevo.start.z, 'the choice screen looks from behind the starting line')
   assert.ok(scene.camera.position.y > 2, 'the preview is above the ground before a tank is chosen')
   assert.ok(scene.camera.getWorldDirection(new THREE.Vector3()).z > 0, 'it looks towards the defenders')
+  assert.deepEqual([scene.comrades.length, scene.enemies.length], [10, 30], 'every fighter stands while the player chooses')
   await scene.prepare('renault')
   assert.equal(scene.player.maxSpeed, 20, 'the player drives the Renault he chose')
+  assert.equal(scene.germanTargets.length, 12, 'the Germans fire at both tanks as well as at the insurgents')
   assert.ok(scene.ally, 'and the Hotchkiss goes in beside it')
   const hud = Kraljevo.prototype.sceneUI.call(scene)
   assert.match(hud, /Comrades: 10/)

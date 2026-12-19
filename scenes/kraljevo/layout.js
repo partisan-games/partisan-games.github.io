@@ -45,7 +45,7 @@ export const trees = [
   { kind: 'burnt-oak', x: 18.4, z: 112.7, scale: 1.09, turn: 3.2 },
   { kind: 'burnt-oak', x: -12.6, z: 35.3, scale: 0.81, turn: 1.71 },
   { kind: 'broadleaf', x: 40.9, z: 10, scale: 0.92, turn: 1.98 },
-  { kind: 'burnt-oak', x: -6.2, z: -4, scale: 0.86, turn: 5.81 },
+  { kind: 'burnt-oak', x: -6.2, z: -4, scale: 0.86, turn: 5.81, smoking: true },
   { kind: 'young-broadleaf', x: 48, z: 0.9, scale: 1.05, turn: 4.16 },
   { kind: 'broadleaf', x: -36.9, z: -5.3, scale: 0.97, turn: 4.53 },
   { kind: 'young-broadleaf', x: 41.9, z: 61.6, scale: 1.12, turn: 2.75 },

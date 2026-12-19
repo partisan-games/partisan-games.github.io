@@ -349,6 +349,87 @@ button {
   font-size: min(200px, 50dvh);
 }
 
+/* smoke over the game while its start screen is read and the level loads behind it; it clears to show the level (owner) */
+.page-haze {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(rgb(52 54 55), rgb(104 106 106));
+  transition: opacity 1.6s ease-out;
+}
+
+.page-haze[data-state="off"] {
+  display: none;
+}
+
+.page-haze[data-state="clearing"] {
+  opacity: 0;
+}
+
+/* soft lumps of smoky mist that rise from the ground, spread, turn a little and thin out, each at its own place and pace;
+   they move only by translate, scale and rotate, which the browser draws apart from the page, so they keep drifting while
+   a level loads */
+.haze-puff {
+  --smoke: 192 193 190;
+  position: absolute;
+  left: var(--x);
+  bottom: calc(var(--size) / -3);
+  width: calc(var(--size) * 1.6);
+  height: var(--size);
+  margin-left: calc(var(--size) * -.8);
+  /* a lumpy cloud of soft balls, wider than high */
+  background:
+    radial-gradient(ellipse closest-side at 34% 58%, rgb(var(--smoke) / 70%) 10%, transparent),
+    radial-gradient(ellipse closest-side at 64% 50%, rgb(var(--smoke) / 65%) 15%, transparent),
+    radial-gradient(circle at 48% 36%, rgb(var(--smoke) / 55%) 8%, transparent 32%),
+    radial-gradient(circle at 74% 34%, rgb(var(--smoke) / 40%) 5%, transparent 24%),
+    radial-gradient(circle at 24% 40%, rgb(var(--smoke) / 40%) 5%, transparent 26%);
+  opacity: 0;
+  animation: haze-rise var(--time) ease-in-out var(--delay) infinite;
+}
+
+.haze-puff:nth-child(2n) {
+  --smoke: 128 130 128;
+}
+
+.haze-puff:nth-child(3n) {
+  --smoke: 160 162 160;
+}
+
+@keyframes haze-rise {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: .6;
+    rotate: 0deg;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: .75;
+  }
+
+  100% {
+    opacity: 0;
+    translate: var(--sway) -100vh;
+    scale: 1.8 1.5;
+    rotate: var(--turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haze-puff {
+    animation: none;
+    opacity: .6;
+    bottom: 10%;
+  }
+}
+
 /* a start screen whose chosen game gets ready: no second choice, and the sign over the chosen picture or in place of
    the Start button's icon, a little see-through */
 #start-screen[aria-busy="true"] {

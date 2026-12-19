@@ -4,7 +4,7 @@ import SceneManager from '/scenes/SceneManager.js'
 import { createSceneClass, flush } from '../helpers/scenes.js'
 import { shareCache } from '/core/sharedCaches.js'
 
-let modules, imported, spinner
+let modules, imported, spinner, haze
 
 const createManager = () => {
   SceneManager.instance = null
@@ -13,6 +13,7 @@ const createManager = () => {
     return modules[path]()
   })
   manager.spinner = spinner
+  manager.haze = haze
   return manager
 }
 
@@ -23,6 +24,15 @@ beforeEach(() => {
     this.visible = true
   }, hide() {
     this.visible = false
+  } }
+  haze = { state: 'off', show() {
+    this.state = 'on'
+  }, clear() {
+    this.state = 'clearing'
+  }, hide() {
+    this.state = 'off'
+  }, get visible() {
+    return this.state === 'on'
   } }
 })
 
@@ -136,6 +146,95 @@ test('introduces a scene with a start screen once its pictures are ready, then h
   assert.equal(log[0].session.state, 'ready')
   assert.equal(log[0].started, 0)
   assert.equal(spinner.visible, false)
+})
+
+test('a game that lets the player choose while it loads shows its start screen before its load ends', async() => {
+  const calls = []
+  let finishInit
+  const log = []
+  let showView
+  modules.game = async() => ({ default: class extends createSceneClass({ log, init: () => new Promise(resolve => {
+    finishInit = resolve
+  }) }) {
+    constructor() {
+      super()
+      this.hasStartScreen = true
+    }
+    get choiceWhileLoading() {
+      return true
+    }
+    get hazeWhileLoading() {
+      return true
+    }
+    init() {
+      this.firstView = new Promise(resolve => {
+        showView = resolve
+      })
+      return super.init()
+    }
+    introduce() {
+      calls.push('introduce')
+    }
+    draw() {
+      calls.push('draw')
+    }
+  } })
+  const starting = createManager().start('game')
+  await flush()
+  const [scene] = log
+  assert.deepEqual(calls, ['introduce'], 'the start screen shows at once, the player reads it while the game loads')
+  assert.equal(scene.session.state, 'ready')
+  assert.equal(spinner.visible, false)
+  assert.equal(haze.state, 'on', 'smoke hides the empty world behind the start screen')
+  showView()
+  await flush()
+  assert.deepEqual(calls, ['introduce', 'draw'], 'the first view is drawn behind it once ready')
+  finishInit()
+  await starting
+  assert.equal(await scene.loaded, true)
+  assert.deepEqual(calls, ['introduce', 'draw', 'draw'], 'and the loaded world after it')
+  assert.equal(haze.state, 'clearing', 'the smoke clears once the level is in')
+})
+
+test('a game left or failing while the player chooses ends and does not draw again', async() => {
+  const log = []
+  let failInit
+  modules.game = async() => ({ default: class extends createSceneClass({ log, init: () => new Promise((_, reject) => {
+    failInit = reject
+  }) }) {
+    constructor() {
+      super()
+      this.hasStartScreen = true
+    }
+    get choiceWhileLoading() {
+      return true
+    }
+    get hazeWhileLoading() {
+      return true
+    }
+    introduce() {}
+    draw() {
+      assert.fail('drawn after a failed load')
+    }
+  } })
+  const manager = createManager()
+  const starting = manager.start('game')
+  await flush()
+  assert.equal(haze.state, 'on')
+  failInit(new Error('model'))
+  await assert.rejects(starting, /model/)
+  assert.equal(haze.state, 'off', 'a failed load takes the smoke away at once')
+  assert.equal(await log[0].loaded.then(Boolean, () => false), false)
+  assert.equal(log[0].ended, 1)
+  assert.equal(manager.scene, null)
+
+  const left = manager.start('game')
+  await flush()
+  manager.leave()
+  assert.equal(haze.state, 'off', 'leaving takes the smoke away with the game')
+  failInit(new Error('model'))
+  await left
+  assert.equal(log[1].ended, 1)
 })
 
 test('finishing old image loading cannot draw or start a scene after navigation', async() => {

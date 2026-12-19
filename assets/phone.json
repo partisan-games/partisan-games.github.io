@@ -840,14 +840,5 @@
         "width": 256
       }
     ]
-  },
-  "/assets/models/building/drvar-church/church.glb": {
-    "variants": [
-      {
-        "height": 256,
-        "path": "/assets/models/building/drvar-church/church-256-phone.glb",
-        "width": 256
-      }
-    ]
   }
 }
