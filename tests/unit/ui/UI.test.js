@@ -169,6 +169,20 @@ test('a message does not cover the pause menu', () => {
   ui.end()
 })
 
+test('a report stands apart from the rest of its start screen, which stays together in one box', async() => {
+  const { default: Report } = await import('/ui/Report.js')
+  const container = document.createElement('div')
+  container.innerHTML = '<p>goal</p><h2>choose</h2><button id="start">Start</button>'
+  document.body.appendChild(container)
+
+  const report = new Report({ text: 'Krupanj', container })
+
+  assert.deepEqual([...container.children].map(child => child.className), ['report', 'report-beside'])
+  assert.deepEqual([...container.lastElementChild.children].map(child => child.tagName), ['P', 'H2', 'BUTTON'])
+  report.stop()
+  container.remove()
+})
+
 test('start screen reports share one stylesheet', async() => {
   const { default: Report } = await import('/ui/Report.js')
   const container = document.createElement('div')
@@ -180,6 +194,27 @@ test('start screen reports share one stylesheet', async() => {
 
   assert.equal(countStyles(), 1)
   assert.equal(container.querySelectorAll('.report').length, 3)
+  container.remove()
+})
+
+test('a report underlines its heading only once the heading is typed, before the text goes on', async() => {
+  const { default: Report } = await import('/ui/Report.js')
+  const container = document.createElement('div')
+  document.body.appendChild(container)
+  const report = new Report({ text: 'Uzice, 1941\nGo.', container })
+  report.stop()
+  const shown = () => [...container.querySelectorAll('.report-word > span')].filter(letter => letter.style.visibility === 'visible').length
+  const underlined = () => container.querySelectorAll('.report-underlined').length
+
+  while (shown() < 'Uzice,1941'.length) report.typeNext()
+  assert.equal(underlined(), 0, 'the heading typed, not yet underlined')
+  while (underlined() < 'Uzice, 1941'.length) {
+    report.typeNext()
+    assert.equal(shown(), 'Uzice,1941'.length, 'the text waits for the line under the heading')
+  }
+  report.typeNext()
+  report.typeNext()
+  assert.equal(shown(), 'Uzice,1941G'.length)
   container.remove()
 })
 

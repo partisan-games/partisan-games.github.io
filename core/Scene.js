@@ -181,6 +181,8 @@ export default class Scene {
     // the next mission of a game already paid for starts without a token
     const paid = this.hasStartScreen && !this.free && !this.prepaid
     try {
+      await this.ui.showPreparing(choice)
+      if (this.ui.ended) return
       await this.prepare(choice)
       if (this.ui.ended) return
       let receipt = null
@@ -195,6 +197,7 @@ export default class Scene {
       }
       this.start()
     } finally {
+      if (this.session.state !== 'running') this.ui.hidePreparing()
       if (!this.ui.ended && this.session.state !== 'running' && document.pointerLockElement === document.body
         && typeof document.exitPointerLock === 'function') document.exitPointerLock()
       this.starting = false

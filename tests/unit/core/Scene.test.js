@@ -338,7 +338,7 @@ test('a game ended late, after the next one began, leaves the next game its scre
 })
 
 test('the start and continue buttons act on the live scene only, not on one that has ended', async t => {
-  installFakeFrames()
+  const frames = installFakeFrames()
   const ended = createScene()
   const endedStart = t.mock.method(ended, 'start')
   ended.end()
@@ -349,9 +349,12 @@ test('the start and continue buttons act on the live scene only, not on one that
   scene.session.ready()
   scene.ui.renderStartScreen()
   document.getElementById('start').click()
+  // the start screen shows the game getting ready, then the start is paid for before it starts
+  frames.step()
+  frames.step()
   await new Promise(resolve => {
     setTimeout(resolve)
-  }) // the start is paid for before it starts
+  })
   assert.equal(start.mock.callCount(), 1)
   assert.equal(endedStart.mock.callCount(), 0)
 
@@ -509,7 +512,7 @@ test('a scene starts when the browser does not support pointer lock', t => {
 })
 
 test('play requests pointer lock before asynchronous preparation and does not request it twice', async t => {
-  installFakeFrames()
+  const frames = installFakeFrames()
   const lock = t.mock.fn()
   document.body.requestPointerLock = lock
   t.after(() => delete document.body.requestPointerLock)
@@ -527,10 +530,41 @@ test('play requests pointer lock before asynchronous preparation and does not re
 
   const playing = scene.play()
   assert.equal(lock.mock.callCount(), 1)
+  frames.step()
+  frames.step()
+  await new Promise(resolve => {
+    setTimeout(resolve)
+  })
   finishPreparation()
   await playing
   assert.equal(scene.session.state, 'running')
   assert.equal(lock.mock.callCount(), 1)
+})
+
+test('a chosen picture shows the loading sign on the screen before preparing its game holds the page up', async t => {
+  const frames = installFakeFrames()
+  class FreeScene extends Scene {
+    get free() {
+      return true
+    }
+  }
+  const scene = new FreeScene({ canvas: document.createElement('canvas'), goal: 'Start',
+    customStartScreen: () => '<div id="start-screen"><label><input type="image" id="tank"></label><label><input type="image" id="car"></label></div>' })
+  t.after(() => scene.end())
+  scene.introduce()
+  let preparingWhenPrepared
+  scene.prepare = () => {
+    preparingWhenPrepared = [...document.querySelectorAll('[data-preparing] input')].map(input => input.id)
+  }
+
+  const playing = scene.play('tank')
+  await Promise.resolve()
+  assert.equal(preparingWhenPrepared, undefined, 'not before the screen shows the sign')
+  frames.step()
+  frames.step()
+  await playing
+  assert.deepEqual(preparingWhenPrepared, ['tank'])
+  assert.equal(scene.session.state, 'running')
 })
 
 test('a 2D scene shows the part of the world it needs whole on any screen, and more of the world around it', async t => {

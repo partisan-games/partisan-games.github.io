@@ -3,19 +3,20 @@ import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { ammoReady } from '/core3d/physics/index.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
-import { isHandheld, isTouchScreen } from '/config.js'
+import { assets, isHandheld, isTouchScreen } from '/config.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
-import { Frustum, Group, Matrix4, Object3D, Sphere } from 'three'
+import { Frustum, Group, Matrix4, Object3D, Sphere, Vector3 } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
-import Tank, { tanks } from '/core3d/physics/Tank.js'
+import Tank, { tankSize, tanks } from '/core3d/physics/Tank.js'
+import { chaseView } from '/core3d/physics/Vehicle.js'
 import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
 import EnemyGun from '/core3d/actor/artillery/EnemyGun.js'
 import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
 import EnemyTank, { enemyTank } from '/core3d/actor/tank/EnemyTank.js'
 import { description as hotchkiss } from '/core3d/actor/derived/Hotchkiss.js'
-import customStartScreen, { tankChoices } from './startScreen.js'
+import { pictureChoiceScreen } from '/ui/UI.js'
 import EnemyTankModel from '/core3d/actor/tank/EnemyTankModel.js'
 import { descriptionOf, vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import { wearMarkings } from '/core3d/markings.js'
@@ -26,13 +27,9 @@ import { tankControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
 import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken, watchSandbagContacts } from './kraljevo.js'
 import { buildValleyFloor, createValleyFloor, groundHeight, layValley } from './valley.js'
-import { description as germanMachineGunnerFull } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
-import { description as ssSoldierFull } from '/core3d/actor/derived/ww2/SSSoldier.js'
-import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
-import { dressedAs, facesOf } from '/core3d/actor/looks/lookBook.js'
-import { description as naziOfficerFull } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { grenadier as germanGrenadier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
-import withClips, { fighterClips, modelsOf } from '/core3d/actor/characters/withClips.js'
+import { defenderFaces, defenders, throwClip } from './defenders.js'
+import { formation, insurgentModels } from './insurgents.js'
+import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Grenadier from '/core/gameplay/controllers/Grenadier.js'
@@ -43,12 +40,6 @@ import { buildNear, buildRest } from '/core3d/assets/piecesOnDemand.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import meshTarget from '/core3d/actor/characters/meshTarget.js'
 import Assault, { Squad } from '/core/gameplay/controllers/Assault.js'
-import { description as partisanFull } from '/core3d/actor/derived/ww2/Partisan.js'
-import { description as partisanLowpolyFull } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import { description as resistanceFighterFull } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
-import { description as chetnikFull } from '/core3d/actor/derived/ww2/Chetnik.js'
-import { description as chetnikSubaraFull } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
-import { danica, wornModels, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { durability } from '/core/gameplay/durability.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
@@ -56,46 +47,17 @@ import { attackLabels } from '/core/io/keys.js'
 import blast from '/core/gameplay/blast.js'
 import runOver from '/core/gameplay/runOver.js'
 
-/** The dresses of `character`'s default look in each of its faces of the look book, for a level to give in turn. */
-const facedDresses = character => facesOf(character).map(({ dress }) => dress)
-
 const text = texts.kraljevo
 
-// each man only fights where he stands or moves up; the German riflemen share one model, whose grenadiers also throw,
-// a clip that loads after it (`loadThrow`)
-const [partisan, partisanLowpoly, resistanceFighter, chetnik, chetnikSubara, germanMachineGunner, ssSoldier, naziOfficer] =
-  [dressedAs(partisanFull, 'koca'), dressedAs(partisanLowpolyFull, 'sava'), dressedAs(resistanceFighterFull, 'worker'),
-    dressedAs(chetnikFull, 'chetnikRifleman'), dressedAs(chetnikSubaraFull, 'chetnikGunner'),
-    dressedAs(germanMachineGunnerFull, 'ssGunner'), dressedAs(ssSoldierFull, 'ssRifleman'), dressedAs(naziOfficerFull, 'ssOfficer')]
-    .map(description => withClips(description, fighterClips))
-const germanRifleman = withClips(dressedAs(germanGrenadier, 'germanRifleman'), fighterClips)
-// two of the six partisans are women (owner, 2026-12-02)
-const women = [danica, zora]
-const [danicaFighter, zoraFighter] = women.map(({ description }) => withClips(description, fighterClips))
+/** The tanks to choose from, by the kinds of the tank and the ids of their pictures; the other goes in beside it. */
+const tankChoices = Object.keys(text.tanks)
 
-/** The insurgents behind their parapet as the attack begins, either side of the tank. */
-const formation = [
-  { description: partisan, x: 3, z: -40 },
-  { description: partisanLowpoly, x: -3, z: -40 },
-  { description: resistanceFighter, x: 5.5, z: -40 },
-  { description: chetnik, x: -5.5, z: -40 },
-  { description: chetnikSubara, x: 2.5, z: -41 },
-  { description: danicaFighter, x: -2.5, z: -41 },
-  { description: partisanLowpoly, x: 8, z: -40 },
-  { description: zoraFighter, x: 10.5, z: -40 },
-  // the second Chetnik of each kind with another face, so the two do not look alike
-  { description: dressedAs(chetnik, 'chetnikRifleman', 'original', { face: 'mladji' }), x: -8, z: -40 },
-  { description: dressedAs(chetnikSubara, 'chetnikGunner', 'original', { face: 'ostrije' }), x: -10.5, z: -40 },
-]
+/** Where the chosen tank is set down, a little above the road it settles on. */
+const tankStart = new Vector3(kraljevo.start.x, 1, kraljevo.start.z)
 
 /** The tank beside the player's, the one not chosen, as a tank the game drives, its model facing -z. */
 // each wears the markings of the army that held it in the rising, as the tank to drive does
 const allies = { hotchkiss: { ...hotchkiss, army: tanks.hotchkiss.army }, renault: { ...descriptionOf('renault-r35'), army: tanks.renault.army } }
-
-const defenders = { machineGun: germanMachineGunner, rifle: germanRifleman, grenadier: germanRifleman, officer: naziOfficer,
-  ss: ssSoldier }
-/** Every man of the battle, to load. */
-const characters = [...Object.values(defenders), ...formation.map(({ description }) => description)]
 
 export default class Tank3DScene extends Scene3D {
   fighterViews = []
@@ -107,7 +69,13 @@ export default class Tank3DScene extends Scene3D {
     super({
       controlKeys: { ...tankControls, [attackLabels.Space]: uiTexts.controls.chargeAndFire },
       reportText: text.report,
-      customStartScreen,
+      /* the tank to drive, a picture of each made by [choice-picture](../../scripts/choice-picture.py) */
+      customStartScreen: classes => pictureChoiceScreen(classes, {
+        title: text.chooseTank, goal: text.goal, layout: 'tank-select',
+        choices: tankChoices.map(id => ({
+          id, name: text.tanks[id], image: `${assets.images}scenes/kraljevo/${id}.webp`, alt: `Drive ${text.tanks[id]}`,
+        })),
+      }),
       canvasBackground: kraljevo.sky,
     })
   }
@@ -118,7 +86,8 @@ export default class Tank3DScene extends Scene3D {
 
   async init(retained) {
     // the tank, every man and the German guns fight from the start; the way in loads piece by piece
-    await Promise.all([requestModels([...Object.values(tanks).map(({ model }) => model), ...Object.values(allies).map(({ model }) => model), ...modelsOf(characters), ...wornModels(women), ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
+    await Promise.all([requestModels([...Object.values(tanks).map(({ model }) => model), ...Object.values(allies).map(({ model }) => model),
+      ...modelsOf(Object.values(defenders)), ...insurgentModels, ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
     if (this.ui.ended) return
     hemLight({ ...morning.hemisphere, scene: this.scene })
     // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
@@ -153,11 +122,13 @@ export default class Tank3DScene extends Scene3D {
     if (this.ui.ended) return
 
     this.layout = { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags }
-    // The choice screen already looks down the approach, before a chosen tank brings its chase camera.
+    // the choice screen looks down the approach as the first tank's chase camera will, so the game begins on the same
+    // view (owner)
+    const { offset, lookAt } = chaseView(tankSize(tankChoices[0]))
+    this.camera.position.copy(tankStart).add(new Vector3(...offset))
+    this.camera.lookAt(new Vector3(...lookAt).add(tankStart))
     const { x, z } = kraljevo.start
     const y = groundHeight(x, z)
-    this.camera.position.set(x + 6, y + 5, z - 12)
-    this.camera.lookAt(x, y + 1, z + 25)
     const [aside, above, along] = kraljevo.sun.from
     this.sun.target.position.set(x, y, z)
     this.sun.position.set(x + aside, above, z + along)
@@ -174,7 +145,7 @@ export default class Tank3DScene extends Scene3D {
   async prepare(choice) {
     const { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags } = this.layout
     // a tank has no jump, so it fires on Space and brakes by driving back
-    this.player = new Tank({ kind: choice, world: this.physics, camera: this.camera, pos: { ...kraljevo.start, y: 1 }, attackKey: 'Space' })
+    this.player = new Tank({ kind: choice, world: this.physics, camera: this.camera, pos: tankStart, attackKey: 'Space' })
     this.session.scope.add(watchSandbagContacts(this.physics, this.player.body, bags, cover, at => squad.removeSpot(at)))
     this.add(this.player)
     // on a touch screen the right thumb turns the turret
@@ -228,8 +199,7 @@ export default class Tank3DScene extends Scene3D {
     // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
     // stands: a squad with no line to take
     const holding = new Squad({ lines: [], spots: [] })
-    const faced = facesInTurn(new Map([[ssSoldier, facedDresses('ssRifleman')], [germanMachineGunner, facedDresses('ssGunner')],
-      [germanRifleman, facedDresses('germanRifleman')]]))
+    const faced = defenderFaces()
     lines.forEach((line, i) => {
       for (const { arm, kind = arm, ...post } of line) {
         const { body, model } = makeCharacter(faced(defenders[kind]),
@@ -321,7 +291,7 @@ export default class Tank3DScene extends Scene3D {
    */
   loadThrow() {
     if (this.throwLoad) return
-    this.throwLoad = requestClip(germanRifleman.model, germanGrenadier.model.animDict.throw).then(clip => {
+    this.throwLoad = requestClip(defenders.grenadier.model, throwClip).then(clip => {
       if (!this.session.active) return
       for (const grenadier of this.grenadiers) learnClip(grenadier, 'throw', clip)
       this.armGrenadiers()
@@ -389,11 +359,14 @@ export default class Tank3DScene extends Scene3D {
 
   sceneUI() {
     if (!this.player) return ''
+    // the health and the shot's power together on the right, apart from the count on the left (owner)
     return /* html */`
-      ${healthBar(this.armor.current / this.armor.maximum, 'top-right')}
       <div class="top-left ${currentStyleClasses().score}">
-        ${powerBar(this.tankGun.powerShare)}
         <div>Comrades: ${this.comrades.filter(comrade => !comrade.dead).length}</div>
+      </div>
+      <div class="top-right">
+        ${healthBar(this.armor.current / this.armor.maximum)}
+        ${powerBar(this.tankGun.powerShare)}
       </div>
     `
   }

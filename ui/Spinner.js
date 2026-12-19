@@ -1,22 +1,23 @@
-/** The loading picture in the middle of the page, shown while a game loads; plain DOM, so no game needs three.js for it. */
+/** The loading sign in the middle of the screen, shown while a game loads; plain DOM, so no game needs three.js for it. */
 export default class Spinner {
   constructor() {
-    this.img = document.createElement('img')
-    this.img.src = '/assets/images/ui/loader.gif'
-    this.img.classList.add('central-screen')
-    document.body.appendChild(this.img)
+    this.element = document.createElement('div')
+    this.element.className = 'spinner page-spinner'
+    this.element.setAttribute('role', 'progressbar')
+    this.element.setAttribute('aria-label', 'Loading')
+    document.body.appendChild(this.element)
     this.hide()
   }
 
   show() {
-    this.img.style.display = 'block'
+    this.element.style.display = 'block'
   }
 
   hide() {
-    this.img.style.display = 'none'
+    this.element.style.display = 'none'
   }
 
   get loading() {
-    return this.img.style.display !== 'none'
+    return this.element.style.display !== 'none'
   }
 }

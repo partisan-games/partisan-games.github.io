@@ -52,14 +52,14 @@ const hud = [
     return controls.div
   }],
   ['Pauza na dodir', () => pauseButton()],
+  ['Učitavanje', () => Object.assign(document.createElement('div'), { className: 'spinner', style: 'font-size: 64px' })],
 ]
 
 /** Names on the page for the UI pictures known in code by another name. */
 const pictureNames = { sight: 'Nišan', molotov: 'Molotovljev koktel' }
 
-/** The picture shown while a game loads, and every UI picture. */
+/** Every UI picture. */
 const pictures = [
-  ['Učitavanje', '/assets/images/ui/loader.gif'],
   ...Object.entries(iconImages).map(([name, path]) => [pictureNames[name] ?? name, `${assets.images}${path}`]),
 ]
 

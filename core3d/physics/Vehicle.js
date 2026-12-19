@@ -47,6 +47,12 @@ const turn = new THREE.Quaternion()
  * leaves the keyboard's arrows to its aim. A finger dragged across the right half of a touch screen looks round it
  * (`look`), and the camera goes back behind it soon after.
  */
+/**
+ * Where a vehicle's chase camera stands and looks, from the vehicle's `size`: behind it by its length and as high as it
+ * is, looking ahead as far, so a game can show the same view before the vehicle exists.
+ */
+export const chaseView = ({ y: height, z: depth }) => ({ offset: [0, height, -depth], lookAt: [0, height, depth] })
+
 export default class Vehicle {
   constructor({
     world,
@@ -94,7 +100,7 @@ export default class Vehicle {
     this.lookedAgo = 0
     this.updateView()
     if (camera)
-      this.chaseCamera = new ChaseCamera({ camera, mesh: this.view, offset: [0, this.height, -this.depth], lookAt: [0, this.height, this.depth], speed: 4 })
+      this.chaseCamera = new ChaseCamera({ camera, mesh: this.view, ...chaseView({ y: this.height, z: this.depth }), speed: 4 })
 
     // body
     this.world = world

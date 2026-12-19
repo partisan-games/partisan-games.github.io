@@ -40,7 +40,7 @@ export function watchProblems(page) {
 export async function waitForScene(page) {
   await page.waitForFunction(() => document.body.dataset.loadedGame === location.hash.slice(1), null, { timeout: 60_000 })
   await page.waitForFunction(() => {
-    const spinner = document.querySelector('img[src*="loader.gif"]')
+    const spinner = document.querySelector('.page-spinner')
     if (spinner && spinner.style.display !== 'none') return false
     // right after a page load the spinner does not exist yet, so also wait for the game itself
     return Boolean(window.sceneManager?.instance?.scene)

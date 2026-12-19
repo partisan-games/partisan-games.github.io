@@ -22,3 +22,10 @@ export function installFakeFrames() {
     },
   }
 }
+
+/** A start under way, with the two frames a start screen takes to show the game getting ready (`UI.showPreparing`). */
+export function painted(frames, playing) {
+  frames.step()
+  frames.step()
+  return playing
+}

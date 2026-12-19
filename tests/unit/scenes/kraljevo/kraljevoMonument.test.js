@@ -11,7 +11,7 @@ import { props } from '/catalog/stories/props3d.js'
 import { kraljevo, layKraljevo, models } from '/scenes/kraljevo/kraljevo.js'
 import { trees as fieldTrees } from '/scenes/kraljevo/layout.js'
 
-test('Milutin loads with its embedded textures and stands on a solid base at the centre of the square; lindens line the road', async t => {
+test('Milutin stands on a solid base and the trees by the road use models with volume', async t => {
   const file = '/assets/models/building/monument/milutin.glb'
   const bytes = await readFile('.' + file)
   const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
@@ -68,6 +68,11 @@ test('Milutin loads with its embedded textures and stands on a solid base at the
   assert.ok(trunks.every(trunk => bodies.get(trunk) === 0 && Math.abs(trunk.position.x) >= kraljevo.fields.aside))
   assert.ok(trunks.some(({ position }) => Math.abs(position.x) > 30), 'some far out in the fields')
   assert.ok(trees.every(Boolean), 'each trunk under its tree')
+  const flatTreeModels = new Set(['nature/trees/broadleaf/model.glb', 'nature/trees/young-broadleaf/model.glb'])
+  const fieldPieces = fieldTrees.map(({ x, z }) => pieces.find(({ at }) => at.x === x && at.z === z))
+  assert.ok(fieldPieces.every(({ at, models: [model] }) => Math.abs(at.x) > 15 || !flatTreeModels.has(model.file)),
+    'no flat crown within 15 m of the road centre')
+  assert.ok(fieldPieces.some(({ models: [model] }) => flatTreeModels.has(model.file)), 'the distant fields still use flat trees')
   // the bags of the trench and of the machine-gun nests, beside the road too, give way to the tank
   const bagWalls = [...bodies.keys()].filter(mesh => mesh.name === 'SandbagWall')
   assert.ok(bagWalls.length > 10, `${bagWalls.length} walls of bags`)

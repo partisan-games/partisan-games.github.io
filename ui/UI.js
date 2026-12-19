@@ -323,6 +323,29 @@ export default class UI {
   }
 
   /** A word in the open start screen, such as why the game could not start. */
+  /**
+   * Shows on the start screen that the game chosen by `choice`, or by its Start button, gets ready: the loading sign over
+   * the chosen picture or in place of the button's icon. Resolves once that is on the screen, since preparing a game
+   * holds the page up (owner).
+   */
+  showPreparing(choice) {
+    const screen = this.screen === 'start' && drawnBy.get(modalElement) === this && modalElement.querySelector('#start-screen')
+    if (!screen) return
+    screen.setAttribute('aria-busy', 'true')
+    const chosen = choice && [...screen.querySelectorAll('[id]')].find(element => element.id === choice)
+    const sign = chosen?.closest('label') ?? screen.querySelector('#start .icon')
+    sign?.setAttribute('data-preparing', '')
+    return new Promise(painted => {
+      requestAnimationFrame(() => requestAnimationFrame(painted))
+    })
+  }
+
+  hidePreparing() {
+    if (drawnBy.get(modalElement) !== this) return
+    modalElement.querySelector('#start-screen')?.removeAttribute('aria-busy')
+    modalElement.querySelector('[data-preparing]')?.removeAttribute('data-preparing')
+  }
+
   showStartNotice(text) {
     if (this.ended || this.screen !== 'start' || drawnBy.get(modalElement) !== this) return
     const notice = modalElement.querySelector('.start-notice') ?? modalElement.firstElementChild?.appendChild(document.createElement('p'))

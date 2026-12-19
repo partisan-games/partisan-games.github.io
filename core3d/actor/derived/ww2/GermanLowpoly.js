@@ -13,7 +13,7 @@ export const meshModel = { ...riflemanModel, file: 'german-lowpoly/model.fbx' }
 export const models = riflemanModels.map(model => model === riflemanModel ? meshModel : model)
 
 /** His whole picture, of the `folder` of his: his cloth, face and gear are one picture. */
-const picture = folder => ({ 'mat_0-1507eda0.jpg': `german-lowpoly/${folder}/uniform.webp` })
+const picture = (folder, file = 'uniform.webp') => ({ 'mat_0-1507eda0.jpg': `german-lowpoly/${folder}/${file}` })
 
 /**
  * The badges of the army on his feldgrau tunic (owner, 2026-12-03), each at its place, a unit's own coming with the level
@@ -41,12 +41,26 @@ export const splinterDress = uniformDress(picture('splittertarn'))
 export const snowDress = uniformDress(picture('snow'))
 
 /** His younger face, after a photograph of 1943, in each of his whole pictures, by their `folder`. */
-const youngPicture = folder => ({ 'mat_0-1507eda0.jpg': `german-lowpoly/${folder}/uniform-face-1943.webp` })
+const youngPicture = folder => picture(folder, 'uniform-face-1943.webp')
 export const youngFaces = { feldgrau: youngPicture('feldgrau'), splittertarn: youngPicture('splittertarn'), snow: youngPicture('snow') }
 
 /** His figure with his younger face in the splinter smock, and in the winter cover. */
 export const youngSplinterDress = soldierDress(youngFaces.splittertarn)()
 export const youngSnowDress = soldierDress(youngFaces.snow)()
+
+/** Face textures for review in the catalogue. Each atlas preserves its existing uniform. */
+export const catalogueFaces = [
+  { id: 'uglasto', name: 'Uglasto lice' },
+  { id: 'usko', name: 'Usko lice' },
+  { id: 'starije', name: 'Starije lice' },
+].map(({ id, name }) => {
+  const file = `lice-${id}.webp`
+  return { id, name, value: {
+    feldgrau: picture('feldgrau', file),
+    splinterDress: uniformDress(picture('splittertarn', file)),
+    snowDress: uniformDress(picture('snow', file)),
+  } }
+})
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = { ...rifleman, model: meshModel }

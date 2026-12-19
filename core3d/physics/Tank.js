@@ -1,5 +1,5 @@
 import { MathUtils, Vector3 } from 'three'
-import { mapRange } from '/core3d/helpers.js'
+import { getSize, mapRange } from '/core3d/helpers.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Vehicle from '/core3d/physics/Vehicle.js'
 import { models as hotchkissModels } from '/core3d/actor/derived/Hotchkiss.js'
@@ -31,6 +31,9 @@ export const tanks = {
 
 /** What to load for the Hotchkiss, the tank of `kind` none is given; a game awaits requestModels(models) before it creates one. */
 export const models = [tanks.hotchkiss.model]
+
+/** The size of a tank of `kind`, its model loaded, before one is built. */
+export const tankSize = kind => getSize(loadedModel(tanks[kind].model))
 
 /** How loud a tank's engine runs, idling and at full throttle. */
 const tankEngineVolume = { idle: .15, full: .35 }

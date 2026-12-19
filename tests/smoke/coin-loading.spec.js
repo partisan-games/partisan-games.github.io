@@ -46,7 +46,7 @@ test('the game loads its first background while the coin is still on screen', as
   await page.evaluate(() => window.coinFlight.finish())
   await page.waitForURL('**/#uprising', { timeout: 5000 })
   await expect(page.locator('#jedan-igrac')).toBeVisible()
-  await expect(page.locator('img[src$="loader.gif"]')).toHaveCount(0)
+  await expect(page.locator('.page-spinner')).toHaveCount(0)
 })
 
 for (const readyDuringHold of [false, true])
@@ -67,7 +67,7 @@ for (const readyDuringHold of [false, true])
       const slot = page.locator('[data-path=uprising] .arcade-slot')
       await slot.click()
       await request
-      const spinner = page.locator('img[src$="loader.gif"]')
+      const spinner = page.locator('.page-spinner')
 
       await holdCoin(page)
       await page.evaluate(() => window.coinFlight.finish())

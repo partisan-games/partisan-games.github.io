@@ -78,7 +78,7 @@ const folders = {
   // and Kraljevo's sandbag wall, the catalog's sandbags with a body for the tank to push (owner, 2026-12-06)
   'core3d/actor/buildings': ['buildingModels.js', 'BuildingModel.js', 'SandbagWall.js'],
   // and the scatter of a wall the tank breaks, a sight of the wall, not an item (owner); the layout is data, not an item
-  'scenes/kraljevo': ['Main.js', 'kraljevo.js', 'valley.js', 'startScreen.js', 'sandbagScatter.js', 'layout.js'],
+  'scenes/kraljevo': ['Main.js', 'kraljevo.js', 'valley.js', 'sandbagScatter.js', 'layout.js', 'defenders.js', 'insurgents.js'],
   // the gunner's seat of Oštrelj's Flakvierling is a view of the level, not an item (owner): the gun is in the catalog
   'core3d/actor/flak': ['FlakGunner.js', 'FlakView.js', 'StrikeTracers.js'],
   // the 2D soldiers seen from the front and the paratroopers are Drvar's, in their own stories; Oštrelj's miner is the

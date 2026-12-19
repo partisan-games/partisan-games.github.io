@@ -95,15 +95,21 @@ for (const kind of ['hotchkiss', 'renault']) test(`the ${kind} of Kraljevo faces
   })
   const { default: PhysicsWorld } = await import('/core3d/physics/PhysicsWorld.js')
   await (await import('/core3d/physics/index.js')).ammoReady
-  const { default: Tank, tanks } = await import('/core3d/physics/Tank.js')
+  const { default: Tank, tankSize, tanks } = await import('/core3d/physics/Tank.js')
+  const { chaseView } = await import('/core3d/physics/Vehicle.js')
   const { requestModels } = await import('/core3d/assets/models.js')
   await requestModels([tanks[kind].model])
   const world = new PhysicsWorld()
-  const tank = new Tank({ kind, world, pos: { x: 0, y: 1, z: 0 } })
+  const camera = new THREE.PerspectiveCamera()
+  const tank = new Tank({ kind, world, camera, pos: { x: 0, y: 1, z: 0 } })
   t.after(() => {
     tank.end()
     world.dispose()
   })
+  // its chase camera stands where a game can show it before the tank exists, as Kraljevo's choice screen does
+  const { offset } = chaseView(tankSize(kind))
+  assert.ok(camera.position.distanceTo(new THREE.Vector3(offset[0], 1 + offset[1], offset[2])) < .01,
+    'the chase camera stands where its view says')
   const { mesh } = tank
   mesh.updateMatrixWorld(true)
   const gun = mesh.getObjectByName('gun')

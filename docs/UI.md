@@ -4,7 +4,7 @@ Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja
 
 ## Odobravanje UI elemenata
 
-- **Nov element.** Svaki nov UI element — brojač, tekst, indikator, dugme, obaveštenje, checkbox — traži prethodno izričito odobrenje vlasnika. Nalog za izmenu gameplay-a, završetak plana ili planirana opcija to ne odobravaju; do odobrenja se priprema samo logika, a vlasniku se pokazuje konkretan predlog.
+- **Nov element.** Svaki nov UI element — brojač, tekst, indikator, dugme, obaveštenje, checkbox — traži prethodno izričito odobrenje vlasnika. Nalog za izmenu gameplay-a, završetak plana, planirana opcija ni prijava kvara („nema indikatora”) to ne odobravaju; do odobrenja se priprema samo logika, a vlasniku se pokazuje konkretan predlog.
 - **Izmena teksta.** Isto važi za izmenu postojećih tekstova: uvoda, poruka, ishoda, natpisa dugmadi i opisa kontrola. Izuzetak je usklađivanje teksta sa promenjenim gameplay-om bez novih termina (npr. uklonjen tenk iz uvoda): radi se odmah i javlja vlasniku. Netačne i nedostajuće opise postojećih komandi agent ispravlja sam prema kodu, a za drugi taster iste radnje pita. Nalog da se tekstovi pređu ili pregledaju traži predloge, jedan po jedan, a ne izmenu (vlasnik).
 - **Cilj** (`goal`) na početnom ekranu navodi samo cilj igre, najviše 80 znakova (`maxGoalLength` u [UI](../ui/UI.js)), bez saveta i bez mesta i godine, koje daje izveštaj (vlasnik).
 - **Gde su tekstovi.** Tekstovi igara stoje u [scenes/texts.js](../scenes/texts.js), tekstovi zajedničkog UI-ja u [ui/texts.js](../ui/texts.js) (UI ne sme da uvozi igre), a [stranica tekstova](../pages/texts.html) ih prikazuje po igrama. Odobrene poruke džepa su „Allow this site to save data to use arcade tokens.” i „The machine swallowed your token. Try giving it a kick.”; bez žetona automat plaćene igre ne otvara igru: žeton odskoči, a umesto „INSERT COIN” na njemu tri sekunde stoji „No coins left. Come back tomorrow.”, isti tekst kao u prozoru igre otvorene linkom
@@ -25,6 +25,8 @@ Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja
 - **Pauza:** Main menu, Settings, Play again, Continue; Continue je uvek na dnu (vlasnik). **Ishod:** Main menu, Play again. **Greška:** samo meni. Gornje dugme vraća na glavni meni (zajednički `mainMenuButton` iz [UI](../ui/UI.js)), a donje potvrđuje ili nastavlja.
 - **Fokus i Esc.** Centralni prozor dobija fokus i zadržava Tab; Start i Continue vraćaju fokus platnu. Esc tokom igre pauzira, a u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.
 - **Simboli.** Ista radnja ima isti simbol u dugmetu i HUD-u ([icons](../core/io/icons.js)): pucanje 💥, udarac 👊, magija ✨, ručna bomba kašikara, avionska bomba svoja slika, municija slika metka.
+- **Traka zdravlja i potisak.** Kad igra levo prikazuje brojke (preživeli, vreme), zdravlje i potisak stoje zajedno gore desno, potisak ispod zdravlja (vlasnik; [Kraljevo](../scenes/kraljevo/Main.js)).
+- **Učitavanje.** Sajt ima jedan znak učitavanja, `.spinner` u [stilu](../ui/style.css), nacrtan u CSS-u da se okreće i dok priprema igre zauzima stranicu: veliki na sredini ekrana dok se igra učitava, a posle izbora providan preko izabrane slike ili umesto ikonice na Startu (vlasnik).
 
 ## Komande, tastatura i touch
 

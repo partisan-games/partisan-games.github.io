@@ -37,6 +37,9 @@ const css = /* css */`
       z-index: -1;
       border-style: solid;
       border-width: calc(250cqw / 7.17) calc(40cqw / 7.17) calc(40cqw / 7.17);
+      /* under the pieces of the picture the colours of their own: where two pieces meet at a part of a pixel, the dark
+         bands at the sides show no light line through them */
+      background: linear-gradient(#cccccc, #cccccc) padding-box, #000;
       border-image: url(/assets/images/ui/document.jpg) 250 40 40 fill stretch;
       /* past the paper's top and its bottom, so neither the dark band above nor the one below it shows (owner); drawn
          out there, not placed, so a paper that scrolls on a phone gets no scroll from it */
@@ -66,8 +69,11 @@ const css = /* css */`
        typewriter makes bold, since a bold the browser makes up smears the font */
     & .report-title {
       text-shadow: .06em 0 0 #161616;
-      text-decoration: underline;
-      text-underline-offset: .15em;
+    }
+
+    /* its line under it, one unbroken line across the spaces too, drawn letter by letter once the heading is typed (owner) */
+    & .report-underlined {
+      background: linear-gradient(currentColor, currentColor) bottom / 100% .08em no-repeat;
     }
 
     /* the typing sound on and off, in the paper's top right corner, out of the way of its text */
@@ -87,37 +93,43 @@ const css = /* css */`
     }
   }
 
+  /* the box around the rest of a start screen leaves its window's layout as it was */
+  .report-beside {
+    display: contents;
+  }
+
   /* on a phone lying sideways the paper stands on the left, as high as the screen, and the goal, the choices and the
      buttons on the right, so the whole window fits without scrolling, with smaller letters on the paper (owner) */
   @media (max-height: 500px) and (orientation: landscape) {
     .central-screen:has(> .report) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      /* the paper's height goes to the first and last rows alike, so the right column stands packed in the middle (owner) */
-      grid-template-rows: 1fr repeat(11, auto) 1fr;
-      align-items: start;
+      align-items: center;
       width: min(720px, calc(100vw - var(--edge) * 2));
       /* the columns no farther apart than the window's edges from them (owner) */
-      gap: 0 var(--padding);
+      gap: var(--padding);
+    }
 
-      > :not(.report) {
-        grid-column: 2;
-        margin-block: 0 var(--spacing);
+    /* the goal, the choices and the buttons together beside the paper, in the middle of its height */
+    .report-beside {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing);
+      min-width: 0;
+
+      > * {
+        margin-block: 0;
       }
 
-      /* an empty first row on the right, so the goal, the choices and the buttons follow it in their order: one of
-         them given a row of its own would be placed first, and the others would fill the rows above it */
-      &::before {
-        content: '';
-        grid-row: 1;
-        grid-column: 2;
+      /* a title in one line, leaving its room to the pictures under it, and set apart from the goal above (owner) */
+      > h2 {
+        font-size: 16px;
+        margin-top: 4px;
       }
     }
 
     .report {
-      /* more rows than a start screen has, so the paper spans them all */
-      grid-row: 1 / -1;
-      grid-column: 1;
       /* the window's height less its padding and frame, so the window does not scroll */
       height: calc(100dvh - var(--edge) * 2 - var(--padding) * 2 - var(--border-width) * 2);
       aspect-ratio: auto;
@@ -140,7 +152,11 @@ function createHtml(container) {
   const div = document.createElement('div')
   div.className = 'report'
 
-  container.prepend(div)
+  // the rest of the start screen in one box, which a phone lying sideways stands beside the paper
+  const beside = document.createElement('div')
+  beside.className = 'report-beside'
+  beside.append(...container.childNodes)
+  container.append(div, beside)
 
   const p = document.createElement('p')
   div.appendChild(p)
@@ -163,11 +179,23 @@ export default class Report {
     this.p = createHtml(container)
     this.characters = []
 
-    // the first line, the time and place, is the report's heading
+    // the first line, the time and place, is the report's heading, underlined once it is typed, as on a typewriter
     let heading = text.includes('\n')
+    const headingLetters = []
     for (const segment of text.match(/\s+|\S+/g) || []) {
       if (/^\s+$/.test(segment)) {
-        if (segment.includes('\n')) heading = false
+        if (heading && segment.includes('\n')) {
+          heading = false
+          this.characters.push(...headingLetters.map(letter => ({ underline: letter })))
+        }
+        // a space of the heading, so the line under it runs on unbroken
+        if (heading) {
+          const space = Object.assign(document.createElement('span'), { textContent: segment })
+          this.p.append(space)
+          headingLetters.push(space)
+          this.characters.push(null)
+          continue
+        }
         for (const character of segment) {
           this.p.append(character === '\n' ? document.createElement('br') : document.createTextNode(character))
           this.characters.push(null)
@@ -183,6 +211,7 @@ export default class Report {
         letter.style.visibility = 'hidden'
         word.appendChild(letter)
         this.characters.push(letter)
+        if (heading) headingLetters.push(letter)
       }
       this.p.appendChild(word)
     }
@@ -222,8 +251,9 @@ export default class Report {
   }
 
   typeNext = () => {
-    const letter = this.characters[this.i++]
-    if (letter) letter.style.visibility = 'visible'
+    const step = this.characters[this.i++]
+    if (step?.underline) step.underline.classList.add('report-underlined')
+    else if (step) step.style.visibility = 'visible'
     // a report shorter than its text, as on a phone, follows the typing
     const report = this.p.parentNode
     report.scrollTop = report.scrollHeight

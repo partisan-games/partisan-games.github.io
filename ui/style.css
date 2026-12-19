@@ -294,6 +294,97 @@ button {
   overflow-y: auto;
 }
 
+/* the one loading sign of the site: sixteen grey dots turning round, as large as its font; drawn in CSS so it turns on
+   while preparing a game holds the page up, as a picture would not (owner) */
+.spinner::before,
+[data-preparing]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .11em;
+  height: .11em;
+  margin: -.055em;
+  border-radius: 50%;
+  box-shadow:
+    0 -0.390em rgb(255 255 255),
+    0.149em -0.360em rgb(82 82 82),
+    0.276em -0.276em rgb(94 94 94),
+    0.360em -0.149em rgb(105 105 105),
+    0.390em -0 rgb(117 117 117),
+    0.360em 0.149em rgb(128 128 128),
+    0.276em 0.276em rgb(140 140 140),
+    0.149em 0.360em rgb(151 151 151),
+    0 0.390em rgb(163 163 163),
+    -0.149em 0.360em rgb(175 175 175),
+    -0.276em 0.276em rgb(186 186 186),
+    -0.360em 0.149em rgb(198 198 198),
+    -0.390em 0 rgb(209 209 209),
+    -0.360em -0.149em rgb(221 221 221),
+    -0.276em -0.276em rgb(232 232 232),
+    -0.149em -0.360em rgb(244 244 244);
+  animation: spinner 1.76s steps(16) infinite;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.spinner {
+  position: relative;
+  width: 1em;
+  height: 1em;
+}
+
+/* while a game loads, in the middle of what the screen shows: a phone's page runs taller than that under the browser's
+   bar */
+.page-spinner {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: var(--z-screen);
+  translate: -50% -50%;
+  font-size: min(200px, 50dvh);
+}
+
+/* a start screen whose chosen game gets ready: no second choice, and the sign over the chosen picture or in place of
+   the Start button's icon, a little see-through */
+#start-screen[aria-busy="true"] {
+  pointer-events: none;
+}
+
+[data-preparing] {
+  position: relative;
+
+  &::after {
+    opacity: .8;
+  }
+}
+
+/* over the middle of the picture, above its name */
+label[data-preparing]::after {
+  top: calc((100% - 1.2rem - var(--spacing)) / 2);
+  font-size: min(64px, 12dvh);
+}
+
+/* a phone lying sideways writes the name over the picture */
+@media (max-height: 500px) {
+  .tank-select label[data-preparing]::after {
+    top: 50%;
+  }
+}
+
+.icon[data-preparing] {
+  color: transparent;
+  text-shadow: none;
+
+  &::after {
+    font-size: 1.6em;
+  }
+}
+
 /* a message over the game is only words: a finger on it reaches the game and its controls beneath */
 .message .central-screen {
   pointer-events: none;
@@ -501,37 +592,27 @@ button {
   }
 }
 
-/* In landscape, the report sits beside the two choices rather than pushing them below the screen. */
-@media (max-height: 600px) and (min-width: 650px) {
-  .central-screen.kraljevo-start:has(> .report) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(720px, calc(100vw - var(--edge) * 2));
-    gap: var(--spacing) 24px;
-
-    > .report {
-      grid-row: 1 / span 3;
-      grid-column: 1;
-      align-self: stretch;
-      height: 100%;
-      aspect-ratio: auto;
-      max-height: calc(100dvh - var(--edge) * 2 - var(--padding) * 2);
-      overflow-y: auto;
+/* on a phone lying sideways the pictures as high as the window beside the report leaves them, each name small over
+   its picture's bottom (owner) */
+@media (max-height: 500px) {
+  .tank-select {
+    label {
+      position: relative;
     }
 
-    > p,
-    > h2 {
-      grid-column: 2;
-      margin: 0;
-    }
-
-    .tank-select {
-      grid-column: 2;
+    /* as wide as its half of the column, at the picture's own proportions */
+    input[type="image"] {
       max-height: none;
+    }
 
-      input[type="image"] {
-        max-height: 22dvh;
-      }
+    span {
+      position: absolute;
+      inset: auto 3px 3px;
+      padding: 2px;
+      background: rgb(0 0 0 / 60%);
+      font-size: 9px;
+      white-space: nowrap;
+      pointer-events: none;
     }
   }
 }
