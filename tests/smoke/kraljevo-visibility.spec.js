@@ -5,10 +5,16 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
   try {
     const page = await context.newPage()
     const bodies = []
+    const fieldGuns = []
+    const sandbags = []
+    const weapons = new Set()
     page.on('request', request => {
       const { pathname } = new URL(request.url())
       if (pathname.startsWith('/assets/models/character/soldier/') && pathname.endsWith('.fbx'))
         bodies.push(pathname)
+      if (/\/weapon\/cannon\/field-gun-75(?:-hit|-wreck)?\.glb$/.test(pathname)) fieldGuns.push(pathname)
+      if (/\/props\/(?:sandbags|barricade-sandbags)\/[^/]+\.glb$/.test(pathname)) sandbags.push(pathname)
+      if (pathname.startsWith('/assets/models/weapon/') && !pathname.includes('/cannon/')) weapons.add(pathname)
     })
     await page.addInitScript(() => import('/scenes/SceneManager.js').then(module => {
       window.sceneManager = module.default
@@ -42,6 +48,19 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
     })
     expect(defenders).toEqual({ fighters: 30, geometries: 1, machineGunners: 2, officers: 1 })
 
+    const faces = await page.waitForFunction(() => {
+      const { enemies, fighterViews } = window.sceneManager.instance.scene
+      const paths = enemies.map(body => {
+        const { model } = fighterViews.find(view => view.model.body === body)
+        const { material } = model.mesh.getObjectByProperty('isSkinnedMesh', true)
+        return [material].flat().find(each => each.name === 'mat_0-1507eda0.jpg')?.map?.image?.src
+      })
+      return paths.every(Boolean) && paths.map(path => new URL(path).pathname.split('/').pop())
+    })
+    const faceOrder = await faces.jsonValue()
+    const faceFiles = ['lice-uglasto.webp', 'lice-usko.webp', 'lice-starije.webp', 'uniform.webp', 'uniform-face-1943.webp']
+    expect(faceOrder).toEqual(Array.from({ length: 30 }, (_, index) => faceFiles[index % faceFiles.length]))
+
     const result = await page.evaluate(() => {
       const game = window.sceneManager.instance.scene
       const body = game.enemies[0]
@@ -71,6 +90,33 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
       behindCamera: { rendered: false, inBattle: true },
       backInView: { rendered: true, inBattle: true },
     })
+
+    const gun = await page.evaluateHandle(() => {
+      const game = window.sceneManager.instance.scene
+      const [gun] = game.guns
+      gun.takeHit(1)
+      return { gun, visual: game.layout.gunVisuals[0].visual }
+    })
+    await page.waitForFunction(({ gun, visual }) => gun.alive && visual.getObjectByName('FieldGunDamage')?.visible, gun)
+    await page.evaluate(({ gun }) => gun.takeHit(gun.health.current), gun)
+    await page.waitForFunction(({ gun, visual }) => {
+      const game = window.sceneManager.instance.scene
+      const other = game.layout.gunVisuals[1].visual
+      return gun.dead && visual === game.layout.gunVisuals[0].visual && visual.parent === game.scene
+        && visual.getObjectByName('leftWheel')?.rotation.z < -1.4 && !other.getObjectByName('FieldGunDamage')?.visible
+    }, gun)
+    expect(fieldGuns).toEqual(['/assets/models/weapon/cannon/field-gun-75.glb'])
+    await page.waitForFunction(() => {
+      const { rigidBodies } = window.sceneManager.instance.scene.physics
+      return rigidBodies.filter(body => body.name === 'Barricade' && body.getObjectByName('Sandbags')).length === 9
+    })
+    expect(sandbags).toEqual(['/assets/models/props/sandbags/sandbags.glb'])
+    expect([...weapons].sort()).toEqual([
+      '/assets/models/weapon/mg-34/model.glb',
+      '/assets/models/weapon/mosin-nagant/model.glb',
+      '/assets/models/weapon/stick-grenade/model.glb',
+      '/assets/models/weapon/walther-pp/model.glb',
+    ])
   } finally {
     await context.close()
   }

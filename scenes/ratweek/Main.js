@@ -18,7 +18,7 @@ import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import ProjectilesModel from '/core3d/actor/ProjectilesModel.js'
 import { aircraft } from '/core3d/actor/aircraft/ww2Aircraft.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
-import ChaseCamera from '/core3d/actor/ChaseCamera.js'
+import ChaseCamera, { placeChase } from '/core3d/actor/ChaseCamera.js'
 import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
 import Cooldown from '/core/gameplay/Cooldown.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -78,6 +78,8 @@ const bomberSmokes = .6
  * climb shows the plane from below and a dive from above, as a body in space rather than a picture (owner).
  */
 const chaseView = { above: -1.5, behind: 16, ahead: 25, below: 9, lag: .125 }
+/** The chase camera's options: behind the plane, never turning with it. */
+const chaseOptions = { rotate: false, offset: [0, chaseView.above, chaseView.behind], lookAt: [0, -chaseView.below, -chaseView.ahead] }
 /**
  * The mark over each target still standing, as flight games show what to attack: a cone pointing down, `height` metres
  * long, `above` metres over the target's top, seen through the haze and the land; farther from the camera than
@@ -181,7 +183,8 @@ export default class WarplaneScene extends Scene3D {
     this.landmarks = []
     this.nextSegment = 0
 
-    this.camera.position.set(0, 29, 0)
+    // the choice screen shows what the plane's chase will from where every plane starts, so the game begins on that view
+    placeChase(this.camera, { position: new THREE.Vector3(0, flightHeight, 0) }, chaseOptions)
     this.scene.fog = new THREE.Fog(0xE5C5AB, mapSize * .25, buildingDistance)
     this.sun = retained?.sun ?? createSun({ pos: [50, 200, 50], intensity: Math.PI * 2 })
     this.addMesh(this.sun)
@@ -275,8 +278,7 @@ export default class WarplaneScene extends Scene3D {
     if (surfaces) this.controllers.push(surfaces)
     this.audioPlayer = () => model
     // the camera flies behind the plane, never turning with it
-    const chase = new ChaseCamera({ camera: this.camera, mesh: model.mesh, rotate: false, speed: body.speed * .75,
-      offset: [0, chaseView.above, chaseView.behind], lookAt: [0, -chaseView.below, -chaseView.ahead] })
+    const chase = new ChaseCamera({ camera: this.camera, mesh: model.mesh, speed: body.speed * .75, ...chaseOptions })
     chase.far = mapSize * .5
     this.chase = chase
     this.aimMark = createAimMark()

@@ -2,6 +2,7 @@
 // stops when done. Usage: npm run probe -- <address> [steps...] [--size=1200x800] [--no-start] [--touch] [--slow=kbit]
 //   --touch  a phone: a touch screen without a mouse or keyboard
 //   --slow   a slow connection, as a phone's on the road: this many kilobits a second down, 150 ms each way
+//   --gpu    draws on the machine's graphics card, for timings, instead of the software renderer
 //   address  a game, as `jablanica`, a page, as `/pages/enciklopedija.html`, or a story, as `catalog/2d/tenkovi/partizanski-tenk` (a look may follow by its name)
 //   Key:ms   holds a key (Playwright's name: ArrowUp, Space, Enter, KeyA...) for that many milliseconds
 //   mouse:ms holds the left mouse button in the middle of the page
@@ -37,7 +38,7 @@ const server = spawn(process.execPath, ['scripts/serve.js'], { env: { ...process
 await new Promise(ready => {
   server.stdout.once('data', ready)
 })
-const browser = await chromium.launch()
+const browser = await chromium.launch('gpu' in options ? { args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] } : {})
 const problems = []
 try {
   const page = await browser.newPage({ viewport: { width, height }, ...'touch' in options && { hasTouch: true, isMobile: true } })

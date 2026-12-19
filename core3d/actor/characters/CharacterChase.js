@@ -20,6 +20,8 @@ export default class CharacterChase {
     if (distance !== undefined) this.view.chaseCamera.distance = distance
     if (lookAt) this.view.chaseCamera.lookAt = lookAt
     if (speed !== undefined) this.view.chaseCamera.speed = speed
+    // from where the scene asked, already on the start screen
+    this.view.chaseCamera?.alignCamera()
   }
 
   update(dt) {

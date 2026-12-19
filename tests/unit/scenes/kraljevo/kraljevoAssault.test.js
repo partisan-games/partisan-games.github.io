@@ -9,7 +9,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import Assault from '/core/gameplay/controllers/Assault.js'
-import { berthier, mg34, rifle } from '/core3d/actor/weaponModels.js'
+import { mg34, mosinNagant } from '/core3d/actor/weaponModels.js'
 import GameClock from '/core/runtime/GameClock.js'
 import { createPageElements } from '../../helpers/dom.js'
 import { motionFilesFromDisk } from '../../helpers/motions.js'
@@ -71,7 +71,8 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   assert.ok(viewOf(rifleman).mesh.getObjectByName('Partisan').material.some(material => material.name === 'cockade'))
   assert.ok(viewOf(furCap).mesh.getObjectByName('Šubara'))
   assert.deepEqual(scene.comrades.map(body => viewOf(body).anim.weapon.file),
-    [rifle, berthier, rifle, rifle, mg34, rifle, berthier, rifle, rifle, mg34].map(({ file }) => file))
+    [mosinNagant, mosinNagant, mosinNagant, mosinNagant, mg34, mosinNagant, mosinNagant, mosinNagant, mosinNagant, mg34]
+      .map(({ file }) => file))
   assert.ok(scene.comrades.every(body => viewOf(body).actions.attack && viewOf(body).actions.crouchAttack),
     'every comrade has both attack animations for the weapon he holds')
 

@@ -160,3 +160,15 @@ test('a 3D game puts in its scene only the meshes of what it adds, and asks thre
   Scene3D.prototype.add.call(game, { mesh }, { update() {} })
   assert.deepEqual(added, [[mesh]])
 })
+
+test('what the choice added is drawn once, its shaders compiled first, before play, and not once the game has ended', async() => {
+  const steps = []
+  const ready = ended => Scene3D.prototype.readyFirstFrame.call({
+    ui: { ended }, webglRenderer: { compileAsync: async() => steps.push('compile') }, render: () => steps.push('draw'),
+  })
+  await ready(false)
+  assert.deepEqual(steps, ['compile', 'draw'])
+  steps.length = 0
+  await ready(true)
+  assert.deepEqual(steps, ['compile'])
+})

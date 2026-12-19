@@ -14,12 +14,16 @@ const size = { width: 2.92, depth: .94, height: 1.27 }
 export default class Barricade {
   static width = size.width
 
-  constructor() {
+  constructor(visual) {
     const { width, depth, height } = size
     this.mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), new THREE.MeshBasicMaterial({ visible: false }))
     this.mesh.name = 'Barricade'
     this.mesh.position.y = height / 2
-    const bags = loadedModel(models[0]).clone(true)
+    const bags = visual ?? loadedModel(models[0]).clone(true)
+    if (visual) {
+      const dimensions = new THREE.Box3().setFromObject(bags).getSize(new THREE.Vector3())
+      bags.scale.multiply(new THREE.Vector3(width / dimensions.x, height / dimensions.y, depth / dimensions.z))
+    }
     bags.position.y = -height / 2
     this.mesh.add(bags)
   }

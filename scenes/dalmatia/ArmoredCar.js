@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 import Vehicle from '/core3d/physics/Vehicle.js'
+import { getSize } from '/core3d/helpers.js'
 import EngineSound, { gearedTone } from '/core3d/physics/EngineSound.js'
 import wheelMotion from '/core3d/actor/derived/wheelMotion.js'
 import UprightCamera from './UprightCamera.js'
@@ -47,6 +48,18 @@ function hung(car) {
     wheelFront: { x, y, z: Math.max(...z) }, wheelBack: { x, y, z: Math.min(...z) } }
 }
 
+/** Where the car stands on the ground at `at`: its middle `standing` over it, and a hand more, so that the slope does not bury a wheel. */
+const raised = (at, standing) => at.clone().setY(at.y + standing + .1)
+
+/**
+ * Where the car of `id`, its model loaded, stands at `at` turned by `quaternion`, and its size: what its chase camera
+ * follows from the first frame, which the start screen shows before the car is made.
+ */
+export function standingAt(id, at, quaternion) {
+  const { body, standing } = hung(loadedModel(models[id]).clone(true))
+  return { position: raised(at, standing), quaternion, size: getSize(body) }
+}
+
 /**
  * How loud the engine runs, idling and at full throttle: its recording is quiet (about −24 dB), and much lower than
  * this the mix, which leaves out a voice under −45 dB, never plays it at the game's usual volume, so the car drives
@@ -67,7 +80,7 @@ export default class ArmoredCar extends Vehicle {
       new THREE.MeshBasicMaterial({ visible: false }))
     const { massKg, powerHp } = statistics[armoredCars[id]]
     super({ mesh: body, wheelFront, wheelBack, wheelMesh: unseen, mass: massKg, maxEngineForce: forcePerHp * powerHp,
-      pos: at.clone().setY(at.y + standing + .1), ...param })
+      pos: raised(at, standing), ...param })
     if (this.chaseCamera) this.chaseCamera = new UprightCamera({ chase: this.chaseCamera, groundAt,
       throttle: () => this.engineForce > 0 })
     const ahead = new THREE.Vector3()

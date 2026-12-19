@@ -29,7 +29,7 @@ test('choosing an avatar twice while its module resolves creates exactly one pla
   let starts = 0
   session.ready()
   const scene = Object.assign(Object.create(AvatarScene.prototype), {
-    session, ui: { ended: false, showPreparing() {}, hidePreparing() {} }, scene: new Scene(), camera: new PerspectiveCamera(), world: { controllers: [] },
+    session, ui: { ended: false, showPreparing() {}, hidePreparing() {} }, readyFirstFrame: async() => {}, scene: new Scene(), camera: new PerspectiveCamera(), world: { controllers: [] },
     ground: new Mesh(new BoxGeometry(10, 1, 10)), boxes: [],
     add: () => added++, createCoins() {}, start: () => starts++,
   })

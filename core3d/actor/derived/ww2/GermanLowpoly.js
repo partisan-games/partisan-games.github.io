@@ -48,7 +48,7 @@ export const youngFaces = { feldgrau: youngPicture('feldgrau'), splittertarn: yo
 export const youngSplinterDress = soldierDress(youngFaces.splittertarn)()
 export const youngSnowDress = soldierDress(youngFaces.snow)()
 
-/** Face textures for review in the catalogue. Each atlas preserves its existing uniform. */
+/** The face choices shared by the catalogue and Kraljevo. Each atlas preserves its existing uniform. */
 export const catalogueFaces = [
   { id: 'uglasto', name: 'Uglasto lice' },
   { id: 'usko', name: 'Usko lice' },

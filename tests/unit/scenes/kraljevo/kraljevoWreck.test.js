@@ -77,12 +77,13 @@ test('both player tanks of Kraljevo scatter sandbags and street barricades even 
   loadTankAssetsFromDisk(t)
   const { default: Tank, tanks } = await import('/core3d/physics/Tank.js')
   const { default: SandbagWall, models: walls } = await import('/core3d/actor/buildings/SandbagWall.js')
-  const { default: Barricade, models: barriers } = await import('/core3d/actor/buildings/Barricade.js')
+  const { default: Sandbags } = await import('/core3d/actor/buildings/Sandbags.js')
+  const { default: Barricade } = await import('/core3d/actor/buildings/Barricade.js')
   const { requestModels } = await import('/core3d/assets/models.js')
   const { default: Assault, Squad } = await import('/core/gameplay/controllers/Assault.js')
   const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
   const { watchSandbagContacts } = await import('/scenes/kraljevo/kraljevo.js')
-  await requestModels([...Object.values(tanks).map(({ model }) => model), ...walls, ...barriers])
+  await requestModels([...Object.values(tanks).map(({ model }) => model), ...walls])
   for (const kind of Object.keys(tanks)) {
     const scene = new THREE.Scene()
     const world = new PhysicsWorld({ scene })
@@ -98,7 +99,8 @@ test('both player tanks of Kraljevo scatter sandbags and street barricades even 
     const squad = new Squad({ lines: [], spots: [] })
     const stopWatching = watchSandbagContacts(world, tank.body, bags, cover, at => squad.removeSpot(at))
     t.after(stopWatching)
-    const wall = new SandbagWall().mesh, barricade = new Barricade().mesh
+    const wall = new SandbagWall().mesh, barricade = new Barricade(new Sandbags().mesh).mesh
+    const wallHeights = [wall, barricade].map(bag => bag.children[0].scale.y)
     for (const [bag, z, mass] of [[wall, 5, SandbagWall.mass], [barricade, 11, 110]]) {
       bag.position.z = z
       world.add(bag, mass)
@@ -136,10 +138,10 @@ test('both player tanks of Kraljevo scatter sandbags and street barricades even 
     assert.equal(squad.cover.holder(wallSpot), undefined)
     assert.equal(attacker.spot, null)
     assert.deepEqual(attacker.place, { x: rifleman.x, z: rifleman.z })
-    for (const bag of [wall, barricade]) {
+    for (const [index, bag] of [wall, barricade].entries()) {
       assert.ok(!world.rigidBodies.includes(bag))
       assert.equal(bag.parent, scene)
-      assert.ok(bag.children[0].scale.y < .2)
+      assert.ok(bag.children[0].scale.y < wallHeights[index] * .2)
       const pieces = bag.getObjectByName('Scattered sandbags')
       assert.equal(pieces.count, 4)
       pieces.getMatrixAt(0, matrix)

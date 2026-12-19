@@ -117,6 +117,15 @@ export default class Scene3D extends Scene {
     await Promise.all([super.imagesLoaded(), this.webglRenderer.compileAsync(this.scene, this.camera), ...pictures])
   }
 
+  /**
+   * Draws once what the choice added, such as the player's tank, its shaders compiled first without holding the page:
+   * the models and pictures go to the graphics card while the loading sign still shows, not in the first frame of play.
+   */
+  async readyFirstFrame() {
+    await this.webglRenderer.compileAsync(this.scene, this.camera)
+    if (!this.ui.ended) this.render()
+  }
+
   async createToonRenderer(options = {}) {
     const { OutlineEffect } = await import('three/examples/jsm/effects/OutlineEffect.js')
     this.renderer = new OutlineEffect(this.renderer, { defaultThickness: 0.0025, ...options })

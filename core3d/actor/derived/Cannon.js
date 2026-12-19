@@ -1,4 +1,4 @@
-const model = { file: 'weapon/cannon/field-gun-75.glb', scale: 1 }
+export const model = { catalogId: 'poljski-top-3d', file: 'weapon/cannon/field-gun-75.glb', scale: 1 }
 
 /** What to load; a game awaits requestModels(models) before it creates one. */
 export const models = [model]

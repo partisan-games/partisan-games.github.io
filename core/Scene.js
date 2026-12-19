@@ -167,6 +167,9 @@ export default class Scene {
   /** Gets ready what the player chose on the start screen, such as a plane to load; a game with choices overrides it. */
   async prepare() {}
 
+  /** Readies the drawing of what `prepare` added, so the first frames of play do not stall on it. */
+  async readyFirstFrame() {}
+
   /**
    * Starts what the player chose: a paid game with a start screen costs one token after its choice is ready, so a
    * failed load costs nothing; a scene `prepaid` by the game it continues costs none. A second click while starting
@@ -184,6 +187,8 @@ export default class Scene {
       await this.ui.showPreparing(choice)
       if (this.ui.ended) return
       await this.prepare(choice)
+      if (this.ui.ended) return
+      await this.readyFirstFrame()
       if (this.ui.ended) return
       let receipt = null
       if (paid) {

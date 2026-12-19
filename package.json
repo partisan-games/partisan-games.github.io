@@ -22,6 +22,7 @@
     "load-size": "node scripts/load-size.js",
     "phone-assets": "python scripts/phone-assets.py",
     "catalog-address": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-address.js",
+    "catalog-triangles": "node scripts/catalog-triangles.mjs",
     "catalog-index": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-index.js",
     "models": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/model-readiness.js --write",
     "verify": "npm run lint && npm test && npm run check && npm run smoke",

@@ -8,8 +8,9 @@ import Tree, { trees } from '/core3d/actor/nature/Tree.js'
 import TownHouse, { modelOf as townHouseModel } from '/core3d/actor/buildings/TownHouse.js'
 import FacadeHouse, { facades as facadeKinds } from '/core3d/actor/buildings/FacadeHouse.js'
 import SandbagWall, { models as sandbagsModels } from '/core3d/actor/buildings/SandbagWall.js'
-import { models as cannonModels, hitBox, hitModel, wreckModel } from '/core3d/actor/derived/Cannon.js'
-import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Barricade.js'
+import { models as cannonModels, hitBox } from '/core3d/actor/derived/Cannon.js'
+import Barricade from '/core3d/actor/buildings/Barricade.js'
+import Sandbags from '/core3d/actor/buildings/Sandbags.js'
 import WireFence, { models as wireModels } from '/core3d/actor/buildings/WireFence.js'
 import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { assets } from '/config.js'
@@ -180,11 +181,11 @@ const lorryKind = 'truck'
 const lorryModel = warDebris[lorryKind].model
 const pillboxModel = { file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' }
 /** What to load before the way in is laid out: the German guns, which fight from the start. */
-export const gunModels = [...cannonModels, hitModel, wreckModel]
+export const gunModels = cannonModels
 /** Every model of the way in; each of its pieces loads its own. */
 export const models = [...gunModels, ...sandbagsModels, ...wireModels, townHouseModel(schoolKind), townHouseModel(courtKind),
   pillboxModel, ...monumentModels,
-  ...treeKinds.map(kind => trees[kind].model), lorryModel, warDebris.barrel.model, ...barricadeModels, ...churchModels]
+  ...treeKinds.map(kind => trees[kind].model), lorryModel, warDebris.barrel.model, ...churchModels]
 
 const facades = Object.keys(facadeKinds)
 /**
@@ -330,18 +331,11 @@ export function layKraljevo(physics, addSpot) {
     })
   }
 
-  // Each gun turns to its target. Its damaged and destroyed models wait at the same anchor.
+  // Each gun and its permanent damage share one visual at the collision body's anchor.
   const gunVisuals = guns.map(at => {
     const visual = loadedModel(cannonModels[0]).clone(true)
     const body = solid(visual, hitBox, at)
-    const damaged = loadedModel(hitModel).clone(true)
-    const wreck = loadedModel(wreckModel).clone(true)
-    for (const mesh of [damaged, wreck]) {
-      mesh.position.copy(visual.position)
-      mesh.visible = false
-      scene.add(mesh)
-    }
-    return { visual, damaged, wreck, body }
+    return { visual, body }
   })
 
   // the farming school by the road, its long side along it and its near side `school.x` from the road's middle
@@ -406,8 +400,8 @@ export function layKraljevo(physics, addSpot) {
     for (const side of barricade.across) {
       const at = { x: side * Barricade.width, z }
       spotsAt.push(at)
-      piece(at, barricadeModels, () => {
-        const { mesh } = new Barricade()
+      piece(at, sandbagsModels, () => {
+        const { mesh } = new Barricade(new Sandbags().mesh)
         mesh.position.x = at.x
         mesh.position.z = at.z
         looseBags(mesh, barricade.mass, .5)

@@ -262,6 +262,15 @@ test('the camera hurries after a falling character, even one with no clips', asy
   assert.ok(climb(falling) > standing * 3, 'it follows a fall four times as fast')
 })
 
+test('a chase the scene raises and draws back stands there before the first frame, so the start screen shows the game\'s view', async() => {
+  createPageElements()
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { default: CharacterChase } = await import('/core3d/actor/characters/CharacterChase.js')
+  const camera = new THREE.PerspectiveCamera()
+  new CharacterChase(new Character(), { mesh: new THREE.Object3D(), clip: null }, { camera, height: 6, distance: 9 })
+  assert.deepEqual(camera.position.toArray(), [0, 6, 9])
+})
+
 test('a ranged wall hit leaves a decal, while a target hit or a miss does not', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())

@@ -1,7 +1,7 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from '../helpers/dom.js'
-import { installFakeFrames } from '../helpers/frames.js'
+import { installFakeFrames, painted } from '../helpers/frames.js'
 import { uiTexts } from '/ui/texts.js'
 
 let Scene, Scene2D
@@ -564,6 +564,24 @@ test('a chosen picture shows the loading sign on the screen before preparing its
   frames.step()
   await playing
   assert.deepEqual(preparingWhenPrepared, ['tank'])
+  assert.equal(scene.session.state, 'running')
+})
+
+test('the first frame of what was chosen is readied after it is prepared and before the game starts', async t => {
+  const frames = installFakeFrames()
+  class FreeScene extends Scene {
+    get free() {
+      return true
+    }
+  }
+  const scene = new FreeScene({ canvas: document.createElement('canvas'), goal: 'Start' })
+  t.after(() => scene.end())
+  scene.introduce()
+  const steps = []
+  scene.prepare = async() => steps.push('prepare')
+  scene.readyFirstFrame = async() => steps.push(scene.session.state === 'running' ? 'ready after the start' : 'ready')
+  await painted(frames, scene.play())
+  assert.deepEqual(steps, ['prepare', 'ready'])
   assert.equal(scene.session.state, 'running')
 })
 

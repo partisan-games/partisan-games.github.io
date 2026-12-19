@@ -25,13 +25,15 @@ const suitHead = ['Model001_Material007__Alyssa_Ashcroft.png', 'Model001_Materia
   'Model001_Material003__Alyssa_Ashcroft.png']
 
 /** A shirt and wide trousers, with her partisan cap and a grenade on her belt. */
-export const milkaRiflewoman = capped(armed(holding(woman('woman-rebecca', {
+export const milkaWithGrenade = (kind, place) => capped(armed(holding(woman('woman-rebecca', {
   'braon-pantalone': { name: 'Braon pantalone i maslinasta košulja', materials: { [rebecca]: 'braon-pantalone-0.jpg' } },
 }), [
   [rifle, { along: .015, up: .012, aside: .026, pitch: -5 * degree, yaw: -15 * degree }],
 ]), [
-  ['spoon', { around: -1.265, above: -.045 }],
+  [kind, place],
 ]), { shift: { forward: .014 } })
+
+export const milkaRiflewoman = milkaWithGrenade('spoon', { around: -1.265, above: -.045 })
 
 /** The same riflewoman with the SS gunner's pack on her back (owner, 2026-12-02). */
 export const milka = packed(milkaRiflewoman)

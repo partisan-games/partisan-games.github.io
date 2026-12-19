@@ -7,7 +7,9 @@ import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { ammoReady, createTerrainBodyFromData } from '/core3d/physics/index.js'
 import limitVisibility from '/core3d/visibility.js'
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
-import ArmoredCar, { modelsOf } from './ArmoredCar.js'
+import ArmoredCar, { modelsOf, standingAt } from './ArmoredCar.js'
+import { placeChase } from '/core3d/actor/ChaseCamera.js'
+import { chaseView } from '/core3d/physics/Vehicle.js'
 import customStartScreen, { vehicleChoices } from './startScreen.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import EnemyGun from '/core3d/actor/artillery/EnemyGun.js'
@@ -90,7 +92,7 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
   }
 
   async init(retained) {
-    await Promise.all([requestModels([houseModel(staffHouse), ...landmarkModels, ...enemyModels, ...groveModels, ...warModels, ...convoyModels]), ammoReady])
+    await Promise.all([requestModels([houseModel(staffHouse), ...landmarkModels, ...enemyModels, ...groveModels, ...warModels, ...convoyModels, ...modelsOf(vehicleChoices[0])]), ammoReady])
     if (this.ui.ended) return
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
@@ -142,10 +144,9 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     this.startAt = new THREE.Vector3(start.x, ground(start), start.z)
     const along = curve.getTangent(0)
     this.startFacing = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(along.x, along.z))
-    // while the car is chosen: from behind and above the start, down the road into the valley
-    const ahead = curve.getPointAt(60 / curve.getLength())
-    this.camera.position.set(start.x - along.x * 14, ground(start) + 7, start.z - along.z * 14)
-    this.camera.lookAt(ahead.x, groundAt(ahead.x, ahead.z) + 2, ahead.z)
+    // while the car is chosen, the first car's chase camera at the start, so the game begins on the same view (owner)
+    const first = standingAt(vehicleChoices[0], this.startAt, this.startFacing)
+    placeChase(this.camera, first, chaseView(first.size))
 
     const posts = ambushes.flatMap(ambush => ambushPlaces(curve, ambush))
     for (const { at, barricade } of ambushes) if (barricade) barricadeAt(this.physics, curve, at - barricade, groundAt)

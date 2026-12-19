@@ -96,6 +96,7 @@ export default class CannonScene extends Scene3D {
     this.aimCamera = chase.view.chaseCamera
     this.aimCamera.lookAt = [0, cameraAimHeight(body), -16]
     this.aimCamera.speed = 14
+    this.aimCamera.alignCamera()
     this.camera.fov = 64
     this.camera.near = .04
     this.camera.updateProjectionMatrix()

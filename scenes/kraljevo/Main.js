@@ -5,11 +5,12 @@ import { dirLight, hemLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
 import { assets, isHandheld, isTouchScreen } from '/config.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
-import { Frustum, Group, Matrix4, Object3D, Sphere, Vector3 } from 'three'
+import { Frustum, Group, Matrix4, Object3D, Quaternion, Sphere, Vector3 } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
 import Tank, { tankSize, tanks } from '/core3d/physics/Tank.js'
 import { chaseView } from '/core3d/physics/Vehicle.js'
+import { placeChase } from '/core3d/actor/ChaseCamera.js'
 import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
 import EnemyGun from '/core3d/actor/artillery/EnemyGun.js'
@@ -124,9 +125,7 @@ export default class Tank3DScene extends Scene3D {
     this.layout = { cover, gunVisuals, obstacleAt, sees, squad, lineBodies, bags }
     // the choice screen looks down the approach as the first tank's chase camera will, so the game begins on the same
     // view (owner)
-    const { offset, lookAt } = chaseView(tankSize(tankChoices[0]))
-    this.camera.position.copy(tankStart).add(new Vector3(...offset))
-    this.camera.lookAt(new Vector3(...lookAt).add(tankStart))
+    placeChase(this.camera, { position: tankStart, quaternion: new Quaternion() }, chaseView(tankSize(tankChoices[0])))
     const { x, z } = kraljevo.start
     const y = groundHeight(x, z)
     const [aside, above, along] = kraljevo.sun.from

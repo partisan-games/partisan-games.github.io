@@ -2,6 +2,7 @@ import { selectedUniform } from './uniformStats.js'
 import Stage2D from './Stage2D.js'
 import scales from './scales.js'
 import readiness from '/data/modelReadiness.json' with { type: 'json' }
+import catalogTriangles from '/data/catalogTriangles.json' with { type: 'json' }
 import { vehicleGroups, vehiclePages } from './vehicleGroups.js'
 
 // Flat art can need a 3D stage (billboards); its renderer does not define its art dimension.
@@ -187,8 +188,13 @@ function placed(kinds) {
     || a.story.name.localeCompare(b.story.name, 'sr'))
 }
 
-/** The measured files of a 3D story, from `npm run models`: none for art without a measured model. */
-const measuredFiles = story => story.id.endsWith('-3d') ? readiness.models[story.id.slice(0, -3)] ?? [] : []
+/**
+ * The measured files of a story at `address`: a vehicle's each, with whether an enemy can use it, from
+ * `npm run models`, else the fewest triangles the catalogue shows of it in any look, from `npm run catalog-triangles`;
+ * none for 2D art.
+ */
+const measuredFiles = (story, address) => (story.id.endsWith('-3d') && readiness.models[story.id.slice(0, -3)])
+  || (address in catalogTriangles ? [{ triangles: catalogTriangles[address] }] : [])
 
 /** A checkbox with its label and, after the label, what it needs. */
 function filterOption(text, ...extra) {
@@ -302,7 +308,7 @@ export function createCatalog(root, kinds) {
     if (story.secondBand) link.classList.add('catalog-second-band')
     if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
     else parent.append(link)
-    entries.push({ link, ancestors, files: measuredFiles(story),
+    entries.push({ link, ancestors, files: measuredFiles(story, addressOf(kind, story)),
       text: normalize([...path, story.name, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
   }
   // the dimension, its sections and their groups fold, as soldiers' armies; a deeper group, as a view, is a heading

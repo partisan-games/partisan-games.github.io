@@ -4,6 +4,7 @@ import { Explosion, FlameUp, Smoke } from '/core3d/Particles.js'
 import GunImpactCloud from './GunImpactCloud.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 import ShellTracer from '/core3d/actor/ShellTracer.js'
+import FieldGunDamage from './FieldGunDamage.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 import * as partNames from '/core3d/assets/partNames.js'
 
@@ -19,6 +20,7 @@ export default class EnemyGunModel {
     this.seen = { shots: gun.shotsFired, blasts: gun.blasts, hits: gun.hitsTaken }
     this.recoilAge = this.smokeAge = Infinity
     this.elevation = visual.getObjectByName(partNames.gun)
+    if (!wreck && this.elevation) this.fieldDamage = new FieldGunDamage(gun, visual)
     this.damagedElevation = damaged?.getObjectByName(partNames.gun)
     this.restZ = this.elevation?.position.z
     this.muzzle = visual.getObjectByName(partNames.muzzle)
@@ -62,14 +64,17 @@ export default class EnemyGunModel {
   }
 
   update(dt, t) {
-    const { gun, seen, visual, damaged, wreck } = this
-    visual.rotation.y = wreck.rotation.y = gun.yaw + Math.PI
-    if (damaged) {
-      damaged.rotation.y = visual.rotation.y
-      damaged.visible = gun.alive && gun.hitsTaken > 0
+    const { gun, seen, visual, damaged, wreck, fieldDamage } = this
+    visual.rotation.y = gun.yaw + Math.PI
+    if (wreck) {
+      wreck.rotation.y = visual.rotation.y
+      if (damaged) {
+        damaged.rotation.y = visual.rotation.y
+        damaged.visible = gun.alive && gun.hitsTaken > 0
+      }
+      visual.visible = gun.alive && !damaged?.visible
+      wreck.visible = gun.dead
     }
-    visual.visible = gun.alive && !damaged?.visible
-    wreck.visible = gun.dead
     this.recoilAge += dt
     if (gun.shotsFired > seen.shots) {
       this.shotSound.play()
@@ -78,6 +83,7 @@ export default class EnemyGunModel {
       this.recoilAge = 0
     }
     this.updateMuzzle(dt)
+    fieldDamage?.update(dt, this.elevation.position.z - this.restZ)
     this.tracer.update(gun.shell)
     if (gun.blasts > seen.blasts) {
       this.explosion.reset({ pos: gun.lastBlast, unitAngle: .2 })
@@ -96,9 +102,10 @@ export default class EnemyGunModel {
     this.hit?.update(dt)
     this.smokeAge += dt
     if (gun.state === 'dead' && seen.state !== 'dead') {
-      wreck.localToWorld(this.effectPoint.set(0, .32, .10))
+      const destroyed = wreck ?? visual
+      destroyed.localToWorld(this.effectPoint.set(0, .32, .10))
       this.embers.reset({ pos: this.effectPoint, unitAngle: .15, opacity: .85 })
-      wreck.localToWorld(this.effectPoint.set(0, .45, 0))
+      destroyed.localToWorld(this.effectPoint.set(0, .45, 0))
       this.smoke.reset({ pos: this.effectPoint, unitAngle: .13, opacity: smokeOpacity })
       this.smokeAge = 0
     }
@@ -113,6 +120,7 @@ export default class EnemyGunModel {
   }
 
   end() {
+    this.fieldDamage?.end()
     this.hit?.end()
     this.tracer.end()
   }

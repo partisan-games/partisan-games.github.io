@@ -15,6 +15,18 @@ const speedFactor = state => {
 }
 
 /**
+ * Puts `camera` where a chase of `mesh` stands without catching up: `offset` from it and looking at `lookAt`, both
+ * turned with it while it `rotate`s. A start screen shows through it what the game's first frame will, before the
+ * player's chase exists.
+ */
+export function placeChase(camera, mesh, { offset, lookAt, rotate = true }) {
+  const position = calc(mesh, offset, rotate), target = calc(mesh, lookAt, rotate)
+  camera.position.copy(position)
+  camera.lookAt(target)
+  return { position, target }
+}
+
+/**
  * A camera that follows `mesh` from behind, `offset` from it and looking at `lookAt`, both turned with it while it
  * `rotate`s; credit to Simon Dev.
  */
@@ -26,10 +38,7 @@ export default class ChaseCamera {
   }) {
     Object.assign(this, { mesh, camera, rotate, speed, offset, lookAt })
     // from the first frame it looks where it will, not at the world's middle
-    this.currentPosition = calc(mesh, offset, rotate)
-    this.currentLookAt = calc(mesh, lookAt, rotate)
-    this.camera.position.copy(this.currentPosition)
-    this.camera.lookAt(this.currentLookAt)
+    this.alignCamera()
   }
 
   set height(y) {
@@ -50,12 +59,11 @@ export default class ChaseCamera {
     this.camera.updateProjectionMatrix()
   }
 
+  /** Puts the camera where it follows the mesh from, at once. */
   alignCamera() {
-    this.currentPosition = calc(this.mesh, this.offset, this.rotate)
-    this.currentLookAt = calc(this.mesh, this.lookAt, this.rotate)
-
-    this.camera.position.copy(this.currentPosition)
-    this.camera.lookAt(this.currentLookAt)
+    const { position, target } = placeChase(this.camera, this.mesh, this)
+    this.currentPosition = position
+    this.currentLookAt = target
   }
 
   update(delta, stateName) {

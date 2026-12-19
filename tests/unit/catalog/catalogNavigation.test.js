@@ -350,6 +350,7 @@ test('search opens matching paths, cleared closes them again, and selection open
 
 test('the lowpoly and game-ready filters leave only measured models that pass, by the limit and the choice the owner sets', async() => {
   const { default: readiness } = await import('/data/modelReadiness.json', { with: { type: 'json' } })
+  const { default: catalogTriangles } = await import('/data/catalogTriangles.json', { with: { type: 'json' } })
   const root = document.createElement('nav')
   createCatalog(root, kinds)
   const filters = root.querySelector('.catalog-filters')
@@ -361,8 +362,10 @@ test('the lowpoly and game-ready filters leave only measured models that pass, b
   assert.deepEqual(choices.map(radio => radio.checked), [false, false, true], 'all models, ready or not, are the start')
   assert.equal(Number(limit.value), readiness.lowpolyLimit)
   const shownFiles = () => [...root.querySelectorAll('a')].filter(link => !link.hidden).map(link => {
-    const { story } = findStory(kinds, link.getAttribute('href').slice(1))
-    return readiness.models[story.id.replace(/-3d$/, '')] ?? []
+    const address = link.getAttribute('href').slice(1)
+    const { story } = findStory(kinds, address)
+    return (story.id.endsWith('-3d') && readiness.models[story.id.slice(0, -3)])
+      || (address in catalogTriangles ? [{ triangles: catalogTriangles[address] }] : [])
   })
   const shownUnder = triangles => {
     limit.value = String(triangles)

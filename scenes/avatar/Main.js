@@ -6,7 +6,8 @@ import { avatarControls } from '/ui/Controls.js'
 import createRandomBoxes from './createRandomBoxes.js'
 import Coin from '/core3d/objects/Coin.js'
 import LiftPlatform from '/core3d/objects/LiftPlatform.js'
-import { Box3, LinearFilter, LinearMipmapLinearFilter } from 'three'
+import { Box3, LinearFilter, LinearMipmapLinearFilter, Quaternion, Vector3 } from 'three'
+import { placeChase } from '/core3d/actor/ChaseCamera.js'
 import coinPosition from './coinPosition.js'
 import { jumpArc, reachableBoxes } from './reachableBoxes.js'
 import customStartScreen from './startScreen.js'
@@ -16,6 +17,8 @@ import cubeBatches from './renderBatches.js'
 const text = texts.avatar
 
 const numBoxes = 400, mapSize = 200, lavaSize = 100
+/** The camera chasing the avatar: `height` over it and `distance` behind it, looking at `lookAt` on it. */
+const avatarView = { height: 6, distance: 9, lookAt: [0, 5, -4], speed: 4 }
 const numCoins = numBoxes / 4
 
 const withinCircle = position => Math.pow(position.x, 2) + Math.pow(position.z, 2) < Math.pow(lavaSize, 2)
@@ -34,7 +37,9 @@ export default class AvatarScene extends Scene3D {
   }
 
   async init() {
-    this.camera.position.set(0, 2, 56)
+    // the choice screen shows what the avatar's chase will at its start, facing the middle, so the game begins on that view
+    placeChase(this.camera, { position: new Vector3(0, 0, lavaSize), quaternion: new Quaternion() },
+      { offset: [0, avatarView.height, avatarView.distance], lookAt: avatarView.lookAt })
     hemLight({ intensity: Math.PI * 1.25, scene: this.scene })
     this.ground = createGround({ file: 'terrain/ground.jpg' })
     this.ground.material.map.magFilter = LinearFilter
@@ -102,7 +107,7 @@ export default class AvatarScene extends Scene3D {
     const reachable = new Set(reachableBoxes(bounds, jumpArc(groundAt => makeAvatar({ skin, maxLift, groundAt }).body)))
     this.createCoins(this.boxes.filter((_, i) => reachable.has(bounds[i])).slice(0, numCoins))
     lead(this, made, { input: { buttonDict: { jump: '' } },
-      view: { height: 6, distance: 9, lookAt: [0, 5, -4], speed: 4 } })
+      view: avatarView })
     this.player.face({ x: 0, z: 0 })
   }
 

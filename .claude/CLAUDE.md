@@ -14,6 +14,7 @@ Small 2D and 3D browser games in plain ES modules, no build step. `index.html` m
 
 ## Working rules
 
+- Before building anything, search the project for what already does it, such as a value the catalogue already shows or a function that already counts it, and use that instead of writing a second way (owner).
 - Lessons and rules go into the project's docs and skills in this repository, never into an agent's private memory (owner).
 - Files are deleted to the Recycle Bin with `powershell -NoProfile -File .claude/recycle.ps1 <path>...`, the one delete the project's permissions allow; any other delete command is refused.
 - A reported look bug is first investigated in the code (owner); the browser and catalog shots come after, once the owner approves them, and a cause is reported only as found in the code or seen in shots, never guessed ([visual-bug skill](../.agents/skills/visual-bug/SKILL.md)).

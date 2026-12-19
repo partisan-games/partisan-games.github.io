@@ -47,6 +47,7 @@ export default class FieldGunDamage {
       if (part.isMesh) this.originals.push({ mesh: part, visible: part.visible })
     })
     this.elevation = gun.getObjectByName(partNames.gun)
+    this.restZ = this.elevation.position.z
     this.mesh = new THREE.Group()
     this.mesh.name = 'FieldGunDamage'
     this.mesh.visible = false
@@ -66,6 +67,7 @@ export default class FieldGunDamage {
     }))
     for (const { mesh } of this.originals) {
       const source = mesh.geometry.clone().applyMatrix4(inverse.clone().multiply(mesh.matrixWorld))
+      if (this.elevation.getObjectById(mesh.id)) source.translate(0, 0, this.restZ - this.elevation.position.z)
       const positions = source.attributes.position, buckets = new Map()
       const count = source.index?.count ?? positions.count
       for (let i = 0; i < count; i += 3) {
@@ -114,9 +116,9 @@ export default class FieldGunDamage {
     }
   }
 
-  update(dt) {
+  update(dt, recoil = 0) {
     const fraction = this.body.health.current / this.body.health.maximum
-    const phase = this.body.dead ? 4 : fraction <= .25 ? 3 : fraction <= .5 ? 2 : fraction <= .75 ? 1 : 0
+    const phase = this.body.dead ? 4 : fraction <= .25 ? 3 : fraction <= .5 ? 2 : fraction <= .75 || this.body.hitsTaken > 0 ? 1 : 0
     if (!phase) {
       this.mesh.visible = false
       for (const { mesh, visible } of this.originals) mesh.visible = visible
@@ -126,16 +128,18 @@ export default class FieldGunDamage {
     if (!this.assemblies) this.prepare()
     this.mesh.visible = true
     for (const { mesh } of this.originals) mesh.visible = false
-    if (phase !== this.phase) this.scorch(phase)
-    this.phase = phase
     const target = [0, 0, .10, .40, 1][phase]
-    this.progress += THREE.MathUtils.clamp(target - this.progress, -dt, dt)
+    const progress = this.progress + THREE.MathUtils.clamp(target - this.progress, -dt, dt)
+    if (phase === this.phase && progress === this.progress && recoil === this.recoil) return
+    if (phase !== this.phase) this.scorch(phase)
+    Object.assign(this, { phase, progress, recoil })
     const box = new THREE.Box3()
     const ground = this.gun.getWorldPosition(new THREE.Vector3()).y
     this.mesh.updateWorldMatrix(true, false)
     for (const [name, mesh] of Object.entries(this.assemblies)) {
       const [offset, rotation] = broken[name]
       mesh.position.copy(pivots[name]).addScaledVector(point(...offset), this.progress)
+      if (name === 'barrel') mesh.position.z += recoil * (1 - this.progress)
       mesh.rotation.set(...rotation.map(angle => angle * this.progress))
       // Ground each detached assembly independently; a fallen wheel must not float beside the barrel.
       mesh.updateMatrixWorld(true)

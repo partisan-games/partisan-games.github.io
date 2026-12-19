@@ -254,7 +254,7 @@ const germanGun = async(stage, _way, crewShown) => {
 
 export const artillery = [
   // one gun, the Partisans' in Jablanica and the Germans' in the siege of Kraljevo: its German crew is another actor
-  { id: 'poljski-top-3d', name: 'Poljski top', block: cannonModule, stage: Stage3D,
+  { id: 'poljski-top-3d', name: 'Poljski top', model: cannonModule.model, block: cannonModule, stage: Stage3D,
     intro: modelStatistics['field-gun-75'].description, looks: fieldGunLooks,
     create: (stage, way, crew) => crew === 'german' ? germanGun(stage, way, true) : fieldGun(stage, way, crew) },
   { id: 'minobacac-81-3d', name: 'Italijanski minobacač', intro: modelStatistics['mortar-81'].description,
