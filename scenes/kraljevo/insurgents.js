@@ -8,10 +8,10 @@ import { berthier, mosinNagant } from '/core3d/actor/weaponModels.js'
 import { dressedAs, figureOf } from '/core3d/actor/looks/lookBook.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-import withClips, { fighterClips, modelsOf } from '/core3d/actor/characters/withClips.js'
+import { modelsOf } from '/core3d/actor/characters/withClips.js'
+import kraljevoFighter from './fighterClips.js'
 
-const fighter = description => withClips(description, fighterClips)
-const rifleman = description => fighter({ ...description, twoHandedWeapon: mosinNagant })
+const rifleman = description => kraljevoFighter({ ...description, twoHandedWeapon: mosinNagant })
 const withBerthierBallistics = description => ({ ...armedWith(description, berthier),
   model: description.model, twoHandedWeapon: mosinNagant })
 const partisanTextures = new Map()
@@ -25,7 +25,7 @@ function dressPartisan(description, character, look, face) {
 }
 
 const chetnikRifle = rifleman(chetnik)
-const chetnikMachineGun = fighter(chetnikGunner)
+const chetnikMachineGun = kraljevoFighter(chetnikGunner)
 
 const partisanRifle = rifleman(partisan)
 const partisanBerthier = { ...withBerthierBallistics(partisanRifle), body: undefined }

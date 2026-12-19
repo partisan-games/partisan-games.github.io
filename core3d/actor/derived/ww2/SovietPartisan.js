@@ -1,7 +1,7 @@
 import { mg42 as plainMg42 } from '/core3d/actor/weaponModels.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
-import dressNikoletina from './nikoletinaLook.js'
+import { dressNikoletinaPortrait } from './nikoletinaLook.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import { falls } from '/core3d/actor/characters/falls.js'
 
@@ -33,9 +33,9 @@ const mg42 = { ...plainMg42, hold: { ...plainMg42.hold, shift: machineGunShift }
  */
 export const looks = [
   { id: 'siva-pixel-art', name: 'Siva · Pixel art', dress: pixelOutfit({ TexMap: 'soviet-partisan/nikoletina-grey-pixel-art.webp' },
-    { untinted: true, shape: dressNikoletina }) },
+    { untinted: true, shape: dressNikoletinaPortrait }) },
   { id: 'pixel-art', name: 'Pixel art', dress: pixelOutfit({ TexMap: 'soviet-partisan/nikoletina-pixel-art-clean.webp' },
-    { untinted: true, shape: dressNikoletina }) },
+    { untinted: true, shape: dressNikoletinaPortrait }) },
 ]
 
 /**

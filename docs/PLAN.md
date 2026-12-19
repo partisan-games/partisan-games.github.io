@@ -6,6 +6,7 @@ Otvoreni poslovi projekta, bez istorije.
 |---|---|---|---|
 | 46 | [BRZO-UCITAVANJE](#brzo-ucitavanje) | Codexov top u Dalmaciji i završna provera učitavanja svih WW2 igara u pregledaču | 📋 TODO |
 | 86 | [PALETE-TEKSTURA](#palete-tekstura) | Codex · Masovna obrada je primenjena. Završna provera je odložena po nalogu vlasnika | Odloženo |
+| 91 | POPISI-3D | Codex · Popisi stvarnih resursa preostalih 3D WW2 igara po uzoru na Kraljevo | U radu |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
@@ -17,6 +18,8 @@ Urađena stavka se briše, a trajne odluke idu u matične dokumente. ID-jevi se 
 **Obim.** Svih 19 WW2 igara iz [games.js](../games.js), prvenstveno na telefonu. Obuhvati ulazak sa naslovne, direktnu adresu i izbor ili Start, uz postojeći brzi „Play Again”. Zajednički tok uvodi se igru po igru. Katalog, Moon Landing, ostale igre van WW2, vidno polje i rezolucija van su obima.
 
 **Polazište.** `dc99f325` i radno stablo. Uvodni prozor se pokazuje odmah, dok `init()` učitava iza njega, a u 3D igrama, osim na telefonu, iza njega kulja dim; Start i naplata čekaju kraj učitavanja i `prepare(choice)`. U 3D igrama posle izbora ostaje samo izabrano vozilo, oružje ili avion, a Kraljevo borce pravi dok igrač bira. [SceneManager](../scenes/SceneManager.js), [Scene.play](../core/Scene.js), [Kraljevo](../scenes/kraljevo/Main.js).
+
+Za svaku preostalu 3D WW2 igru koristi [studiju slučaja Kraljeva](OPTIMIZACIJA.md#studija-kraljevo). Kreni od popisa resursa te igre i primeni odgovarajuće mere redom iz [postupka](OPTIMIZACIJA.md#postupak-iz-kraljeva).
 
 1. [ ] **Dalmacija · Jedan model poljskog topa (Codex).** Primeni prikaz oštećenja iz Kraljeva na aktivni top i tri olupine pored puta. Izbaci `field-gun-75-hit.glb` (48.304 B) i `field-gun-75-wreck.glb` (80.720 B) iz učitavanja igre. U mobilnom pregledaču sa praznim kešom potvrdi da se od modela topa učitava samo `field-gun-75.glb`, da vozilo može da pregazi aktivni top i nastavi vožnju i da se sve tri olupine mogu odgurati. [Učitavanje](../scenes/dalmatia/enemies.js#L20), [Aktivni top](../scenes/dalmatia/Main.js#L221), [Olupine](../scenes/dalmatia/warTraces.js#L97), [Prikaz oštećenja](../core3d/actor/artillery/FieldGunDamage.js).
 

@@ -132,6 +132,7 @@ class SceneManager {
       if (early) {
         scene.loaded = loaded
         scene.loading = true
+        scene.ui.holdStart(loaded)
         loaded.catch(() => {})
       } else if (!await loaded) return
       loading = false

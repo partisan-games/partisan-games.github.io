@@ -117,6 +117,29 @@ test('a start screen with no token left says why Start cannot be pressed, and st
   ui.end()
 })
 
+test('Start is held, the loading sign in place of its icon, until the game loading behind the start screen is in', async t => {
+  const { admission } = await import('/core/io/admission.js')
+  t.mock.method(admission, 'remaining', () => 3)
+  let finish
+  const ui = new UI(fakeScene)
+  ui.holdStart(new Promise(resolve => {
+    finish = resolve
+  }))
+  ui.renderStartScreen()
+  const start = document.querySelector('#start')
+  assert.ok(start.disabled, 'Start cannot be pressed while the game loads')
+  assert.ok(start.querySelector('.icon').hasAttribute('data-preparing'))
+  ui.markPaid()
+  assert.ok(start.disabled, 'a change in the pocket does not free it')
+  finish(true)
+  await new Promise(resolve => {
+    setImmediate(resolve)
+  })
+  assert.equal(start.disabled, false)
+  assert.equal(start.querySelector('.icon').hasAttribute('data-preparing'), false)
+  ui.end()
+})
+
 test('a message requested after the game ended is not shown', () => {
   const ui = new UI(fakeScene)
   ui.end()
@@ -203,21 +226,18 @@ test('a report underlines its heading only once the heading is typed, before the
   document.body.appendChild(container)
   const report = new Report({ text: 'Uzice, 1941\nGo.', container })
   report.stop()
-  const shown = () => [...container.querySelectorAll('.report-word > span')].filter(letter => letter.style.visibility === 'visible').length
-  const underlined = () => container.querySelectorAll('.report-underlined').length
-
-  while (shown() < 'Uzice,1941'.length) report.typeNext()
-  assert.equal(underlined(), 0, 'the heading typed, not yet underlined')
-  let strokes = 0
-  while (underlined() < 'Uzice, 1941'.length) {
-    report.typeNext()
-    strokes++
-    assert.equal(shown(), 'Uzice,1941'.length, 'the text waits for the line under the heading')
-  }
-  assert.equal(strokes, 6, 'the line runs twice as fast as the letters, one key struck over and over')
-  report.typeNext()
-  report.typeNext()
-  assert.equal(shown(), 'Uzice,1941G'.length)
+  // every letter and stroke gets its time at once, so the browser types on time while a game loads (owner)
+  const letters = [...container.querySelectorAll('.report-letter')].map(letter => parseFloat(letter.style.animationDelay))
+  const strokes = [...container.querySelectorAll('.report-underlined')]
+    .map(element => parseFloat(element.style.getPropertyValue('--underline-at')))
+  const step = letters[1] - letters[0]
+  const headingEnd = letters['Uzice,1941'.length - 1]
+  assert.equal(strokes.length, 'Uzice, 1941'.length)
+  assert.ok(strokes[0] > headingEnd, 'the heading typed, then underlined')
+  assert.equal(new Set(strokes).size, 6, 'the line runs twice as fast as the letters, one key struck over and over')
+  assert.ok(letters['Uzice,1941'.length] > strokes.at(-1), 'the text waits for the line under the heading')
+  assert.ok(letters.every((at, i) => !i || at > letters[i - 1]), 'one letter after another')
+  assert.equal(report.duration, letters.at(-1) + step)
   container.remove()
 })
 

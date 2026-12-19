@@ -78,7 +78,7 @@ export const kraljevo = {
 export const lines = [
   [{ x: -16, z: 63.5, arm: 'machineGun' }, { x: 18, z: 63.5, arm: 'machineGun' }, { x: -8, z: 60.5, arm: 'rifle', kind: 'grenadier' },
     { x: 9, z: 60.5, arm: 'rifle', kind: 'grenadier' }, { x: -28, z: 60.5, arm: 'rifle' }, { x: 28, z: 60.5, arm: 'rifle' }],
-  [{ x: -24, z: 75, arm: 'rifle' }, { x: 8, z: 79, arm: 'rifle', kind: 'grenadier' }, { x: 28, z: 86, arm: 'rifle', kind: 'officer' },
+  [{ x: -24, z: 75, arm: 'rifle' }, { x: 8, z: 79, arm: 'rifle', kind: 'grenadier' }, { x: 28, z: 86, arm: 'rifle' },
     { x: -20, z: 82, arm: 'rifle' }, { x: 23, z: 100, arm: 'rifle' }, { x: 24, z: 108, arm: 'rifle' },
     { x: -18, z: 104, arm: 'rifle' }, { x: -2, z: 114.5, arm: 'rifle', kind: 'grenadier' }, { x: 2, z: 114.5, arm: 'rifle' }],
   [{ x: -3.6, z: 141.8, arm: 'rifle', kind: 'ss' }, { x: -1.2, z: 141.8, arm: 'rifle', kind: 'grenadier' }, { x: 1.2, z: 141.8, arm: 'rifle' },

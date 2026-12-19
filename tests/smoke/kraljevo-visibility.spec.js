@@ -8,6 +8,7 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
     const fieldGuns = []
     const sandbags = []
     const weapons = new Set()
+    const clips = new Set()
     page.on('request', request => {
       const { pathname } = new URL(request.url())
       if (pathname.startsWith('/assets/models/character/soldier/') && pathname.endsWith('.fbx'))
@@ -15,6 +16,8 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
       if (/\/weapon\/cannon\/field-gun-75(?:-hit|-wreck)?\.glb$/.test(pathname)) fieldGuns.push(pathname)
       if (/\/props\/(?:sandbags|barricade-sandbags)\/[^/]+\.glb$/.test(pathname)) sandbags.push(pathname)
       if (pathname.startsWith('/assets/models/weapon/') && !pathname.includes('/cannon/')) weapons.add(pathname)
+      if (pathname.startsWith('/assets/models/character/soldier/animations/'))
+        clips.add(decodeURIComponent(pathname.split('/').pop()))
     })
     await page.addInitScript(() => import('/scenes/SceneManager.js').then(module => {
       window.sceneManager = module.default
@@ -39,14 +42,16 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
       const { enemies, fighterViews } = window.sceneManager.instance.scene
       const geometry = ({ model }) => model.mesh.getObjectByProperty('isSkinnedMesh', true).geometry
       const figures = fighterViews.filter(({ model }) => enemies.includes(model.body))
+      const riflePost = figures.find(({ model }) => Math.hypot(model.body.x - 28, model.body.z - 86) < 1)?.model
       return {
         fighters: figures.length,
         geometries: new Set(figures.map(geometry)).size,
         machineGunners: enemies.filter(({ gun }) => gun.repeat === firearmOf('mg34').repeat).length,
-        officers: enemies.filter(({ gun }) => gun.repeat === firearmOf('luger').repeat).length,
+        pistols: figures.filter(({ model }) => model.anim.rightHandWeapon).length,
+        rifleAtPost: riflePost?.anim.weapon?.file === 'weapon/mosin-nagant/model.glb',
       }
     })
-    expect(defenders).toEqual({ fighters: 30, geometries: 1, machineGunners: 2, officers: 1 })
+    expect(defenders).toEqual({ fighters: 30, geometries: 1, machineGunners: 2, pistols: 0, rifleAtPost: true })
 
     const faces = await page.waitForFunction(() => {
       const { enemies, fighterViews } = window.sceneManager.instance.scene
@@ -116,8 +121,9 @@ test('a Kraljevo defender enters the mobile render scene only while in view', as
       '/assets/models/weapon/mg-34/model.glb',
       '/assets/models/weapon/mosin-nagant/model.glb',
       '/assets/models/weapon/stick-grenade/model.glb',
-      '/assets/models/weapon/walther-pp/model.glb',
     ])
+    expect([...clips].filter(clip => /^(Dwarf Idle|Hit Reaction Pistol|Pistol Run|Pistol Walk|Shooting)\.glb$/.test(clip)))
+      .toEqual([])
   } finally {
     await context.close()
   }

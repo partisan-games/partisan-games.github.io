@@ -64,6 +64,37 @@ export default function dressNikoletina(figure) {
   dress(figure, brownWool)
 }
 
+/** Softens the skin shading across the split FBX vertices of Nikoletina's face. */
+export function dressNikoletinaPortrait(figure) {
+  dressNikoletina(figure)
+  const { position, uv, normal } = figure.getObjectByProperty('isSkinnedMesh', true).geometry.attributes
+  const vertices = new Map()
+  const faces = new Map()
+  const at = i => new Vector3().fromBufferAttribute(position, i)
+  for (let i = 0; i < position.count; i += 3) {
+    const corners = [i, i + 1, i + 2]
+    if (!corners.every(j => uv.getX(j) > .30 && uv.getX(j) < .59 && uv.getY(j) > .45 && uv.getY(j) < .728)) continue
+    const [a, b, c] = corners.map(at)
+    const surface = b.sub(a).cross(c.sub(a))
+    for (const j of corners) {
+      const vertex = at(j)
+      if (vertex.x < .89 || vertex.y < -.075) continue
+      const key = vertex.toArray().map(value => Math.round(value * 100000)).join(',')
+      if (!faces.has(key)) faces.set(key, new Vector3())
+      faces.get(key).add(surface)
+      vertices.set(j, key)
+    }
+  }
+  const source = new Vector3()
+  for (const [i, key] of vertices) {
+    const average = faces.get(key).normalize()
+    source.fromBufferAttribute(normal, i)
+    const edge = smoothstep(position.getX(i), .89, .94) * smoothstep(position.getY(i), -.075, -.015)
+    if (source.dot(average) > 0) source.lerp(average, .8 * edge).normalize()
+    normal.setXYZ(i, source.x, source.y, source.z)
+  }
+}
+
 export function dressNikoletinaNavy(figure) {
   dress(figure, navyWool)
 }

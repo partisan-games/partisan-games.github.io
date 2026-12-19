@@ -65,6 +65,13 @@ const css = /* css */`
       white-space: nowrap;
     }
 
+    /* each letter comes at its own time, set before the typing starts: an animation of opacity runs off the page's
+       script, so the typing stays smooth while a game loads behind the report (owner) */
+    & .report-letter {
+      opacity: 0;
+      animation: report-type 1ms forwards;
+    }
+
     /* the time and place, bold and underlined as the heading of an order (owner): struck twice a little apart, as a
        typewriter makes bold, since a bold the browser makes up smears the font */
     & .report-title {
@@ -73,7 +80,17 @@ const css = /* css */`
 
     /* its line under it, one unbroken line across the spaces too, drawn letter by letter once the heading is typed (owner) */
     & .report-underlined {
-      background: linear-gradient(currentColor, currentColor) bottom / 100% .08em no-repeat;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: .08em;
+        background: currentColor;
+        opacity: 0;
+        animation: report-type 1ms var(--underline-at) forwards;
+      }
     }
 
     /* the typing sound on and off, in the paper's top right corner, out of the way of its text */
@@ -90,6 +107,12 @@ const css = /* css */`
       line-height: 1;
       cursor: pointer;
       opacity: .7;
+    }
+  }
+
+  @keyframes report-type {
+    to {
+      opacity: 1;
     }
   }
 
@@ -172,11 +195,13 @@ export const maxReportLength = 188
 /** The strokes of the line under the heading per letter typed: one key struck fast over and over (owner). */
 const underlineStrokes = 2
 
+/** Milliseconds between two letters of the typing. */
+const letterTime = 80
+
 export default class Report {
   constructor({ text = 'Destroy all enemy aircraft.', containerId, container = document.getElementById(containerId) } = {}) {
     if (!container) throw new Error('Report requires its start-screen container')
-    this.i = 0
-    this.intervalId
+    this.timers = []
     this.text = text
     this.containerId = containerId
     this.p = createHtml(container)
@@ -211,7 +236,7 @@ export default class Report {
       for (const character of segment) {
         const letter = document.createElement('span')
         letter.textContent = character
-        letter.style.visibility = 'hidden'
+        letter.className = 'report-letter'
         word.appendChild(letter)
         this.characters.push(letter)
         if (heading) headingLetters.push(letter)
@@ -246,34 +271,59 @@ export default class Report {
     else if (this.typing) this.audio.play()
   }
 
+  /**
+   * Gives every letter, and every stroke of the line under the heading, its time at once; the browser shows them on
+   * time by itself. Only the sound and the end wait for timers, which a loading game may hold up a little.
+   * The scene attaches the optional typing track; no media is created outside its audio session.
+   */
   init() {
-    if (this.intervalId) return
     this.typing = true
-    this.intervalId = setInterval(this.typeNext, 80)
-    // The scene attaches the optional typing track; no media is created outside its audio session.
+    let step = 0
+    let underline = null
+    for (let i = 0; i < this.characters.length; step++) {
+      const character = this.characters[i++]
+      const at = step * letterTime
+      if (character?.underline) {
+        underline ??= { from: at }
+        this.underline(character.underline, at)
+        // the line under the heading, `underlineStrokes` at a time, its typing heard as fast; then the text at its pace
+        for (let stroke = 1; stroke < underlineStrokes && this.characters[i]?.underline; stroke++)
+          this.underline(this.characters[i++].underline, at)
+        underline.to = at + letterTime
+      } else if (character) character.style.animationDelay = `${at}ms`
+    }
+    this.duration = step * letterTime
+    this.after(letterTime, this.follow)
+    if (underline) {
+      this.after(underline.from, () => {
+        this.audio.pitch = underlineStrokes
+      })
+      this.after(underline.to, () => {
+        this.audio.pitch = 1
+      })
+    }
+    this.after(this.duration, () => this.stop())
   }
 
-  typeNext = () => {
-    const step = this.characters[this.i++]
-    if (step?.underline) this.underline(step)
-    else if (step) step.style.visibility = 'visible'
-    // a report shorter than its text, as on a phone, follows the typing
+  underline(element, at) {
+    element.classList.add('report-underlined')
+    element.style.setProperty('--underline-at', `${at}ms`)
+  }
+
+  after(delay, action) {
+    this.timers.push(setTimeout(action, delay))
+  }
+
+  /** A report shorter than its text, as on a phone, shows its end, where the typing goes. */
+  follow = () => {
     const report = this.p.parentNode
     report.scrollTop = report.scrollHeight
-    if (this.i >= this.characters.length) this.stop()
-  }
-
-  /** The line under the heading, `underlineStrokes` at a time, its typing heard as fast; then the text at its pace. */
-  underline(step) {
-    step.underline.classList.add('report-underlined')
-    for (let stroke = 1; stroke < underlineStrokes && this.characters[this.i]?.underline; stroke++)
-      this.characters[this.i++].underline.classList.add('report-underlined')
-    this.audio.pitch = this.characters[this.i]?.underline ? underlineStrokes : 1
   }
 
   stop() {
     this.typing = false
     this.audio.stop()
-    clearInterval(this.intervalId)
+    for (const timer of this.timers) clearTimeout(timer)
+    this.timers = []
   }
 }

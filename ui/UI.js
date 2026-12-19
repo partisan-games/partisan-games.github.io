@@ -315,6 +315,11 @@ export default class UI {
     if (this.ended || drawnBy.get(modalElement) !== this) return
     const left = modalElement.querySelector('[data-paid]') ? admission.remaining() : null
     markPaid(modalElement, left)
+    const start = modalElement.querySelector('#start')
+    if (start && this.startHeld) {
+      start.disabled = true
+      start.querySelector('.icon')?.setAttribute('data-preparing', '')
+    }
     modalElement.querySelector('.no-coins')?.remove()
     if (left !== 0) return
     const notice = Object.assign(document.createElement('p'), { className: 'no-coins', textContent: uiTexts.noCoins })
@@ -322,7 +327,24 @@ export default class UI {
     modalElement.firstElementChild?.append(notice)
   }
 
-  /** A word in the open start screen, such as why the game could not start. */
+  /**
+   * Holds the Start button, the loading sign in place of its icon, while the game loads behind its start screen
+   * (owner, for every game); the player reads the report meanwhile.
+   */
+  holdStart(loading) {
+    this.startHeld = true
+    this.markPaid()
+    loading.finally(() => {
+      this.startHeld = false
+      if (this.ended || drawnBy.get(modalElement) !== this) return
+      const start = modalElement.querySelector('#start')
+      if (!start) return
+      start.disabled = false
+      start.querySelector('.icon')?.removeAttribute('data-preparing')
+      this.markPaid()
+    }).catch(() => {})
+  }
+
   /**
    * Shows on the start screen that the game chosen by `choice`, or by its Start button, gets ready: the loading sign over
    * the chosen picture or in place of the button's icon. Resolves once that is on the screen, since preparing a game
@@ -346,6 +368,7 @@ export default class UI {
     modalElement.querySelector('[data-preparing]')?.removeAttribute('data-preparing')
   }
 
+  /** A word in the open start screen, such as why the game could not start. */
   showStartNotice(text) {
     if (this.ended || this.screen !== 'start' || drawnBy.get(modalElement) !== this) return
     const notice = modalElement.querySelector('.start-notice') ?? modalElement.firstElementChild?.appendChild(document.createElement('p'))
