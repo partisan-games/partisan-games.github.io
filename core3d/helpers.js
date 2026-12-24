@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 import { dir } from '/core3d/constants.js'
+import { assets } from '/config.js'
+import { shuffle } from '/core/utils/random.js'
 
 const { randFloat, randFloatSpread } = THREE.MathUtils
 const raycaster = new THREE.Raycaster()
@@ -7,7 +9,7 @@ const raycaster = new THREE.Raycaster()
 export async function createOrbitControls(camera, domElement) {
   const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js')
   const controls = new OrbitControls(camera, domElement)
-  controls.maxPolarAngle = Math.PI / 2 - 0.1 // prevent bellow ground, negde ne radi
+  controls.maxPolarAngle = Math.PI / 2 - 0.1 // keeps the camera above the ground, though not in every scene
   controls.enableKeys = false
   controls.minDistance = 2
   controls.zoomSpeed = .3
@@ -15,8 +17,6 @@ export async function createOrbitControls(camera, domElement) {
   controls.dampingFactor = 0.1
   return controls
 }
-
-/* MATH */
 
 export const mapRange = (value, inMin, inMax, outMin, outMax) =>
   (value - inMin) * (outMax - outMin) / (inMax - inMin) + outMin
@@ -45,25 +45,21 @@ export const maxItems = (mapSize, fieldSize) => Math.pow(mapSize / fieldSize, 2)
 /* MOUSE / CURSOR */
 
 /* returns 2D normalized device coordinates of the mouse, between -1 and 1. */
-export function normalizeMouse(e) {
-  const x = (e.clientX / window.innerWidth) * 2 - 1
-  const y = -(e.clientY / window.innerHeight) * 2 + 1
-  return { x, y }
+/**
+ * The scene `object` is in, where an effect placed by a point of the world belongs: in a parent that rides, as a
+ * train, the point would be taken in the parent's coordinates. Null while it is in none.
+ */
+export const sceneOf = object => {
+  let root = object
+  while (root.parent) root = root.parent
+  return root.isScene ? root : null
 }
-
-export const getCursorPosition = e => {
-  const clientX = e.targetTouches ? e.targetTouches[0].pageX : e.clientX
-  const clientY = e.targetTouches ? e.targetTouches[0].pageY : e.clientY
-  return { x: clientX, y: clientY }
-}
-
-/* MESHES */
 
 export const getMesh = obj => {
-  if (obj.type == 'Mesh') return obj
+  if (obj.type === 'Mesh') return obj
   let mesh = obj
   obj.traverse(child => {
-    if (child.type == 'Mesh') mesh = child
+    if (child.type === 'Mesh') mesh = child
     return
   })
   return mesh
@@ -83,6 +79,18 @@ export const getSize = (mesh, key) => {
 
 export const getHeight = mesh => getSize(mesh, 'y')
 
+/** The box of the visible skinned body of `mesh` as posed now, in the world, without what it wears or carries rigidly. */
+export const bodyBox = mesh => {
+  mesh.updateMatrixWorld(true)
+  const box = new THREE.Box3()
+  mesh.traverseVisible(part => {
+    if (!part.isSkinnedMesh) return
+    part.skeleton.update()
+    box.expandByObject(part, true)
+  })
+  return box
+}
+
 // geometry.center() not working for groups stackoverflow.com/questions/28848863
 export const centerMesh = mesh => {
   const box = new THREE.Box3().setFromObject(mesh)
@@ -91,14 +99,6 @@ export const centerMesh = mesh => {
 }
 
 export const adjustHeight = mesh => mesh.translateY(getHeight(mesh) / 2)
-
-export const belongsTo = (object, name) => {
-  if (!object) return false
-  if (object.name === name) return true
-  return belongsTo(object.parent, name)
-}
-
-/* COLORS */
 
 export function randomGray(min = 175, max = 250) { // range 0-255
   const v = (randFloat(min, max) | 0).toString(16)
@@ -125,13 +125,11 @@ export function similarColor(color, range = .25) {
   return newCol
 }
 
-/* RAYCAST */
-
 export const getIntersects = (raycaster, target) => (
   Array.isArray(target)
     ? raycaster.intersectObjects(target)
     : raycaster.intersectObject(target)
-).filter(x => x.object.type != 'Points') // ignore particles
+).filter(x => x.object.type !== 'Points') // ignore particles
 
 export function findGround({ solids, pos, y = 200 }) {
   const origin = { x: pos.x, y: pos.y + y, z: pos.z }
@@ -159,51 +157,21 @@ export const intersect = (mesh, solids, dir, height = getHeight(mesh) * .5) => {
   return getIntersects(raycaster, solids)
 }
 
-const defaultLength = (currDir, mesh) =>
-  currDir == dir.forward ? getSize(mesh, 'z') : getSize(mesh, 'y')
-
-export const directionBlocked = (mesh, solids, currDir, rayLength = defaultLength(currDir, mesh)) => {
-  const intersects = intersect(mesh, solids, currDir)
-  return intersects.length && intersects[0].distance < rayLength
-}
-
-export function getCameraIntersects(camera, target) {
-  raycaster.set(camera.getWorldPosition(new THREE.Vector3()), camera.getWorldDirection(new THREE.Vector3()))
-  return getIntersects(raycaster, target)
-}
-
-/* TEXTURES */
-
 export const createTexture = ({ file, repeat = 1 } = {}) => {
-  const texture = new THREE.TextureLoader().load(`/assets/images/textures/${file}`)
+  const texture = new THREE.TextureLoader().load(`${assets.textures}${file}`)
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping
   texture.magFilter = THREE.NearestFilter
-  // texture.minFilter = THREE.LinearMipMapLinearFilter
   texture.repeat.set(repeat, repeat)
   return texture
 }
 
-/* ARRAYS */
+/** A picture of the ground in true colours, smooth close up and sharp far off and at a slant, as the eye sees it. */
+export const groundTexture = ({ anisotropy = 8, ...options }) => {
+  const texture = createTexture(options)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.magFilter = THREE.LinearFilter
+  texture.anisotropy = anisotropy
+  return texture
+}
 
 export const sample = arr => arr[Math.floor(Math.random() * arr.length)]
-
-export function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-/* DEBUG */
-
-export function arrowHelper(actor, height) {
-  const start = actor.mesh.position.clone()
-  start.y += height
-  const attackDir = dir.forward.clone().applyQuaternion(actor.mesh.quaternion).normalize()
-  const arrow = new THREE.ArrowHelper(attackDir, start, actor.attackDistance, 0xff0000)
-  actor.scene.add(arrow)
-  setTimeout(() => {
-    actor.scene.remove(arrow)
-  }, 3000)
-}

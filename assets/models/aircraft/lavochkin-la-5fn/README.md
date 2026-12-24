@@ -1,0 +1,3 @@
+# Lavochkin La-5FN
+
+[model.glb](model.glb) je vlasnikov `la-5_fn.glb`: sovjetski lovac u sivoj kamuflaži sa svetloplavim donjim površinama, iz SketchUp-a. Nad Jugoslavijom ga je 1944. vodila 295. lovačka divizija ([avijacija](../../../../docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)). U katalogu je zasebna stavka „La-5FN” iz [bazena](../../../../data/ww2Aircraft.json); nije u nivoima. Dva topa ShVAK su na cevima modela ([oružje](../../../../docs/ARHITEKTURA.md)). Autor je [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/la-5-fn-556bbacf1a464a0985aded37f2360d38).

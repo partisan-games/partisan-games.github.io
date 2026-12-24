@@ -1,0 +1,3 @@
+# 2 cm Flak 38
+
+[model.glb](model.glb) je nemački jednocevni protivavionski top 2 cm Flak 38 na krstastom postolju, sa štitom i podignutom cevi, STL za štampu 1:72 (`_Flak_38_(1-72).stl`, arhiva `# - 2-cm-Flak 38.rar` iz Telegrama, bez autora i izvorne stranice). Drugi model istog tipa je [Flak 38 (2)](../flak-38-2/README.md); vlasnik ih poredi. Visina 2,1 m je visina modela u razmeri 1:72, sa cevi podignutom oko 25°; širina izlazi 1,73 m, prema 1,81 m u izvoru ([Quartermaster Section](https://www.quartermastersection.com/german/artillery/536/2cmFlak38)). Upotreba jednocevnog Flaka 38 u Jugoslaviji nije potvrđena ([zapis](../../../../../data/modelStatistics.json)). U katalogu je zasebna stavka iz [bazena](../../../../../core3d/actor/derived/ww2Guns.js); nije u nivoima.

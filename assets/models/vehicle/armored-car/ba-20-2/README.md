@@ -1,0 +1,3 @@
+# BA-20 (2)
+
+[model.glb](model.glb) je sovjetska oklopna kola BA-20 sa mitraljezom DT i ramnom antenom komandnog vozila, STL za štampu iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars) (`Soviet/BA-20`: `ba20_repair.stl`, popravljen `Ba20_Car.stl`). U Jugoslaviji je bio samo u nemačkoj službi, 1942, pa je *Dunkelgrau*, nemačka boja do 1943 (vlasnik), kao procena; oznaka nema, jer ih izvor ne pominje. Napred je −z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) je „BA-20 (2)”, jer je teži od [BA-20](../ba-20/README.md). U katalogu je među oklopnim vozilima.

@@ -1,0 +1,26 @@
+{
+  "saved": "2026-12-06",
+  "purpose": "Owner-supplied visual references for the armoured BR 57 locomotive, not runtime artwork",
+  "imageEdits": "None, original downloaded bytes preserved",
+  "rights": "Third-party reference images; licenses not established, not project-created art or ready-to-use game textures",
+  "images": [
+    {
+      "file": "tank-afv-panzerlok-br57.png",
+      "url": "https://tank-afv.com/armored-trains/ww2/germany/Panzerlok_BR57_r.png",
+      "suppliedLink": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftank-afv.com%2Farmored-trains%2Fww2%2Fgermany%2FPanzerlok_BR57_r.png&f=1&nofb=1&ipt=8c6aa817f1c4de05118a3853d787a5dc4aa97255131f8e320a520a1520e812dd&ipo=images",
+      "width": 700,
+      "height": 196,
+      "bytes": 211147,
+      "sha256": "5649dad675d711d1fe461f68373d975bd5fc234b515ee7b99e9bcd93faf13614"
+    },
+    {
+      "file": "bing-oip-nzdmwbidlszmn4zd1ji8cghaf8.jpg",
+      "url": "https://tse1.mm.bing.net/th/id/OIP.NZDmwbiDlSZMn4Zd1jI8CgHaF8?pid=Api",
+      "suppliedLink": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.NZDmwbiDlSZMn4Zd1jI8CgHaF8%3Fpid%3DApi&f=1&ipt=35a2d46b155baec64fea1107ecef6d1f1e32a5ecc72756d47cf46285b0aec475&ipo=images",
+      "width": 474,
+      "height": 380,
+      "bytes": 35978,
+      "sha256": "b91d9cec21571c35554dc9501a032f3242cb2ee6d6d964b2eb9e149988856e32"
+    }
+  ]
+}

@@ -8,53 +8,38 @@ const calc = (mesh, pos, rotate) => {
 }
 
 const speedFactor = state => {
-  if (state == 'jump') return 3
-  if (state == 'fall') return 4
-  if (state == 'run') return 2
+  if (state === 'jump') return 3
+  if (state === 'fall') return 4
+  if (state === 'run') return 2
   return 1
 }
 
-const THIRD_PERSON = 'THIRD_PERSON', BIRDS_EYE = 'BIRDS_EYE', ORBITAL = 'ORBITAL'
-const cameraStyles = [THIRD_PERSON, BIRDS_EYE, ORBITAL]
+/**
+ * Puts `camera` where a chase of `mesh` stands without catching up: `offset` from it and looking at `lookAt`, both
+ * turned with it while it `rotate`s. A start screen shows through it what the game's first frame will, before the
+ * player's chase exists.
+ */
+export function placeChase(camera, mesh, { offset, lookAt, rotate = true }) {
+  const position = calc(mesh, offset, rotate), target = calc(mesh, lookAt, rotate)
+  camera.position.copy(position)
+  camera.lookAt(target)
+  return { position, target }
+}
 
-/* credit to Simon Dev */
+/**
+ * A camera that follows `mesh` from behind, `offset` from it and looking at `lookAt`, both turned with it while it
+ * `rotate`s; credit to Simon Dev.
+ */
 export default class ChaseCamera {
   constructor({ camera, mesh, height = 2, speed = 2,
     offset = [0, height * .95, height * 1.5],
     lookAt = [0, height * .95, 0],
-
-    birdsEyeOffset = [0, height * 8, -height * 2.75],
-    birdsEyeLookAt = [0, 0, -height * 3],
-    orbitalOffset = [-height * 10, height * 10, height * 10],
-
-    showCameraButton = false,
-    cameraClass = '',
     rotate = true,
   }) {
-    this.mesh = mesh
-    this.camera = camera
-    this.rotate = rotate
-
-    this.initialSpeed = this.speed = speed
-    this.thirdPersonOffset = this.offset = offset
-    this.thirdPersonLookAt = this.lookAt = lookAt
-
-    this.birdsEyeOffset = birdsEyeOffset
-    this.birdsEyeLookAt = birdsEyeLookAt
-    this.orbitalOffset = orbitalOffset
-
-    this.currentPosition = new THREE.Vector3()
-    this.currentLookAt = new THREE.Vector3()
-    this.cameraIndex = Number(localStorage.getItem('cameraIndex'))
-    this.setCamera(this.cameraIndex)
-
-    this.camera.position.copy(calc(mesh, offset, rotate))
-    this.camera.lookAt(calc(mesh, lookAt, rotate))
-
-    if (showCameraButton) this.addButton(cameraClass)
+    Object.assign(this, { mesh, camera, rotate, speed, offset, lookAt })
+    // from the first frame it looks where it will, not at the world's middle
+    this.alignCamera()
   }
-
-  /* SETTERS */
 
   set height(y) {
     this.offset[1] = y
@@ -74,74 +59,12 @@ export default class ChaseCamera {
     this.camera.updateProjectionMatrix()
   }
 
-  /* UTILS */
-
-  addButton(cameraClass) {
-    this.button = document.createElement('button')
-    this.button.className = `bottom-right ${cameraClass}`
-    const img = document.createElement('img')
-    img.src = '/assets/images/ui/change-camera.png'
-    img.alt = 'change camera'
-
-    this.button.addEventListener('pointerdown', this.toggleCamera)
-    this.button.appendChild(img)
-    document.body.appendChild(this.button)
-  }
-
+  /** Puts the camera where it follows the mesh from, at once. */
   alignCamera() {
-    this.currentPosition = calc(this.mesh, this.offset, this.rotate)
-    this.currentLookAt = calc(this.mesh, this.lookAt, this.rotate)
-
-    this.camera.position.copy(this.currentPosition)
-    this.camera.lookAt(this.currentLookAt)
+    const { position, target } = placeChase(this.camera, this.mesh, this)
+    this.currentPosition = position
+    this.currentLookAt = target
   }
-
-  getOffset(cameraStyle) {
-    switch (cameraStyle) {
-      case THIRD_PERSON: return this.thirdPersonOffset
-      case BIRDS_EYE: return this.birdsEyeOffset
-      case ORBITAL: return this.orbitalOffset
-      default: return this.thirdPersonOffset
-    }
-  }
-
-  getLookAt(cameraStyle) {
-    switch (cameraStyle) {
-      case THIRD_PERSON: return this.thirdPersonLookAt
-      case BIRDS_EYE: return this.birdsEyeLookAt
-      case ORBITAL: return this.birdsEyeLookAt
-      default: return this.thirdPersonLookAt
-    }
-  }
-
-  getSpeed(cameraStyle) {
-    switch (cameraStyle) {
-      case THIRD_PERSON: return this.initialSpeed
-      case BIRDS_EYE: return this.initialSpeed * .75
-      case ORBITAL: return this.initialSpeed * .25
-      default: return this.initialSpeed
-    }
-  }
-
-  setCamera(i) {
-    const cameraStyle = cameraStyles[i]
-    this.offset = this.getOffset(cameraStyle)
-    this.lookAt = this.getLookAt(cameraStyle)
-    this.speed = this.getSpeed(cameraStyle)
-  }
-
-  toggleCamera = () => {
-    const i = (Number(localStorage.getItem('cameraIndex')) + 1) % cameraStyles.length
-    this.setCamera(i)
-    localStorage.setItem('cameraIndex', i)
-  }
-
-  zoomIn(ms = 1000) {
-    this.setCamera(2)
-    setTimeout(() => this.setCamera(0), ms)
-  }
-
-  /* UPDATE */
 
   update(delta, stateName) {
     this.currentPosition.copy(this.camera.position)
@@ -149,15 +72,12 @@ export default class ChaseCamera {
     const idealPosition = calc(this.mesh, this.offset, this.rotate)
     const idealLookAt = calc(this.mesh, this.lookAt, this.rotate)
 
-    const deltaSpeed = delta * this.speed * speedFactor(stateName)
+    // above 1 the camera would overshoot the target on a long frame and swing back and forth
+    const deltaSpeed = Math.min(1, delta * this.speed * speedFactor(stateName))
     this.currentPosition.lerp(idealPosition, deltaSpeed)
     this.currentLookAt.lerp(idealLookAt, deltaSpeed)
 
     this.camera.position.copy(this.currentPosition)
     this.camera.lookAt(this.currentLookAt)
-  }
-
-  end() {
-    this.button.remove()
   }
 }

@@ -1,0 +1,1320 @@
+{
+  "fw-190": {
+    "name": "Focke-Wulf Fw 190",
+    "file": "aircraft/focke-wulf-fw-190/model.glb",
+    "size": 2.273,
+    "noseDeg": 180,
+    "physical": "fw-190",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 900,
+        "at": [
+          { "ahead": 2.09, "up": 1.18, "side": -0.15 },
+          { "ahead": 2.09, "up": 1.18, "side": 0.15 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 1.2, "up": 0.25, "side": -0.9 },
+          { "ahead": 1.2, "up": 0.25, "side": 0.9 }
+        ]
+      },
+      {
+        "gun": "mgffm",
+        "rounds": 90,
+        "at": [
+          { "ahead": 1.17, "up": 0.45, "side": -2.5 },
+          { "ahead": 1.17, "up": 0.45, "side": 2.5 }
+        ]
+      }
+    ]
+  },
+  "fw-190-a-4": {
+    "name": "Focke-Wulf Fw 190 A-4",
+    "file": "aircraft/focke-wulf-fw-190-a-4/model.glb",
+    "size": 2.262,
+    "noseDeg": 180,
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.3,
+      "at": [0, 0.7, -4.35]
+    },
+    "physical": "fw-190",
+    "history": "Beli 1 iz 4./JG 2, kojim je leteo Kurt Bühligen, fotografisan je kod Kairouana u Tunisu početkom 1943. Ima sivu kamuflažu RLM 74/75/76 i bele identifikacione trake na trupu i ispod krila.",
+    "liveries": [
+      {
+        "name": "Kairouan 1943 · Beli 1",
+        "materials": {
+          "paint": { "color": [1, 1, 1], "map": "aircraft/focke-wulf-fw-190-a-4/kairouan-1943.webp", "pixelated": true },
+          "under": { "color": [1, 1, 1], "map": "aircraft/focke-wulf-fw-190-a-4/kairouan-1943.webp", "pixelated": true }
+        },
+        "markings": "luftwaffe-white-1"
+      },
+      { "name": "Original" }
+    ],
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 900,
+        "at": [
+          { "ahead": 2.09, "up": 1.18, "side": -0.15 },
+          { "ahead": 2.09, "up": 1.18, "side": 0.15 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 1.2, "up": 0.25, "side": -0.9 },
+          { "ahead": 1.2, "up": 0.25, "side": 0.9 }
+        ]
+      },
+      {
+        "gun": "mgffm",
+        "rounds": 90,
+        "at": [
+          { "ahead": 1.17, "up": 0.45, "side": -2.5 },
+          { "ahead": 1.17, "up": 0.45, "side": 2.5 }
+        ]
+      }
+    ]
+  },
+  "fw-190-wurger": {
+    "name": "Focke-Wulf Fw 190 Würger",
+    "file": "aircraft/focke-wulf-fw-190-wurger/model.glb",
+    "size": 2.608,
+    "noseDeg": 0,
+    "physical": "fw-190",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 900,
+        "at": [
+          { "ahead": 2.8, "up": 0.26, "side": -0.13 },
+          { "ahead": 2.8, "up": 0.26, "side": 0.13 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 3.05, "up": -0.78, "side": -1.02 },
+          { "ahead": 3.05, "up": -0.78, "side": 1.02 }
+        ]
+      },
+      {
+        "gun": "mgffm",
+        "rounds": 90,
+        "at": [
+          { "ahead": 2.96, "up": -0.66, "side": -2.32 },
+          { "ahead": 2.96, "up": -0.66, "side": 2.32 }
+        ]
+      }
+    ]
+  },
+  "p-51": {
+    "name": "North American P-51 Mustang",
+    "file": "aircraft/north-american-p-51-mustang/model.glb",
+    "size": 3.274,
+    "noseDeg": 180,
+    "physical": "p-51",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 380,
+        "at": [
+          { "ahead": 2.2, "up": -0.9, "side": -2.25 },
+          { "ahead": 2.2, "up": -0.9, "side": 2.25 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 270,
+        "at": [
+          { "ahead": 2.2, "up": -0.9, "side": -2.5 },
+          { "ahead": 2.2, "up": -0.9, "side": 2.5 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 270,
+        "at": [
+          { "ahead": 1.9, "up": -0.9, "side": -2.75 },
+          { "ahead": 1.9, "up": -0.9, "side": 2.75 }
+        ]
+      }
+    ]
+  },
+  "p-47": {
+    "name": "Republic P-47 Thunderbolt",
+    "file": "aircraft/republic-p-47-thunderbolt/model.glb",
+    "size": 3.17507,
+    "noseDeg": -90,
+    "physical": "p-47",
+    "bombs": 3,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -2.5 },
+          { "ahead": -1.6, "up": 1.13, "side": 2.5 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -2.8 },
+          { "ahead": -1.6, "up": 1.13, "side": 2.8 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -3.1 },
+          { "ahead": -1.6, "up": 1.13, "side": 3.1 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -3.4 },
+          { "ahead": -1.6, "up": 1.13, "side": 3.4 }
+        ]
+      }
+    ],
+    "drawnPropeller": {
+      "blades": 4,
+      "across": 3.13,
+      "at": [0, 1.563508, 0],
+      "spinner": false
+    }
+  },
+  "p-38": {
+    "name": "Lockheed P-38 Lightning",
+    "file": "aircraft/lockheed-p-38-lightning/model.glb",
+    "noseWheel": true,
+    "size": 3.005,
+    "noseDeg": -90,
+    "physical": "p-38",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 500,
+        "at": [
+          { "ahead": 5.6, "up": 0.1, "side": -0.12 },
+          { "ahead": 5.6, "up": 0.1, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 500,
+        "at": [
+          { "ahead": 5.6, "up": -0.05, "side": -0.12 },
+          { "ahead": 5.6, "up": -0.05, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "hispanoM2",
+        "rounds": 150,
+        "at": [
+          { "ahead": 5.5, "up": -0.2, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "yak-9": {
+    "name": "Yakovlev Yak-9",
+    "file": "aircraft/yakovlev-yak-9/model.glb",
+    "size": 2.797,
+    "noseDeg": 90,
+    "physical": "yak-9",
+    "guns": [
+      {
+        "gun": "shvak",
+        "rounds": 120,
+        "at": [
+          { "ahead": 4, "up": -0.05, "side": 0 }
+        ]
+      },
+      {
+        "gun": "ubs",
+        "rounds": 200,
+        "at": [
+          { "ahead": 2.9, "up": 0.22, "side": -0.15 }
+        ]
+      }
+    ]
+  },
+  "ju-88": {
+    "name": "Junkers Ju 88",
+    "file": "aircraft/junkers-ju-88/model.glb",
+    "size": 4.611,
+    "noseDeg": 180,
+    "physical": "ju-88",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg81",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.2, "up": 2, "side": 0.1 }
+        ]
+      },
+      {
+        "gun": "mg81",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.5, "up": 0.3, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "do-17": {
+    "name": "Dornier Do 17",
+    "file": "aircraft/dornier-do-17-lowpoly/model.glb",
+    "size": 4.15,
+    "noseDeg": -119.9774,
+    "physical": "do-17",
+    "markings": "ndh",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg15",
+        "rounds": 375,
+        "at": [
+          { "ahead": 6.2, "up": 2.8, "side": 1.82 }
+        ]
+      },
+      {
+        "gun": "mg15",
+        "rounds": 375,
+        "at": [
+          { "ahead": 7, "up": 2.3, "side": 1.82 }
+        ]
+      }
+    ]
+  },
+  "c-47": {
+    "name": "Douglas C-47 Skytrain",
+    "file": "aircraft/douglas-c-47/model.glb",
+    "size": 7.518405811545706,
+    "noseDeg": -129.3166,
+    "physical": "c-47"
+  },
+  "dfs-230": {
+    "name": "DFS 230",
+    "file": "aircraft/dfs-230/light.glb",
+    "size": 2.68,
+    "noseDeg": 180,
+    "physical": "dfs-230"
+  },
+  "b-25-lowpoly": {
+    "name": "North American B-25 Mitchell lowpoly",
+    "file": "aircraft/north-american-b-25-mitchell-lowpoly/model.glb",
+    "noseWheel": true,
+    "size": 4.799,
+    "noseDeg": 90,
+    "physical": "b-25",
+    "bombs": 6,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 8, "up": -0.1, "side": 0 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 7.9, "up": -0.25, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 5.8, "up": -0.3, "side": -0.65 },
+          { "ahead": 5.8, "up": -0.3, "side": 0.65 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 5.8, "up": -0.5, "side": -0.65 },
+          { "ahead": 5.8, "up": -0.5, "side": 0.65 }
+        ]
+      }
+    ]
+  },
+  "bf-110": {
+    "name": "Messerschmitt Bf 110",
+    "file": "aircraft/messerschmitt-bf-110/model.glb",
+    "size": 4.165,
+    "noseDeg": 180,
+    "physical": "bf-110",
+    "history": "Izgled „Balkan 1941” je rekonstrukcija Bf 110C iz 2./ZG 26. Fotografije potvrđuju oznaku U8+BK, a paleta RLM 70, 71 i 65 preuzeta je iz uporednih prikaza ranih Bf 110C.",
+    "markings": false,
+    "liveries": [
+      {
+        "name": "Balkan 1941",
+        "markings": "luftwaffe",
+        "materials": {
+          "TexMap": { "color": [1, 1, 1], "map": "aircraft/messerschmitt-bf-110/balkan-1941/airframe.webp", "pixelated": true }
+        }
+      }
+    ],
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.9, "up": 0.48, "side": -0.1 },
+          { "ahead": 5.9, "up": 0.48, "side": 0.1 }
+        ]
+      },
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.9, "up": 0.38, "side": -0.22 },
+          { "ahead": 5.9, "up": 0.38, "side": 0.22 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 300,
+        "at": [
+          { "ahead": 4.6, "up": -0.15, "side": -0.15 },
+          { "ahead": 4.6, "up": -0.15, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "he-111": {
+    "name": "Heinkel He 111",
+    "file": "aircraft/heinkel-he-111-h6/model.glb",
+    "size": 5.777,
+    "noseDeg": 180,
+    "physical": "he-111",
+    "bombs": 8,
+    "guns": [
+      {
+        "gun": "mgff",
+        "rounds": 180,
+        "at": [
+          { "ahead": 1.94, "up": 1.3, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "he-111-b": {
+    "name": "Heinkel He 111 B",
+    "file": "aircraft/heinkel-he-111-b/model.glb",
+    "pixelated": true,
+    "size": 4.81,
+    "noseDeg": 180,
+    "physical": "he-111",
+    "bombs": 8,
+    "guns": [
+      {
+        "gun": "mgff",
+        "rounds": 180,
+        "at": [
+          { "ahead": 8.7, "up": -0.3, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "he-70": {
+    "name": "Heinkel He 70 Blitz",
+    "file": "aircraft/heinkel-he-70/model.glb",
+    "size": 3.725,
+    "noseDeg": -116.1385,
+    "physical": "he-70",
+    "bombs": 6
+  },
+  "bf-109-lowpoly-2": {
+    "name": "Messerschmitt Bf 109 lowpoly 2",
+    "file": "aircraft/messerschmitt-bf-109-lowpoly-2/model.glb",
+    "size": 3.67,
+    "noseDeg": 180,
+    "physical": "bf-109",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg131",
+        "rounds": 300,
+        "at": [
+          { "ahead": 2, "up": 1, "side": -0.15 },
+          { "ahead": 2, "up": 1, "side": 0.15 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 200,
+        "at": [
+          { "ahead": 3, "up": 0.06, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "spitfire-lowpoly": {
+    "name": "Supermarine Spitfire lowpoly",
+    "file": "aircraft/supermarine-spitfire-lowpoly/model.glb",
+    "size": 3.2,
+    "noseDeg": 180,
+    "physical": "spitfire-vc",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": 1.71, "up": 1.97, "side": -1.9 },
+          { "ahead": 1.71, "up": 1.97, "side": 1.9 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 1.6, "up": 1.97, "side": -2.55 },
+          { "ahead": 1.6, "up": 1.97, "side": 2.55 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 1.6, "up": 1.97, "side": -3.0999999999999996 },
+          { "ahead": 1.6, "up": 1.97, "side": 3.0999999999999996 }
+        ]
+      }
+    ]
+  },
+  "la-5fn": {
+    "name": "Lavochkin La-5FN",
+    "file": "aircraft/lavochkin-la-5fn/model.glb",
+    "size": 3.336,
+    "noseDeg": -90,
+    "physical": "la-5fn",
+    "guns": [
+      {
+        "gun": "shvak",
+        "rounds": 170,
+        "at": [
+          { "ahead": 3.8, "up": 0.512, "side": -0.25 },
+          { "ahead": 3.8, "up": 0.512, "side": 0.25 }
+        ]
+      }
+    ]
+  },
+  "hs-123-52a13": {
+    "name": "Henschel Hs 123",
+    "file": "aircraft/henschel-hs-123-52a13/model.glb",
+    "size": 3.661,
+    "noseDeg": 180,
+    "physical": "hs-123",
+    "history": "Model prikazuje primerak 52+A13 sa kamuflažom i oznakama.",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 3.26, "up": 2.48, "side": -0.12 },
+          { "ahead": 3.26, "up": 2.48, "side": 0.12 }
+        ]
+      }
+    ]
+  },
+  "fw-189": {
+    "name": "Focke-Wulf Fw 189 Uhu",
+    "file": "aircraft/focke-wulf-fw-189/model.glb",
+    "size": 2.329,
+    "noseDeg": 180,
+    "physical": "fw-189",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 1.5, "up": 1.0, "side": -0.9 },
+          { "ahead": 1.5, "up": 1.0, "side": 0.9 }
+        ]
+      }
+    ]
+  },
+  "fw-189-lowpoly": {
+    "name": "Focke-Wulf Fw 189 lowpoly",
+    "file": "aircraft/focke-wulf-fw-189-lowpoly/model.glb",
+    "size": 2.329,
+    "noseDeg": 180,
+    "physical": "fw-189",
+    "liveries": [
+      {
+        "name": "Kamuflaža",
+        "materials": {
+          "paint": {
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "map": "aircraft/focke-wulf-fw-189-lowpoly/camouflage.webp",
+            "pixelated": true
+          },
+          "glass": {
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "map": "aircraft/focke-wulf-fw-189-lowpoly/camouflage.webp",
+            "pixelated": true
+          }
+        }
+      },
+      {
+        "name": "Osnovna"
+      }
+    ],
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          {
+            "ahead": 1.5,
+            "up": 1.0,
+            "side": -0.9
+          },
+          {
+            "ahead": 1.5,
+            "up": 1.0,
+            "side": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  "ms-406": {
+    "name": "Morane-Saulnier M.S.406",
+    "file": "aircraft/morane-saulnier-ms-406/model.glb",
+    "size": 2.855,
+    "noseDeg": 180,
+    "physical": "ms-406",
+    "guns": [
+      { "gun": "hispano", "rounds": 60, "at": [{ "ahead": 3.5, "up": 1.08, "side": 0 }] },
+      {
+        "gun": "browning303",
+        "rounds": 300,
+        "at": [
+          { "ahead": 2.1, "up": 1.2, "side": -2.0 },
+          { "ahead": 2.1, "up": 1.2, "side": 2.0 }
+        ]
+      }
+    ]
+  },
+  "breguet-14": {
+    "name": "Breguet 14",
+    "file": "aircraft/breguet-14/model.glb",
+    "size": 3.453,
+    "noseDeg": 180,
+    "physical": "breguet",
+    "history": "Teksturisani izgled je rekonstrukcija po profilu Čajavčevog Bregueta XIX, broj 4521, na postojećem modelu Bregueta 14.",
+    "markings": "partisans",
+    "liveries": [
+      {
+        "name": "Čajavec · 1942",
+        "materials": {
+          "paint": { "color": [1, 1, 1], "map": "aircraft/breguet-14/cajavec-1942/airframe.webp", "pixelated": true },
+          "under": { "color": [1, 1, 1], "map": "aircraft/breguet-14/cajavec-1942/airframe.webp", "pixelated": true },
+          "propeller": { "color": [1, 1, 1], "map": "aircraft/breguet-14/cajavec-1942/airframe.webp", "pixelated": true }
+        }
+      },
+      { "name": "Osnovna" }
+    ],
+    "guns": [
+      { "gun": "vickers", "rounds": 500, "at": [{ "ahead": 2.6, "up": 2.4, "side": -0.3 }] }
+    ]
+  },
+  "potez-630": {
+    "name": "Potez 630",
+    "file": "aircraft/potez-630/model.glb",
+    "size": 3.072,
+    "noseDeg": 180,
+    "physical": "potez-630",
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 60,
+        "at": [
+          { "ahead": 2.5, "up": 0.4, "side": -0.25 },
+          { "ahead": 2.5, "up": 0.4, "side": 0.25 }
+        ]
+      }
+    ]
+  },
+  "blenheim-iv": {
+    "name": "Bristol Blenheim IV",
+    "file": "aircraft/bristol-blenheim-iv/model.glb",
+    "size": 4.761,
+    "physical": "blenheim-iv",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 3.7, "up": 0, "side": -4.0 }
+        ]
+      }
+    ]
+  },
+  "potez-25": {
+    "name": "Potez 25",
+    "file": "aircraft/potez-25/model.glb",
+    "size": 3.66,
+    "noseDeg": 180,
+    "physical": "potez",
+    "history": "Franjo Kluz preleteo je 23. maja 1942. iz Zalužana na Urije kod Prijedora avionom broj 5007. Katalog prikazuje rekonstrukciju sa oznakama NDH i partizanski izgled sa petokrakom na repu po uzoru na Čajavčev Breguet XIX.",
+    "markings": "partisans",
+    "liveries": [
+      {
+        "name": "Maslinastozelena",
+        "materials": {
+          "paint": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/airframe.webp", "pixelated": true },
+          "wingtip": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/airframe.webp", "pixelated": true },
+          "gun": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/hardware.webp", "pixelated": true },
+          "propeller": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/hardware.webp", "pixelated": true },
+          "tyre": { "color": [1, 1, 1], "map": "aircraft/potez-25/kluz-1942/hardware.webp", "pixelated": true }
+        }
+      },
+      { "name": "Osnovna" }
+    ],
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "vickers",
+        "rounds": 500,
+        "at": [
+          { "ahead": 2.6, "up": 1.5, "side": -0.15 },
+          { "ahead": 2.6, "up": 1.5, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "storch": {
+    "name": "Fieseler Fi 156 Storch",
+    "file": "aircraft/fieseler-fi-156-storch/model.glb",
+    "size": 3.756,
+    "noseDeg": 0,
+    "physical": "storch"
+  },
+  "ju-87-lowpoly": {
+    "name": "Junkers Ju 87 lowpoly",
+    "file": "aircraft/junkers-ju-87-lowpoly/model.glb",
+    "size": 4.177,
+    "noseDeg": 180,
+    "physical": "ju-87",
+    "bombs": 5,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 3.5, "up": -0.34, "side": -2.25 },
+          { "ahead": 3.5, "up": -0.34, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "me-262": {
+    "name": "Messerschmitt Me 262",
+    "file": "aircraft/messerschmitt-me-262/model.glb",
+    "pixelated": true,
+    "size": 3.178,
+    "noseDeg": -90,
+    "noseWheel": true,
+    "physical": "me-262",
+    "history": "Rana siva prikazuje rekonstruisanu šemu ranih Me 262, sa sivim poljima RLM 74/75 i svetlom plavosivom donjom stranom RLM 76. Zelena prikazuje kasniju šemu RLM 81/82/76.",
+    "liveries": [
+      {
+        "name": "Rana siva",
+        "materials": {
+          "cammo": { "map": "aircraft/messerschmitt-me-262/rana-siva/upper.webp", "pixelated": true },
+          "material_6": { "map": "aircraft/messerschmitt-me-262/rana-siva/lower.webp", "pixelated": true },
+          "material_13": { "map": "aircraft/messerschmitt-me-262/rana-siva/frame.webp", "pixelated": true }
+        }
+      },
+      { "name": "Zelena" }
+    ]
+  },
+  "bf-109-e3": {
+    "name": "Messerschmitt Bf 109 E-3",
+    "file": "aircraft/messerschmitt-bf-109-e3/model.glb",
+    "size": 2.078,
+    "noseDeg": 180,
+    "physical": "bf-109-e3",
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.1,
+      "at": [0, 0.57538, -3.28955],
+      "spinner": false
+    },
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 2.6, "up": 1, "side": -0.12 },
+          { "ahead": 2.6, "up": 1, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "mgff",
+        "rounds": 60,
+        "at": [
+          { "ahead": 2.09, "up": 0.38, "side": -2.25 },
+          { "ahead": 2.09, "up": 0.38, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "fiat-cr42": {
+    "name": "Fiat CR.42 Falco",
+    "file": "aircraft/fiat-cr42/model.glb",
+    "size": 3.49,
+    "noseDeg": 180,
+    "physical": "fiat-cr42",
+    "markings": false,
+    "liveries": [
+      {
+        "name": "Zadar 1943 · 383-7",
+        "materials": { "Body": { "map": "aircraft/fiat-cr42/zadar-383-7.webp", "pixelated": true } },
+        "markings": "regia-aeronautica"
+      },
+      { "name": "Original" }
+    ],
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 400,
+        "at": [
+          { "ahead": -0.6, "up": 0.55, "side": -0.15 }
+        ]
+      }
+    ]
+  },
+  "g-50": {
+    "name": "Fiat G.50 Freccia",
+    "file": "aircraft/fiat-g-50/model.glb",
+    "size": 3.372,
+    "noseDeg": 0,
+    "physical": "g-50",
+    "markings": false,
+    "liveries": [
+      {
+        "name": "Vis 1944 · Beli 8",
+        "materials": {
+          "material1": { "map": "aircraft/fiat-g-50/vis-1944.webp", "pixelated": true, "channel": 1 },
+          "material2": { "color": [0.081, 0.101, 0.046] },
+          "material4": { "color": [0.038, 0.043, 0.041] },
+          "material6": { "map": "aircraft/fiat-g-50/vis-1944.webp", "pixelated": true, "channel": 1 },
+          "material7": { "map": "aircraft/fiat-g-50/vis-1944.webp", "pixelated": true, "channel": 1 }
+        },
+        "markings": "partisans"
+      },
+      { "name": "Original" }
+    ],
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 150,
+        "at": [
+          { "ahead": 2.2, "up": 0.4, "side": -0.15 },
+          { "ahead": 2.2, "up": 0.4, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "il-2": {
+    "name": "Ilyushin Il-2",
+    "file": "aircraft/ilyushin-il-2/model.glb",
+    "size": 3.857,
+    "noseDeg": 180,
+    "physical": "il2",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "vya23",
+        "rounds": 150,
+        "at": [
+          { "ahead": 3.42, "up": -0.08, "side": -2.75 },
+          { "ahead": 3.42, "up": -0.08, "side": 2.75 }
+        ]
+      },
+      {
+        "gun": "shkas",
+        "rounds": 750,
+        "at": [
+          { "ahead": 2.86, "up": -0.16, "side": -2.25 },
+          { "ahead": 2.86, "up": -0.16, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "il-2-rockets": {
+    "name": "Ilyushin Il-2 sa točkovima",
+    "file": "aircraft/ilyushin-il-2-sturmovik/model.glb",
+    "size": 4.097,
+    "noseDeg": 90,
+    "physical": "il2",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "vya23",
+        "rounds": 150,
+        "at": [
+          { "ahead": 2.91, "up": 0.19, "side": -2.75 },
+          { "ahead": 2.91, "up": 0.19, "side": 2.75 }
+        ]
+      },
+      {
+        "gun": "shkas",
+        "rounds": 750,
+        "at": [
+          { "ahead": 2.38, "up": 0.11, "side": -2.25 },
+          { "ahead": 2.38, "up": 0.11, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "yak-1": {
+    "name": "Yakovlev Yak-1",
+    "file": "aircraft/yakovlev-yak-1/model.glb",
+    "size": 3.339,
+    "noseDeg": 180,
+    "physical": "yak",
+    "guns": [
+      { "gun": "shvak", "rounds": 120, "at": [{ "ahead": 3.7, "up": 1.84, "side": 0 }] },
+      { "gun": "ubs", "rounds": 200, "at": [{ "ahead": 2.5, "up": 2.1, "side": -0.15 }] }
+    ]
+  },
+  "yak-3": {
+    "name": "Yakovlev Yak-3",
+    "file": "aircraft/yakovlev-yak-3/model.glb",
+    "size": 3.341,
+    "noseDeg": 180,
+    "physical": "yak-3",
+    "guns": [
+      { "gun": "shvak", "rounds": 150, "at": [{ "ahead": 3.8, "up": 1.83, "side": 0 }] },
+      {
+        "gun": "ubs",
+        "rounds": 170,
+        "at": [
+          { "ahead": 2.6, "up": 2.1, "side": -0.15 },
+          { "ahead": 2.6, "up": 2.1, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "yak-7": {
+    "name": "Yakovlev Yak-7",
+    "file": "aircraft/yakovlev-yak-7/model.glb",
+    "size": 2.488,
+    "noseDeg": 180,
+    "physical": "yak-7",
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.0,
+      "at": [-0.019291, 0.966382, -3.652],
+      "spinner": false
+    },
+    "guns": [
+      { "gun": "shvak", "rounds": 120, "at": [{ "ahead": 3.7, "up": 0.95, "side": 0 }] },
+      {
+        "gun": "shkas",
+        "rounds": 750,
+        "at": [
+          { "ahead": 2.6, "up": 1.2, "side": -0.15 },
+          { "ahead": 2.6, "up": 1.2, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "hurricane": {
+    "name": "Hawker Hurricane",
+    "file": "aircraft/hawker-hurricane/model.glb",
+    "size": 2.764,
+    "noseDeg": 180,
+    "physical": "hurricane",
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.4,
+      "at": [-0.002199, 1.142072, -4.227],
+      "spinner": false
+    },
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 91,
+        "at": [
+          { "ahead": 2.2, "up": 0.85, "side": -2.3 },
+          { "ahead": 2.2, "up": 0.85, "side": 2.3 },
+          { "ahead": 2.2, "up": 0.85, "side": -2.7 },
+          { "ahead": 2.2, "up": 0.85, "side": 2.7 }
+        ]
+      }
+    ]
+  },
+  "p-40": {
+    "name": "Curtiss P-40 Warhawk",
+    "file": "aircraft/curtiss-p-40-warhawk/model.glb",
+    "size": 2.538,
+    "noseDeg": 180,
+    "physical": "p-40",
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.4,
+      "at": [-0.008331, 0.986039, -4.13],
+      "spinner": false
+    },
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 281,
+        "at": [
+          { "ahead": 1.8, "up": 0.8, "side": -2.0 },
+          { "ahead": 1.8, "up": 0.8, "side": 2.0 },
+          { "ahead": 1.8, "up": 0.8, "side": -2.3 },
+          { "ahead": 1.8, "up": 0.8, "side": 2.3 },
+          { "ahead": 1.8, "up": 0.8, "side": -2.6 },
+          { "ahead": 1.8, "up": 0.8, "side": 2.6 }
+        ]
+      }
+    ]
+  },
+  "po-2": {
+    "name": "Polikarpov Po-2",
+    "file": "aircraft/polikarpov-po-2/model.glb",
+    "size": 3.454,
+    "noseDeg": 180,
+    "physical": "po-2",
+    "bombs": 6
+  },
+  "lysander": {
+    "name": "Westland Lysander",
+    "file": "aircraft/westland-lysander/model.glb",
+    "size": 4.284,
+    "noseDeg": 180,
+    "physical": "lysander",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "browning303",
+        "rounds": 500,
+        "at": [
+          { "ahead": 2.0, "up": 0.8, "side": -0.9 },
+          { "ahead": 2.0, "up": 0.8, "side": 0.9 }
+        ]
+      }
+    ]
+  },
+  "beaufighter": {
+    "name": "Bristol Beaufighter",
+    "file": "aircraft/bristol-beaufighter/light.glb",
+    "size": 4.78,
+    "noseDeg": 180,
+    "physical": "beaufighter",
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 240,
+        "at": [
+          { "ahead": 3.0, "up": 1.4, "side": -0.3 },
+          { "ahead": 3.0, "up": 1.4, "side": 0.3 },
+          { "ahead": 3.0, "up": 1.4, "side": -0.6 },
+          { "ahead": 3.0, "up": 1.4, "side": 0.6 }
+        ]
+      }
+    ]
+  },
+  "halifax": {
+    "name": "Handley Page Halifax",
+    "file": "aircraft/handley-page-halifax/light.glb",
+    "size": 6.909,
+    "physical": "halifax",
+    "bombs": 8,
+    "guns": [
+      {
+        "gun": "vickers",
+        "rounds": 100,
+        "at": [
+          { "ahead": 10.56, "up": 1.81, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "ar-196": {
+    "name": "Arado Ar 196",
+    "file": "aircraft/arado-ar-196/model.glb",
+    "size": 4.225,
+    "noseDeg": 180,
+    "physical": "ar-196",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "mgffm",
+        "rounds": 90,
+        "at": [
+          { "ahead": 2.4, "up": 2.6, "side": -2.3 },
+          { "ahead": 2.4, "up": 2.6, "side": 2.3 }
+        ]
+      }
+    ]
+  },
+  "ju-87-lowpoly-2": {
+    "name": "Junkers Ju 87 lowpoly 2",
+    "file": "aircraft/junkers-ju-87-lowpoly-2/model.glb",
+    "pixelated": true,
+    "size": 4.086,
+    "noseDeg": 180,
+    "physical": "ju-87",
+    "bombs": 5,
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.4,
+      "at": [0.002684, 2.422265, -4.78],
+      "spinner": false
+    },
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 1.5, "up": 2.2, "side": -1.96 },
+          { "ahead": 1.5, "up": 2.2, "side": 1.96 }
+        ]
+      }
+    ]
+  },
+  "ju-87-b-2": {
+    "name": "Junkers Ju 87 B-2",
+    "file": "aircraft/junkers-ju-87-b-2/model.glb",
+    "size": 4.343,
+    "noseDeg": 180,
+    "physical": "ju-87",
+    "bombs": 5,
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.4,
+      "at": [1e-06, 2.420545, -5.042],
+      "spinner": false
+    },
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 1.5, "up": 2.2, "side": -1.96 },
+          { "ahead": 1.5, "up": 2.2, "side": 1.96 }
+        ]
+      }
+    ]
+  },
+  "c-200": {
+    "name": "Macchi C.200 Saetta",
+    "file": "aircraft/macchi-c-200-saetta/model.glb",
+    "size": 3.409,
+    "noseDeg": 180,
+    "physical": "c-200",
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 370,
+        "at": [
+          { "ahead": 2.97, "up": 1.66, "side": -0.215 },
+          { "ahead": 2.97, "up": 1.66, "side": 0.215 }
+        ]
+      }
+    ]
+  },
+  "c-200-lowpoly": {
+    "name": "Macchi C.200 Saetta lowpoly",
+    "file": "aircraft/macchi-c-200-saetta-lowpoly/model.glb",
+    "size": 3.409,
+    "noseDeg": 180,
+    "physical": "c-200",
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 370,
+        "at": [
+          {
+            "ahead": 2.97,
+            "up": 1.66,
+            "side": -0.215
+          },
+          {
+            "ahead": 2.97,
+            "up": 1.66,
+            "side": 0.215
+          }
+        ]
+      }
+    ],
+    "catalogId": "c-200-lowpoly-3d"
+  },
+  "c-202": {
+    "name": "Macchi C.202 Folgore",
+    "file": "aircraft/macchi-c-202-folgore/model.glb",
+    "size": 3.374,
+    "noseDeg": 180,
+    "physical": "c-202",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 400,
+        "at": [
+          { "ahead": 2.4, "up": -0.03, "side": -0.083 },
+          { "ahead": 2.4, "up": -0.03, "side": 0.209 }
+        ]
+      }
+    ]
+  },
+  "c-205": {
+    "name": "Macchi C.205 Veltro",
+    "file": "aircraft/macchi-c-205-veltro/model.glb",
+    "size": 3.346,
+    "noseDeg": 180,
+    "physical": "c-205",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 400,
+        "at": [
+          { "ahead": 4.15, "up": 1.61, "side": -0.155 },
+          { "ahead": 4.15, "up": 1.61, "side": 0.155 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 2.75, "up": 0.94, "side": -1.8 },
+          { "ahead": 2.75, "up": 0.94, "side": 1.8 }
+        ]
+      }
+    ]
+  },
+  "sm-79": {
+    "name": "Savoia-Marchetti SM.79 Sparviero",
+    "file": "aircraft/savoia-marchetti-sm-79/model.glb",
+    "size": 5.081,
+    "noseDeg": 180,
+    "physical": "sm-79",
+    "bombs": 5,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 370,
+        "at": [
+          { "ahead": 4.56, "up": 3.35, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "ju-86": {
+    "name": "Junkers Ju 86",
+    "file": "aircraft/junkers-ju-86/model.glb",
+    "size": 4.866,
+    "noseDeg": 180,
+    "physical": "ju-86",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg15",
+        "rounds": 375,
+        "at": [
+          { "ahead": 9.4, "up": 1.85, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "w-34": {
+    "name": "Junkers W 34",
+    "file": "aircraft/junkers-w-34/model.glb",
+    "size": 4.292,
+    "noseDeg": 180,
+    "physical": "w-34"
+  },
+  "a-20": {
+    "name": "Douglas A-20G Havoc",
+    "file": "aircraft/douglas-a-20g-havoc/model.glb",
+    "noseWheel": true,
+    "size": 5.487,
+    "noseDeg": 0,
+    "physical": "a-20",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 4.7, "up": 0.319, "side": -0.146 },
+          { "ahead": 4.7, "up": 0.319, "side": 0.146 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 4.7, "up": 0.679, "side": -0.111 },
+          { "ahead": 4.7, "up": 0.679, "side": 0.111 }
+        ]
+      }
+    ]
+  },
+  "b-26": {
+    "name": "Martin B-26 Marauder",
+    "file": "aircraft/martin-b-26-marauder/model.glb",
+    "noseWheel": true,
+    "size": 5.527,
+    "noseDeg": 90,
+    "physical": "b-26",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 9.5, "up": 1.3, "side": -0.65 }
+        ]
+      }
+    ]
+  }
+}

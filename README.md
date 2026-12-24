@@ -14,46 +14,29 @@ npm i
 npm start
 ```
 
+Then open http://127.0.0.1:8080/
+
+Before committing, run the lint, unit tests and project check:
+
+```
+npm run verify
+```
+
+The separate checks and how the tests work: [docs/TESTING.md](docs/TESTING.md).
+
+To try the game blocks one by one (soldiers, vehicles, aircraft, their states and shots), open the catalogue, `/pages/katalog.html`, on the same server; see [docs/KATALOG.md](docs/KATALOG.md).
+
+To see every background picture in the project, open `/pages/pozadine.html` on the `npm start` server; it reads the folder each time, so new pictures appear without editing the page.
+
 ## TODO
-
-- ubacivanje žetona
-- ocenjivanje igara?
-
-### Bagovi za kasnije
-
-- BUG: golemi se nekad tresu u mestu (follow)
-- bug: graveyard game over a čarobnica stoji kao živa
-- na početku 3D scena modeli raširenih ruku. probati bar jedan loop inicijalno (firstLoop = true)
-Mobilni:
-    - warcraft ne radi na mobilnom, a trese se nekad i na PC
-    - Lander potisak se ne vidi na mobilnom
-    - cannon kontrole ne rade
-
-### Refaktor
-
-- da prozori budu DOM elementi, a samo sceneUI u render loop?
-- refaktorisati da se na jedno mestu podešava RPG style za sve elemente (energija, kamera...)
-- Cannon: stilizovati createInputRange ili koristiti progress
-- ujednačiti Predmet i GameObject (napraviti običan i 3D koji nasleđuje?)
-- Particles.update({ delta: dt }) -> update(dt, t, {}) ??
-
-### Ideje za kasnije
-
-- dodati profil korisnika
-
-Avionce:
-- dodati bombu (special)
-
-Ideje za nivoe:
-- sremski front (topovi)
-- odbrani polozaj (kamera odozgo, nadiru sa svih strana)
+See [PLAN](docs/PLAN.md).c
 
 ## Credits
 
 - [JuniorGeneral](https://www.juniorgeneral.org/) - pixel art soldiers and ideas 
-- Game UI: https://ronenness.github.io/RPGUI/
 
 Free 3D Models are from: 
+- opengameart.org
 - 3dwarehouse.sketchup.com
 - sketchfab.com
 - turbosquid.com 

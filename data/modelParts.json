@@ -1,0 +1,22 @@
+{
+  "turret": "turret",
+  "gun": "gun",
+  "muzzle": "muzzle",
+  "tracks": [
+    "track-left",
+    "track-right"
+  ],
+  "ailerons": [
+    "aileron-left",
+    "aileron-right"
+  ],
+  "elevator": "elevator",
+  "rudder": "rudder",
+  "pilot": "pilot",
+  "wheelPrefix": "wheel-",
+  "steerPrefix": "steer-",
+  "rodPrefix": "rod-",
+  "gearPrefix": "gear-",
+  "bombPrefix": "bomb-",
+  "propellerPrefix": "propeller-"
+}

@@ -1,6 +1,6 @@
-import { loadModel } from '/core3d/loaders.js'
-import AI from '/core3d/actor/AI.js'
-import Player from '/core3d/actor/Player.js'
+import { rifle } from '/core3d/actor/weaponModels.js'
+import { partisanModel, partisanTraits } from './Partisan.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 export const animDict = {
   idle: 'Rifle Aiming Idle',
@@ -8,28 +8,13 @@ export const animDict = {
   run: 'Rifle Run Aim',
   jump: 'Jump Forward',
   attack: 'Firing Rifle',
-  death: 'Dying',
+  dead: falls.standing,
 }
 
-/* LOADING */
+const meshModel = { ...partisanModel, animDict }
 
-const [mesh, twoHandedWeapon] = await Promise.all([
-  await loadModel({ file: 'partisan.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 }),
-  await loadModel({ file: 'weapon/rifle-berthier/model.fbx', scale: .60, angle: Math.PI }),
-])
+/** What to load; a game awaits requestModels(models) before it creates one of these. */
+export const models = [meshModel, rifle]
 
-/* EXTENDED CLASSES */
-
-const sharedProps = { mesh, animations: mesh.userData.animations, animDict, twoHandedWeapon, attackDistance: 50, attackSound: 'rifle.mp3' }
-
-export class PartisanAimAI extends AI {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-}
-
-export class PartisanAimPlayer extends Player {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-}
+/** How it looks, sounds and acts, for a character made of a body and its model. */
+export const description = { firearm: 'kar98k', model: meshModel, animDict, twoHandedWeapon: rifle, ...partisanTraits }

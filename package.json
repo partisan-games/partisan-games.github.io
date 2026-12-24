@@ -3,17 +3,40 @@
   "license": "MIT",
   "name": "partisan-games",
   "version": "0.0.1",
-  "description": "Male igrice o Nemcima i partizanima.",
+  "description": "Small 2D and 3D browser games inspired by Yugoslav partisans and more.",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "git@github.com:mudroljub/partisan-games.git"
   },
-  "main": "main.js",
   "scripts": {
-    "start": "npx live-server"
+    "prestart": "node scripts/site-header.js",
+    "start": "npx live-server --ignorePattern=.*",
+    "lint": "npm run lint:check -- --fix",
+    "lint:check": "eslint --max-warnings 0 core core3d scenes ui catalog pages scripts tests config.js games.js playwright.config.js",
+    "test": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js --test \"tests/unit/**/*.test.js\"",
+    "check": "node scripts/check-project.js",
+    "check:textures": "python scripts/texture-audit.py --check",
+    "audit:textures": "python scripts/texture-audit.py",
+    "smoke": "playwright test",
+    "probe": "node scripts/probe.js",
+    "mobile-check": "node scripts/mobile-check.js",
+    "load-size": "node scripts/load-size.js",
+    "unseen-pictures": "node scripts/unseen-pictures.js",
+    "phone-assets": "python scripts/phone-assets.py",
+    "catalog-address": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-address.js",
+    "catalog-triangles": "node scripts/catalog-triangles.mjs",
+    "catalog-index": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-index.js",
+    "models": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/model-readiness.js --write",
+    "verify": "npm run lint && npm test && npm run check && npm run smoke",
+    "bot": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/bot.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@gltf-transform/cli": "^4.5.1",
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@playwright/test": "^1.65.0",
+    "draco3dgltf": "^1.5.9",
     "eslint": "^9.17.0",
     "globals": "^15.14.0"
   }

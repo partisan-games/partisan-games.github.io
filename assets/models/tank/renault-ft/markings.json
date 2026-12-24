@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-04",
+  "source": "Existing project Balkenkreuz from scripts/glb-decals.py picture(None), top-left 128x128 tile",
+  "preparation": "UV image rasterization with interpolate from assets/images/sources/partizani/savo-pixel-art/prepare.py, then alpha composite. Existing helpers used without modification. No geometry/UV/material-group changes.",
+  "outputEncoding": "lossless WebP, exact alpha",
+  "visualReview": "Browser not started. Multi-angle and damage-state review remains in PLAN AR-26.",
+  "original": "plates-unmarked.webp",
+  "layer": "markings-layer.png",
+  "output": "../../../images/textures/vehicles/renault-ft-plates.webp",
+  "size": [
+    512,
+    512
+  ],
+  "placement": {
+    "tile": "side, top-left quadrant",
+    "left": 179,
+    "top": 115,
+    "width": 23,
+    "height": 23,
+    "resampling": "NEAREST",
+    "palette": {
+      "dark": [
+        28,
+        28,
+        28
+      ],
+      "light": [
+        218,
+        218,
+        218
+      ]
+    }
+  },
+  "reasonForPlateMap": "Runtime armor projection covers base albedo; base UV islands overlap. Existing shader projects one side tile onto both hull sides.",
+  "optimization": {
+    "sourceTriangles": 864,
+    "sourceMaterials": 1,
+    "armorTextureDimensions": [
+      512,
+      512
+    ],
+    "geometryChanged": false
+  }
+}

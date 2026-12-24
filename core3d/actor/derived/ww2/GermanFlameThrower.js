@@ -1,6 +1,8 @@
-import Player from '/core3d/actor/Player.js'
-import AI from '/core3d/actor/AI.js'
-import { loadModel } from '/core3d/loaders.js'
+import { flameGun } from '/core3d/actor/weaponModels.js'
+import { waffenSSField } from '/core/actor/soldiers/uniforms.js'
+import { gunner } from './GermanMachineGunner.js'
+import { gunSound } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 const animDict = {
   idle: 'Machine Gun Idle',
@@ -8,52 +10,17 @@ const animDict = {
   run: 'Rifle Run',
   attack: 'Crouch Rapid Fire',
   attack2: 'Machine Gun Idle',
-  pain: 'Hit Reaction',
-  death: 'Crouch Death',
+  hit: 'Hit Reaction',
+  dead: falls.crouched,
 }
 
-/* LOADING */
+/** The SS gunner's figure. */
+const meshModel = { ...gunner.model, animDict }
 
-const [mesh, twoHandedWeapon] = await Promise.all([
-  await loadModel({ file: 'german-machine-gunner.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI }),
-  await loadModel({ file: 'weapon/flame-gun/model.fbx', scale: .75 }),
-])
+/** What to load; a game awaits requestModels(models) before it creates one of these. */
+export const models = [meshModel, flameGun]
 
-/* EXTENDED CLASSES */
-
-const sharedProps = { mesh, animations: mesh.userData.animations, animDict, twoHandedWeapon, speed: 1.8, attackStyle: 'LOOP', attackDistance: 7, attackSound: 'fire-swoosh.mp3', useFlame: true }
-
-export class GermanFlameThrowerPlayer extends Player {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-
-  enterAttack() {
-    super.enterAttack()
-    this.startFlame(0, null, false)
-  }
-
-  exitAttack() {
-    this.endFlame()
-  }
-}
-
-export class GermanFlameThrowerAI extends AI {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-
-  enterAttack() {
-    super.enterAttack()
-    this.startFlame(0, null, false)
-  }
-
-  exitAttack() {
-    this.endFlame()
-  }
-
-  update(delta) {
-    super.update(delta)
-    if (this.state != 'attack') this.endFlame()
-  }
-}
+/** How it looks, sounds and acts, for a character made of a body and its model; it does not turn while it burns. */
+export const description = { firearm: 'flammenwerfer35', uniform: waffenSSField, model: meshModel, animDict, twoHandedWeapon: flameGun, attackSound: gunSound('flammenwerfer35').shot,
+  flame: { weaponMuzzle: true },
+  body: { speed: 1.8, reach: 7, turnWhileAttack: false } }

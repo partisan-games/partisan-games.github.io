@@ -1,20 +1,20 @@
 import * as THREE from 'three'
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { randomGrayish, getEmptyCoords, sample, maxItems } from '/core3d/helpers.js'
-import { createTrees } from '/core3d/geometry/trees.js'
+import { randomGrayish, sample } from '/core3d/helpers.js'
+import { assets } from '/config.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
+import { facadeMap, streamFacadeMaps } from '/core3d/assets/facadeMaps.js'
 
 const { randInt, randFloat } = THREE.MathUtils
 
-const basicMaterial = new THREE.MeshStandardMaterial({ vertexColors: true })
-const textureLoader = new THREE.TextureLoader()
-
-const loadTexture = (filepath, halfWidth) => {
-  const texture = textureLoader.load(filepath)
+const loadTexture = (filepath, halfWidth, pixelArt, facadeDistance) => {
+  const texture = facadeMap(filepath, facadeDistance)
+  // by its file, buildings of the same picture can share one material
+  texture.name = filepath
   if (halfWidth) texture.repeat.set(.5, 1)
+  if (pixelArt) pixelate(texture)
   return texture
 }
-
-/* TEXTURES */
 
 const getWindowColor = ({ chance = .5 } = {}) => {
   const lightColors = [0xffff00, 0xF5F5DC, 0xFFEA00, 0xF6F1D5, 0xFFFF8F, 0xFFFDD0, 0xFBFFFF]
@@ -50,6 +50,47 @@ export function createBuildingTexture({ night = false, wallColor = night ? '#151
   return texture
 }
 
+/** Fits the lines into the lower part of the wall, each slightly tilted at random. */
+function drawGraffitiText(ctx, { text, fontFamily, color }) {
+  const { width, height } = ctx.canvas
+  const lines = String(text).split('\n')
+  const maxW = width * 0.8
+  const minFontSize = 8
+  let fontSize = Math.max(8, (width * 0.09) | 0)
+
+  for (; fontSize > minFontSize; fontSize--) {
+    ctx.font = `bold ${fontSize}px ${fontFamily}`
+    if (lines.every(l => ctx.measureText(l).width <= maxW)) break
+  }
+
+  const lineH = Math.ceil(fontSize * 1.15)
+  const x = width * 0.5
+  const marginBottom = height * 0.1
+  const y0 = height - marginBottom - lines.length * lineH + lineH / 2
+
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = color
+
+  for (let i = 0; i < lines.length; i++) {
+    const rot = Math.random() < 0.4 ? (Math.random() * 0.1 - 0.05) : 0
+    ctx.save()
+    ctx.translate(x, y0 + i * lineH)
+    ctx.rotate(rot)
+    ctx.fillText(lines[i], 0, 0)
+    ctx.restore()
+  }
+}
+
+/** A poster at most a third of the wall, in its middle. */
+function drawSmallPoster(ctx, img) {
+  const { width, height } = ctx.canvas
+  const scale = Math.min(width / 3 / img.width, height / 3 / img.height)
+  const imgW = img.width * scale
+  const imgH = img.height * scale
+  ctx.drawImage(img, (width - imgW) / 2, (height - imgH) / 2, imgW, imgH)
+}
+
 function createGraffitiTexture({
   buildingWidth,
   buildingHeight,
@@ -76,54 +117,17 @@ function createGraffitiTexture({
   texture.magFilter = THREE.LinearFilter
   texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping
 
-  const drawText = () => {
-    const lines = String(text).split('\n')
-    const maxW = canvasWidth * 0.8
-    const minFontSize = 8
-    let fontSize = Math.max(8, (canvasWidth * 0.09) | 0)
-
-    for (; fontSize > minFontSize; fontSize--) {
-      ctx.font = `bold ${fontSize}px ${fontFamily}`
-      if (lines.every(l => ctx.measureText(l).width <= maxW)) break
-    }
-
-    const lineH = Math.ceil(fontSize * 1.15)
-    const x = canvasWidth * 0.5
-    const marginBottom = canvasHeight * 0.1
-    const totalTextHeight = lines.length * lineH
-    const y0 = canvasHeight - marginBottom - totalTextHeight + lineH / 2
-
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    ctx.fillStyle = color
-
-    for (let i = 0; i < lines.length; i++) {
-      const y = y0 + i * lineH
-      const rot = Math.random() < 0.4 ? (Math.random() * 0.1 - 0.05) : 0
-      ctx.save()
-      ctx.translate(x, y)
-      ctx.rotate(rot)
-      ctx.fillText(lines[i], 0, 0)
-      ctx.restore()
-    }
-  }
+  const drawText = () => drawGraffitiText(ctx, { text, fontFamily, color })
 
   const drawArtAndText = () => {
     if (poster) {
       const img = new Image()
-      img.src = '/assets/images/textures/' + poster
+      img.src = assets.textures + poster
       img.onload = () => {
         if (bigMural)
           ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight)
         else { // small poster + text
-          const maxWidth = canvasWidth / 3
-          const maxHeight = canvasHeight / 3
-          const scale = Math.min(maxWidth / img.width, maxHeight / img.height)
-          const imgW = img.width * scale
-          const imgH = img.height * scale
-          const x = (canvasWidth - imgW) / 2
-          const y = (canvasHeight - imgH) / 2
-          ctx.drawImage(img, x, y, imgW, imgH)
+          drawSmallPoster(ctx, img)
           drawText()
         }
         texture.needsUpdate = true
@@ -134,7 +138,7 @@ function createGraffitiTexture({
 
   if (graffitiBgTexture) {
     const img = new Image()
-    img.src = '/assets/images/textures/' + graffitiBgTexture
+    img.src = assets.textures + graffitiBgTexture
     img.onload = () => {
       ctx.clearRect(0, 0, canvasWidth, canvasHeight)
       ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight)
@@ -149,8 +153,6 @@ function createGraffitiTexture({
 
   return texture
 }
-
-/* WINDOWS */
 
 function createWindow(windowWidth, windowHeight) {
   const geometry = new THREE.PlaneGeometry(windowWidth, windowHeight)
@@ -209,12 +211,9 @@ function createWindows(bWidth, bHeight) {
   return windows
 }
 
-/* BUILDING */
-
 export function createBuildingGeometry({
   color = randomGrayish({ min: .3, max: .6 }), width = randInt(10, 20), height = randInt(width, width * 4), depth = width, x = 0, z = 0, y = height * .5, addWindows = false, rotY = 0,
 } = {}) {
-
   const geometry = new THREE.BoxGeometry(width, height, depth)
 
   if (color?.isColor) { // is THREE.Color
@@ -234,25 +233,13 @@ export function createBuildingGeometry({
   return mergedGeometry
 }
 
-export function createBuilding(params = {}) {
-  const { map, color, ...rest } = params
-  const geometry = createBuildingGeometry(rest)
-
-  const materialParams = { vertexColors: !color }
-  if (map) materialParams.map = map
-  if (color) materialParams.color = color
-  const material = new THREE.MeshLambertMaterial(materialParams)
-
-  return new THREE.Mesh(geometry, material)
-}
-
-function createTexturedBuilding({ width, height, depth = width, color = 0x999999, path = '/assets/images/textures/', files = [], defaultFile, halfOnSides = false, graffitiChance = 0, posters = [], slogans = [], postersPath = 'posters/', graffitiBgTexture, webFonts, fontColors, bigMural = false, ...rest } = {}) {
+export function createTexturedBuilding({ width, height, depth = width, color = 0x999999, path = assets.textures, files = [], defaultFile, halfOnSides = false, pixelArt = false, facadeDistance, graffitiChance = 0, posters = [], slogans = [], postersPath = 'posters/', graffitiBgTexture, webFonts, fontColors, bigMural = false, ...rest } = {}) {
   const geometry = createBuildingGeometry({ width, height, depth, ...rest })
   const { width: buildingWidth, height: buildingHeight } = geometry.parameters
 
   const textures = Array(5).fill().map((x, i) => {
-    const halfWidth = halfOnSides && (i == 0 || i == 1)
-    if (files[i]) return loadTexture(path + files[i], halfWidth)
+    const halfWidth = halfOnSides && (i === 0 || i === 1)
+    if (files[i]) return loadTexture(path + files[i], halfWidth, pixelArt, facadeDistance)
 
     if (i === 2) return null // roof no texture
 
@@ -261,14 +248,14 @@ function createTexturedBuilding({ width, height, depth = width, color = 0x999999
       buildingWidth,
       buildingHeight,
       graffitiBgTexture,
-      poster: Math.random() > .66 && postersPath + sample(posters),
+      poster: posters.length > 0 && Math.random() > .66 && postersPath + sample(posters),
       text: sample(slogans),
       bigMural,
       webFonts,
       fontColors,
     })
 
-    if (defaultFile) return loadTexture(path + defaultFile, halfWidth)
+    if (defaultFile) return loadTexture(path + defaultFile, halfWidth, pixelArt, facadeDistance)
 
     return createBuildingTexture({ width: buildingWidth, height: buildingHeight })
   })
@@ -277,7 +264,7 @@ function createTexturedBuilding({ width, height, depth = width, color = 0x999999
     new THREE.MeshPhongMaterial({ map: textures[0] }),          // 0: right
     new THREE.MeshPhongMaterial({ map: textures[1] }),          // 1: left
     new THREE.MeshPhongMaterial({ map: textures[2], color }),   // 2: top
-    new THREE.MeshBasicMaterial({ color }),                     // no bottom
+    new THREE.MeshBasicMaterial({ visible: false }),            // the bottom, on the ground, is never seen nor drawn
     new THREE.MeshPhongMaterial({ map: textures[3] }),          // 3: front
     new THREE.MeshPhongMaterial({ map: textures[4] }),          // 4: back
   ]
@@ -285,123 +272,12 @@ function createTexturedBuilding({ width, height, depth = width, color = 0x999999
   const mesh = new THREE.Mesh(geometry, materials)
   mesh.castShadow = true
   mesh.receiveShadow = true
-  return mesh
+  return streamFacadeMaps(mesh, facadeDistance)
 }
 
 export const createGraffitiBuilding = param => createTexturedBuilding({ graffitiChance: .2, ...param })
 
-export const createWarehouse = () => createTexturedBuilding({ width: 20, height: 10, depth: 10, defaultFile: 'buildings/warehouse.jpg', files: [null, null, 'terrain/concrete.jpg'], halfOnSides: true })
+export const createWarehouse = facadeDistance => createTexturedBuilding({ width: 20, height: 10, depth: 10, defaultFile: 'buildings/warehouse.webp', files: [null, null, 'pixel-art/terrain/concrete.webp'], halfOnSides: true, facadeDistance })
 
-export const createWarehouse2 = () => createTexturedBuilding({ width: 20, height: 10, depth: 20, defaultFile: 'buildings/warehouse.jpg', files: [null, null, 'terrain/concrete.jpg'] })
-
-export const createWarRuin = () => createTexturedBuilding({ width: 12, height: 10, depth: 12, defaultFile: 'buildings/ruin-01.jpg', files: [null, null, 'terrain/beton-krater.jpg'] })
-
-export const createRuin = () => createTexturedBuilding({ width: 12, height: 10, depth: 12, defaultFile: 'buildings/ruin-front.jpg' })
-
-export const createAirport = () => createTexturedBuilding({ width: 20, height: 10, depth: 10, defaultFile: 'buildings/airport.png', files: [null, null, 'terrain/beton.gif'], halfOnSides: true })
-
-/* CITY */
-
-const shouldRotate = (rotateEvery, i) => rotateEvery && i % rotateEvery == 0
-
-const shouldEnlarge = (enlargeEvery, i) => enlargeEvery && i % enlargeEvery == 0
-
-export function createCity({
-  mapSize = 400, fieldSize = 20, numBuildings = maxItems(mapSize, fieldSize) / 2, emptyCenter = 0, coords = getEmptyCoords({ mapSize, fieldSize, emptyCenter }), rotateEvery = 9, enlargeEvery = 0, addWindows = false, colorParams = { min: 0, max: .1, colorful: .1 }, map, castShadow = true, receiveShadow = true, numLampposts = 0, numTrees = 0
-} = {}) {
-  const buildings = []
-
-  for (let i = 0; i < numBuildings; i++) {
-    const color = colorParams ? randomGrayish(colorParams) : new THREE.Color(0x000000)
-    const { x, z } = coords.pop()
-
-    const rotY = shouldRotate(rotateEvery, i) ? Math.random() * Math.PI : 0
-    const bWidth = shouldEnlarge(enlargeEvery, i)
-      ? randFloat(fieldSize * .5, fieldSize * 1.25)
-      : randFloat(fieldSize * .5, fieldSize)
-    const bHeight = shouldEnlarge(enlargeEvery, i)
-      ? randFloat(bWidth * 4, bWidth * 6)
-      : randFloat(bWidth, bWidth * 4)
-
-    const geometry = createBuildingGeometry({ color, x, z, rotY, addWindows, width: bWidth, height: bHeight })
-    buildings.push(geometry)
-  }
-
-  const merged = BufferGeometryUtils.mergeGeometries(buildings)
-  const material = map
-    ? new THREE.MeshLambertMaterial({ map, vertexColors: true })
-    : basicMaterial
-
-  const city = new THREE.Mesh(merged, material)
-  city.castShadow = castShadow
-  city.receiveShadow = receiveShadow
-
-  if (numLampposts)
-    city.add(createLampposts({ coords, numLampposts }))
-
-  if (numTrees)
-    city.add(createTrees({ coords, n: numTrees }))
-
-  return city
-}
-
-export const createNightCity = ({ addWindows = true, colorParams = null, numLampposts = 15, ...rest } = {}) => createCity({ addWindows, colorParams, numLampposts, ...rest })
-
-export const createTexturedCity = param => createCity({ numBuildings: 10000, rotateEvery: 2, enlargeEvery: 10, map: createBuildingTexture(), colorParams: { colorful: .035, max: 1 }, ...param })
-
-/* CITY LIGHTS */
-
-function createLamppost({ x = 0, z = 0, height = 20 } = {}) {
-  const group = new THREE.Group()
-
-  const sphereGeometry = new THREE.SphereGeometry(1.5, 12, 16)
-  const colors = [0xF5F5DC, 0xdceff5, 0xFFFF8F, 0xFFFDD0]
-  const color = colors[Math.floor(Math.random() * colors.length)]
-  const sphereMaterial = new THREE.MeshBasicMaterial({ color })
-  const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial)
-  sphere.position.set(x, height, z)
-  group.add(sphere)
-
-  const cylinderGeometry = new THREE.CylinderGeometry(.25, .25, height, 6)
-  const cylinderMaterial = new THREE.MeshPhongMaterial({ color: 0x242731 })
-  const cylinder = new THREE.Mesh(cylinderGeometry, cylinderMaterial)
-  cylinder.position.set(x, height * .5, z)
-  group.add(cylinder)
-
-  const lamppost = new THREE.SpotLight(color)
-  lamppost.position.set(x, height, z)
-  lamppost.target.position.set(x, 0, z)
-  lamppost.target.updateMatrixWorld()
-
-  lamppost.angle = randFloat(Math.PI / 6, Math.PI / 3)
-  lamppost.intensity = randFloat(.5, 2) // 1.8 // 0-2
-  lamppost.penumbra = 0.5
-  lamppost.distance = height * 2
-
-  lamppost.castShadow = true
-  group.add(lamppost)
-
-  return group
-}
-
-export function createLampposts({ mapSize = 200, coords = getEmptyCoords({ mapSize }), numLampposts = 10, height } = {}) {
-  const group = new THREE.Group()
-  for (let i = 0; i < numLampposts; i++) {
-    const { x, z } = coords.pop()
-    const lamppost = createLamppost({ x, z, height })
-    group.add(lamppost)
-  }
-  return group
-}
-
-export function createCityLights({ mapSize, coords = getEmptyCoords({ mapSize }), numLights = 4, height = 10 } = {}) {
-  const group = new THREE.Group()
-  for (let i = 0; i < numLights; i++) {
-    const light = new THREE.SpotLight(0xF5F5DC)
-    const { x, z } = coords.pop()
-    light.position.set(x, height, z)
-    light.castShadow = true
-    group.add(light)
-  }
-  return group
-}
+export const ruinFacadeFile = 'buildings/kraljevo-pixel/ruin-front.webp'
+export const createRuin = () => createTexturedBuilding({ width: 12, height: 10, depth: 12, defaultFile: ruinFacadeFile, pixelArt: true })

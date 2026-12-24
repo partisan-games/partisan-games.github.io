@@ -1,0 +1,3 @@
+# Stari teretni vagon
+
+[model.glb](model.glb) je zatvoren teretni vagon na čeličnom postolju sa dve osovine. Vlasnik ga je preuzeo kao GLB „old railway container, lowpoly”, autor [snofaeratu](https://sketchfab.com/snofaeratu), [Sketchfab](https://sketchfab.com/3d-models/old-railway-container-lowpoly-3becf1373a33454fb4eaba7a9ea7445c), CC BY 4.0. Zarđala slika je izvorna (vlasnik). U igri: vozovi na stanicama u [Ratweeku](../../../../../scenes/ratweek/route.js), naizmenično sa [Teretnim vagonom](../boxcar/README.md), preko [Train](../../../../../core3d/actor/derived/Train.js); u katalogu pod Vozovi.

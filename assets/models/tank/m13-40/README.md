@@ -1,0 +1,3 @@
+# M13/40
+
+[model.glb](model.glb) je „M13/40” autora mamont nikita ([Sketchfab](https://sketchfab.com/3d-models/m1340-8bc20eb5f26a442fb403885df8d890bc), CC-BY-4.0): italijanski srednji tenk sa topom 47/32, u peščanoj boji sa slikama. Bio je na ratištu: divizija Littorio u Aprilskom ratu kod Rijeke, a JA ga je imala u plenu 1945 ([tanks.json](../../../../data/theatre/tanks.json)). Kupola i top su zasebni delovi za igru ([glb-turret.py](../../../../scripts/glb-turret.py)); izvajane gusenice zamenjene su trakama ([glb-belts.py](../../../../scripts/glb-belts.py)). Razmera je po srednjoj vrednosti dužine i širine prema [Wikipediji](https://en.wikipedia.org/wiki/M13/40). U [bazenu vozila](../../../../data/ww2Vehicles.json) i katalogu: Tenkovi.

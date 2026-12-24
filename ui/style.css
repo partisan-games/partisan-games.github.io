@@ -1,19 +1,41 @@
-@font-face {
-  font-family: "Press Start 2P";
-  src: url("/assets/fonts/PressStart2P.ttf");
-  font-display: swap;
-}
-
 :root {
-  --spacing: 8px;
-  --radius: 4px;
+  --spacing: 8px; /* between the things side by side in a box */
+  --padding: 12px; /* inside a window, and from a button's edge to its label */
+  --edge: 16px; /* from the screen edge to the controls along it */
+  --pause-size: 44px; /* the pause button of a touch screen, in the middle of the top edge */
+  --border-width: 2px; /* the frames of windows and the edges of buttons */
+  /* the screen a game stands in: the part of the page the screen shows, which display.js measures and sets here */
+  --screen-left: 0px;
+  --screen-top: 0px;
+  --screen-width: 100vw;
+  --screen-height: 100dvh;
+  /* how wide a window over the game may be: never wider than the phone, with the usual margin from its edges */
+  --window-max-width: min(480px, calc(var(--screen-width) - var(--edge) * 2));
+  --window-min-width: min(320px, calc(var(--screen-width) - var(--edge) * 2));
+  /* a button big enough for a thumb, smaller on a narrow phone so the arrows and two buttons fit side by side */
+  --touch-size: clamp(48px, calc(var(--screen-width) * .15), 60px);
+  --z-top: 9; /* touch controls and the menu ribbon, above everything */
+  --z-screen: 2; /* central screens, above the HUD */
+  --z-hud: 1; /* the HUD and the smoke over a loading game, above the game's canvas at 0 */
+  --radius: 4px; /* the corners of every rounded box of the UI (owner, 2026-11-28) */
   --white: #FFFFFF;
   --black: #1B1B1B;
   --charcoal: #222;
-  --gray: #ECEBE4;
   --red: #D94A38;
   --olive: #848C58;
   --sand: #f2e6d8;
+  /* the olive frame of the WW2 style */
+  --khaki: #8a7750;
+  /* behind the text of a window over the game, and of the coin pocket */
+  --screen-fill: rgba(0, 0, 0, 0.8);
+  /* a button under the pointer */
+  --hover-fill: rgb(255 255 255 / 14%);
+  /* the buttons on the screen of a touch device, and those that look like them: dark and see-through enough to show on
+     any ground, darker under a finger or the pointer (owner, 2026-11-28), a white edge with a black line round it */
+  --touch-fill: rgba(0, 0, 0, 0.45);
+  --touch-pressed: rgba(0, 0, 0, 0.75);
+  --touch-border: var(--border-width) solid var(--white);
+  --touch-outline: var(--border-width) solid var(--black);
 }
 
 /* BREAKPOINTS:
@@ -28,16 +50,23 @@
   box-sizing: border-box;
 }
 
+/* what is hidden stays hidden, whatever display its class gives it */
+[hidden] {
+  display: none !important;
+}
+
 html {
   overscroll-behavior: none;
 }
 
 body {
   background-color: var(--charcoal);
-  cursor: url(/assets/images/rpgui/cursor/default.png), auto;
+  cursor: url(/assets/images/rpgui/cursor/default.webp), auto;
   font-size: 0.8em;
   margin: 0;
+  /* as tall as the screen shows, not as a phone's page under the browser's bar, so a game has nothing to scroll */
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
   image-rendering: pixelated;
 }
@@ -45,7 +74,7 @@ body {
 body,
 button {
   color: var(--white);
-  font-family: 'Press Start 2P', Courier;
+  font-family: 'Press Start 2P', 'Press Start 2P fallback', Courier;
   line-height: 1.2rem;
   text-shadow:
     1px 0 0 var(--black),
@@ -68,17 +97,15 @@ h1 {
   text-align: center;
   color: var(--olive);
   font-size: 2rem;
-  line-height: initial;
+  /* the height of the pixel font, also while the stand-in shows the star from a taller font */
+  line-height: 1;
 }
 
 h2 {
   margin: 20px 0;
 }
 
-.homepage h2, 
-.rpgui-container h2, 
-.rpgui-container h3, 
-.rpgui-container .game-title {
+.homepage h2 {
   /* order is important */
   background: linear-gradient(to bottom, #ff8a00 0%, yellow 100%);
   background-clip: text;
@@ -100,6 +127,46 @@ canvas {
   display: none;
 }
 
+/* a finger on the game plays it, never scrolling or zooming the page, however many fingers tap at once; the game fills
+   what the screen shows, whatever the page's scroll, under the HUD and the windows over it, but over the page itself,
+   which would otherwise take its clicks and touches */
+#canvas-2d,
+#canvas-3d {
+  touch-action: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* a game stands in the part of the page the screen shows, however far the page is zoomed or moved: the body takes it,
+   and its transform makes it the frame of the game's fixed canvases, HUD, windows and controls */
+html.game-link {
+  overflow: hidden;
+}
+
+.game-link body {
+  position: fixed;
+  left: var(--screen-left);
+  top: var(--screen-top);
+  width: var(--screen-width);
+  height: var(--screen-height);
+  min-height: 0;
+  overflow: hidden;
+  transform: translate(0);
+}
+
+.game-link #canvas-2d {
+  width: var(--screen-width);
+  height: var(--screen-height);
+}
+
+/* a game's canvases, sized in pixels until they take the screen's new size, are never wider or taller than it */
+body > canvas {
+  max-width: var(--screen-width);
+  max-height: var(--screen-height);
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -111,83 +178,61 @@ img {
 
 /* BUTTONS */
 
-button, .pointer {
-  cursor: url("/assets/images/rpgui/cursor/point.png") 10 0, auto;
+/* the same pixel hand over everything that can be clicked, on the home page as in the games (owner, 2026-11-28) */
+button, a[href], label, select, summary, input[type="image"], input[type="radio"], input[type="checkbox"],
+input[type="range"], .arcade-cabinet {
+  cursor: url("/assets/images/rpgui/cursor/point.webp") 10 0, pointer;
 }
 
 button {
   background-color: transparent;
   border-radius: var(--radius);
   border: none;
-  padding: 12px 16px;
+  padding: var(--padding) var(--edge);
   transition: background-color 0.45s;
   text-transform: uppercase;
 }
 
 .icon {
   font-size: 1.4rem;
-  -webkit-text-fill-color: initial;
 }
 
-.default-button:hover {
-  background-color: var(--red);
+.icon .icon-art {
+  width: 1.2em;
+  height: 1.2em;
 }
 
-.no-hover:hover {
-  background-color: unset;
-}
-
-.white-button:hover {
-  background-color: unset;
-  outline: 1px solid white;
-}
-
-.rpgui-button {
-  background: url("/assets/images/rpgui/button.png");
+/* an icon of the atlas, as big as a letter of its text unless its place sizes it */
+.icon-art {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
   background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
-  min-width: 160px;
-  height: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-left: 35px;
-  padding-right: 35px;
 }
 
-.rpgui-button:hover {
-  background-image: url("/assets/images/rpgui/button-hover.png");
+/*
+ * Keyboard focus uses the colors of the games.
+ */
+:where(button, input, select, a, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
 }
 
-.rpgui-button.golden {
-  background-image: url("/assets/images/rpgui/button-golden.png");
-  background-size: 100% 90%;
-  padding-top: 5px;
-  justify-content: space-between;
+.white-button:focus-visible {
+  outline: 1px solid var(--white);
 }
 
-.rpgui-button.golden:before,
-.rpgui-button.golden:after {
-  content: "";
-  width: 34px;
-  height: 110%;
-  margin-top: -5%;
-}
-
-.rpgui-button.golden:before {
-  background: transparent url("/assets/images/rpgui/button-golden-left.png") no-repeat right center;
-  background-size: 100% 100%;
-  margin-left: -46px;
-}
-
-.rpgui-button.golden:after {
-  background: transparent url("/assets/images/rpgui/button-golden-right.png") no-repeat left center;
-  background-size: 100% 100%;
-  margin-right: -46px;
+.white-button:not(:disabled):hover {
+  background-color: var(--hover-fill);
+  outline: 1px solid var(--white);
 }
 
 /* HOMEPAGE */
+
+.game-link .homepage {
+  display: none;
+}
 
 .homepage {
   padding: 0 10% 40px;
@@ -196,6 +241,54 @@ button {
 .uvod {
   margin-bottom: 20px;
   padding: 8px 24px;
+  text-align: center;
+}
+
+.uvod p {
+  user-select: text;
+}
+
+/* a box with its close button in the corner, so the button never wraps onto a line of its own */
+.install-hint {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--padding);
+  max-width: var(--window-max-width);
+  margin: 0 auto 20px;
+  padding: var(--padding) calc(var(--padding) * 3);
+  border: 1px solid var(--white);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.install-hint[hidden] {
+  display: none;
+}
+
+.install-hint .install-add {
+  outline: 1px solid var(--white);
+}
+
+.install-hint ol {
+  margin: 0;
+  padding-left: 2em;
+  text-align: left;
+  line-height: 1.6rem;
+}
+
+.install-hint .safari-button {
+  width: 2em;
+  height: 2em;
+  vertical-align: middle;
+}
+
+.install-hint .install-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--spacing);
 }
 
 .main-menu {
@@ -211,114 +304,281 @@ button {
   }
 }
 
-.menu-item {
-  cursor: url("/assets/images/rpgui/cursor/point.png") 10 0, auto;
-  text-align: center;
-  border-radius: 8px;
-  transition: 0.4s;
-}
-
-.menu-item:hover {
-  /* background-color: rgba(0, 0, 0, 1); */
-  transform: rotateY(-20deg);
-}
-
-.github {
-  background: var(--red);
-  color: #fff;
-  padding: 8px 40px;
-  position: absolute;
-  right: -60px;
-  text-align: center;
-  text-decoration: none;
-  top: 50px;
-  transform: rotate(45deg);
-  transition: 0.5s;
-  width: 250px;
-  z-index: 9;
-}
-
-.github:hover {
-  background-color: rgba(27, 27, 27, .75);
-}
-
 /* GAME SCREEN */
 
+.bihac-dialogue {
+  color: var(--white);
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  text-align: center;
+}
+
+.bihac-dialogue:not([open]) {
+  display: none;
+}
+
+.bihac-dialogue p {
+  line-height: 1.7;
+}
+
+.bihac-dialogue::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+/* in the middle of what the screen shows, as the game and its HUD are, not of a phone's page under the browser's bar */
 .central-screen {
   left: 50%;
-  position: absolute;
+  position: fixed;
   top: 50%;
   transform: translate(-50%, -50%);
-  z-index: 1;
+  z-index: var(--z-screen);
   text-align: center;
-  max-width: 540px;
-  min-width: 320px;
+  max-width: var(--window-max-width);
+  min-width: var(--window-min-width);
+  /* a window taller than the screen scrolls instead of losing its top and bottom off screen */
+  max-height: calc(var(--screen-height) - var(--edge) * 2);
+  overflow-y: auto;
+}
 
-  & .rpgui-button {
-    display: initial;
+/* the one loading sign of the site: sixteen grey dots turning round, as large as its font; drawn in CSS so it turns on
+   while preparing a game holds the page up, as a picture would not (owner) */
+.spinner::before,
+[data-preparing]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .11em;
+  height: .11em;
+  margin: -.055em;
+  border-radius: 50%;
+  box-shadow:
+    0 -0.390em rgb(255 255 255),
+    0.149em -0.360em rgb(82 82 82),
+    0.276em -0.276em rgb(94 94 94),
+    0.360em -0.149em rgb(105 105 105),
+    0.390em -0 rgb(117 117 117),
+    0.360em 0.149em rgb(128 128 128),
+    0.276em 0.276em rgb(140 140 140),
+    0.149em 0.360em rgb(151 151 151),
+    0 0.390em rgb(163 163 163),
+    -0.149em 0.360em rgb(175 175 175),
+    -0.276em 0.276em rgb(186 186 186),
+    -0.360em 0.149em rgb(198 198 198),
+    -0.390em 0 rgb(209 209 209),
+    -0.360em -0.149em rgb(221 221 221),
+    -0.276em -0.276em rgb(232 232 232),
+    -0.149em -0.360em rgb(244 244 244);
+  animation: spinner 1.76s steps(16) infinite;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(1turn);
   }
 }
 
-.simple-container, .white-container, .rpgui-container {
-  display: inline-block; /* za UI book */
+.spinner {
+  position: relative;
+  width: 1em;
+  height: 1em;
 }
 
-.white-container, .rpgui-container {
-  padding: 12px;
+/* while a game loads, in the middle of what the screen shows: a phone's page runs taller than that under the browser's
+   bar */
+.page-spinner {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: var(--z-screen);
+  translate: -50% -50%;
+  font-size: min(200px, calc(var(--screen-height) / 2));
 }
 
-.simple-container {
-  background-color: rgba(0, 0, 0, 0.8);
-  border-image-repeat: repeat;
-  border-image-slice: 3 3 3 3;
-  border-image-source: url(/assets/images/rpgui/border-image-grey.png);
-  border-image-width: 7px;
-  border-radius: var(--radius);
-  padding: 12px 20px;
-  color: #8D9573;
+/* smoke over the game while its start screen is read and the level loads behind it; it clears to show the level (owner) */
+.page-haze {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(rgb(52 54 55), rgb(104 106 106));
+  transition: opacity 1.6s ease-out;
+}
+
+.page-haze[data-state="off"] {
+  display: none;
+}
+
+.page-haze[data-state="clearing"] {
+  opacity: 0;
+}
+
+/* soft lumps of smoky mist that rise from the ground, spread, turn a little and thin out, each at its own place and pace;
+   they move only by translate, scale and rotate, which the browser draws apart from the page, so they keep drifting while
+   a level loads */
+.haze-puff {
+  --smoke: 192 193 190;
+  position: absolute;
+  left: var(--x);
+  bottom: calc(var(--size) / -3);
+  width: calc(var(--size) * 1.6);
+  height: var(--size);
+  margin-left: calc(var(--size) * -.8);
+  /* a lumpy cloud of soft balls, wider than high */
+  background:
+    radial-gradient(ellipse closest-side at 34% 58%, rgb(var(--smoke) / 70%) 10%, transparent),
+    radial-gradient(ellipse closest-side at 64% 50%, rgb(var(--smoke) / 65%) 15%, transparent),
+    radial-gradient(circle at 48% 36%, rgb(var(--smoke) / 55%) 8%, transparent 32%),
+    radial-gradient(circle at 74% 34%, rgb(var(--smoke) / 40%) 5%, transparent 24%),
+    radial-gradient(circle at 24% 40%, rgb(var(--smoke) / 40%) 5%, transparent 26%);
+  opacity: 0;
+  animation: haze-rise var(--time) ease-in-out var(--delay) infinite;
+}
+
+.haze-puff:nth-child(2n) {
+  --smoke: 128 130 128;
+}
+
+.haze-puff:nth-child(3n) {
+  --smoke: 160 162 160;
+}
+
+@keyframes haze-rise {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: .6;
+    rotate: 0deg;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: .75;
+  }
+
+  100% {
+    opacity: 0;
+    translate: var(--sway) calc(var(--screen-height) * -1);
+    scale: 1.8 1.5;
+    rotate: var(--turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haze-puff {
+    animation: none;
+    opacity: .6;
+    bottom: 10%;
+  }
+}
+
+/* a start screen whose chosen game gets ready: no second choice, and the sign over the chosen picture, in place of the
+   chosen button's text or in place of the Start button's icon, a little see-through */
+#start-screen[aria-busy="true"] {
+  pointer-events: none;
+}
+
+[data-preparing] {
+  position: relative;
+
+  &::after {
+    opacity: .8;
+  }
+}
+
+/* over the middle of the picture, above its name */
+:is(label, div)[data-preparing]::after {
+  top: calc((100% - 1.2rem - var(--spacing)) / 2);
+  font-size: min(64px, calc(var(--screen-height) * .12));
+}
+
+.icon[data-preparing],
+button[data-preparing] {
+  color: transparent;
+  text-shadow: none;
+
+  &::after {
+    font-size: 1.6em;
+  }
+}
+
+/* a message over the game is only words: a finger on it reaches the game and its controls beneath */
+.message .central-screen {
+  pointer-events: none;
+}
+
+.central-screen .key-hint {
+  font-size: .8em;
+  opacity: .6;
+  margin-bottom: 0;
+}
+
+.central-screen.shoot-hint {
+  top: auto;
+  bottom: max(
+    calc(var(--edge) * 2 + var(--touch-size) * 2 + 12px),
+    calc(var(--edge) * 2 + var(--touch-buttons-height, var(--touch-size)) + 8px)
+  );
+  transform: translateX(-50%);
+}
+
+/* a choice on a start screen, such as turns or real time, made before the button that starts */
+.mode-choice {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* a finger hits the whole label of a choice, so on a touch screen it is as tall as a button */
+@media (pointer: coarse) {
+  .mode-choice label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+}
+
+/*
+ * The frame of each style's windows (owner, 2026-11-28): WW2 has an olive edge (an ammunition belt before), White a
+ * black one with a white line inside. Outside the windows, as the home page's cabinets and the coin pocket, it is the
+ * WW2 frame whatever style is picked.
+ */
+:root,
+.central-screen.ww2-container {
+  --frame: var(--border-width) solid var(--khaki);
+  --frame-line: none;
 }
 
 .white-container {
-  background-color: rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--black);
+  --frame: var(--border-width) solid var(--black);
+  --frame-line: 1px solid var(--white);
+}
+
+.white-container {
+  display: inline-block; /* za UI book */
+  padding: var(--padding);
+  border: var(--frame);
   border-radius: var(--radius);
-  outline: 1px solid var(--white);
-}
-
-.rpgui-container {
-  border-image-repeat: repeat;
-  border-image-width: 18px;
-  border-style: solid;
-  border-width: 15px;
-  box-sizing: border-box;
-
-  .game-title {
-    font-size: 1.2rem;
-    text-transform: unset;
-  }
-
-  li {
-    color: yellow;
-  }
-}
-
-.rpgui-container.framed {
-  background-color: #4E4A4E;
-  border-image-slice: 6 6 6 6;
-  border-image-source: url("/assets/images/rpgui/border-image.png");
-}
-
-.rpgui-container.framed-golden {
-  background-color: #854C30;
-  border-image-slice: 4 4 4 4;
-  border-image-source: url("/assets/images/rpgui/border-image-golden.png");
+  background-color: var(--screen-fill);
+  outline: var(--frame-line);
+  outline-offset: -1px;
 }
 
 .flex-column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing);
 }
 
 .game-screen-select {
@@ -329,7 +589,24 @@ button {
   input[type="image"] {
     min-width: 140px;
     height: 110px;
-    border: 3px solid black;
+    border: 3px solid var(--black);
+    cursor: pointer;
+    transition: transform .1s;
+  }
+
+  /* hovered as a button is: a thin white outline */
+  input[type="image"]:hover {
+    outline: 1px solid var(--white);
+  }
+
+  /* a pressed picture sinks a little; a chosen one, such as the first of two pilots' aircraft, keeps a light frame */
+  input[type="image"]:active {
+    transform: translateY(2px) scale(.97);
+    border-color: var(--white);
+  }
+
+  input[type="image"][data-chosen] {
+    border-color: var(--white);
   }
 }
 
@@ -340,13 +617,261 @@ button {
   }
 }
 
+/* in a window too low for it the window scrolls, rather than squeezing the pictures too flat for a finger */
+.aircraft-select {
+  flex-shrink: 0;
+  gap: 16px;
+  max-height: calc(var(--screen-height) * .55);
+  overflow-y: auto;
+  padding: 4px;
+
+  /* as wide as its picture, a long name breaking onto a second line rather than running into the next */
+  label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing);
+    width: min-content;
+    text-align: center;
+  }
+
+  input[type="image"] {
+    width: 150px;
+    min-width: 0;
+    height: 128px;
+    object-fit: contain;
+  }
+}
+
+/* Picture choices that fill the available width share the same two-column grid. */
+.filled-two-by-two-select,
+.tank-select {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+
+  label {
+    width: auto;
+    min-width: 0;
+  }
+
+  input[type="image"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 300 / 256;
+  }
+}
+
+.tank-select input[type="image"] {
+  max-height: calc(var(--screen-height) * .13);
+}
+
+/* Layout shared by every intro in a short landscape display, including a zoomed page. */
+:root[data-short-landscape] {
+  .central-screen:has(> .report) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    width: 720px;
+    gap: var(--padding);
+
+    > .report {
+      height: calc(var(--screen-height) - 2 * (var(--edge) + var(--padding) + var(--border-width)));
+      aspect-ratio: auto;
+      overflow-y: auto;
+    }
+
+    > .report-beside {
+      display: flex;
+      flex-direction: column;
+      align-self: center;
+      align-items: center;
+      gap: var(--spacing);
+      min-width: 0;
+
+      > * {
+        margin-block: 0;
+      }
+
+      > h2 {
+        margin-top: 4px;
+      }
+    }
+  }
+
+  #start-screen {
+    --edge: clamp(8px, calc(var(--screen-height) * .04), 16px);
+    --padding: clamp(8px, calc(var(--screen-height) * .032), 12px);
+    --spacing: clamp(5px, calc(var(--screen-height) * .022), 8px);
+    font-size: clamp(10px, calc(var(--screen-width) * .023), 12.8px);
+    line-height: 1.35;
+
+    h2 {
+      font-size: clamp(12px, calc(var(--screen-width) * .027), 16px);
+    }
+
+    button[data-paid] {
+      max-width: 100%;
+      min-height: 44px;
+      font-size: inherit;
+    }
+
+    .mode-choice {
+      min-width: 0;
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+  }
+
+  #start-screen:has(> .game-screen-select) {
+    width: var(--window-max-width);
+
+    > h2 {
+      margin: 0 0 var(--spacing);
+    }
+  }
+
+  .game-screen-select {
+    flex-wrap: nowrap;
+    gap: var(--spacing);
+  }
+
+  #start-screen > .game-screen-select {
+    > [data-paid] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type="image"] {
+      width: 100%;
+      min-width: 0;
+      height: min(100px, calc(var(--screen-height) * .35));
+      object-fit: contain;
+    }
+  }
+
+  .aircraft-select {
+    max-height: none;
+    max-width: 100%;
+
+    label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .aircraft-select:not(.filled-two-by-two-select, .tank-select) {
+    label {
+      width: 100px;
+    }
+
+    input[type="image"] {
+      width: 100%;
+      height: 64px;
+    }
+  }
+
+  .filled-two-by-two-select {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    label {
+      font-size: 8px;
+    }
+  }
+
+  /* the name sits over the bottom of the picture, leaving the height to the choice itself (owner) */
+  .tank-select {
+    label {
+      position: relative;
+    }
+
+    label[data-preparing]::after {
+      top: 50%;
+    }
+
+    input[type="image"] {
+      max-height: calc(var(--screen-height) * .3);
+    }
+
+    span {
+      position: absolute;
+      inset: auto 3px 3px;
+      padding: 2px;
+      background: rgb(0 0 0 / 60%);
+      font-size: 9px;
+      pointer-events: none;
+    }
+  }
+}
+
 /* SCENE UI */
 
+/* shown only while a phone that should lie sideways is held upright: over the whole game, controls included */
+.turn-phone {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .turn-phone {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--edge);
+    background: var(--black);
+    z-index: calc(var(--z-top) + 1);
+  }
+
+  /* the request over the way back to the menu */
+  .turn-phone > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--padding);
+    text-align: center;
+  }
+
+  .turn-phone p {
+    margin: 0;
+  }
+}
+
+/*
+ * on a touch screen, out of the thumbs' way and of the aim's (owner): in the top right corner, in the left one when the
+ * game's HUD takes the right, and in the middle of the top edge only when it takes both
+ */
+.pause-button {
+  position: fixed;
+  top: var(--spacing);
+  right: var(--spacing);
+  width: var(--pause-size);
+  height: var(--pause-size);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--touch-fill);
+  border: var(--touch-border);
+  outline: var(--touch-outline);
+  border-radius: var(--radius);
+  -webkit-tap-highlight-color: transparent;
+  z-index: var(--z-top);
+}
+
+.pause-button .icon-art {
+  width: 85%;
+  height: 85%;
+}
+
+/* the HUD stands in the corners of what the screen shows, as the game does, over it */
 .top-left,
 .top-right,
+.top-center,
 .bottom-left,
 .bottom-right {
-  position: absolute;
+  position: fixed;
+  z-index: var(--z-hud);
 }
 
 .top-left {
@@ -365,6 +890,37 @@ button {
   top: var(--spacing);
 }
 
+.top-center {
+  top: var(--spacing);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+body:has(#ui .top-right) .pause-button {
+  right: auto;
+  left: var(--spacing);
+}
+
+body:has(#ui .top-right):has(#ui .top-left) .pause-button {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* the corners keep clear of a pause button in the middle of the top edge, a long row, as of bombs, wrapping instead */
+body:has(#ui .top-right):has(#ui .top-left):has(.pause-button:not([hidden])) :is(.top-left, .top-right) {
+  max-width: calc(50% - var(--pause-size) / 2 - var(--spacing) * 2);
+}
+
+/* the pause button of a touch screen in the middle of the top edge moves what the HUD has there below it */
+body:has(#ui .top-right):has(#ui .top-left):has(.pause-button:not([hidden])) .top-center {
+  top: calc(var(--spacing) * 2 + var(--pause-size));
+}
+
+/* on a touch screen the ring and the buttons stand there in play, and the list of keys while a window is open (owner) */
+body:not(:has(#modal > *)) .beside-window {
+  visibility: hidden;
+}
+
 .bottom-left {
   left: var(--spacing);
   bottom: var(--spacing);
@@ -377,7 +933,9 @@ button {
 
 /* PROGRESS */
 
+/* the health bar, on a line of its own */
 .progress {
+  display: block;
   width: 96%;
 }
 
@@ -416,42 +974,10 @@ progress.potisak::-moz-progress-bar {
   background-color: var(--olive);
 }
 
-.rpgui-progress {
-  background-color: #4E4A4E;
-  border-radius: 7px;
-  border: 2px solid black;
-}
-
-.rpgui-progress::-webkit-progress-value {
-  background-image: url("/assets/images/rpgui/progress-red.png");
-  background-repeat: repeat-x;
-  background-size: 36px 100%;
-  border-radius: 7px;
-}
-
-.rpgui-progress::-moz-progress-bar {
-  background-image: url("/assets/images/rpgui/progress-red.png");
-  background-repeat: repeat-x;
-  background-size: 36px 100%;
-  border-radius: 7px;
-}
-
-.rpgui-button.top-left {
-  margin-left: var(--spacing);
-
-  p, div {
-      padding: 0 8px;
-  }
-}
-
 /* BOJE */
 
 .red {
   color: var(--red);
-}
-
-.bg-red {
-  background-color: var(--red);
 }
 
 .olive {
@@ -472,10 +998,6 @@ progress.potisak::-moz-progress-bar {
   width: 100%;
 }
 
-.centar {
-  text-align: center;
-}
-
 .align-right {
   text-align: right;
 }
@@ -494,19 +1016,42 @@ progress.potisak::-moz-progress-bar {
   }
 }
 
-#malo-platno {
-  margin: 0 auto;
-}
-@media (min-width: 800px) {
-  #malo-platno {
-    position: fixed;
-    top: 0;
-    left: -50px;
+@media (pointer: coarse) and (hover: none){
+  /* a game's own button in its HUD, as grenades in Otpisani, looks on a touch screen as the touch buttons do */
+  .hud-button {
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    padding: 0 var(--padding);
+    background: var(--touch-fill);
+    border: var(--touch-border);
+    outline: var(--touch-outline);
+    border-radius: 24px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hud-button[aria-pressed="true"] {
+    background: var(--touch-pressed);
   }
 }
 
-@media (pointer: coarse) and (hover: none){
-  .hide-on-mobile {
-    display: none;
-  }
+
+.paid:disabled {
+  cursor: not-allowed;
 }
+
+.paid:disabled > *,
+.paid > input:disabled {
+  opacity: .45;
+}
+
+.paid > input:disabled {
+  cursor: not-allowed;
+}
+
+
+.start-notice,
+.no-coins {
+  color: #ff9b8e;
+}
+
+.paid.bg-olive:disabled { background-color: #555d43; }

@@ -2,23 +2,26 @@ import * as THREE from 'three'
 import { getSize, getMesh } from '/core3d/helpers.js'
 import AmmoPromise from '/libs/ammo.js'
 
-export const Ammo = await AmmoPromise()
+/** Bullet, there once `ammoReady` resolves: a game awaits it together with its models, so it loads while they do. */
+export let Ammo
+export const ammoReady = AmmoPromise().then(loaded => {
+  Ammo = loaded
+})
 
-/* WORLD */
+// `own` takes ownership of each new native object (see NativeAllocations); without an owner nothing is freed
+const unowned = object => object
 
-export function createPhysicsWorld({ gravity = 9.82, softBody = false } = {}) {
-  const collisionConfiguration = new Ammo.btDefaultCollisionConfiguration()
-  const dispatcher = new Ammo.btCollisionDispatcher(collisionConfiguration)
-  const broadphase = new Ammo.btDbvtBroadphase()
-  const solver = new Ammo.btSequentialImpulseConstraintSolver()
-  const softBodySolver = softBody && new Ammo.btDefaultSoftBodySolver()
+export function createPhysicsWorld({ gravity = 9.82, softBody = false, own = unowned } = {}) {
+  const collisionConfiguration = own(new Ammo.btDefaultCollisionConfiguration())
+  const dispatcher = own(new Ammo.btCollisionDispatcher(collisionConfiguration))
+  const broadphase = own(new Ammo.btDbvtBroadphase())
+  const solver = own(new Ammo.btSequentialImpulseConstraintSolver())
+  const softBodySolver = softBody && own(new Ammo.btDefaultSoftBodySolver())
 
-  const physicsWorld = new Ammo.btDiscreteDynamicsWorld(dispatcher, broadphase, solver, collisionConfiguration, softBodySolver)
-  physicsWorld.setGravity(new Ammo.btVector3(0, -gravity, 0))
+  const physicsWorld = own(new Ammo.btDiscreteDynamicsWorld(dispatcher, broadphase, solver, collisionConfiguration, softBodySolver))
+  physicsWorld.setGravity(own(new Ammo.btVector3(0, -gravity, 0)))
   return physicsWorld
 }
-
-/* SHAPE */
 
 const guessMassFromMesh = obj => {
   const mesh = getMesh(obj)
@@ -41,122 +44,131 @@ const guessMassFromMesh = obj => {
   return mass
 }
 
-export const createShape = obj => {
+export const createShape = (obj, own = unowned) => {
   const mesh = getMesh(obj)
   const { scale } = mesh
   const { parameters, type } = mesh.geometry
-  const btVector3 = new Ammo.btVector3()
+  const btVector3 = own(new Ammo.btVector3())
   switch (type) {
     case 'BoxGeometry':
       btVector3.setX(parameters.width / 2 * scale.x)
       btVector3.setY(parameters.height / 2 * scale.y)
       btVector3.setZ(parameters.depth / 2 * scale.z)
-      return new Ammo.btBoxShape(btVector3)
+      return own(new Ammo.btBoxShape(btVector3))
     case 'SphereGeometry':
     case 'DodecahedronGeometry':
       const radius = parameters.radius * scale.x
-      return new Ammo.btSphereShape(radius)
+      return own(new Ammo.btSphereShape(radius))
     case 'CylinderGeometry':
-      const size = new Ammo.btVector3(parameters.radiusTop * scale.x,
+      const size = own(new Ammo.btVector3(parameters.radiusTop * scale.x,
         parameters.height * .5 * scale.y,
-        parameters.radiusBottom * scale.x)
-      return new Ammo.btCylinderShape(size)
+        parameters.radiusBottom * scale.x))
+      return own(new Ammo.btCylinderShape(size))
     default:
       const { x, y, z } = getSize(mesh)
       btVector3.setX(x / 2 * scale.x)
       btVector3.setY(y / 2 * scale.y)
       btVector3.setZ(z / 2 * scale.z)
-      return new Ammo.btBoxShape(btVector3)
+      return own(new Ammo.btBoxShape(btVector3))
   }
 }
 
-export const createShapeFromMesh = mesh => {
-  const shape = createShape(mesh)
+export const createShapeFromMesh = (mesh, own = unowned) => {
+  const shape = createShape(mesh, own)
   shape.setMargin(.05)
   return shape
 }
 
-/* BODIES */
-
-export function createRigidBody({ mesh, mass = guessMassFromMesh(mesh), shape = createShapeFromMesh(mesh), friction, kinematic = false }) {
+/**
+ * A body that is loose, of some `mass`, falls asleep once it lies still and wakes when another strikes it: a street of
+ * sandbags weighed at every step costs a phone more than all the drawing. What JS alone sets in motion must be woken
+ * with `activate()`.
+ */
+export function createRigidBody({ own = unowned, mesh, mass = guessMassFromMesh(mesh), shape = createShapeFromMesh(mesh, own), friction, kinematic = false }) {
   const { position, quaternion: quat } = mesh
 
-  const transform = new Ammo.btTransform()
+  own(shape) // a shape passed in also belongs to the body's owner; owning it twice frees it once
+  const transform = own(new Ammo.btTransform())
   transform.setIdentity()
-  transform.setOrigin(new Ammo.btVector3(position.x, position.y, position.z))
-  if (quat) transform.setRotation(new Ammo.btQuaternion(quat.x, quat.y, quat.z, quat.w))
-  const motionState = new Ammo.btDefaultMotionState(transform)
-  const inertia = new Ammo.btVector3(0, 0, 0)
+  transform.setOrigin(own(new Ammo.btVector3(position.x, position.y, position.z)))
+  if (quat) transform.setRotation(own(new Ammo.btQuaternion(quat.x, quat.y, quat.z, quat.w)))
+  const motionState = own(new Ammo.btDefaultMotionState(transform))
+  const inertia = own(new Ammo.btVector3(0, 0, 0))
   shape.calculateLocalInertia(mass, inertia)
 
-  const rbInfo = new Ammo.btRigidBodyConstructionInfo(mass, motionState, shape, inertia)
-  const body = new Ammo.btRigidBody(rbInfo)
+  const rbInfo = own(new Ammo.btRigidBodyConstructionInfo(mass, motionState, shape, inertia))
+  const body = own(new Ammo.btRigidBody(rbInfo))
 
   if (friction) body.setFriction(friction)
-  if (mass > 0) body.setActivationState(4) // disable deactivation
   if (kinematic) body.setCollisionFlags(2) // kinematic object
 
   return body
 }
 
-/* TERRAIN */
+/**
+ * Heights copied into the Ammo heap. This build cannot free `_malloc` memory, so each copy stays for the page's life
+ * and the same heights, as a game entered again, reuse it instead of taking more.
+ */
+const heightBuffers = []
 
-function createTerrainShape({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight }) {
+/** The Ammo heap address of the first `count` of `data` as 32-bit floats, copied there once. */
+function heightBuffer(data, count) {
+  const heights = Float32Array.from({ length: count }, (_, i) => data[i])
+  let buffer = heightBuffers.find(({ values }) => values.length === count && values.every((value, i) => value === heights[i]))
+  if (!buffer) {
+    buffer = { address: Ammo._malloc(4 * count), values: heights }
+    Ammo.HEAPF32.set(heights, buffer.address >> 2)
+    heightBuffers.push(buffer)
+  }
+  return buffer.address
+}
+
+function createTerrainShape({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight, own = unowned }) {
   const heightScale = 1
   const upAxis = 1 // 0: X, 1: Y, 2: Z. normally Y is used.
   const hdt = 'PHY_FLOAT' // height data type
   const flipQuadEdges = false // inverts the triangles
-  const ammoHeightData = Ammo._malloc(4 * width * depth) // Creates height data buffer in Ammo heap
-  // Copy the javascript height data array to the Ammo one
-  let p = 0
-  let p2 = 0
-  for (let j = 0; j < depth; j++)
-    for (let i = 0; i < width; i++) {
-      // write 32-bit float data to memory
-      Ammo.HEAPF32[ammoHeightData + p2 >> 2] = data[p]
-      p++
-      // 4 bytes/float
-      p2 += 4
-    }
+  const ammoHeightData = heightBuffer(data, width * depth)
 
-  const shape = new Ammo.btHeightfieldTerrainShape(
+  const shape = own(new Ammo.btHeightfieldTerrainShape(
     width, depth, ammoHeightData, heightScale, minHeight, maxHeight, upAxis, hdt, flipQuadEdges
-  )
+  ))
 
   const scaleX = mapWidth / (width - 1)
   const scaleZ = mapDepth / (depth - 1)
-  shape.setLocalScaling(new Ammo.btVector3(scaleX, 1, scaleZ))
+  shape.setLocalScaling(own(new Ammo.btVector3(scaleX, 1, scaleZ)))
   shape.setMargin(0.05)
 
   return shape
 }
 
-export async function createTerrain({ data, width, depth, minHeight = 0, maxHeight = 24 } = {}) {
+export async function createTerrain({ data, width, depth, minHeight = 0, maxHeight = 24, own = unowned } = {}) {
   const averageHeight = (maxHeight + minHeight) / 2
 
   const { meshFromData } = await import('/core3d/terrain/heightmap.js')
   const mesh = await meshFromData({ data, width, depth, minHeight, maxHeight })
   mesh.translateY(-averageHeight)
 
-  const shape = createTerrainShape({ data, width, depth, mapWidth: width, mapDepth: depth, minHeight, maxHeight })
+  const shape = createTerrainShape({ data, width, depth, mapWidth: width, mapDepth: depth, minHeight, maxHeight, own })
 
   const position = new THREE.Vector3(0, mesh.position.y + averageHeight, 0)
-  const body = createRigidBody({ mesh: { position }, mass: 0, shape })
+  const body = createRigidBody({ own, mesh: { position }, mass: 0, shape })
   body.setRestitution(0.9)
 
   mesh.userData.body = body
   return mesh
 }
 
-/* TERRAIN ALT */
-
-export function createTerrainBodyFromData({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight }) {
-  const shape = createTerrainShape({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight })
-  const position = new THREE.Vector3(0, (maxHeight + minHeight) / 2, 0)
-  return createRigidBody({ mesh: { position }, mass: 0, shape })
+/**
+ * A fixed body of the heights `data`, `width` by `depth` samples over `mapWidth` by `mapDepth` metres, its middle at
+ * `x, z`, so that a land laid in squares puts each in its place.
+ */
+export function createTerrainBodyFromData({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight, x = 0, z = 0,
+  own = unowned }) {
+  const shape = createTerrainShape({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight, own })
+  const position = new THREE.Vector3(x, (maxHeight + minHeight) / 2, z)
+  return createRigidBody({ own, mesh: { position }, mass: 0, shape })
 }
-
-/* UPDATE */
 
 export function updateMeshTransform(mesh, transform) {
   const position = transform.getOrigin()
@@ -165,11 +177,14 @@ export function updateMeshTransform(mesh, transform) {
   mesh.quaternion.set(quaternion.x(), quaternion.y(), quaternion.z(), quaternion.w())
 }
 
+// one for every call: a new native transform each frame would never be freed
+let worldTransform
+
 export function updateMesh(mesh) {
   const { body } = mesh.userData
   const motionState = body.getMotionState()
   if (!motionState || body.isStaticOrKinematicObject()) return
-  const transform = new Ammo.btTransform()
-  motionState.getWorldTransform(transform)
-  updateMeshTransform(mesh, transform)
+  worldTransform ??= new Ammo.btTransform()
+  motionState.getWorldTransform(worldTransform)
+  updateMeshTransform(mesh, worldTransform)
 }

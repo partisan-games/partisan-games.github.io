@@ -1,0 +1,3 @@
+# 5 cm PaK 38
+
+[model.glb](model.glb) je nemački protivtenkovski top 5 cm PaK 38 sa raširenim krakovima, od autora [mamont nikita](https://sketchfab.com/mamontnikita62), [izvorna stranica](https://sketchfab.com/3d-models/pak-38-a18db811e8bc422d8aed3cc1a469ddc2), CC-BY-4.0. Razmera je po cevi sa njuškom, 3,175 m (L/63,5, [de.wikipedia](https://de.wikipedia.org/wiki/5-cm-PaK_38)); dužina i širina modela tada odstupaju od [Wikipedije](https://en.wikipedia.org/wiki/5_cm_Pak_38) do 5 %. U katalogu je zasebna stavka „5 cm PaK 38” u artiljeriji, iz [bazena](../../../../../core3d/actor/derived/ww2Guns.js); nije u nivoima.

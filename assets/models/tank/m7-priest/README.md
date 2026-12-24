@@ -1,0 +1,3 @@
+# M7 Priest
+
+[model.glb](model.glb) je američka samohodna haubica M7 Priest sa haubicom 105 mm, STL za štampu u razmeri 1:56 (`M7 Priest 1.56 (28mm)`, sa Telegrama). Partizani su je imali u proleće 1945 ([tenkovi](../../../../data/theatre/tanks.json)). Gusenice kompleta bile su preteške (vlasnik), pa su uzete gusenice [lowpoly Shermana](../sherman-76-lowpoly/README.md). Boja je *Olive Drab*, gusenice tamne ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)); crvene zvezde ([dodaci](../../../../data/markings.json)) su na bokovima nadgradnje. Granata je `shell75`, procena, jer projektila 105 mm nema. U [bazenu vozila](../../../../data/ww2Vehicles.json).

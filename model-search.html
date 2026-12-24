@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Pretraga modela</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background:#111; color:#eee; margin:0; padding:24px; }
+  h1 { font-size:18px; font-weight:600; margin:0 0 16px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  input[type="text"], input[type="number"] {
+    background:#1b1b1b; border:1px solid #333; color:#eee; border-radius:6px;
+    padding:8px 10px; font-size:14px;
+  }
+  input[type="text"] { flex:1; min-width:200px; }
+  input[type="number"] { width:110px; }
+  select { background:#1b1b1b; border:1px solid #333; color:#eee; border-radius:6px; padding:8px 10px; font-size:14px; }
+  label.chk { display:flex; align-items:center; gap:6px; font-size:13px; color:#ccc; }
+  button {
+    background:#2563eb; color:#fff; border:none; border-radius:6px;
+    padding:9px 16px; font-size:14px; cursor:pointer;
+  }
+  button:hover { background:#1d4ed8; }
+  button:disabled { background:#333; cursor:default; }
+  .sub { color:#999; margin:4px 0 16px; font-size:13px; min-height:16px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(380px,1fr)); gap:20px; }
+  .card { background:#1b1b1b; border-radius:10px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform .15s; }
+  .card:hover { transform: translateY(-2px); }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; background:#222; }
+  .meta { padding:10px 12px; }
+  .name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stats { font-size:12px; color:#999; margin-top:4px; }
+  .pager { display:flex; justify-content:center; margin-top:24px; }
+</style>
+</head>
+<body>
+  <h1>Pretraga modela na Sketchfabu</h1>
+  <form id="search-form">
+    <input type="text" id="query" placeholder="npr. german tank" value="tank" required>
+    <input type="number" id="maxFaces" value="4000" min="0" title="max poligona">
+    <label class="chk"><input type="checkbox" id="downloadable" checked> samo downloadable</label>
+    <label class="chk"><input type="checkbox" id="animated"> samo animirani</label>
+    <select id="sort" title="redosled">
+      <option value="">podrazumevano</option>
+      <option value="asc">najmanje poligona</option>
+      <option value="desc">najviše poligona</option>
+    </select>
+    <button type="submit">Pretraži</button>
+  </form>
+  <div id="status" class="sub"></div>
+  <div id="grid" class="grid"></div>
+  <div class="pager"><button id="more" style="display:none">Učitaj još</button></div>
+
+<script>
+  const form = document.getElementById('search-form')
+  const sortSelect = document.getElementById('sort')
+  const status = document.getElementById('status')
+  const grid = document.getElementById('grid')
+  const more = document.getElementById('more')
+  let params = null
+  let models = []
+  let next = null
+
+  async function fetchPage({ query, maxFaces, downloadable, animated }, cursor) {
+    const search = new URLSearchParams({ type: 'models', q: query, max_face_count: maxFaces })
+    if (downloadable) search.set('downloadable', 'true')
+    if (animated) search.set('animated', 'true')
+    if (cursor) search.set('cursor', cursor)
+    const resp = await fetch('https://api.sketchfab.com/v3/search?' + search)
+    if (!resp.ok) throw new Error('HTTP ' + resp.status)
+    const data = await resp.json()
+    const page = (data.results || []).map(m => {
+      const best = (m.thumbnails?.images || []).reduce((a, b) => (b.width > (a?.width || 0) ? b : a), null)
+      return { name: m.name, url: m.viewerUrl || m.uri, image: best?.url, faces: m.faceCount,
+        stats: `${m.faceCount ?? '?'} poligona` + (m.animationCount ? ` · animacija: ${m.animationCount}` : '')
+          + (m.license?.label ? ` · ${m.license.label}` : '') }
+    })
+    return { models: page, next: data.cursors?.next }
+  }
+
+  function sorted() {
+    const dir = sortSelect.value
+    if (!dir) return models
+    const list = models.slice().sort((a, b) => (a.faces ?? 0) - (b.faces ?? 0))
+    return dir === 'desc' ? list.reverse() : list
+  }
+
+  function render() {
+    grid.replaceChildren(...sorted().map(m => {
+      const card = Object.assign(document.createElement('a'), { className: 'card', href: m.url || '#', target: '_blank', rel: 'noopener' })
+      const img = Object.assign(document.createElement('img'), { loading: 'lazy', alt: m.name || '' })
+      if (m.image) img.src = m.image
+      const meta = Object.assign(document.createElement('div'), { className: 'meta' })
+      meta.append(Object.assign(document.createElement('div'), { className: 'name', textContent: m.name || 'bez naziva' }),
+        Object.assign(document.createElement('div'), { className: 'stats', textContent: m.stats }))
+      card.append(img, meta)
+      return card
+    }))
+  }
+
+  async function search(append) {
+    const asked = params
+    if (!append) { models = []; next = null; render() }
+    status.textContent = 'Pretražujem…'
+    more.disabled = true
+    try {
+      const page = await fetchPage(asked, append ? next : undefined)
+      if (asked !== params) return
+      models.push(...page.models)
+      next = page.next
+      render()
+      status.textContent = `${models.length} rezultata`
+      more.style.display = next != null ? 'inline-block' : 'none'
+    } catch (err) {
+      if (asked !== params) return
+      status.textContent = 'Greška: ' + err.message
+      more.style.display = 'none'
+    } finally {
+      more.disabled = false
+    }
+  }
+
+  more.addEventListener('click', () => search(true))
+  sortSelect.addEventListener('change', render)
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    const query = document.getElementById('query').value.trim()
+    if (!query) return
+    params = {
+      query,
+      maxFaces: document.getElementById('maxFaces').value || '0',
+      downloadable: document.getElementById('downloadable').checked,
+      animated: document.getElementById('animated').checked,
+    }
+    search(false)
+  })
+
+  form.requestSubmit()
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Sten Mk II
+
+[model.glb](model.glb) je vlasnikov `sten.glb`: britanski automat Sten Mk II sa skeletnim kundakom i perforiranim omotačem cevi, od četiri odbijena modela izabran po izgledu i težini. Slike nose naslikane senke, pa materijali ostaju bez osvetljenja (`KHR_materials_unlit`). U [weaponModels](../../../../core3d/actor/weaponModels.js) je `sten`, dug 0,762 m ([Wikipedia](https://en.wikipedia.org/wiki/Sten)); u katalogu je stavka „Sten” u oružju, a nijedan lik ga još ne nosi. Zamenio je [stari Sten](../sten/README.md). Autor [thebradqq](https://sketchfab.com/thebradqq), [izvorna stranica](https://sketchfab.com/3d-models/sten-52b532c6ae6d4cfab534e7fe96133edc).

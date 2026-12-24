@@ -1,0 +1,180 @@
+{
+ "original": {
+  "models/character/soldier/soldier/italian-portraits.webp": "models/character/soldier/soldier/italian-portraits-original.webp",
+  "models/character/soldier/woman-rebecca/braon-pantalone-0.webp": "models/character/soldier/woman-rebecca/braon-pantalone-0-original.webp",
+  "models/aircraft/heinkel-he-111-b/model.glb": {
+   "He111H-3_eng_03": "models/aircraft/heinkel-he-111-b/art-source/he111h-3-eng-03.webp",
+   "Heinkel_He_111_B": "models/aircraft/heinkel-he-111-b/art-source/heinkel-he-111-b.webp",
+   "Metal_Corrogated_Shiny": "models/aircraft/heinkel-he-111-b/art-source/metal-corrogated-shiny.webp"
+  },
+  "images/textures/pixel-art/terrain/beton.webp": "images/textures/terrain/beton.gif",
+  "images/textures/pixel-art/terrain/concrete.webp": "images/textures/terrain/concrete.jpg",
+  "images/textures/pixel-art/terrain/rocks.webp": "images/textures/terrain/rocks.jpg",
+  "images/textures/pixel-art/walls/concrete_wall_2b.webp": "images/textures/walls/concrete_wall_2b.jpg",
+  "images/textures/pixel-art/walls/stone-wall.webp": "images/textures/walls/stone-wall.jpg",
+  "models/aircraft/dornier-do-17-lowpoly/model.glb": {
+   "Atlas": "models/aircraft/dornier-do-17-lowpoly/art-source/atlas.webp"
+  },
+  "models/aircraft/fieseler-fi-156-storch/model.glb": {
+   "ger_aricraft_recon_Fi156_M": "models/aircraft/fieseler-fi-156-storch/art-source/ger-aricraft-recon-fi156-m.webp",
+   "tyre": "models/aircraft/fieseler-fi-156-storch/art-source/ger-aricraft-recon-fi156-m.webp"
+  },
+  "models/building/airfield/arched-hangar/model.glb": {
+   "n_metal_0": "models/building/airfield/arched-hangar/art-source/n-metal-0.webp",
+   "s_metal_0": "models/building/airfield/arched-hangar/art-source/s-metal-0.webp"
+  },
+  "models/building/airfield/field-shelter/model.glb": {
+   "hangarAlbedo": "models/building/airfield/field-shelter/art-source/hangaralbedo.webp"
+  },
+  "models/building/airfield/jerry-can/model.glb": {
+   "Material.002": "models/building/airfield/jerry-can/art-source/material-002.webp"
+  },
+  "models/building/airfield/t2-hangar/model.glb": {
+   "hangar": "models/building/airfield/t2-hangar/art-source/hangar.webp"
+  },
+  "models/building/crveni-krst/materials.webp": "models/building/crveni-krst/art-source/materials.webp",
+  "models/building/monument/milutin.glb": {
+   "Material_10": "models/building/monument/art-source/milutin-material-10.webp",
+   "Material_12": "models/building/monument/art-source/milutin-material-12.webp",
+   "Material_2": "models/building/monument/art-source/milutin-material-2.webp",
+   "Material_6": "models/building/monument/art-source/milutin-material-6.webp",
+   "Material_7": "models/building/monument/art-source/milutin-material-7.webp",
+   "Material_8": "models/building/monument/art-source/milutin-material-8.webp"
+  },
+  "models/building/ruins/wall-breach.glb": {
+   "lambert7SG": "models/building/ruins/art-source/wall-breach-lambert7sg.webp"
+  },
+  "models/building/ruins/wall-fragment.glb": {
+   "lambert7SG": "models/building/ruins/art-source/wall-fragment-lambert7sg.webp"
+  },
+  "models/building/rural/fence-corner/model.glb": {
+   "WoodLog_Plank": "models/building/rural/fence-corner/art-source/woodlog-plank.webp"
+  },
+  "models/building/rural/haystack/model.glb": {
+   "Support": "models/building/rural/haystack/art-source/support.webp",
+   "haystack": "models/building/rural/haystack/art-source/haystack.webp"
+  },
+  "models/building/rural/metal-roof-barn/model.glb": {
+   "Barn_Door_Material": "models/building/rural/metal-roof-barn/art-source/barn-door-material.webp",
+   "Roof_Material": "models/building/rural/metal-roof-barn/art-source/roof-material.webp",
+   "Wall_Wood_Materrial": "models/building/rural/metal-roof-barn/art-source/wall-wood-materrial.webp",
+   "Wooden_Floor": "models/building/rural/metal-roof-barn/art-source/wooden-floor.webp"
+  },
+  "models/building/rural/mossy-stump/model.glb": {
+   "Default": "models/building/rural/mossy-stump/art-source/default.webp"
+  },
+  "models/building/rural/trestle-bridge/model.glb": {
+   "path": "models/building/rural/trestle-bridge/art-source/path.webp"
+  },
+  "models/building/rural/water-tower/model.glb": {
+   "RL_Water_Tower": "models/building/rural/water-tower/art-source/rl-water-tower.webp"
+  },
+  "models/building/tower/lowpoly/model.glb": {
+   "guard_tower": "models/building/tower/lowpoly/art-source/guard-tower.webp"
+  },
+  "models/building/town/apartment/apartmentD_tex.webp": "models/building/town/apartment/art-source/apartmentD_tex.webp",
+  "models/building/town/building/texture_building_building_12.webp": "models/building/town/building/art-source/texture_building_building_12.webp",
+  "models/building/town/cabin/pine_green.webp": "models/building/town/cabin/art-source/pine_green.webp",
+  "models/building/town/cabin/pine_light.webp": "models/building/town/cabin/art-source/pine_light.webp",
+  "models/building/town/cabin/pine_yellow.webp": "models/building/town/cabin/art-source/pine_yellow.webp",
+  "models/building/town/common-house/house_tex.webp": "models/building/town/common-house/art-source/house_tex.webp",
+  "models/building/town/cornershop/cornershop_texture.webp": "models/building/town/cornershop/art-source/cornershop_texture.webp",
+  "models/building/town/house/house_diff.webp": "models/building/town/house/art-source/house_diff.webp",
+  "models/building/town/kraljevo-court/kraljevo-court.glb": {
+   "Fasada": "models/building/town/kraljevo-court/art-source/facade.webp"
+  },
+  "models/building/town/old-house/66.webp": "models/building/town/old-house/art-source/66.webp",
+  "models/building/town/ruined-building/Tex_1.webp": "models/building/town/ruined-building/art-source/Tex_1.webp",
+  "models/building/town/ruined-building/Tex_2.webp": "models/building/town/ruined-building/art-source/Tex_2.webp",
+  "models/building/town/ruined-building/Tex_3.webp": "models/building/town/ruined-building/art-source/Tex_3.webp",
+  "models/building/town/simple-house/house_skin.webp": "models/building/town/simple-house/art-source/house_skin.webp",
+  "models/building/town/storey-house/texture.webp": "models/building/town/storey-house/art-source/texture.webp",
+  "models/item/ammunition-box/model.glb": {
+   "001-1": "models/item/ammunition-box/art-source/001-1.webp",
+   "002-latches_removed": "models/item/ammunition-box/art-source/002-latches-removed.webp"
+  },
+  "models/item/barrel/model.glb": {
+   "None": "models/item/barrel/art-source/None_baseColor.webp"
+  },
+  "models/nature/trees/broadleaf/model.glb": {
+   "tree2": "models/nature/trees/broadleaf/art-source/tree2.webp"
+  },
+  "models/nature/trees/burnt-oak.glb": {
+   "oakstamm2": "models/nature/trees/art-source/burnt-oak-oakstamm2.webp"
+  },
+  "models/nature/trees/linden.glb": {
+   "Material": "models/nature/trees/art-source/linden-material.webp"
+  },
+  "models/nature/trees/willow-15/model.glb": {
+   "Weeping_Willow_Bark_Mat": "models/nature/trees/willow-15/art-source/weeping-willow-bark-mat.webp",
+   "Weeping_Willow_Branches_Mat": "models/nature/trees/willow-15/art-source/weeping-willow-branches-mat.webp",
+   "Weeping_Willow_Leaf_Fall_Mat": "models/nature/trees/willow-15/art-source/weeping-willow-leaf-fall-mat.webp"
+  },
+  "models/nature/trees/young-broadleaf/model.glb": {
+   "tree3": "models/nature/trees/young-broadleaf/art-source/tree3.webp"
+  },
+  "models/props/barricade-sandbags/model.glb": {
+   "material_0": "models/props/barricade-sandbags/art-source/material-0.webp"
+  },
+  "models/props/sandbags/sandbags.glb": {
+   "sandbags": "models/props/sandbags/art-source/sandbags-sandbags.webp"
+  },
+  "models/railway/narrow-track/model.glb": {
+   "Metal": "models/railway/narrow-track/art-source/metal.webp",
+   "Wood": "models/railway/narrow-track/art-source/wood.webp"
+  },
+  "models/railway/track-sparse/model.glb": {
+   "Material_1": "models/railway/track-sparse/art-source/material-1.webp"
+  },
+  "models/vehicle/train/boxcar/model.glb": {
+   "mat_0-train_box.jpg": "models/vehicle/train/boxcar/art-source/mat-1-train-box-jpg.webp",
+   "mat_1-train_box.jpg": "models/vehicle/train/boxcar/art-source/mat-1-train-box-jpg.webp"
+  },
+  "models/vehicle/train/narrow-boxcar/model.glb": {
+   "Walls": "models/vehicle/train/narrow-boxcar/art-source/walls.webp"
+  },
+  "models/vehicle/train/narrow-flatcar/model.glb": {
+   "veh_vagoni_cpm_diff.tga": "models/vehicle/train/narrow-flatcar/art-source/veh-vagoni-cpm-diff-tga.webp"
+  },
+  "models/vehicle/truck/henschel-33/44a06d37-fadd-4986-8b9e-99761cd7bbf1.webp": "models/vehicle/truck/henschel-33/art-source/44a06d37-fadd-4986-8b9e-99761cd7bbf1.webp",
+  "models/vehicle/truck/opel-blitz/model.glb": {
+   "OpelBlitzHull.001": "models/vehicle/truck/opel-blitz/art-source/opelblitzhull-001.webp",
+   "OpelBlitzSuspension.001": "models/vehicle/truck/opel-blitz/art-source/opelblitzsuspension-001.webp"
+  },
+  "models/weapon/cannon/flakvierling-38/model.glb": {
+   "VT_Flak38_base": "models/weapon/cannon/flakvierling-38/art-source/vt-flak38-base.webp",
+   "VT_Flak38_gun": "models/weapon/cannon/flakvierling-38/art-source/vt-flak38-gun.webp",
+   "VT_Flak38_panel": "models/weapon/cannon/flakvierling-38/art-source/vt-flak38-panel.webp",
+   "VT_Flak38_seat": "models/weapon/cannon/flakvierling-38/art-source/vt-flak38-seat.webp"
+  },
+  "models/item/first-aid-kit/model.glb": {
+   "TexMap": "models/item/first-aid-kit/art-source/texture.webp"
+  },
+  "models/building/factory/model.glb": {
+   "mat_0": "models/building/factory/art-source/factory_tex.webp"
+  },
+  "models/building/town/ruins-building/ruins-building.glb": {
+   "ruin-atlas": "models/building/town/ruins-building/art-source/atlas.webp"
+  },
+  "images/textures/terrain/asphalt.webp": "images/textures/terrain/asphalt.jpg",
+  "images/textures/terrain/dirt.webp": "images/textures/terrain/dirt.jpg",
+  "images/textures/terrain/grass.webp": "images/textures/terrain/grass.jpg",
+  "images/textures/terrain/ground.webp": "images/textures/terrain/ground.jpg",
+  "images/textures/terrain/meadow.webp": "images/textures/terrain/meadow.jpg",
+  "images/textures/terrain/sand.webp": "images/textures/terrain/sand.jpg",
+  "images/textures/terrain/snow.webp": "images/textures/terrain/snow.jpg",
+  "images/textures/terrain/suva-trava.webp": "images/textures/terrain/suva-trava.jpg",
+  "images/textures/walls/stonetiles.webp": "images/textures/walls/stonetiles.jpg",
+  "images/textures/water512.webp": "images/textures/water512.jpg"
+ },
+ "pixelArt": {
+  "models/vehicle/train/proleterka/model.glb": {
+   "black": "models/vehicle/train/proleterka/pixel-art/green.webp",
+   "glass": "models/vehicle/train/proleterka/pixel-art/green.webp",
+   "green": "models/vehicle/train/proleterka/pixel-art/green.webp",
+   "red": "models/vehicle/train/proleterka/pixel-art/green.webp",
+   "smokebox": "models/vehicle/train/proleterka/pixel-art/green.webp",
+   "steel": "models/vehicle/train/proleterka/pixel-art/green.webp"
+  }
+ }
+}

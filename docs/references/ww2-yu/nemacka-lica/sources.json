@@ -1,0 +1,44 @@
+{
+  "accessed": "2026-12-05",
+  "sources": [
+    {
+      "page": "https://pixpast.com/product/portrait-of-a-german-wehrmacht-funker-in-artillery-unit-uniform-1943/",
+      "image": "https://pixpast.com/wp-content/uploads/2026/11/IMG503-cleaned-regiment-4-funker-artillery-unit-1943.jpg",
+      "local": "pixpast-funker-1943.jpg",
+      "sha256": "e58b2f5e233d5adeec47fb3669801debddac123cf7ccd8d1e39cfdbbaffa71a0",
+      "description": "Portrait of a German Wehrmacht Funker in Artillery Unit Uniform, 1943 \u2013 history, colour photography, war, WW2, German soldier.",
+      "size": [
+        397,
+        600
+      ],
+      "credit": "Ian Spring / PixPast collection",
+      "rights": "Copyright retained by collection; public watermarked research preview, not a game asset."
+    },
+    {
+      "page": "https://pixpast.com/product/portrait-of-a-soldier-in-wehrmacht-uniform-in-vienna-1943/",
+      "image": "https://pixpast.com/wp-content/uploads/2026/11/austrian-wehrmacht-soldier-on-holidays-Vienna-portrait-1943-smoke-pipe-box-1192-22-color.jpg",
+      "local": "pixpast-vienna-1943.jpg",
+      "sha256": "f77ae5b2828e63e342bfda81c564e6cd3f07519e3b6a3e9817df3a30701c16ec",
+      "description": "Portrait of a Wehrmacht Soldier in Vienna, 1943 \u2013 history, colour photography, war, WW2, Vienna.",
+      "size": [
+        393,
+        600
+      ],
+      "credit": "Ian Spring / PixPast collection",
+      "rights": "Copyright retained by collection; public watermarked research preview, not a game asset."
+    },
+    {
+      "page": "https://pixpast.com/product/soldier-at-the-st-georg-hospital-in-leipzig-germany-1940/",
+      "image": "https://pixpast.com/wp-content/uploads/2026/10/Soldier-at-the-St.-Georg-hospital-in-Leipzig-Germany-1940-8782.jpg",
+      "local": "pixpast-8782-leipzig.jpg",
+      "description": "Public preview; primary item title says1940; no exact iris hue inferred.",
+      "sha256": "0f26f5201f95b1c621bde57eff7795cf1db2e200a55fc76afe5e09c6f98d3385",
+      "size": [
+        393,
+        600
+      ],
+      "credit": "Ian Spring / PixPast collection",
+      "rights": "Copyright retained by collection; public watermarked research preview, not a game asset."
+    }
+  ]
+}

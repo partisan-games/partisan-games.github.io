@@ -1,0 +1,47 @@
+{
+  "generator": "image_gen.imagegen",
+  "source": "wreck-source.webp",
+  "prompt": "wreck-prompt.txt",
+  "preparation": "../../../../scripts/prepare-aircraft-wreck.py",
+  "size": [
+    512,
+    512
+  ],
+  "palette": "64 RGB colors from painted pixels; alpha retained; nearest resampling; no dithering",
+  "tiles": {
+    "top": [
+      0,
+      0,
+      0.5,
+      0.5
+    ],
+    "bottom": [
+      0.5,
+      0,
+      1,
+      0.5
+    ],
+    "left": [
+      0,
+      0.5,
+      0.5,
+      1
+    ],
+    "right": [
+      0.5,
+      0.5,
+      1,
+      1
+    ]
+  },
+  "orientation": {
+    "topAndBottom": "nose up, tail down, span horizontal",
+    "sides": "nose left, tail right; top of aircraft at top of tile",
+    "vOrigin": "top"
+  },
+  "application": "Composite RGB over existing camouflage using overlay alpha; preserve original mesh alpha and insignia. Projection is in aircraft coordinates; no additional mesh or draw required.",
+  "coldWreck": "Painted soot, torn aluminum edges, rents and scrapes; no fire, smoke, glow or detached debris.",
+  "additionalGeometry": 0,
+  "runtimeBytes": 48592,
+  "sha256": "cdbdc5ae1b905c96cf8ffe4d8149dcd94774bdf90b0a8ae6f9dbbc80038eb8d5"
+}

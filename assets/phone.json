@@ -1,0 +1,1769 @@
+{
+  "/assets/images/background/batina-1944/clouds.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/batina-1944/clouds-512-phone.webp",
+        "width": 512
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/bihac-ww2-pixel.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/bihac-ww2-pixel-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/bihac-ww2-pixel-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/camac-solta-coasts.png": {
+    "height": 416,
+    "variants": [
+      {
+        "height": 243,
+        "path": "/assets/images/background/camac-solta-coasts-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 312,
+        "path": "/assets/images/background/camac-solta-coasts-576-phone.webp",
+        "width": 576
+      }
+    ],
+    "width": 768
+  },
+  "/assets/images/background/camac-solta.png": {
+    "height": 416,
+    "variants": [
+      {
+        "height": 243,
+        "path": "/assets/images/background/camac-solta-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 312,
+        "path": "/assets/images/background/camac-solta-576-phone.webp",
+        "width": 576
+      }
+    ],
+    "width": 768
+  },
+  "/assets/images/background/camac-vis-kanal.png": {
+    "height": 416,
+    "variants": [
+      {
+        "height": 243,
+        "path": "/assets/images/background/camac-vis-kanal-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 312,
+        "path": "/assets/images/background/camac-vis-kanal-576-phone.webp",
+        "width": 576
+      }
+    ],
+    "width": 768
+  },
+  "/assets/images/background/camac-vis-luka.png": {
+    "height": 416,
+    "variants": [
+      {
+        "height": 243,
+        "path": "/assets/images/background/camac-vis-luka-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 312,
+        "path": "/assets/images/background/camac-vis-luka-576-phone.webp",
+        "width": 576
+      }
+    ],
+    "width": 768
+  },
+  "/assets/images/background/drvar-spring-1944-pixel.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/drvar-spring-1944-pixel-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/drvar-spring-1944-pixel-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/krupanj-mirno/grab.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/images/background/krupanj-mirno/grab-128-phone.webp",
+        "width": 128
+      },
+      {
+        "height": 512,
+        "path": "/assets/images/background/krupanj-mirno/grab-256-phone.webp",
+        "width": 256
+      }
+    ],
+    "width": 512
+  },
+  "/assets/images/background/krupanj-mirno/hrast.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/images/background/krupanj-mirno/hrast-128-phone.webp",
+        "width": 128
+      },
+      {
+        "height": 512,
+        "path": "/assets/images/background/krupanj-mirno/hrast-256-phone.webp",
+        "width": 256
+      }
+    ],
+    "width": 512
+  },
+  "/assets/images/background/krupanj-mirno/trava.webp": {
+    "height": 512,
+    "variants": [
+      {
+        "height": 128,
+        "path": "/assets/images/background/krupanj-mirno/trava-128-phone.webp",
+        "width": 128
+      },
+      {
+        "height": 256,
+        "path": "/assets/images/background/krupanj-mirno/trava-256-phone.webp",
+        "width": 256
+      },
+      {
+        "height": 384,
+        "path": "/assets/images/background/krupanj-mirno/trava-384-phone.webp",
+        "width": 384
+      }
+    ],
+    "width": 512
+  },
+  "/assets/images/background/krupanj-mirno/zbun-bocno.webp": {
+    "height": 424,
+    "variants": [
+      {
+        "height": 106,
+        "path": "/assets/images/background/krupanj-mirno/zbun-bocno-128-phone.webp",
+        "width": 128
+      }
+    ],
+    "width": 512
+  },
+  "/assets/images/background/krupanj-mirno/zemlja.webp": {
+    "height": 512,
+    "variants": [
+      {
+        "height": 128,
+        "path": "/assets/images/background/krupanj-mirno/zemlja-128-phone.webp",
+        "width": 128
+      },
+      {
+        "height": 256,
+        "path": "/assets/images/background/krupanj-mirno/zemlja-256-phone.webp",
+        "width": 256
+      },
+      {
+        "height": 384,
+        "path": "/assets/images/background/krupanj-mirno/zemlja-384-phone.webp",
+        "width": 384
+      }
+    ],
+    "width": 512
+  },
+  "/assets/images/background/neretva-late-winter-1943-pixel.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/neretva-late-winter-1943-pixel-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/neretva-late-winter-1943-pixel-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/neretva-mirno/cetnici.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/neretva-mirno/cetnici-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/neretva-mirno/cetnici-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/neretva-zima/nemci.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/neretva-zima/nemci-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/neretva-zima/nemci-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/otpisani/bulevar-kralja-aleksandra.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 360,
+        "path": "/assets/images/background/otpisani/bulevar-kralja-aleksandra-1758-phone.webp",
+        "width": 1758
+      },
+      {
+        "height": 768,
+        "path": "/assets/images/background/otpisani/bulevar-kralja-aleksandra-3750-phone.webp",
+        "width": 3750
+      }
+    ],
+    "width": 5000
+  },
+  "/assets/images/background/otpisani/kalemegdan.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 360,
+        "path": "/assets/images/background/otpisani/kalemegdan-1758-phone.webp",
+        "width": 1758
+      },
+      {
+        "height": 768,
+        "path": "/assets/images/background/otpisani/kalemegdan-3750-phone.webp",
+        "width": 3750
+      }
+    ],
+    "width": 5000
+  },
+  "/assets/images/background/otpisani/savski-most.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 360,
+        "path": "/assets/images/background/otpisani/savski-most-1758-phone.webp",
+        "width": 1758
+      },
+      {
+        "height": 768,
+        "path": "/assets/images/background/otpisani/savski-most-3750-phone.webp",
+        "width": 3750
+      }
+    ],
+    "width": 5000
+  },
+  "/assets/images/background/otpisani/terazije.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 360,
+        "path": "/assets/images/background/otpisani/terazije-1758-phone.webp",
+        "width": 1758
+      },
+      {
+        "height": 768,
+        "path": "/assets/images/background/otpisani/terazije-3750-phone.webp",
+        "width": 3750
+      }
+    ],
+    "width": 5000
+  },
+  "/assets/images/background/razrusen-grad-ww2-pixel.webp": {
+    "height": 1086,
+    "variants": [
+      {
+        "height": 384,
+        "path": "/assets/images/background/razrusen-grad-ww2-pixel-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 768,
+        "path": "/assets/images/background/razrusen-grad-ww2-pixel-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1448
+  },
+  "/assets/images/background/srem-crno-belo/batina.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/srem-crno-belo/batina-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/srem-crno-belo/batina-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/srem-crno-belo/jesen-1944.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/srem-crno-belo/jesen-1944-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/srem-crno-belo/jesen-1944-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/srem-crno-belo/prolece-1945.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/srem-crno-belo/prolece-1945-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/srem-crno-belo/prolece-1945-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/ustanak-mirno/grahovo.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/ustanak-mirno/grahovo-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/ustanak-mirno/grahovo-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/ustanak-mirno/ivica.png": {
+    "height": 256,
+    "variants": [
+      {
+        "height": 128,
+        "path": "/assets/images/background/ustanak-mirno/ivica-128-phone.webp",
+        "width": 128
+      }
+    ],
+    "width": 256
+  },
+  "/assets/images/background/ustanak-mirno/niksic.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/ustanak-mirno/niksic-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/ustanak-mirno/niksic-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/ustanak-mirno/tlo.png": {
+    "height": 512,
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/images/background/ustanak-mirno/tlo-128-phone.webp",
+        "width": 128
+      }
+    ],
+    "width": 256
+  },
+  "/assets/images/background/ustanak-mirno/vilusi.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/ustanak-mirno/vilusi-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/ustanak-mirno/vilusi-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/ustanak-mirno/zid.png": {
+    "height": 256,
+    "variants": [
+      {
+        "height": 128,
+        "path": "/assets/images/background/ustanak-mirno/zid-128-phone.webp",
+        "width": 128
+      }
+    ],
+    "width": 256
+  },
+  "/assets/images/background/uzice-ww2-pixel.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/background/uzice-ww2-pixel-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/background/uzice-ww2-pixel-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/background/vis-ocean-redraw.webp": {
+    "height": 1440,
+    "variants": [
+      {
+        "height": 1008,
+        "path": "/assets/images/background/vis-ocean-redraw-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 1296,
+        "path": "/assets/images/background/vis-ocean-redraw-576-phone.webp",
+        "width": 576
+      }
+    ],
+    "width": 640
+  },
+  "/assets/images/game-ready/artiljerija/flak38-crew-sprites.webp": {
+    "height": 320,
+    "variants": [
+      {
+        "height": 160,
+        "path": "/assets/images/game-ready/artiljerija/flak38-crew-sprites-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 240,
+        "path": "/assets/images/game-ready/artiljerija/flak38-crew-sprites-768-phone.webp",
+        "width": 768
+      }
+    ],
+    "width": 1024
+  },
+  "/assets/images/game-ready/artiljerija/house-bunker-pixel.webp": {
+    "height": 572,
+    "variants": [
+      {
+        "height": 143,
+        "path": "/assets/images/game-ready/artiljerija/house-bunker-pixel-214-phone.webp",
+        "width": 214
+      },
+      {
+        "height": 286,
+        "path": "/assets/images/game-ready/artiljerija/house-bunker-pixel-428-phone.webp",
+        "width": 428
+      }
+    ],
+    "width": 856
+  },
+  "/assets/images/game-ready/artiljerija/minobacac/posada-sprites.webp": {
+    "height": 660,
+    "variants": [
+      {
+        "height": 165,
+        "path": "/assets/images/game-ready/artiljerija/minobacac/posada-sprites-372-phone.webp",
+        "width": 372
+      },
+      {
+        "height": 330,
+        "path": "/assets/images/game-ready/artiljerija/minobacac/posada-sprites-744-phone.webp",
+        "width": 744
+      }
+    ],
+    "width": 1488
+  },
+  "/assets/images/game-ready/artiljerija/pak38-crew-sprites.webp": {
+    "height": 320,
+    "variants": [
+      {
+        "height": 80,
+        "path": "/assets/images/game-ready/artiljerija/pak38-crew-sprites-256-phone.webp",
+        "width": 256
+      },
+      {
+        "height": 160,
+        "path": "/assets/images/game-ready/artiljerija/pak38-crew-sprites-512-phone.webp",
+        "width": 512
+      }
+    ],
+    "width": 1024
+  },
+  "/assets/images/game-ready/avioni/bf110-top.webp": {
+    "height": 506,
+    "variants": [
+      {
+        "height": 126,
+        "path": "/assets/images/game-ready/avioni/bf110-top-162-phone.webp",
+        "width": 162
+      },
+      {
+        "height": 253,
+        "path": "/assets/images/game-ready/avioni/bf110-top-325-phone.webp",
+        "width": 325
+      }
+    ],
+    "width": 650
+  },
+  "/assets/images/game-ready/avioni/fiat-cr42-states.webp": {
+    "height": 960,
+    "variants": [
+      {
+        "height": 480,
+        "path": "/assets/images/game-ready/avioni/fiat-cr42-states-352-phone.webp",
+        "width": 352
+      },
+      {
+        "height": 720,
+        "path": "/assets/images/game-ready/avioni/fiat-cr42-states-528-phone.webp",
+        "width": 528
+      }
+    ],
+    "width": 704
+  },
+  "/assets/images/game-ready/avioni/he111-sprites.webp": {
+    "height": 952,
+    "variants": [
+      {
+        "height": 476,
+        "path": "/assets/images/game-ready/avioni/he111-sprites-706-phone.webp",
+        "width": 706
+      },
+      {
+        "height": 714,
+        "path": "/assets/images/game-ready/avioni/he111-sprites-1059-phone.webp",
+        "width": 1059
+      }
+    ],
+    "width": 1412
+  },
+  "/assets/images/game-ready/avioni/he111-top.webp": {
+    "height": 656,
+    "variants": [
+      {
+        "height": 164,
+        "path": "/assets/images/game-ready/avioni/he111-top-226-phone.webp",
+        "width": 226
+      },
+      {
+        "height": 328,
+        "path": "/assets/images/game-ready/avioni/he111-top-452-phone.webp",
+        "width": 452
+      }
+    ],
+    "width": 904
+  },
+  "/assets/images/game-ready/avioni/imam-ro57-states.webp": {
+    "height": 1056,
+    "variants": [
+      {
+        "height": 264,
+        "path": "/assets/images/game-ready/avioni/imam-ro57-states-270-phone.webp",
+        "width": 270
+      },
+      {
+        "height": 528,
+        "path": "/assets/images/game-ready/avioni/imam-ro57-states-540-phone.webp",
+        "width": 540
+      }
+    ],
+    "width": 1080
+  },
+  "/assets/images/game-ready/avioni/potez-25-posada-sprites.webp": {
+    "height": 173,
+    "variants": [
+      {
+        "height": 43,
+        "path": "/assets/images/game-ready/avioni/potez-25-posada-sprites-400-phone.webp",
+        "width": 400
+      },
+      {
+        "height": 86,
+        "path": "/assets/images/game-ready/avioni/potez-25-posada-sprites-800-phone.webp",
+        "width": 800
+      }
+    ],
+    "width": 1600
+  },
+  "/assets/images/game-ready/avioni/spitfire-partisan-states.webp": {
+    "height": 576,
+    "variants": [
+      {
+        "height": 144,
+        "path": "/assets/images/game-ready/avioni/spitfire-partisan-states-120-phone.webp",
+        "width": 120
+      },
+      {
+        "height": 288,
+        "path": "/assets/images/game-ready/avioni/spitfire-partisan-states-240-phone.webp",
+        "width": 240
+      }
+    ],
+    "width": 480
+  },
+  "/assets/images/game-ready/avioni/storch-sprites.webp": {
+    "height": 780,
+    "variants": [
+      {
+        "height": 390,
+        "path": "/assets/images/game-ready/avioni/storch-sprites-610-phone.webp",
+        "width": 610
+      },
+      {
+        "height": 585,
+        "path": "/assets/images/game-ready/avioni/storch-sprites-915-phone.webp",
+        "width": 915
+      }
+    ],
+    "width": 1220
+  },
+  "/assets/images/game-ready/efekti/dim-pramenovi/sprites.webp": {
+    "height": 128,
+    "variants": [
+      {
+        "height": 32,
+        "path": "/assets/images/game-ready/efekti/dim-pramenovi/sprites-256-phone.webp",
+        "width": 256
+      }
+    ],
+    "width": 1024
+  },
+  "/assets/images/game-ready/effects/water-splash/splash.webp": {
+    "height": 256,
+    "variants": [
+      {
+        "height": 64,
+        "path": "/assets/images/game-ready/effects/water-splash/splash-768-phone.webp",
+        "width": 768
+      },
+      {
+        "height": 128,
+        "path": "/assets/images/game-ready/effects/water-splash/splash-1536-phone.webp",
+        "width": 1536
+      }
+    ],
+    "width": 3072
+  },
+  "/assets/images/game-ready/kamioni/opel-blitz-legion-sprites.webp": {
+    "height": 320,
+    "variants": [
+      {
+        "height": 80,
+        "path": "/assets/images/game-ready/kamioni/opel-blitz-legion-sprites-320-phone.webp",
+        "width": 320
+      },
+      {
+        "height": 160,
+        "path": "/assets/images/game-ready/kamioni/opel-blitz-legion-sprites-640-phone.webp",
+        "width": 640
+      }
+    ],
+    "width": 1280
+  },
+  "/assets/images/game-ready/kamioni/opel-blitz-sprites.webp": {
+    "height": 320,
+    "variants": [
+      {
+        "height": 80,
+        "path": "/assets/images/game-ready/kamioni/opel-blitz-sprites-320-phone.webp",
+        "width": 320
+      },
+      {
+        "height": 160,
+        "path": "/assets/images/game-ready/kamioni/opel-blitz-sprites-640-phone.webp",
+        "width": 640
+      }
+    ],
+    "width": 1280
+  },
+  "/assets/images/game-ready/scenery/crkva-do-trsta.webp": {
+    "height": 239,
+    "variants": [
+      {
+        "height": 144,
+        "path": "/assets/images/game-ready/scenery/crkva-do-trsta-128-phone.webp",
+        "width": 128
+      }
+    ],
+    "width": 213
+  },
+  "/assets/images/game-ready/scenery/do-trsta/kuca-04.webp": {
+    "height": 148,
+    "variants": [
+      {
+        "height": 116,
+        "path": "/assets/images/game-ready/scenery/do-trsta/kuca-04-128-phone.webp",
+        "width": 128
+      }
+    ],
+    "width": 163
+  },
+  "/assets/images/game-ready/scenery/franjo-kluz/aerodrom.webp": {
+    "height": 600,
+    "variants": [
+      {
+        "height": 394,
+        "path": "/assets/images/game-ready/scenery/franjo-kluz/aerodrom-512-phone.webp",
+        "width": 512
+      }
+    ],
+    "width": 780
+  },
+  "/assets/images/game-ready/scenery/franjo-kluz/ruina.webp": {
+    "height": 276,
+    "variants": [
+      {
+        "height": 191,
+        "path": "/assets/images/game-ready/scenery/franjo-kluz/ruina-512-phone.webp",
+        "width": 512
+      }
+    ],
+    "width": 740
+  },
+  "/assets/images/game-ready/scenery/neretva-crater.webp": {
+    "height": 124,
+    "variants": [
+      {
+        "height": 38,
+        "path": "/assets/images/game-ready/scenery/neretva-crater-128-phone.webp",
+        "width": 128
+      },
+      {
+        "height": 76,
+        "path": "/assets/images/game-ready/scenery/neretva-crater-256-phone.webp",
+        "width": 256
+      },
+      {
+        "height": 114,
+        "path": "/assets/images/game-ready/scenery/neretva-crater-384-phone.webp",
+        "width": 384
+      }
+    ],
+    "width": 416
+  },
+  "/assets/images/game-ready/scenery/vis/baza.webp": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 341,
+        "path": "/assets/images/game-ready/scenery/vis/baza-512-phone.webp",
+        "width": 512
+      },
+      {
+        "height": 683,
+        "path": "/assets/images/game-ready/scenery/vis/baza-1024-phone.webp",
+        "width": 1024
+      }
+    ],
+    "width": 1536
+  },
+  "/assets/images/game-ready/tenkovi/advance-tank.webp": {
+    "height": 580,
+    "variants": [
+      {
+        "height": 145,
+        "path": "/assets/images/game-ready/tenkovi/advance-tank-825-phone.webp",
+        "width": 825
+      },
+      {
+        "height": 290,
+        "path": "/assets/images/game-ready/tenkovi/advance-tank-1650-phone.webp",
+        "width": 1650
+      }
+    ],
+    "width": 3300
+  },
+  "/assets/images/game-ready/tenkovi/hummel-fire-sprites.webp": {
+    "height": 184,
+    "variants": [
+      {
+        "height": 46,
+        "path": "/assets/images/game-ready/tenkovi/hummel-fire-sprites-588-phone.webp",
+        "width": 588
+      },
+      {
+        "height": 92,
+        "path": "/assets/images/game-ready/tenkovi/hummel-fire-sprites-1176-phone.webp",
+        "width": 1176
+      }
+    ],
+    "width": 2352
+  },
+  "/assets/images/game-ready/tenkovi/hummel-sprites.webp": {
+    "height": 336,
+    "variants": [
+      {
+        "height": 84,
+        "path": "/assets/images/game-ready/tenkovi/hummel-sprites-328-phone.webp",
+        "width": 328
+      },
+      {
+        "height": 168,
+        "path": "/assets/images/game-ready/tenkovi/hummel-sprites-656-phone.webp",
+        "width": 656
+      }
+    ],
+    "width": 1312
+  },
+  "/assets/images/game-ready/tenkovi/m15-42-armor-hits.webp": {
+    "height": 102,
+    "variants": [
+      {
+        "height": 25,
+        "path": "/assets/images/game-ready/tenkovi/m15-42-armor-hits-50-phone.webp",
+        "width": 50
+      },
+      {
+        "height": 51,
+        "path": "/assets/images/game-ready/tenkovi/m15-42-armor-hits-101-phone.webp",
+        "width": 101
+      }
+    ],
+    "width": 202
+  },
+  "/assets/images/game-ready/tenkovi/m15-42-layers.webp": {
+    "height": 770,
+    "variants": [
+      {
+        "height": 192,
+        "path": "/assets/images/game-ready/tenkovi/m15-42-layers-210-phone.webp",
+        "width": 210
+      },
+      {
+        "height": 385,
+        "path": "/assets/images/game-ready/tenkovi/m15-42-layers-420-phone.webp",
+        "width": 420
+      }
+    ],
+    "width": 840
+  },
+  "/assets/images/game-ready/tenkovi/panzer-iii-damage.webp": {
+    "height": 290,
+    "variants": [
+      {
+        "height": 72,
+        "path": "/assets/images/game-ready/tenkovi/panzer-iii-damage-275-phone.webp",
+        "width": 275
+      },
+      {
+        "height": 145,
+        "path": "/assets/images/game-ready/tenkovi/panzer-iii-damage-550-phone.webp",
+        "width": 550
+      }
+    ],
+    "width": 1100
+  },
+  "/assets/images/game-ready/tenkovi/panzer-iv-armor-hits.webp": {
+    "height": 96,
+    "variants": [
+      {
+        "height": 24,
+        "path": "/assets/images/game-ready/tenkovi/panzer-iv-armor-hits-58-phone.webp",
+        "width": 58
+      },
+      {
+        "height": 48,
+        "path": "/assets/images/game-ready/tenkovi/panzer-iv-armor-hits-116-phone.webp",
+        "width": 116
+      }
+    ],
+    "width": 233
+  },
+  "/assets/images/game-ready/tenkovi/panzer-iv-layers.webp": {
+    "height": 728,
+    "variants": [
+      {
+        "height": 182,
+        "path": "/assets/images/game-ready/tenkovi/panzer-iv-layers-241-phone.webp",
+        "width": 241
+      },
+      {
+        "height": 364,
+        "path": "/assets/images/game-ready/tenkovi/panzer-iv-layers-482-phone.webp",
+        "width": 482
+      }
+    ],
+    "width": 964
+  },
+  "/assets/images/game-ready/tenkovi/somua-s35-barrel.webp": {
+    "height": 724,
+    "variants": [
+      {
+        "height": 181,
+        "path": "/assets/images/game-ready/tenkovi/somua-s35-barrel-543-phone.webp",
+        "width": 543
+      },
+      {
+        "height": 362,
+        "path": "/assets/images/game-ready/tenkovi/somua-s35-barrel-1086-phone.webp",
+        "width": 1086
+      }
+    ],
+    "width": 2172
+  },
+  "/assets/images/game-ready/tenkovi/somua-s35-layers.webp": {
+    "height": 1044,
+    "variants": [
+      {
+        "height": 261,
+        "path": "/assets/images/game-ready/tenkovi/somua-s35-layers-387-phone.webp",
+        "width": 387
+      },
+      {
+        "height": 522,
+        "path": "/assets/images/game-ready/tenkovi/somua-s35-layers-774-phone.webp",
+        "width": 774
+      }
+    ],
+    "width": 1548
+  },
+  "/assets/images/game-ready/tenkovi/stug-iii-armor-hits.webp": {
+    "height": 89,
+    "variants": [
+      {
+        "height": 22,
+        "path": "/assets/images/game-ready/tenkovi/stug-iii-armor-hits-54-phone.webp",
+        "width": 54
+      },
+      {
+        "height": 44,
+        "path": "/assets/images/game-ready/tenkovi/stug-iii-armor-hits-108-phone.webp",
+        "width": 108
+      }
+    ],
+    "width": 216
+  },
+  "/assets/images/game-ready/tenkovi/stug-iii-layers.webp": {
+    "height": 679,
+    "variants": [
+      {
+        "height": 170,
+        "path": "/assets/images/game-ready/tenkovi/stug-iii-layers-224-phone.webp",
+        "width": 224
+      },
+      {
+        "height": 340,
+        "path": "/assets/images/game-ready/tenkovi/stug-iii-layers-448-phone.webp",
+        "width": 448
+      }
+    ],
+    "width": 896
+  },
+  "/assets/images/game-ready/tenkovi/t34-85-brigade-armor-hits.webp": {
+    "height": 103,
+    "variants": [
+      {
+        "height": 26,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-brigade-armor-hits-60-phone.webp",
+        "width": 60
+      },
+      {
+        "height": 51,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-brigade-armor-hits-120-phone.webp",
+        "width": 120
+      }
+    ],
+    "width": 241
+  },
+  "/assets/images/game-ready/tenkovi/t34-85-brigade-layers.webp": {
+    "height": 777,
+    "variants": [
+      {
+        "height": 194,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-brigade-layers-249-phone.webp",
+        "width": 249
+      },
+      {
+        "height": 388,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-brigade-layers-498-phone.webp",
+        "width": 498
+      }
+    ],
+    "width": 996
+  },
+  "/assets/images/game-ready/tenkovi/t34-85-damage.webp": {
+    "height": 248,
+    "variants": [
+      {
+        "height": 62,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-damage-340-phone.webp",
+        "width": 340
+      },
+      {
+        "height": 124,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-damage-680-phone.webp",
+        "width": 680
+      }
+    ],
+    "width": 1360
+  },
+  "/assets/images/game-ready/tenkovi/t34-85-sprites.webp": {
+    "height": 744,
+    "variants": [
+      {
+        "height": 186,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-sprites-1020-phone.webp",
+        "width": 1020
+      },
+      {
+        "height": 372,
+        "path": "/assets/images/game-ready/tenkovi/t34-85-sprites-2040-phone.webp",
+        "width": 2040
+      }
+    ],
+    "width": 4080
+  },
+  "/assets/images/game-ready/vojnici/advance-commander.webp": {
+    "height": 408,
+    "variants": [
+      {
+        "height": 102,
+        "path": "/assets/images/game-ready/vojnici/advance-commander-168-phone.webp",
+        "width": 168
+      },
+      {
+        "height": 204,
+        "path": "/assets/images/game-ready/vojnici/advance-commander-336-phone.webp",
+        "width": 336
+      }
+    ],
+    "width": 672
+  },
+  "/assets/images/game-ready/vojnici/advance-gunner-spreda.webp": {
+    "height": 928,
+    "variants": [
+      {
+        "height": 464,
+        "path": "/assets/images/game-ready/vojnici/advance-gunner-spreda-592-phone.webp",
+        "width": 592
+      },
+      {
+        "height": 696,
+        "path": "/assets/images/game-ready/vojnici/advance-gunner-spreda-888-phone.webp",
+        "width": 888
+      }
+    ],
+    "width": 1184
+  },
+  "/assets/images/game-ready/vojnici/advance-gunner.webp": {
+    "height": 660,
+    "variants": [
+      {
+        "height": 330,
+        "path": "/assets/images/game-ready/vojnici/advance-gunner-1584-phone.webp",
+        "width": 1584
+      },
+      {
+        "height": 495,
+        "path": "/assets/images/game-ready/vojnici/advance-gunner-2376-phone.webp",
+        "width": 2376
+      }
+    ],
+    "width": 3168
+  },
+  "/assets/images/game-ready/vojnici/bombas-original-dorada.webp": {
+    "height": 792,
+    "variants": [
+      {
+        "height": 198,
+        "path": "/assets/images/game-ready/vojnici/bombas-original-dorada-528-phone.webp",
+        "width": 528
+      },
+      {
+        "height": 396,
+        "path": "/assets/images/game-ready/vojnici/bombas-original-dorada-1056-phone.webp",
+        "width": 1056
+      }
+    ],
+    "width": 2112
+  },
+  "/assets/images/game-ready/vojnici/bombas-original-hit.webp": {
+    "height": 264,
+    "variants": [
+      {
+        "height": 66,
+        "path": "/assets/images/game-ready/vojnici/bombas-original-hit-264-phone.webp",
+        "width": 264
+      },
+      {
+        "height": 132,
+        "path": "/assets/images/game-ready/vojnici/bombas-original-hit-528-phone.webp",
+        "width": 528
+      }
+    ],
+    "width": 1056
+  },
+  "/assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp": {
+    "height": 1100,
+    "variants": [
+      {
+        "height": 550,
+        "path": "/assets/images/game-ready/vojnici/cetnik-jurisnik-spreda-464-phone.webp",
+        "width": 464
+      },
+      {
+        "height": 825,
+        "path": "/assets/images/game-ready/vojnici/cetnik-jurisnik-spreda-696-phone.webp",
+        "width": 696
+      }
+    ],
+    "width": 928
+  },
+  "/assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda.webp": {
+    "height": 1100,
+    "variants": [
+      {
+        "height": 550,
+        "path": "/assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda-464-phone.webp",
+        "width": 464
+      },
+      {
+        "height": 825,
+        "path": "/assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda-696-phone.webp",
+        "width": 696
+      }
+    ],
+    "width": 928
+  },
+  "/assets/images/game-ready/vojnici/cetnik-strelac-spreda-outline.webp": {
+    "height": 1320,
+    "variants": [
+      {
+        "height": 660,
+        "path": "/assets/images/game-ready/vojnici/cetnik-strelac-spreda-outline-496-phone.webp",
+        "width": 496
+      },
+      {
+        "height": 990,
+        "path": "/assets/images/game-ready/vojnici/cetnik-strelac-spreda-outline-744-phone.webp",
+        "width": 744
+      }
+    ],
+    "width": 992
+  },
+  "/assets/images/game-ready/vojnici/italian-bearer.webp": {
+    "height": 1312,
+    "variants": [
+      {
+        "height": 328,
+        "path": "/assets/images/game-ready/vojnici/italian-bearer-360-phone.webp",
+        "width": 360
+      },
+      {
+        "height": 656,
+        "path": "/assets/images/game-ready/vojnici/italian-bearer-720-phone.webp",
+        "width": 720
+      }
+    ],
+    "width": 1440
+  },
+  "/assets/images/game-ready/vojnici/italijanski-strelac-hod.webp": {
+    "height": 816,
+    "variants": [
+      {
+        "height": 204,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-hod-896-phone.webp",
+        "width": 896
+      },
+      {
+        "height": 408,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-hod-1792-phone.webp",
+        "width": 1792
+      }
+    ],
+    "width": 3584
+  },
+  "/assets/images/game-ready/vojnici/italijanski-strelac-reactions.webp": {
+    "height": 816,
+    "variants": [
+      {
+        "height": 204,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-reactions-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 408,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-reactions-896-phone.webp",
+        "width": 896
+      }
+    ],
+    "width": 1792
+  },
+  "/assets/images/game-ready/vojnici/italijanski-strelac-run.webp": {
+    "height": 408,
+    "variants": [
+      {
+        "height": 102,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-run-896-phone.webp",
+        "width": 896
+      },
+      {
+        "height": 204,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-run-1792-phone.webp",
+        "width": 1792
+      }
+    ],
+    "width": 3584
+  },
+  "/assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp": {
+    "height": 1632,
+    "variants": [
+      {
+        "height": 408,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-sprites-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 816,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-sprites-896-phone.webp",
+        "width": 896
+      }
+    ],
+    "width": 1792
+  },
+  "/assets/images/game-ready/vojnici/italijanski-strelac-standing.webp": {
+    "height": 816,
+    "variants": [
+      {
+        "height": 204,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-standing-448-phone.webp",
+        "width": 448
+      },
+      {
+        "height": 408,
+        "path": "/assets/images/game-ready/vojnici/italijanski-strelac-standing-896-phone.webp",
+        "width": 896
+      }
+    ],
+    "width": 1792
+  },
+  "/assets/images/game-ready/vojnici/nemac-u-rovu.webp": {
+    "height": 1320,
+    "variants": [
+      {
+        "height": 660,
+        "path": "/assets/images/game-ready/vojnici/nemac-u-rovu-496-phone.webp",
+        "width": 496
+      },
+      {
+        "height": 990,
+        "path": "/assets/images/game-ready/vojnici/nemac-u-rovu-744-phone.webp",
+        "width": 744
+      }
+    ],
+    "width": 992
+  },
+  "/assets/images/game-ready/vojnici/nemacki-strelac-sprites.webp": {
+    "height": 1180,
+    "variants": [
+      {
+        "height": 295,
+        "path": "/assets/images/game-ready/vojnici/nemacki-strelac-sprites-496-phone.webp",
+        "width": 496
+      },
+      {
+        "height": 590,
+        "path": "/assets/images/game-ready/vojnici/nemacki-strelac-sprites-992-phone.webp",
+        "width": 992
+      }
+    ],
+    "width": 1984
+  },
+  "/assets/images/game-ready/vojnici/otpisani-automatar-bocno.webp": {
+    "height": 1120,
+    "variants": [
+      {
+        "height": 280,
+        "path": "/assets/images/game-ready/vojnici/otpisani-automatar-bocno-328-phone.webp",
+        "width": 328
+      },
+      {
+        "height": 560,
+        "path": "/assets/images/game-ready/vojnici/otpisani-automatar-bocno-656-phone.webp",
+        "width": 656
+      }
+    ],
+    "width": 1312
+  },
+  "/assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp": {
+    "height": 1584,
+    "variants": [
+      {
+        "height": 396,
+        "path": "/assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites-296-phone.webp",
+        "width": 296
+      },
+      {
+        "height": 792,
+        "path": "/assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites-592-phone.webp",
+        "width": 592
+      }
+    ],
+    "width": 1184
+  },
+  "/assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno.webp": {
+    "height": 1056,
+    "variants": [
+      {
+        "height": 264,
+        "path": "/assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno-328-phone.webp",
+        "width": 328
+      },
+      {
+        "height": 528,
+        "path": "/assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno-656-phone.webp",
+        "width": 656
+      }
+    ],
+    "width": 1312
+  },
+  "/assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp": {
+    "height": 3120,
+    "variants": [
+      {
+        "height": 780,
+        "path": "/assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites-520-phone.webp",
+        "width": 520
+      },
+      {
+        "height": 1560,
+        "path": "/assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites-1040-phone.webp",
+        "width": 1040
+      }
+    ],
+    "width": 2080
+  },
+  "/assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites.webp": {
+    "height": 3120,
+    "variants": [
+      {
+        "height": 780,
+        "path": "/assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites-520-phone.webp",
+        "width": 520
+      },
+      {
+        "height": 1560,
+        "path": "/assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites-1040-phone.webp",
+        "width": 1040
+      }
+    ],
+    "width": 2080
+  },
+  "/assets/images/game-ready/vojnici/otpisani-strazar-bocno.webp": {
+    "height": 928,
+    "variants": [
+      {
+        "height": 232,
+        "path": "/assets/images/game-ready/vojnici/otpisani-strazar-bocno-296-phone.webp",
+        "width": 296
+      },
+      {
+        "height": 464,
+        "path": "/assets/images/game-ready/vojnici/otpisani-strazar-bocno-592-phone.webp",
+        "width": 592
+      }
+    ],
+    "width": 1184
+  },
+  "/assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp": {
+    "height": 1584,
+    "variants": [
+      {
+        "height": 396,
+        "path": "/assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites-264-phone.webp",
+        "width": 264
+      },
+      {
+        "height": 792,
+        "path": "/assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites-528-phone.webp",
+        "width": 528
+      }
+    ],
+    "width": 1056
+  },
+  "/assets/images/game-ready/vojnici/partisan-bearer.webp": {
+    "height": 1056,
+    "variants": [
+      {
+        "height": 264,
+        "path": "/assets/images/game-ready/vojnici/partisan-bearer-360-phone.webp",
+        "width": 360
+      },
+      {
+        "height": 528,
+        "path": "/assets/images/game-ready/vojnici/partisan-bearer-720-phone.webp",
+        "width": 720
+      }
+    ],
+    "width": 1440
+  },
+  "/assets/images/game-ready/vojnici/partisan-lmg-sprites.webp": {
+    "height": 1320,
+    "variants": [
+      {
+        "height": 330,
+        "path": "/assets/images/game-ready/vojnici/partisan-lmg-sprites-296-phone.webp",
+        "width": 296
+      },
+      {
+        "height": 660,
+        "path": "/assets/images/game-ready/vojnici/partisan-lmg-sprites-592-phone.webp",
+        "width": 592
+      }
+    ],
+    "width": 1184
+  },
+  "/assets/images/game-ready/vojnici/partisan-loader-sprites.webp": {
+    "height": 864,
+    "variants": [
+      {
+        "height": 216,
+        "path": "/assets/images/game-ready/vojnici/partisan-loader-sprites-160-phone.webp",
+        "width": 160
+      },
+      {
+        "height": 432,
+        "path": "/assets/images/game-ready/vojnici/partisan-loader-sprites-320-phone.webp",
+        "width": 320
+      }
+    ],
+    "width": 640
+  },
+  "/assets/images/game-ready/vojnici/partisan-runner-sprites.webp": {
+    "height": 690,
+    "variants": [
+      {
+        "height": 172,
+        "path": "/assets/images/game-ready/vojnici/partisan-runner-sprites-616-phone.webp",
+        "width": 616
+      },
+      {
+        "height": 345,
+        "path": "/assets/images/game-ready/vojnici/partisan-runner-sprites-1232-phone.webp",
+        "width": 1232
+      }
+    ],
+    "width": 2464
+  },
+  "/assets/images/game-ready/vojnici/partizanka-03/primary.webp": {
+    "height": 1160,
+    "variants": [
+      {
+        "height": 290,
+        "path": "/assets/images/game-ready/vojnici/partizanka-03/primary-528-phone.webp",
+        "width": 528
+      },
+      {
+        "height": 580,
+        "path": "/assets/images/game-ready/vojnici/partizanka-03/primary-1056-phone.webp",
+        "width": 1056
+      }
+    ],
+    "width": 2112
+  },
+  "/assets/images/game-ready/vojnici/partizanka-03/standing.webp": {
+    "height": 464,
+    "variants": [
+      {
+        "height": 116,
+        "path": "/assets/images/game-ready/vojnici/partizanka-03/standing-264-phone.webp",
+        "width": 264
+      },
+      {
+        "height": 232,
+        "path": "/assets/images/game-ready/vojnici/partizanka-03/standing-528-phone.webp",
+        "width": 528
+      }
+    ],
+    "width": 1056
+  },
+  "/assets/images/game-ready/vojnici/partizanka-drvar-1944/atlas.webp": {
+    "height": 1624,
+    "variants": [
+      {
+        "height": 406,
+        "path": "/assets/images/game-ready/vojnici/partizanka-drvar-1944/atlas-528-phone.webp",
+        "width": 528
+      },
+      {
+        "height": 812,
+        "path": "/assets/images/game-ready/vojnici/partizanka-drvar-1944/atlas-1056-phone.webp",
+        "width": 1056
+      }
+    ],
+    "width": 2112
+  },
+  "/assets/images/game-ready/vojnici/partizanski-strelac-standard.webp": {
+    "height": 1160,
+    "variants": [
+      {
+        "height": 290,
+        "path": "/assets/images/game-ready/vojnici/partizanski-strelac-standard-528-phone.webp",
+        "width": 528
+      },
+      {
+        "height": 580,
+        "path": "/assets/images/game-ready/vojnici/partizanski-strelac-standard-1056-phone.webp",
+        "width": 1056
+      }
+    ],
+    "width": 2112
+  },
+  "/assets/images/game-ready/vojnici/partizanski-strelac-standing.webp": {
+    "height": 464,
+    "variants": [
+      {
+        "height": 116,
+        "path": "/assets/images/game-ready/vojnici/partizanski-strelac-standing-264-phone.webp",
+        "width": 264
+      },
+      {
+        "height": 232,
+        "path": "/assets/images/game-ready/vojnici/partizanski-strelac-standing-528-phone.webp",
+        "width": 528
+      }
+    ],
+    "width": 1056
+  },
+  "/assets/images/game-ready/vozila/marder-ii-sprites.webp": {
+    "height": 640,
+    "variants": [
+      {
+        "height": 160,
+        "path": "/assets/images/game-ready/vozila/marder-ii-sprites-267-phone.webp",
+        "width": 267
+      },
+      {
+        "height": 320,
+        "path": "/assets/images/game-ready/vozila/marder-ii-sprites-534-phone.webp",
+        "width": 534
+      }
+    ],
+    "width": 1068
+  },
+  "/assets/images/game-ready/vozila/mercedes-830bl-sprites.webp": {
+    "height": 480,
+    "variants": [
+      {
+        "height": 120,
+        "path": "/assets/images/game-ready/vozila/mercedes-830bl-sprites-215-phone.webp",
+        "width": 215
+      },
+      {
+        "height": 240,
+        "path": "/assets/images/game-ready/vozila/mercedes-830bl-sprites-430-phone.webp",
+        "width": 430
+      }
+    ],
+    "width": 860
+  },
+  "/assets/images/game-ready/vozila/motorcycle-sprites.webp": {
+    "height": 648,
+    "variants": [
+      {
+        "height": 324,
+        "path": "/assets/images/game-ready/vozila/motorcycle-sprites-312-phone.webp",
+        "width": 312
+      },
+      {
+        "height": 486,
+        "path": "/assets/images/game-ready/vozila/motorcycle-sprites-468-phone.webp",
+        "width": 468
+      }
+    ],
+    "width": 624
+  },
+  "/assets/images/game-ready/vozila/pzkpf-612-sprites.webp": {
+    "height": 605,
+    "variants": [
+      {
+        "height": 151,
+        "path": "/assets/images/game-ready/vozila/pzkpf-612-sprites-246-phone.webp",
+        "width": 246
+      },
+      {
+        "height": 302,
+        "path": "/assets/images/game-ready/vozila/pzkpf-612-sprites-492-phone.webp",
+        "width": 492
+      }
+    ],
+    "width": 984
+  },
+  "/assets/images/game-ready/vozila/sdkfz-231-sprites.webp": {
+    "height": 615,
+    "variants": [
+      {
+        "height": 154,
+        "path": "/assets/images/game-ready/vozila/sdkfz-231-sprites-247-phone.webp",
+        "width": 247
+      },
+      {
+        "height": 308,
+        "path": "/assets/images/game-ready/vozila/sdkfz-231-sprites-494-phone.webp",
+        "width": 494
+      }
+    ],
+    "width": 988
+  },
+  "/assets/images/game-ready/vozila/sdkfz222-sprites.webp": {
+    "height": 546,
+    "variants": [
+      {
+        "height": 136,
+        "path": "/assets/images/game-ready/vozila/sdkfz222-sprites-204-phone.webp",
+        "width": 204
+      },
+      {
+        "height": 273,
+        "path": "/assets/images/game-ready/vozila/sdkfz222-sprites-408-phone.webp",
+        "width": 408
+      }
+    ],
+    "width": 816
+  },
+  "/assets/images/game-ready/vozila/sdkfz251-sprites.webp": {
+    "height": 708,
+    "variants": [
+      {
+        "height": 177,
+        "path": "/assets/images/game-ready/vozila/sdkfz251-sprites-246-phone.webp",
+        "width": 246
+      },
+      {
+        "height": 354,
+        "path": "/assets/images/game-ready/vozila/sdkfz251-sprites-492-phone.webp",
+        "width": 492
+      }
+    ],
+    "width": 984
+  },
+  "/assets/images/game-ready/vozovi/bp42-fire-sprites.webp": {
+    "height": 256,
+    "variants": [
+      {
+        "height": 64,
+        "path": "/assets/images/game-ready/vozovi/bp42-fire-sprites-1056-phone.webp",
+        "width": 1056
+      },
+      {
+        "height": 128,
+        "path": "/assets/images/game-ready/vozovi/bp42-fire-sprites-2112-phone.webp",
+        "width": 2112
+      }
+    ],
+    "width": 4224
+  },
+  "/assets/images/game-ready/vozovi/bp42-sprites.webp": {
+    "height": 512,
+    "variants": [
+      {
+        "height": 128,
+        "path": "/assets/images/game-ready/vozovi/bp42-sprites-576-phone.webp",
+        "width": 576
+      },
+      {
+        "height": 256,
+        "path": "/assets/images/game-ready/vozovi/bp42-sprites-1152-phone.webp",
+        "width": 1152
+      }
+    ],
+    "width": 2304
+  },
+  "/assets/images/textures/terrain/asphalt.jpg": {
+    "height": 1024,
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/images/textures/terrain/asphalt-256-phone.webp",
+        "width": 256
+      }
+    ],
+    "width": 1024
+  },
+  "/assets/images/textures/terrain/concrete.jpg": {
+    "height": 512,
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/images/textures/terrain/concrete-256-phone.webp",
+        "width": 256
+      }
+    ],
+    "width": 512
+  },
+  "/assets/images/textures/vehicles/renault-ft-base.webp": {
+    "height": 512,
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/images/textures/vehicles/renault-ft-base-256-phone.webp",
+        "width": 256
+      }
+    ],
+    "width": 512
+  },
+  "/assets/models/aircraft/ju52/model.glb": {
+    "variants": [
+      {
+        "height": 256,
+        "path": "/assets/models/aircraft/ju52/model-256-phone.glb",
+        "width": 256
+      }
+    ]
+  }
+}

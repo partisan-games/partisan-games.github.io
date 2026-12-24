@@ -1,0 +1,20 @@
+{
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:London_RAF_Museum_Hendon_Bristol_Beaufighter_TF.X_03.jpg",
+  "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/65/London_RAF_Museum_Hendon_Bristol_Beaufighter_TF.X_03.jpg",
+  "author": "Ad Meskens",
+  "date": "2024-10-19",
+  "license": "CC-BY-SA-4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "originalSha256": "e6cedc2ab2dfbd971d50dfca33457296481000bb56ec5f76d45512dda9af28ce",
+  "originalSize": [
+    5184,
+    3888
+  ],
+  "originalFile": "hendon-collector-reference.jpg",
+  "localFile": "hendon-collector-reference.webp",
+  "localSize": [
+    1200,
+    900
+  ],
+  "processing": "research preview resized to 1200px, WebP quality90; original retained; museum lighting and restoration do not prove a wartime exact shade"
+}

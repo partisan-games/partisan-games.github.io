@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://partisan-games.github.io/sitemap.xml

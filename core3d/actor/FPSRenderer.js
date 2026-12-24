@@ -1,10 +1,36 @@
-import { keyboard } from '/core/io/Keyboard.js'
+import { iconImages } from '/core/io/icons.js'
+import imageReady from '/core/io/imageReady.js'
+import { fitToDisplay } from '/core/io/display.js'
+import { assets } from '/config.js'
+import drawn from '/assets/images/game-ready/rajlovac-fps/anchors.json' with { type: 'json' }
 
-const targetSrc = '/assets/images/ui/crosshair.png'
+const targetSrc = `${assets.images}${iconImages.sight}`
+const rajlovac = 'game-ready/rajlovac-fps/'
+const { male, female } = drawn
+
+/** The pictures of the weapon held in first person, of a partisan and of a partisan woman. */
+export const heldWeapons = {
+  male: { rifle: 'ui/savo.webp', ...Object.fromEntries(Object.keys(male.anchors).map(gun => [gun, `${rajlovac}${gun}.webp`])) },
+  female: Object.fromEntries(Object.keys(female.anchors).map(gun => [gun, `${rajlovac}partizanka-${gun}.webp`])),
+}
+
+/**
+ * The front sight and a point on the receiver's axis of each picture, as fractions of its frame, as they were measured
+ * when it was drawn; the rifle's of the original drawing.
+ */
+const anchors = new Map([
+  [heldWeapons.male.rifle, { frontSight: [274, 16], receiverAxis: [430, 192] }, [576, 280]],
+  ...Object.entries(male.anchors).map(([gun, points]) => [heldWeapons.male[gun], points, male.canvas]),
+  ...Object.entries(female.anchors).map(([gun, points]) => [heldWeapons.female[gun], points, female.canvas]),
+].map(([picture, { frontSight, receiverAxis }, [width, height]]) => [`${assets.images}${picture}`, {
+  sight: { x: frontSight[0] / width, y: frontSight[1] / height },
+  receiver: { x: receiverAxis[0] / width, y: receiverAxis[1] / height },
+}]))
+const rifle = `${assets.images}${heldWeapons.male.rifle}`
 
 const style = `
   background-color: transparent;
-  position: absolute;
+  position: fixed;
   left: 0;
   top: 0;
   pointer-events: none;
@@ -14,88 +40,113 @@ const style = `
 let time = 0
 
 export default class FPSRenderer extends HTMLCanvasElement {
-  constructor({ weaponSrc = '/assets/images/ui/savo.png', targetY = 0.5 } = {}) {
+  constructor({ weaponSrc = rifle } = {}) {
     super()
-    this.width = window.innerWidth
-    this.height = window.innerHeight
+    fitToDisplay(this)
     this.style = style
     document.body.appendChild(this)
 
     this.weaponSrc = weaponSrc
     this.weaponImg = new Image()
     this.targetImg = new Image()
-    this.targetY = targetY
-
-    window.addEventListener('resize', () => {
-      this.width = window.innerWidth
-      this.height = window.innerHeight
-    })
+    this.showTarget = true
   }
 
   get ctx() {
     return this.getContext('2d')
   }
 
+  /** Wipes the view, at the screen's size, which it takes each frame. */
   clear() {
-    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+    fitToDisplay(this)
+    this.ctx.clearRect(0, 0, this.width, this.height)
   }
 
   drawPain() {
     this.ctx.fillStyle = 'rgba(255, 0, 0, 0.4)'
-    this.ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
+    this.ctx.fillRect(0, 0, this.width, this.height)
+  }
+
+  /** A thin bar under the crosshair, full as far as `share`, white as the gun readies to fire again, or in `color`. */
+  drawCharge(share, color = 'rgba(255, 255, 255, 0.9)') {
+    const { ctx } = this
+    const width = 48, x = (this.width - width) / 2, y = this.height / 2 + 24
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'
+    ctx.fillRect(x, y, width, 5)
+    ctx.fillStyle = color
+    ctx.fillRect(x, y, width * share, 5)
+  }
+
+  /** A red arc round the crosshair the way a hit came from, at `angle` on the screen, as bright as its `strength`. */
+  drawHitFrom(angle, strength) {
+    const { ctx } = this
+    const radius = Math.min(this.width, this.height) * .3
+    ctx.strokeStyle = `rgba(220, 0, 0, ${.9 * strength})`
+    ctx.lineWidth = 12
+    ctx.beginPath()
+    ctx.arc(this.width / 2, this.height / 2, radius, angle - .35, angle + .35)
+    ctx.stroke()
   }
 
   drawWeapon(elapsedTime) {
     this.handleLoad(this.weaponImg, this.weaponSrc, 'drawWeaponOnLoad', elapsedTime)
   }
 
-  drawTarget(elapsedTime) {
-    this.handleLoad(this.targetImg, targetSrc, 'drawTargetOnLoad', elapsedTime)
+  drawTarget() {
+    if (!this.showTarget) return
+    this.handleLoad(this.targetImg, targetSrc, 'drawTargetOnLoad')
   }
 
   handleLoad(img, src, drawMethod, elapsedTime) {
-    if (img.complete && img.naturalWidth) this[drawMethod](elapsedTime)
+    // another picture asked for is loaded anew, not the last one drawn again
+    if (img.src?.endsWith(src) && img.complete && img.naturalWidth) this[drawMethod](elapsedTime)
     else {
       img.onload = () => this[drawMethod](elapsedTime)
       img.src = src
     }
   }
 
-  drawWeaponOnLoad(elapsedTime) {
-    this.drawShake(this.weaponImg, elapsedTime, 0.51)
+  imagesLoaded() {
+    const pictures = this.weaponSrc ? [[this.weaponImg, this.weaponSrc]] : []
+    pictures.push([this.targetImg, targetSrc])
+    return Promise.all(pictures.map(([image, src]) => {
+      image.src = src
+      return imageReady(image)
+    }))
   }
 
-  drawTargetOnLoad(elapsedTime) {
-    this.drawShake(this.targetImg, elapsedTime, 0.5, this.targetY)
+  drawWeaponOnLoad(elapsedTime = 1) {
+    const { weaponImg: img, ctx, width, height } = this
+    const { sight, receiver } = anchors.get(this.weaponSrc) ?? anchors.get(rifle)
+    const sightX = img.width * sight.x, sightY = img.height * sight.y
+    const axisX = img.width * (receiver.x - sight.x)
+    const axisY = img.height * (receiver.y - sight.y)
+    // Leave the crosshair clear even during sway; geometric aim is the starting position.
+    const clearance = (this.targetImg.height || 48) / 2 + 16
+    const scale = (height / 2 - clearance + 10) / img.height
+    const below = clearance + sightY * scale
+    const shaking = this.moving ? 6 : 1
+    // Bring the front sight a quarter closer to the screen's centre for visual balance, the barrel still aimed within
+    // the crosshair, as a steep one on a tall screen would not be.
+    const aimed = below * axisX / axisY
+    const sideways = aimed - Math.sign(aimed) * Math.min(Math.abs(aimed) / 4, (this.targetImg.width || 48) / 2)
+    const x = width / 2 + sideways - sightX * scale + Math.cos(elapsedTime * 2) * shaking
+    const y = height / 2 + clearance + Math.sin(elapsedTime * 4) * shaking
+    ctx.imageSmoothingEnabled = false
+    ctx.drawImage(img, x, y, img.width * scale, img.height * scale)
   }
 
-  drawShake(img, elapsedTime = 1, xAlign = 0.5, yAlign = 1) {
-    const shaking = keyboard.controlsPressed ? 6 : 1
-    const shakeX = Math.cos(elapsedTime * 2) * shaking
-    const shakeY = Math.sin(elapsedTime * 4) * shaking
-
-    this.draw(img, xAlign, yAlign, shakeX, shakeY)
-  }
-
-  draw(img, xAlign = 0.5, yAlign = 1, shakeX = 0, shakeY = 0) {
-    const x = window.innerWidth * xAlign - img.width * 0.5 + shakeX
-    const y = window.innerHeight * yAlign - img.height + shakeY + 10 // korekcija
-    this.ctx.drawImage(img, x, y)
-  }
-
-  drawFixedTarget() {
-    this.draw(this.targetImg, 0.5, this.targetY)
-  }
-
-  renderTarget(elapsedTime) {
-    this.clear()
-    this.drawTarget(elapsedTime)
+  /** The crosshair stays still in the middle of the screen, where the shots go. */
+  drawTargetOnLoad() {
+    if (!this.showTarget) return
+    const { targetImg: img } = this
+    this.ctx.drawImage(img, (this.width - img.width) / 2, (this.height - img.height) / 2)
   }
 
   render(elapsedTime = time += .016) {
     this.clear()
-    this.drawWeapon(elapsedTime)
-    this.drawTarget(elapsedTime)
+    if (this.weaponSrc) this.drawWeapon(elapsedTime)
+    this.drawTarget()
   }
 }
 

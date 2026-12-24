@@ -1,0 +1,5 @@
+# Panhard 178
+
+[model.glb](model.glb) je vlasnikov `french_panhard_178.glb`, francusko oklopno vozilo iz 1937, sa topom 25 mm; zaplenjena su služila i Nemcima. Autor [42manako](https://sketchfab.com/42manako), [izvorna stranica](https://sketchfab.com/3d-models/french-panhard-178-4864c7505227411d8506c38532445278). Antene su više od kupole, pa je u igri meren po dužini i širini pravog, 4,79 × 2,01 m. U katalogu je zasebna stavka iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima.
+
+Izgledi: [german-dunkelgrau.glb](german-dunkelgrau.glb) je jednobojna tamnosiva varijacija iste geometrije; bazen i katalog prikazuju samo nju (vlasnik), a dugme kataloga zove njene slike „Pixel art” (`extras.look`). [model.glb](model.glb) sa francuskom maskirnom bojom je samo izvor za skripte. [Fotografija i galerija ICM makete](../../../../../docs/references/ww2-yu/panhard-178/README.md) su uzori za nemačku varijaciju, ne teksture igre. Točkovi su zasebni delovi `wheel-<osovina>-<strana>` ([glb-wheels.py](../../../../../scripts/glb-wheels.py)); cela vozila se biraju u [Vožnji za Split](../../../../../scenes/dalmatia/README.md).

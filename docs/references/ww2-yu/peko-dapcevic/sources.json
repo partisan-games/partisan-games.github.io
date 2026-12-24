@@ -1,0 +1,93 @@
+{
+  "saved": "2026-12-05",
+  "purpose": "Owner-provided Peko Dapcevic1944 model and texture references",
+  "images": [
+    {
+      "file": "peko-sremski-front-1944.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_na_Sremskom_frontu.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Peko_Dap%C4%8Devi%C4%87_na_Sremskom_frontu.jpg",
+      "bytes": 458414,
+      "width": 928,
+      "height": 1256,
+      "sha256": "6c9d9cf222ea3b9373945b676a5d151c2cebecab26784f539d67ebe80afa9460",
+      "photographDate": "1944",
+      "author": "Unknown photographer",
+      "license": "PD-Yugoslavia, Commons file page",
+      "limitations": "B&W photograph; exact fabric and pigmentation colors are not established."
+    },
+    {
+      "file": "peko-1944.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_(1944).jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Peko_Dap%C4%8Devi%C4%87_%281944%29.jpg",
+      "bytes": 83100,
+      "width": 567,
+      "height": 711,
+      "sha256": "7365014afae3137c926b1de9953b3928e13ad8a424e4942227caf640e7db5cbb",
+      "photographDate": "1944",
+      "author": "Unknown photographer",
+      "license": "Public-domain designation on Commons, attributed to znaci.net; exact legal rationale not supplied",
+      "limitations": "B&W photograph; exact fabric and pigmentation colors are not established."
+    },
+    {
+      "file": "peko-beograd-1944.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dapcevic.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Peko_Dapcevic.jpg",
+      "bytes": 88360,
+      "width": 324,
+      "height": 439,
+      "sha256": "6bd233d44431c4f69baceb7f95188fbbfc2cb38064bf8d7c96f17605eabe2897",
+      "photographDate": "1944",
+      "author": "Unknown photographer",
+      "license": "PD-Yugoslavia, Commons file page",
+      "limitations": "B&W photograph; exact fabric and pigmentation colors are not established."
+    },
+    {
+      "file": "peko-profil.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Peko_Dap%C4%8Devi%C4%87.jpg",
+      "bytes": 105221,
+      "width": 552,
+      "height": 516,
+      "sha256": "e1d58dcb4dc645ac86cec6c5bf9275073264c4ff1a737be25d498cb48516252b",
+      "purpose": "Owner-provided profile reference for nose geometry refinement",
+      "limitations": "B&W reference; exact pigmentation not established.",
+      "photographDate": "1942",
+      "author": "Unknown photographer",
+      "commonsSource": "Vladimir Dedijer, Dnevnik, knjigaI, p170, Belgrade1945",
+      "license": "PD-Yugoslavia, Commons file page"
+    },
+    {
+      "file": "peko-kolasin-1943.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_u_Kola%C5%A1inu_1943.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Peko_Dap%C4%8Devi%C4%87_u_Kola%C5%A1inu_1943.jpg",
+      "bytes": 1277285,
+      "width": 2097,
+      "height": 2832,
+      "sha256": "c17c121cc8d67c1d74627b61366f7bc6b7314610940e3889246f087b9cf0553b",
+      "purpose": "Owner-provided profile reference for nose geometry refinement",
+      "limitations": "B&W reference; exact pigmentation not established.",
+      "photographDate": "1943",
+      "place": "Kolasin, first session of ZAVNO Montenegro and Boka",
+      "author": "Unknown photographer",
+      "commonsSource": "znaci.net photo gallery",
+      "license": "Public-domain designation on Commons, attributed to znaci.net; exact legal rationale not supplied"
+    }
+  ],
+  "research": [
+    {
+      "title": "Heimer, Oznake rodova, struka i sluzbi na odorama oruzanih snaga, Polemos20,2007",
+      "url": "https://hrcak.srce.hr/en/file/65504",
+      "use": "1943 NOVJ general-category silver rhombus outlined red; not a complete sleeve rank reconstruction"
+    },
+    {
+      "title": "Bogdanovic, Kokarde NOVJ-JA1944-1946",
+      "url": "https://oruzjeonline.com/2018/08/20/kokarde-novj-ja-1944-1946/",
+      "use": "1944 oval cap cockade with star and tricolor"
+    },
+    {
+      "title": "CANU lexicon, Dapcevic Petar Peko",
+      "url": "https://leks.canu.ac.me/web/ldcg.php?OID=2534",
+      "use": "Lieutenant-general and commander in1944"
+    }
+  ]
+}

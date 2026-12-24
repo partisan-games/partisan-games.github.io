@@ -1,0 +1,3 @@
+# M3A1 Scout Car
+
+[model.glb](model.glb) je američka oklopna kola M3A1 Scout Car sa mitraljezom M2 na šini, STL za štampu u razmeri oko 1:100 (`White_M3_Scout_Car.stl`, sa Telegrama). Partizani su dva imali u 1. tenkovskoj brigadi 1944–1945 ([oklopna vozila](../../../../../data/theatre/armoredVehicles.json)). Točak je [wheel.glb](../ba-20/wheel.glb) iz BA-64. Boja je *Olive Drab*; crvene zvezde su [dodaci](../../../../../data/markings.json), kao na Stjuartima 1. tenkovske brigade. Sedišta su u mat smeđoj `#6e6048` iz palete Willysa MB, po vlasnikovom izboru; boja je likovni uzor, bez istorijske tvrdnje o presvlaci. Napred je −z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) dobija pravu dužinu, 5,62 m.

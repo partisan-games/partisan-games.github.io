@@ -1,82 +1,92 @@
-import { ishodista } from './konstante.js'
+import { origins } from './constants.js'
+import { bodyImage } from './actor/sprites/wreckView.js'
+import Body from './gameplay/bodies/Body.js'
+import filteredImage from './io/filteredImage.js'
+
+/** How far back a drawn thing stands, its layer or its z; one with neither stands at 0. */
+const depth = item => item.layer ?? item.position?.z ?? 0
 
 const poravnajNiz = niz => niz.flatMap(predmet =>
-  [predmet, ...(predmet.predmeti ? poravnajNiz(predmet.predmeti) : [])]
+  [predmet, ...(predmet.children ? poravnajNiz(predmet.children) : [])]
 )
 
 export default class Renderer2D {
   constructor({ canvas }) {
-    if (Renderer2D.instance) return Renderer2D.instance
-    Renderer2D.instance = this
-
     this.canvas = canvas
     this.ctx = canvas.getContext('2d')
-    this.kameraX = this.kameraY = 0
+    this.cameraX = this.cameraY = 0
   }
 
-  clear({ pozadina, bojaPozadine } = {}) {
-    if (pozadina)
-      pozadina.render()
-    else if (bojaPozadine) {
-      this.ctx.fillStyle = bojaPozadine
-      this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
+  /** Clears the `width` by `height` the screen shows, in the units it is drawn in. */
+  clear({ background, backgroundColor, width = this.canvas.width, height = this.canvas.height } = {}) {
+    if (background)
+      background.render()
+    else if (backgroundColor) {
+      this.ctx.fillStyle = backgroundColor
+      this.ctx.fillRect(0, 0, width, height)
     } else
-      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+      this.ctx.clearRect(0, 0, width, height)
   }
 
-  crtaOblik(predmet) {
+  drawShape(predmet) {
     this.ctx.fillStyle = 'black'
-    if (predmet.ishodiste === ishodista.centar)
-      this.ctx.fillRect(-predmet.sirina / 2, -predmet.visina / 2, predmet.sirina, predmet.visina)
-    else if (predmet.ishodiste === ishodista.goreLevo)
-      this.ctx.fillRect(0, 0, predmet.sirina, predmet.visina)
-    else if (predmet.ishodiste === ishodista.doleDesno)
-      this.ctx.fillRect(-predmet.sirina, -predmet.visina, predmet.sirina, predmet.visina)
+    if (predmet.origin === origins.center)
+      this.ctx.fillRect(-predmet.width / 2, -predmet.height / 2, predmet.width, predmet.height)
+    else if (predmet.origin === origins.topLeft)
+      this.ctx.fillRect(0, 0, predmet.width, predmet.height)
+    else if (predmet.origin === origins.bottomRight)
+      this.ctx.fillRect(-predmet.width, -predmet.height, predmet.width, predmet.height)
   }
 
-  crtaSliku(predmet) {
-    if (predmet.ishodiste === ishodista.centar)
-      this.ctx.drawImage(predmet.slika, -predmet.sirina / 2, -predmet.visina / 2, predmet.sirina, predmet.visina)
-    else if (predmet.ishodiste === ishodista.goreLevo)
-      this.ctx.drawImage(predmet.slika, 0, 0, predmet.sirina, predmet.visina)
-    else if (predmet.ishodiste === ishodista.doleDesno)
-      this.ctx.drawImage(predmet.slika, -predmet.sirina, -predmet.visina, predmet.sirina, predmet.visina)
+  drawFrame(predmet) {
+    const image = filteredImage(bodyImage(predmet), predmet.imageFilter)
+    if (predmet.origin === origins.center)
+      this.ctx.drawImage(image, -predmet.width / 2, -predmet.height / 2, predmet.width, predmet.height)
+    else if (predmet.origin === origins.topLeft)
+      this.ctx.drawImage(image, 0, 0, predmet.width, predmet.height)
+    else if (predmet.origin === origins.bottomRight)
+      this.ctx.drawImage(image, -predmet.width, -predmet.height, predmet.width, predmet.height)
   }
 
-  dodajSenku(predmet) {
-    if (predmet.senka) {
+  addShadow(predmet) {
+    if (predmet.shadow) {
       this.ctx.shadowColor = 'rgba(0, 0, 0, 0.5)'
       this.ctx.shadowOffsetX = 10
       this.ctx.shadowOffsetY = 10
     }
   }
 
-  crtaPredmet(predmet) {
-    if (!predmet.prikazan) return
+  drawObject(predmet) {
+    if (!predmet.shown) return
 
     this.ctx.save()
-    this.dodajSenku(predmet)
+    this.addShadow(predmet)
     this.ctx.translate(predmet.x, predmet.y)
-    this.ctx.rotate(predmet.ugao)
-    this.ctx.scale(predmet.odrazY, predmet.odrazX)
+    this.ctx.rotate(predmet.angle)
+    this.ctx.scale(predmet.flipY, predmet.flipX)
     this.ctx.scale(predmet.scaleX, predmet.scaleY)
 
-    if (!predmet.slika || predmet.debug)
-      this.crtaOblik(predmet)
+    if (!predmet.image || predmet.debug)
+      this.drawShape(predmet)
     else
-      this.crtaSliku(predmet)
+      this.drawFrame(predmet)
 
     this.ctx.restore()
-    if (predmet.zapaljen) predmet.plamen.render(predmet.zadimljen)
+    if (predmet.burning) predmet.flame.render(predmet.smoky)
   }
 
-  crtaPredmete(predmeti) {
+  /** Views receive the visible size in drawing units; a standalone renderer defaults to canvas pixels. */
+  drawObjects(children, { width = this.canvas.width, height = this.canvas.height } = {}) {
     this.ctx.save()
-    this.ctx.translate(-this.kameraX, -this.kameraY)
+    this.ctx.translate(-this.cameraX, -this.cameraY)
 
-    poravnajNiz(predmeti)
-      .sort((a, b) => b.polozaj?.z - a.polozaj?.z)
-      .forEach(predmet => predmet.render ? predmet.render() : this.crtaPredmet(predmet))
+    // a view draws itself with the context and the camera; a body has nothing to draw
+    const camera = { x: this.cameraX, y: this.cameraY, width, height }
+    // what draws nothing of its own, as a helper that keeps a view's flashes, has no depth and would break the order
+    poravnajNiz(children)
+      .filter(predmet => !(predmet instanceof Body) && (predmet.render || predmet.image || 'shown' in predmet))
+      .sort((a, b) => depth(b) - depth(a))
+      .forEach(predmet => predmet.render ? predmet.render(this.ctx, camera) : this.drawObject(predmet))
 
     this.ctx.restore()
   }

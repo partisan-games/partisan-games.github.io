@@ -1,0 +1,99 @@
+{
+  "added": "2026-12-05",
+  "requestedBy": "Vlasnik projekta",
+  "purpose": "Fotografski uzori lica, brada, kose, pokrivala glave i odeće četničkih likova; istraživačka građa.",
+  "limits": "Crno-bele fotografije ne potvrđuju boju kože, očiju, kose ili odeće. Imena pojedinaca, čin, jedinica, mesto i datum ne izvode se iz izgleda. Istorijski opisi i licence preneti su kao navodi Commons-a. Generatoru se pri radu na licima šalje detaljan tekstualni opis po ART.md, bez prilaganja fotografija.",
+  "images": [
+    {
+      "file": "italijanski-oficir-i-cetnici-1942.jpg",
+      "title": "Italijanski oficir u društvu četnika",
+      "page": "https://commons.wikimedia.org/wiki/File:Italijanski_oficir_u_dru%C5%A1tvu_%C4%8Detnika.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/42/Italijanski_oficir_u_dru%C5%A1tvu_%C4%8Detnika.jpg",
+      "date": "1942",
+      "place": null,
+      "source": "Izdajnik i ratni zločinac Draža Mihailović pred sudom: stenografske beleške i dokumenta sa suđenja Dragoljubu-Draži Mihailoviću, Beograd, 1946, str. 435.",
+      "author": "Nepoznat",
+      "license": "Public domain, PD-Yugoslavia / PD-Croatia prema Commons-u",
+      "expectedSize": [
+        2681,
+        1949
+      ],
+      "bytes": 1676236,
+      "dimensions": [
+        2681,
+        1949
+      ],
+      "sha256": "948fe7e823e4f8b38270cb98a34cbbe382758ce3568037dcc25db75226c55c04",
+      "downloadedOriginalBytes": true
+    },
+    {
+      "file": "niksic-stanica-1943-01-28.jpg",
+      "title": "Četnici odreda Baja Stanišića na železničkoj stanici u Nikšiću, prilikom odlaska na Neretvu, krajem januara 1943",
+      "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cetnici_odreda_Baja_Stani%C5%A1i%C4%87a_na_%C5%BEelezni%C4%8Dkoj_stanici_u_Nik%C5%A1i%C4%87u,_prilikom_odlaska_na_Neretvu,_krajem_januara_1943.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/01/%C4%8Cetnici_odreda_Baja_Stani%C5%A1i%C4%87a_na_%C5%BEelezni%C4%8Dkoj_stanici_u_Nik%C5%A1i%C4%87u%2C_prilikom_odlaska_na_Neretvu%2C_krajem_januara_1943.jpg",
+      "date": "1943-01-28",
+      "place": "Železnička stanica Nikšić, prema opisu izvora",
+      "source": "Arhiv Znaci, https://znaci.org/fotogalerija.php; Commons ne navodi broj fotografije.",
+      "author": "Nepoznat",
+      "license": "CC0 1.0 prema Commons-u",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "expectedSize": [
+        1497,
+        2105
+      ],
+      "bytes": 438724,
+      "dimensions": [
+        1497,
+        2105
+      ],
+      "sha256": "41a5f0fa595f962117e67ab92d136b730603bffc0eec46ce8c0784f14d154d3a",
+      "downloadedOriginalBytes": true
+    },
+    {
+      "file": "cetnici-zarobljenik-1941-1945.jpg",
+      "title": "Četnici slikaju klanje zarobljenika",
+      "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cetnici_slikaju_klanje_zarobljenika.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/%C4%8Cetnici_slikaju_klanje_zarobljenika.jpg",
+      "date": "1941–1945 prema Commons-u; tačan datum nije naveden",
+      "place": null,
+      "source": "Suđenje članovima političkog i vojnog rukovodstva organizacije Draže Mihailovića, Beograd, 1945; https://znaci.org/fotografija.php?br=5787",
+      "author": "Nepoznat",
+      "license": "Public domain, PD-Yugoslavia prema Commons-u",
+      "expectedSize": [
+        1271,
+        1544
+      ],
+      "versionNote": "Sačuvana trenutna verzija sa Commons-a, 13. maj 2025, 21:21 UTC; istorija izmene navodi adjust tone. Nije predstavljen kao neobrađeni arhivski negativ.",
+      "bytes": 296871,
+      "dimensions": [
+        1271,
+        1544
+      ],
+      "sha256": "1c86998612ac67a23e038b36c3f63a493016226c0a2faae0b56bead5bdb19f15",
+      "downloadedOriginalBytes": true
+    },
+    {
+      "file": "cetnici-vozovi-1943-02.jpg",
+      "title": "Četnici italijanskim vozovima",
+      "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cetnici_italijanskim_vozovima.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/73/%C4%8Cetnici_italijanskim_vozovima.jpg",
+      "date": "1943-02 prema trenutnom opisu na Commons-u",
+      "place": "Prevoz Nikšić–Mostar prema opisu; tačno mesto snimanja nije navedeno",
+      "source": "Dokumenti o izdajstvu Draže Mihailovića, knjiga I, Beograd, 1945, str. 480.",
+      "author": "Nepoznat",
+      "license": "Public domain, PD-Yugoslavia prema Commons-u",
+      "expectedSize": [
+        478,
+        545
+      ],
+      "description": "Prema Commons-u: četnici i Italijani čekaju ukrcavanje u voz za front.",
+      "bytes": 65854,
+      "dimensions": [
+        478,
+        545
+      ],
+      "sha256": "ba5cd6cf0beb68d6b80455a96189c153fae0e5aa371aca44ba3aaa4369badfec",
+      "downloadedOriginalBytes": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Četvoroosovinski vagon
+
+[model.glb](model.glb) je vlasnikov `railway_boxcar_freight_wagon__detailed_3d_model.glb`: dug zatvoren teretni vagon na dva obrtna postolja. Nije potvrđeno da su takvi vagoni vozili jugoslovenskim prugama u ratu, kada su teretni vagoni bili uglavnom dvoosovinski, pa nije u vozovima Ratweek-a. U katalogu pod Vozovi, iz [Train](../../../../../core3d/actor/derived/Train.js). Autor [saadthedesigner314](https://sketchfab.com/saadthedesigner314), [izvorna stranica](https://sketchfab.com/3d-models/railway-boxcar-freight-wagon-detailed-3d-model-6cede42e50cc4042addfbedac1311551).

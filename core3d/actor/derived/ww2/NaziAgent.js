@@ -1,36 +1,23 @@
-import Player from '/core3d/actor/Player.js'
-import AI from '/core3d/actor/AI.js'
-import { loadModel } from '/core3d/loaders.js'
+import { luger } from '/core3d/actor/weaponModels.js'
+import { civilianSuit } from '/core/actor/soldiers/uniforms.js'
+import armedWith from '/core3d/actor/characters/armedWith.js'
+import { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
+// he strolls with his pistol down, and raises it to pursue
 const animDict = {
   idle: 'Standing Idle',
   walk: 'Standard Walk',
-  run: 'Pistol Run',
-  attack: 'Shooting',
   pursue: 'Pistol Walk',
-  pain: 'Pistol Hit Reaction',
-  death: 'Dying',
+  hit: 'Pistol Hit Reaction',
+  dead: falls.standing,
 }
 
-/* LOADING */
+const meshModel = { file: 'nazi-agent/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 1.8 }
 
-const [mesh, rightHandWeapon] = await Promise.all([
-  await loadModel({ file: 'nazi-agent.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 1.8 }),
-  await loadModel({ file: 'weapon/luger/model.fbx', scale: .18 }),
-])
+/** How it looks, sounds and acts, for a character made of a body and its model. */
+export const description = armedWith({ uniform: civilianSuit, model: meshModel, animDict, attackSound: gunSounds.rifle.shot }, luger)
 
-/* EXTENDED CLASSES */
-
-const sharedProps = { mesh, animations: mesh.userData.animations, animDict, rightHandWeapon, attackSound: 'rifle.mp3' }
-
-export class NaziAgentPlayer extends Player {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-}
-
-export class NaziAgentAI extends AI {
-  constructor(props = {}) {
-    super({ ...sharedProps, attackDistance: 10, ...props })
-  }
-}
+/** What to load; a game awaits requestModels(models) before it creates one of these. */
+export const models = modelsOf([description])

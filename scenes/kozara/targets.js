@@ -1,0 +1,298 @@
+import * as THREE from 'three'
+import Body from '/core/gameplay/bodies/Body.js'
+import { durability } from '/core/gameplay/durability.js'
+import { guns } from '/core3d/actor/derived/ww2Guns.js'
+import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
+import { loadedModel } from '/core3d/assets/models.js'
+import { paintVehicleCondition } from '/core3d/actor/derived/tankCondition.js'
+import { paints } from '/core3d/actor/derived/ww2/paints.js'
+import turretAim from '/core3d/actor/derived/turretAim.js'
+import barrelLaid from '/core3d/physics/barrelLaid.js'
+import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
+import wreckFire from '/core3d/actor/characters/wreckFire.js'
+import Train, { modelsOf } from '/core3d/actor/derived/Train.js'
+
+/**
+ * The gun of the batteries that shell Kozara: the German 7,7 cm FK 96, the lightest field gun of the catalogue, seen
+ * only from the air, in place of the leFH 18 of 1942 (owner, 2026-12-20).
+ */
+export const howitzer = guns['fk-96'].model
+
+/**
+ * A battery: `count` howitzers `apart` metres side by side, and their footprint, as of the leFH 18 (about 6 m long with
+ * its trails spread, 2 m wide and tall).
+ */
+export const battery = { count: 4, apart: 25, size: { length: 6, width: 2, height: 1.8 } }
+
+/**
+ * The vehicles of a column, each its model, nose to -z, its footprint, its `kind` of `durability` and whether it is
+ * `armed` with a machine gun its crew turns on a plane: the half-track's, as the tank's gun does not rise so high. Every
+ * column is of the same three light models, seen only from the air (owner, 2026-12-19): one tank, one lorry and one
+ * half-track, which fires at the plane where the sidecar did, and carries no gun that rises where the armoured car did.
+ */
+const halftrack = { model: vehicles['sdkfz-251-lowpoly'].model, kind: 'halftrack', armed: true,
+  size: { length: 5.8, width: 2.1, height: 1.8 } }
+export const columnVehicles = {
+  opel: { model: { file: 'vehicle/truck/opel-blitz/model.glb', size: 2.802, angle: Math.PI, fitVisible: true },
+    kind: 'truck', size: { length: 6, width: 2.3, height: 2.8 } },
+  halftrack,
+  carrier: { ...halftrack, armed: false },
+  panzerIII: { model: vehicles['panzer-iii-lowpoly'].model, kind: 'mediumTank', size: { length: 5.4, width: 2.9, height: 2.5 } },
+}
+
+/**
+ * A column on the road: its vehicles in order, `apart` metres from one to the next, driving `speed` metres a second
+ * (about 30 km/h, as the column of Ratweek, so it is seen to drive under the plane; owner), each stopping behind the one
+ * ahead, a wreck too.
+ */
+export const column = {
+  order: ['halftrack', 'panzerIII', 'opel', 'opel', 'opel', 'panzerIII', 'opel', 'opel'],
+  apart: 30,
+  speed: 8,
+}
+
+/**
+ * The endless column the Potez meets on the road from Bačvani (owner): `vehicles` in a repeating `pattern`.
+ * Its make-up is approximated. Its half-tracks fire at the plane.
+ */
+export const convoy = {
+  vehicles: 48,
+  pattern: ['halftrack', 'opel', 'opel', 'opel', 'panzerIII', 'opel', 'opel', 'panzerIII', 'opel', 'carrier',
+    'opel', 'panzerIII', 'opel', 'panzerIII'],
+}
+
+/**
+ * The armoured train on the railway along the Sana and the Una, as in the attacks on armoured trains around Kozara in
+ * 1941–42 (znaci.org 165_8), not confirmed in the offensive itself: its `cars` from the front, one armoured wagon with
+ * the turrets, the armoured BR 57 and its tender, and goods wagons behind, so fewer barrels fire at the plane (owner),
+ * running `speed` metres a second (about 30 km/h). Approximated.
+ */
+export const armoredTrain = { cars: ['armored-wagon', 'br57-armored', 'br57-armored-tender', 'boxcar', 'boxcar'], speed: 8,
+  greyed: ['br57-armored', 'br57-armored-tender'] }
+
+/** What the columns on the roads load. */
+export const columnModels = [...new Set(Object.values(columnVehicles).map(({ model }) => model))]
+
+/** What the armoured train loads. */
+export const trainModels = [...new Set(modelsOf(armoredTrain.cars))]
+
+/** A target the bombs may wreck, of a `kind` of `durability`. */
+export class Target extends Body {
+  constructor({ kind, ...rest }) {
+    super({ ...rest, health: durability[kind].health, bulletShare: durability[kind].bullet, states: { idle: {}, dead: {} } })
+    this.kind = kind
+  }
+}
+
+/**
+ * The guns of a battery at `place` on `land`, a line across their aim at `toward`, each on the ground there, its trails
+ * behind it.
+ */
+export function batteryAt(land, place, toward) {
+  const at = land.place(place), to = land.place(toward)
+  const yaw = Math.atan2(at.z - to.z, to.x - at.x)
+  const across = { x: Math.sin(yaw), z: Math.cos(yaw) }
+  return Array.from({ length: battery.count }, (_, i) => {
+    const side = (i - (battery.count - 1) / 2) * battery.apart
+    const x = at.x + across.x * side, z = at.z + across.z * side
+    return Object.assign(new Target({ kind: 'gun', x, y: land.surfaceAt(x, z), z, yaw, size: battery.size }),
+      { model: howitzer })
+  })
+}
+
+/**
+ * A column driving on `land` along the straight road from `from` to `to`, its head at the start or, given, `left`
+ * metres short of the end, made up of the vehicles named in `order`. Each vehicle tracks its distance along the road
+ * in `travelled` and whether it can fire in `armed`.
+ */
+export class Column {
+  constructor(land, from, to, { left = Infinity, order = column.order } = {}) {
+    Object.assign(this, { land })
+    this.start = land.place(from)
+    const end = land.place(to)
+    this.length = Math.hypot(end.x - this.start.x, end.z - this.start.z)
+    this.yaw = Math.atan2(this.start.z - end.z, end.x - this.start.x)
+    this.cos = Math.cos(this.yaw)
+    this.sin = Math.sin(this.yaw)
+    this.vehicles = order.map((name, i) => {
+      const { kind, size, model, armed = false } = columnVehicles[name]
+      return Object.assign(new Target({ kind, size, yaw: this.yaw }), { model, armed,
+        travelled: Math.max(0, this.length - left) - i * column.apart })
+    })
+    this.place(0)
+  }
+
+  /** The point `metres` along the road from its start, before it when less than none. */
+  at(metres) {
+    return { x: this.start.x + this.cos * metres, z: this.start.z - this.sin * metres }
+  }
+
+  /** Drives on for `dt` seconds: the living ones that have room ahead and road left. */
+  place(dt) {
+    this.vehicles.forEach((vehicle, i) => {
+      const ahead = this.vehicles[i - 1]
+      const room = ahead ? ahead.travelled - column.apart : this.length
+      if (vehicle.alive) vehicle.travelled = Math.min(room, this.length, vehicle.travelled + column.speed * dt)
+      const travelled = Math.max(0, vehicle.travelled)
+      if (vehicle.lastPlacement === travelled) return
+      vehicle.lastPlacement = travelled
+      Object.assign(vehicle, this.at(travelled))
+      vehicle.y = this.land.surfaceAt(vehicle.x, vehicle.z)
+    })
+  }
+
+  update(dt) {
+    this.place(dt)
+  }
+}
+
+/**
+ * The armoured train, one target `size` long, running on `land` along the straight railway from `from` to `to`, its
+ * front at the start, till it is wrecked or the line ends; it keeps `travelled`, its metres along the line.
+ */
+export class RailTarget extends Target {
+  constructor(land, from, to, size) {
+    const start = land.place(from), end = land.place(to)
+    super({ kind: 'armoredTrain', size, yaw: Math.atan2(start.z - end.z, end.x - start.x) })
+    Object.assign(this, { land, start, length: Math.hypot(end.x - start.x, end.z - start.z), travelled: 0 })
+    this.place()
+  }
+
+  place() {
+    if (this.lastPlacement === this.travelled) return
+    this.lastPlacement = this.travelled
+    this.x = this.start.x + Math.cos(this.yaw) * this.travelled
+    this.z = this.start.z - Math.sin(this.yaw) * this.travelled
+    this.y = this.land.surfaceAt(this.x, this.z)
+  }
+
+  update(dt) {
+    if (this.alive) this.travelled = Math.min(this.length, this.travelled + armoredTrain.speed * dt)
+    this.place()
+    super.update(dt)
+  }
+}
+
+/**
+ * How a target looks: its model, or the `mesh` given, where its body is, its wheels and belts running as it drives,
+ * scarred and smoking once wrecked.
+ */
+export class TargetView {
+  constructor(body, mesh = loadedModel(body.model).clone()) {
+    this.body = body
+    this.mesh = mesh
+    this.place()
+    this.rolling = vehicleTravel(mesh, () => ({ x: body.x, z: body.z, yaw: body.yaw, dead: !body.alive }))
+  }
+
+  place() {
+    const { body, mesh } = this
+    mesh.position.set(body.x, body.y, body.z)
+    mesh.rotation.y = body.yaw - Math.PI / 2
+  }
+
+  /** Whether `DistantTargets` draws it, its own model taken out of the scene. */
+  get distant() {
+    return Boolean(this.scene)
+  }
+
+  set distant(distant) {
+    if (distant === this.distant) return
+    if (distant) {
+      this.scene = this.mesh.parent
+      this.mesh.removeFromParent()
+    } else {
+      this.scene.add(this.mesh)
+      this.scene = null
+    }
+  }
+
+  /** The scars and the fire, once its mesh is in the scene, which they need. */
+  init() {
+    this.condition = paintVehicleCondition(this.mesh, () => this.body.alive ? 0 : 2)
+  }
+
+  update(dt, t) {
+    this.place()
+    if (this.distant && this.body.alive) return
+    // a wreck burns in the scene
+    this.distant = false
+    this.rolling?.update()
+    this.condition?.update()
+    if (!this.body.alive && !this.fire) this.fire = wreckFire(this.mesh, [0, this.body.size.height / 2, 0])
+    this.fire?.update(dt, t)
+  }
+
+  end() {
+    // the scene frees what is in it
+    this.distant = false
+    this.rolling?.dispose()
+    this.fire?.dispose()
+    this.condition?.dispose()
+  }
+}
+
+/** How the armoured train looks: its cars coupled, their wheels turning as it runs. */
+const point = new THREE.Vector3()
+
+/**
+ * The real speeds of the armoured wagon's turrets, in radians a second, by their guns (owner): the Panzer IV's `gun`
+ * turned by its traverse engine at 16° a second, a full turn in 22.5 s (Panzerworld, from the 1943 manual), its gun
+ * raised at the shared speed; the Ostwind's `gun-2`, of no source found, as the hydraulic Kugelblitz of the same
+ * Flakpanzer IV family, a full turn in 15.5 s and its gun up 90° in about 4 s (Panzerworld). Others turn at the shared
+ * speeds.
+ */
+export const trainTurrets = {
+  gun: { turn: THREE.MathUtils.degToRad(16) },
+  'gun-2': { turn: Math.PI * 2 / 15.5, rise: Math.PI / 2 / 4 },
+}
+
+export class TrainView extends TargetView {
+  constructor(body, train) {
+    super(body, train.mesh)
+    this.train = train
+    this.sounds = train.sounds
+    this.aims = train.guns.map(({ gun }) => turretAim(gun.parent, gun, trainTurrets[gun.name]))
+    /** The point its turrets turn their guns to, while it lives: the plane, set by the scene. */
+    this.target = null
+  }
+
+  /** Whether a gun of it is laid on its target (owner). */
+  laid() {
+    return Boolean(this.target) && barrelLaid(this.train.guns, point.set(this.target.x, this.target.y, this.target.z))
+  }
+
+  /** Its guns fire along their barrels, with a flash and a report, as `GroundFire` tells it they do (owner). */
+  shoot() {
+    this.train.act('attack')
+  }
+
+  update(dt, t) {
+    super.update(dt, t)
+    this.train.drive(this.body.travelled)
+    this.train.update(dt)
+    if (!this.body.alive || !this.target) return
+    point.set(this.target.x, this.target.y, this.target.z)
+    for (const aim of this.aims) aim.aimAt(point, dt)
+  }
+}
+
+/** The armoured train on `land` from `from` to `to`, its body as long as its cars, and its view. */
+export function armoredTrainOn(land, from, to) {
+  const train = new Train(armoredTrain.cars)
+  // the whole train grey, as its wagons: the engine and tender without the picture of their camouflage, in Dunkelgrau,
+  // as all German vehicles are and as the catalogue shows them bare (owner)
+  const grey = new THREE.Color().setRGB(...paints.dunkelgrau, THREE.SRGBColorSpace)
+  train.mesh.children.forEach((car, i) => {
+    if (!armoredTrain.greyed.includes(armoredTrain.cars[i])) return
+    car.traverse(part => {
+      if (!part.isMesh || !part.material.map) return
+      part.material = part.material.clone()
+      part.material.map = null
+      part.material.color.copy(grey)
+    })
+  })
+  const { min, max } = new THREE.Box3().setFromObject(train.mesh)
+  const body = new RailTarget(land, from, to, { length: max.z - min.z, width: max.x - min.x, height: max.y - min.y })
+  return { body, view: new TrainView(body, train) }
+}

@@ -1,35 +1,22 @@
-import Player from '/core3d/actor/Player.js'
-import AI from '/core3d/actor/AI.js'
-import { loadModel } from '/core3d/loaders.js'
+import { mg42 } from '/core3d/actor/weaponModels.js'
+import { waffenSSField } from '/core/actor/soldiers/uniforms.js'
+import armedWith from '/core3d/actor/characters/armedWith.js'
+import { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
-const animDict = {
-  idle: 'Machine Gun Idle',
-  walk: 'Machine Gun Walk',
-  run: 'Rifle Run',
-  attack: 'Crouch Rapid Fire',
-  pain: 'Hit Reaction',
-  death: 'Crouch Death',
-}
+const animDict = { hit: 'Hit Reaction', dead: falls.crouched }
 
-/* LOADING */
+/**
+ * The SS gunner as a body, carrying and firing as whatever he holds; his legs are longer than those of the figure the
+ * shared bare hand clips were made on, so in them he sinks `bareHandsRaise` metres into the ground.
+ */
+export const gunner = { uniform: waffenSSField, animDict, body: { speed: 1.8 },
+  // his own face and eyes, which every look covers, are not loaded: what the catalogue shows not, no game has (owner)
+  model: { file: 'german-machine-gunner/model.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI,
+    bareHandsRaise: .08, missingPictures: ['3359EFA0.webp', '278A34A0.webp'] } }
 
-const [mesh, twoHandedWeapon] = await Promise.all([
-  await loadModel({ file: 'german-machine-gunner.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI }),
-  await loadModel({ file: 'weapon/mg-42/lowpoly.fbx', scale: 1.4 }),
-])
+/** How it looks, sounds and acts, for a character made of a body and its model. */
+export const description = armedWith(gunner, mg42)
 
-/* EXTENDED CLASSES */
-
-const sharedProps = { mesh, animations: mesh.userData.animations, animDict, twoHandedWeapon, speed: 1.8, attackStyle: 'LOOP', attackSound: 'rifle-burst.mp3' }
-
-export class GermanMachineGunnerPlayer extends Player {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-}
-
-export class GermanMachineGunnerAI extends AI {
-  constructor(props = {}) {
-    super({ ...sharedProps, attackDistance: 14, ...props })
-  }
-}
+/** What to load; a game awaits requestModels(models) before it creates one of these. */
+export const models = modelsOf([description])

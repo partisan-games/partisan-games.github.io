@@ -1,0 +1,107 @@
+{
+  "saved": "2026-12-05",
+  "purpose": "Visual references for AR-32",
+  "images": [
+    {
+      "file": "owner-worthpoint.jpg",
+      "ownerProvidedURL": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.worthpoint.com%2Fzoom%2Fimages6%2F1%2F1220%2F01%2Fjunkers-ju-88-german-luftwaffe-bomber_1_43d856704cb1673a9a60b38a7cd76aa6.jpg&f=1&nofb=1&ipt=e46463693c7527d67f0d81fec82e4ab49a30a2b6d6579537b9df1b729df9f432&ipo=images",
+      "originalImageURL": "https://thumbs.worthpoint.com/zoom/images6/1/1220/01/junkers-ju-88-german-luftwaffe-bomber_1_43d856704cb1673a9a60b38a7cd76aa6.jpg",
+      "downloadedFrom": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.worthpoint.com%2Fzoom%2Fimages6%2F1%2F1220%2F01%2Fjunkers-ju-88-german-luftwaffe-bomber_1_43d856704cb1673a9a60b38a7cd76aa6.jpg&f=1&nofb=1&ipt=e46463693c7527d67f0d81fec82e4ab49a30a2b6d6579537b9df1b729df9f432&ipo=images",
+      "width": 1000,
+      "height": 750,
+      "bytes": 71530,
+      "sha256": "7f10b230101afa1176d04089e7fe94c9fa55f00787b36cbca7dd0566433d5a32",
+      "author": "Not established",
+      "license": "Not established",
+      "edits": "None",
+      "role": "Owner-provided painted scale-model reference for upper surfaces and side",
+      "visibleMarking": "5K+DC",
+      "historicalStatus": "Modern model, not a wartime photo; secondary commercial references disagree on 1941 versus 1942",
+      "visibleCredit": "Pang models and hobbies watermark"
+    },
+    {
+      "file": "owner-renderhub-bottom.jpg",
+      "page": "https://www.renderhub.com/citizensnip/junkers-ju-88-bomber",
+      "ownerProvidedURL": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.renderhub.com%2Fcitizensnip%2Fjunkers-ju-88-bomber%2Fjunkers-ju-88-bomber-01.jpg&f=1&nofb=1&ipt=e67b489ca26d09eb5eaf63660a0a44b62e9e06c905ab8570eb3df58b5c9bbe8b&ipo=images",
+      "originalImageURL": "https://www.renderhub.com/citizensnip/junkers-ju-88-bomber/junkers-ju-88-bomber-01.jpg",
+      "downloadedFrom": "https://www.renderhub.com/citizensnip/junkers-ju-88-bomber/junkers-ju-88-bomber-01.jpg",
+      "role": "Owner-provided underside reference, rendered 3D model",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 73580,
+      "sha256": "9f0bfd53a553ba2c093d311eb0749b3fa9d68e7616bb707015f7033dfc4518fc",
+      "author": "CitizenSnip, according to URL; historical accuracy not established",
+      "license": "Third-party model preview, reuse license not established",
+      "edits": "None"
+    },
+    {
+      "file": "bundesarchiv-aegean-1943.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-528-2374-30,_Flugzeuge_Junkers_Ju_88_%C3%BCber_Kreta.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Bundesarchiv_Bild_101I-528-2374-30%2C_Flugzeuge_Junkers_Ju_88_%C3%BCber_Kreta.jpg",
+      "width": 785,
+      "height": 488,
+      "bytes": 37992,
+      "sha256": "2b0b1eb93424bf4229e65f229186ad94c6daee942178f6b6b18009882ffef505",
+      "edits": "None",
+      "role": "Wartime aerial photograph, regional context and markings",
+      "date": "1943",
+      "place": "Astypalaia, Dodecanese, Greece; not Crete despite the filename",
+      "author": "Bauer",
+      "attribution": "Bundesarchiv, Bild 101I-528-2374-30 / Bauer / CC-BY-SA 3.0",
+      "license": "CC BY-SA 3.0 Germany",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "historicalStatus": "Archive photograph, not evidence of the specific owner model or Yugoslav deployment"
+    },
+    {
+      "file": "nhhc-ju88a-circa-1941.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:German_Junkers_Ju_88_A_bomber,_with_its_engines_running.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/a/ae/German_Junkers_Ju_88_A_bomber%2C_with_its_engines_running.jpg",
+      "width": 2987,
+      "height": 1883,
+      "bytes": 2249863,
+      "sha256": "4887e934e0abb2f9bc31e7bc3ee7d90895f6d41b33302fd1d41adc6cc354e8dd",
+      "edits": "None",
+      "role": "Wartime close-up for cockpit framing and engine shapes",
+      "date": "circa 1941",
+      "place": "Not established",
+      "author": "Unknown photographer",
+      "collection": "Naval History and Heritage Command",
+      "accession": "NH 112955",
+      "license": "Public domain designation on Commons file page",
+      "historicalStatus": "Ju 88 A bomber; precise subtype and location not established"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://media.aeronautiko.com/docs/Revell/REV03988.pdf",
+      "purpose": "Color diagrams and RLM key; linked only, large PDF not duplicated",
+      "bytes": 6385898
+    }
+  ],
+  "scheme": {
+    "upperSurfaces": [
+      "RLM 70",
+      "RLM 71"
+    ],
+    "lowerSurfaces": [
+      "RLM 65"
+    ],
+    "status": "Working painting reference, not a unit/period identity decision",
+    "source": "https://media.aeronautiko.com/docs/Revell/REV03988.pdf#page=17",
+    "sourceType": "Revell 2013 model instructions, secondary historical color guide"
+  },
+  "additionalSources": [
+    {
+      "url": "https://www.super-hobby.co.uk/products/Junkers-Ju-88-A-4-606389.html",
+      "finding": "Techmod 48032 secondary marking description: 5K+DC, II/KG3, North Russian front, summer 1941"
+    },
+    {
+      "url": "https://plastic-models-store.com/techmod-32061-1-32-junkers-ju-88a-4-german-fighter-aircraft-wet-decal-wwii",
+      "finding": "Techmod 32061 secondary description: same code, summer 1942; date conflict retained"
+    },
+    {
+      "url": "https://www.rafmuseum.org.uk/our-collection/supporting-research/archive-exhibitions/ju-88/",
+      "finding": "September 1943 air diagram and R-1 context; not the glass-nose bomber reference"
+    }
+  ]
+}

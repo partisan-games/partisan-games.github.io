@@ -1,0 +1,11 @@
+# Henschel Hs 123 (52+A13)
+
+[model.glb](model.glb) prikazuje nemački jurišni dvokrilac Henschel Hs 123, primerak 52+A13. Izvor je [„Henschel Hs 123 — 52+A13”](https://sketchfab.com/3d-models/henschel-hs-123-52a13-c1fd8505e3e84d6ba18d2e246bef99c9) autora [mgg8](https://sketchfab.com/mgg8), CC0. Kamuflaža, krstovi i oznaka 52+A13 naslikani su u teksturi modela. [Bazen aviona](../../../../data/ww2Aircraft.json) koristi raspon krila od 10,50 m i dužinu od 8,30 m. U katalogu je među avionima.
+
+Model je napravljen kako stoji na zemlji, nosa podignutog 12,6°, pa je ispravljen u let ([glb-level-propeller.mjs](../../../../scripts/glb-level-propeller.mjs)). Elisa sa kapom (dve lopatice) izdvojena je iz zajedničkog dela u čvor `propeller-1`, sa ishodištem na osi kape. Model nema cevi mitraljeza, pa su usta MG 17 na vrhu trupa iza prstena motora.
+
+Trouglovi: 121.219 u izvoru, 102.218 posle skrivenih strana, 28.952 posle sabijanja; 15 materijala, 17 slika (najviše 512 px, WebP gde je manji), 301 KB. Meshoptimizer sa pragom .0005 za ceo model, pa drugi prolaz istim pragom samo za delove sa slikom. Granica: prag .001 lomi cilindre motora, a u drugom prolazu .00075 daje pruge senčenja na donjoj strani trupa. Poređenje: glb-decimate.py ne smanjuje zajednički deo (32.475 trouglova), pa ostaje oko 60.000.
+
+U sledećem prolazu uklonjene su još 354 skrivene plohe, a Meshoptimizer je spustio mrežu na 21.169 trouglova i GLB na 270.116 bajtova. Za zajedničku mrežu sitnih delova korišćen je prag 0,00225 uz zaključana temena oko motora i oboda glavnih točkova. Donja oplata trupa koristi prag 0,00048. Donja ploha donjeg krila izuzeta je od pojednostavljenja kako bi se sačuvala oznaka na desnom krilu. U katalogu su pregledani motor, upornice, podvozje, rep i oznake sa slikama i bez njih. Provereno je i okretanje elise oko ose kape.
+
+Osnovni GLB sada ima 4.918 trouglova i 191.184 bajta. Plohe obojenog trupa, oplate nosa, krila i repa spojene su pre pojednostavljenja kako bi mreža pratila iste spojeve. Sklopovi motora i elise pojednostavljeni su odvojeno. Kamuflaža, oznaka 52+A13, krstovi i hrapavost preneti su projekcijom sa detaljnog modela na novi UV atlas od 1.024 × 1.024. Providni delovi koriste izvorne UV koordinate i materijale. Elisa zadržava svoj čvor i osu okretanja.

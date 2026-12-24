@@ -1,0 +1,267 @@
+/* Painted steel cabinets and a mechanical coin door. */
+.homepage { padding-top: 16px; }
+.battle-preview {
+  position: relative;
+  max-width: 1120px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  border: var(--frame);
+  border-radius: var(--radius);
+  background: #101716;
+}
+.battle-preview img,
+.battle-preview > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.battle-preview img { object-fit: cover; }
+.battle-preview > canvas:not([hidden]) { display: block; }
+.battle-preview > button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8f8772;
+  border-radius: var(--radius);
+  background: #171c1cee;
+}
+.battle-preview > button .icon-art { width: 28px; height: 28px; }
+.battle-preview > button:focus-visible { outline: 2px solid #ffe08b; }
+.arcade-wallet {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  right: 24px;
+  top: 16px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: var(--frame);
+  outline: var(--frame-line);
+  outline-offset: -1px;
+  border-radius: var(--radius);
+  /* see-through as the windows over the game (owner, 2026-11-28) */
+  background: var(--screen-fill);
+  box-shadow: inset 0 1px #ffffff30, 0 10px 24px #0008;
+}
+/* only on the home page: over a game it covers the play */
+.arcade-home .arcade-wallet { display: flex; }
+.arcade-opening :is(#canvas-2d, #canvas-3d, #modal, .message, .turn-phone, .pause-button) {
+  visibility: hidden;
+}
+.arcade-wallet > div { display: grid; gap: 5px; }
+.arcade-eyebrow { color: #baa97d; font-size: 8px; letter-spacing: 2px; }
+.arcade-balance {
+  font-size: 20px;
+  line-height: 28px;
+  color: #ffe08b;
+  text-shadow: 0 0 12px #f4b34b55;
+  font-variant-numeric: tabular-nums;
+}
+/* the drawn token at a whole share of its 96 px, so every pixel of it stays sharp */
+.arcade-coin {
+  display: block;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+/* bigger in the coin slots and the pocket (owner, 2026-11-28), still half of its 96 px */
+.arcade-slot .arcade-coin,
+.arcade-wallet .arcade-coin {
+  width: 48px;
+  height: 48px;
+}
+.arcade-cabinet {
+  overflow: hidden;
+  text-align: center;
+  border: var(--frame);
+  outline: var(--frame-line);
+  outline-offset: -1px;
+  border-radius: var(--radius);
+  background: linear-gradient(140deg, #3c4140, #202525 65%);
+  box-shadow: inset 0 1px #b5b6a540, 0 7px 0 #111514, 0 10px 20px #0005;
+  transition: border-color .2s, box-shadow .2s;
+}
+.arcade-cabinet:hover {
+  border-color: #b8a271;
+  box-shadow: inset 0 1px #b5b6a540, 0 7px 0 #111514, 0 10px 26px #0007;
+}
+.arcade-cabinet h3 {
+  margin: 0;
+  padding: 18px 12px;
+  min-height: 66px;
+  /* the year sits on the title's line, a subtitle takes a line of its own */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: baseline;
+  column-gap: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  background: repeating-linear-gradient(0deg, #0000 0 2px, #0002 2px 4px), #292e2c;
+  border-bottom: 2px solid #141918;
+}
+.arcade-subtitle {
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #b8a271;
+}
+.arcade-screen {
+  position: relative;
+  margin: 10px 12px;
+  overflow: hidden;
+}
+.arcade-screen > img,
+.arcade-screen > video {
+  display: block;
+  /* the same gap round the picture as round the coin slot, which sits right under it */
+  width: calc(100% - 16px);
+  margin: 8px 8px 0;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.arcade-screen > video {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.arcade-watch {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid #8f8772;
+  border-radius: var(--radius);
+  background: #171c1cee;
+  color: #f2e6d8;
+  font: 650 13px/1.2 system-ui, sans-serif;
+  text-shadow: none;
+  text-transform: none;
+}
+.arcade-watch[aria-pressed="true"] {
+  border-color: #bdab82;
+  background: #473d2a;
+  color: #ffe0a0;
+}
+.arcade-watch:focus-visible { outline: 2px solid #ffe08b; outline-offset: 2px; }
+/* in the corner of its screen a game says its genre, and that two can play it */
+.arcade-tags {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 4px;
+}
+.arcade-tags > span {
+  padding: 4px 6px;
+  font-size: 8px;
+  line-height: 1;
+  background: #292e2c;
+  border: 2px solid #141918;
+}
+/* The coin slot sits below the cabinet screen's picture, which it would hide; the token is paid at the game's start. */
+.arcade-slot {
+  position: relative;
+  width: calc(100% - 16px);
+  margin: 0 8px 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  min-height: 44px;
+  border: var(--frame);
+  outline: var(--frame-line);
+  outline-offset: -1px;
+  border-radius: var(--radius);
+  background: #292e2cf5;
+  box-shadow: inset 0 1px #e3dfc040, 0 2px 0 #111411;
+  color: #ffe0a0;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+/* a free cabinet's button stands as high as the ones a coin makes higher */
+.arcade-slot:not(:has(.arcade-coin)) { min-height: 60px; }
+.arcade-slot:hover { background: linear-gradient(#515044, #36392e); border-color: #edc46b; }
+.arcade-slot:active { box-shadow: inset 0 2px 4px #0009; }
+.arcade-slot:focus-visible { outline: 2px solid #ffe08b; outline-offset: 2px; }
+.arcade-slot-label { flex: 1; }
+.arcade-slot small { display: block; margin-top: 2px; font: 10px/1.4 Courier, monospace; color: #c8c8b6; text-shadow: none; }
+.arcade-slot-mouth {
+  flex: 0 0 10px;
+  height: 24px;
+  border: 3px ridge #a4a694;
+  border-radius: 3px;
+  background: #050a07;
+  box-shadow: 0 0 0 5px #1c211d, 0 -9px 7px -3px #92c579;
+}
+.arcade-empty .arcade-slot-mouth { box-shadow: 0 0 0 5px #1c211d, 0 -9px 7px -3px #e16e52; }
+.arcade-empty .arcade-balance { color: #ef8c74; }
+.arcade-refused .arcade-slot-label { color: #ef8c74; }
+@media (max-width: 1100px) {
+  .homepage { padding-top: 112px; }
+}
+@media (orientation: portrait) and (pointer: coarse) and (hover: none) {
+  .homepage .main-menu {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+}
+@media (orientation: landscape) and (pointer: coarse) and (hover: none) {
+  .homepage { padding-inline: 12px; }
+  .homepage .main-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    gap: 12px;
+  }
+  .arcade-cabinet {
+    display: flex;
+    flex-direction: column;
+  }
+  .arcade-cabinet h3 { flex: 1; }
+
+  @media (max-width: 500px) {
+    .arcade-cabinet h3 { padding: 8px 4px; font-size: 10px; }
+    .arcade-subtitle { font-size: 9px; }
+    .arcade-screen { margin: 6px 4px; }
+    .arcade-slot { gap: 6px; padding-inline: 6px; font-size: 8px; }
+    .arcade-slot .arcade-coin { width: 24px; height: 24px; }
+    .arcade-slot:not(:has(.arcade-coin)) { min-height: 44px; }
+    .arcade-slot-label { min-width: 0; overflow-wrap: anywhere; }
+  }
+}
+@media (max-width: 500px) {
+  .homepage { padding-top: 16px; }
+  .battle-preview { width: 85%; }
+  .arcade-wallet { right: 0; top: 0; gap: 10px; padding: 10px 12px; }
+  .arcade-wallet .arcade-coin { width: 32px; height: 32px; }
+  .arcade-eyebrow { font-size: 7px; letter-spacing: 1px; }
+  .arcade-balance { font-size: 17px; }
+}
+/* a phone lying sideways: no room kept above the page for the pocket, its spaces small (owner) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .homepage { padding-top: 16px; }
+  /* the battle stands no higher than 95% of the screen, so it is seen whole (owner) */
+  .battle-preview { max-width: calc(95svh * 16 / 9); }
+  .arcade-wallet { right: 0; top: 0; gap: 8px; padding: 6px 10px; }
+  .arcade-wallet > div { gap: 2px; }
+  .arcade-wallet .arcade-coin { width: 32px; height: 32px; }
+  .arcade-balance { font-size: 17px; line-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-cabinet, .arcade-slot { transition: none; }
+}

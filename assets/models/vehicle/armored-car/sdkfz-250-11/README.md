@@ -1,0 +1,3 @@
+# Sd.Kfz. 250/11
+
+[model.glb](model.glb) je nemački laki polugusenični transporter Sd.Kfz. 250/11 sa protivtenkovskom puškom-topom 2,8 cm sPzB 41 i mitraljezom MG 34. Autor [dlake](https://sketchfab.com/HumanGrunt), [izvorna stranica](https://sketchfab.com/3d-models/sdkfz-25011-with-spzb-41-bec5d2fb59944abd8a5f1bca206f3c21) (CC BY 4.0). Sd.Kfz. 250 je u Jugoslaviji potvrđen (250/9 divizije Nordland kod Topolovca 1943), a sama varijanta 250/11 nije. Napred je −x. Visina u igri je do vrha antene; razmera je srednja po pravih 4,56 × 1,95 m ([Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._250)). U katalogu je zasebna stavka iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima.

@@ -1,0 +1,101 @@
+{
+  "purpose": "Research references, not game assets",
+  "texts": [
+    {
+      "file": "sh-wikipedia-partizanska-zeljeznica.wiki",
+      "url": "https://sh.wikipedia.org/w/index.php?title=Partizanska_%C5%BEeljeznica&action=raw",
+      "page": "https://sh.wikipedia.org/wiki/Partizanska_%C5%BEeljeznica",
+      "rights": "CC BY-SA 4.0 (Wikipedia)",
+      "description": "Partizanska željeznica, wikitext of the article",
+      "retrieved": "2026-12-01",
+      "sha256": "2049a0a15e602d94f8a51e849e311e0be95833e0db076cb5fbd5e42f9297a725",
+      "bytes": 8050
+    }
+  ],
+  "images": [
+    {
+      "file": "vagoni-vrhovnog-staba-ostrelj-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vagoni_Vrhovnog_%C5%A1taba_sa_oznakom_%C5%BDNOV,_na_stanici_O%C5%A1trelj,_jesen_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Vagoni Vrhovnog štaba sa oznakom ŽNOV, na stanici Oštrelj, jesen 1942",
+      "date": "1942",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "f3409cf54e50494aea21c6753afb1cd80eff6cbc0a0d069164375f8626720dbe",
+      "bytes": 615999
+    },
+    {
+      "file": "vagon-i-sipad-platforma-drvar-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kazali%C5%A1te_narodnog_oslobo%C4%91enja_kod_Drvara_1942.jpg",
+      "credit": "Žorž Skrigin",
+      "rights": "Public domain",
+      "description": "Kazalište narodnog oslobođenja kod Drvara 1942",
+      "date": "1942",
+      "retrieved": "2026-12-01",
+      "note": "960 px thumbnail",
+      "sha256": "7cd89d466c92e2b3c94221552604c3ee6d2027effde0313b0a37f009686d96dc",
+      "bytes": 211204
+    },
+    {
+      "file": "prva-partizanska-lokomotiva-drvar-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Prva_partizanska_lokomotiva_snimljena_u_Drvaru_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Prva partizanska lokomotiva snimljena u Drvaru 1942",
+      "date": "1942",
+      "retrieved": "2026-12-01",
+      "note": "500 px thumbnail; the original refused this client",
+      "sha256": "40457bb4be04b709d6583a7b89f7e4e6d7e1fb277bf48d43f0dd65b6093d10f0",
+      "bytes": 136531
+    },
+    {
+      "file": "partizani-idu-na-front-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Partizani_idu_na_front_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Partizani idu na front 1942",
+      "date": "1942",
+      "retrieved": "2026-12-01",
+      "note": "500 px thumbnail; the original refused this client",
+      "sha256": "bce54d28c5bc02b4a03f65440b368164a3a63c9666dd0caeeb62d0755b79ada8",
+      "bytes": 82891
+    },
+    {
+      "file": "ukrcavanje-mliniste-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ukrcavanje_2._proleterske_brigade_u_Mlini%C5%A1tu_na_putu_za_Drvar,_14._oktobra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Ukrcavanje 2. proleterske brigade u Mliništu na putu za Drvar, 14. oktobra 1942",
+      "date": "1942-10-14",
+      "retrieved": "2026-12-01",
+      "note": "960 px thumbnail",
+      "sha256": "d52040497343f9f662e7853d79a689717f767909a5c2263e331d34b127f07524",
+      "bytes": 268891
+    },
+    {
+      "file": "proleterka-ostrelj-2022.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:O%C5%A1trelj_%E2%80%93_Proleterka_03.jpg",
+      "credit": "Julian Nyča",
+      "rights": "CC BY-SA 3.0",
+      "description": "Oštrelj – Proleterka 03, Titov voz pod nadstrešnicom",
+      "date": "2022-05-05",
+      "retrieved": "2026-12-01",
+      "note": "960 px thumbnail",
+      "sha256": "639544e5b9c5f0e6013d4734668ee560462fb7a82801b273ae2aaf79ff240d7c",
+      "bytes": 243830
+    },
+    {
+      "file": "steinbeisbahn-12-ostrelj-2002.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Steinbeisbahn_12_Ostrelj.jpg",
+      "credit": "Brian Eager",
+      "rights": "CC BY 2.0",
+      "description": "Steinbeisbahn 12, Oštrelj",
+      "date": "2002-04-02",
+      "retrieved": "2026-12-01",
+      "note": "960 px thumbnail",
+      "sha256": "522607ba323b790633e466ebb5ddc82872035449b3c04560d509f7bb1e8ce6a9",
+      "bytes": 231232
+    }
+  ]
+}

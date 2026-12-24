@@ -1,0 +1,3 @@
+# Semovente M42
+
+[model.glb](model.glb) je italijanska samohotka Semovente M42 da 75/34, STL za štampu u razmeri 1:56 (`Wargame3D Semovente M42M da 75-34`: `Hull`, `Barrel`, `Left track`, `Right track`). Nemci su je posle kapitulacije Italije 1943. preuzeli kao *Sturmgeschütz M42 mit 75/34 851(i)* i vodili u Italiji i na Balkanu ([Wikipedia](https://en.wikipedia.org/wiki/Semovente_da_75/34), [warhistory](https://warhistory.org/2018/03/17/the-semovente-in-german-hands/)). Trup je u peščanoj osnovi, preko koje su Nemci nanosili maskirne šare ([Tamiya](https://www.tamiya.com/products/37029_painting/index.html)); šare nisu nacrtane. Napred je +z. U [bazenu vozila](../../../../data/ww2Vehicles.json) puca granatom 7,5 cm.

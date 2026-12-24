@@ -1,0 +1,3 @@
+# BR 52
+
+[model.glb](model.glb) je vlasnikov `br52_for_cities_skylines.glb`: nemačka ratna lokomotiva klase 52 (Kriegslok), dimnjakom ka −x. Posle rata su je imale i Jugoslovenske železnice kao seriju 33. Tender je zaseban model, [Tender BR 52](../br52-tender/README.md). U katalogu: Vozovi; u rezervi: u [Ratweeku](../../../../../scenes/ratweek/route.js) ju je zamenila lakša [BR 50](../br50/README.md) (vlasnik). Crna je po vlasnikovom zahtevu. Autor [accessviolation](https://sketchfab.com/accessviolation), [izvorna stranica](https://sketchfab.com/3d-models/br52-for-cities-skylines-68203c8136ae4841b788254b56ad1699).

@@ -1,0 +1,3 @@
+# Rešetkasti most
+
+[model.glb](model.glb) je jednokolosečni železnički most sa jednim čeličnim rešetkastim rasponom. Izvor: „GRANAT – Kamp-Eisenbahnbrücke Stiefern 2006”, autor MWintersberger, [Sketchfab](https://sketchfab.com/3d-models/granat-kamp-eisenbahnbrucke-stiefern-2006-ab1253541ca8456dbe16dd2b5d1b533a), CC BY 4.0: most Kampske pruge kod Štiferna u Austriji, kakav je bio 2006. Razmak šina je kao kod [pruge Ratweeka](../track-sparse/README.md), a rešetka je obojena zelenom bojom čelika [mosta Ratweeka](../bridge/README.md). U katalogu je, u igrama još nije; da li odgovara izgledu mostova iz 1944, nije provereno.

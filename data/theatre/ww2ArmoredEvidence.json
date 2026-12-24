@@ -1,0 +1,329 @@
+{
+  "source": {
+    "author": "Bojan B. Dimitrijević",
+    "title": "Oklopne jedinice Jugoslovenske narodne armije 1945–1992.",
+    "year": 2024,
+    "url": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf"
+  },
+  "scope": "Oklop na jugoslovenskom ratištu 1941–1945. Popis plena iz 1945. služi za identifikaciju modela i varijanti, uz ograničenja izvora.",
+  "wartimeEvidence": [
+    {
+      "name": "Kraljevo",
+      "event": "Zajednički napad 31. oktobra 1941. sa zaplenjenim tenkovima. Autor naglašava ulogu vojno-četničkih snaga, bez raspodele pojedinačnih modela.",
+      "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=13"
+    },
+    {
+      "name": "Zaplenjena italijanska vozila",
+      "event": "Posle kapitulacije Italije 1943. formirane su jedinice iz lokalno zaplenjene tehnike u Sloveniji i Hrvatskoj. Knjiga pominje Glavni štab Hrvatske, Glavni štab Slovenije odnosno 7. korpus, 4. operativnu zonu NOV Hrvatske, četu Lazo Marin i vod 6. slavonskog korpusa.",
+      "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=14"
+    },
+    {
+      "name": "Prva tenkovska brigada",
+      "event": "Formirana 16. jula 1944. u Gravini. Borila se u sastavu snaga Četvrte armije do maja 1945.",
+      "vehicles": [
+        "M3 Stuart",
+        "AEC"
+      ],
+      "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=470"
+    },
+    {
+      "name": "Druga tenkovska brigada",
+      "event": "Formirana 6. oktobra 1944. u SSSR-u. Prebačena u Jugoslaviju u proleće 1945. Učestvovala u proboju Sremskog fronta i borbama do Zagreba.",
+      "personnel": 872,
+      "equipment": {
+        "T-34": 65,
+        "oklopni automobili neodređenog tipa": 3,
+        "kamioni": 30,
+        "motocikli": 12
+      },
+      "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=15"
+    },
+    {
+      "name": "Prva tenkovska brigada",
+      "event": "U borbama za Trst 1–2. maja 1945. učestvuju delovi 2. i potom 4. bataljona. Delovi 3. bataljona su 14–15. maja u rejonu Celovca i Beljaka s Motorizovanim odredom Četvrte armije.",
+      "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=16"
+    }
+  ],
+  "captured1945": {
+    "note": "Prilog 1. Nazivi su prilagođeni pretrazi, a catalogName upućuje na postojeći zapis tipa, ne nužno na istu podvarijantu. Datum i mesto borbene upotrebe zahtevaju nezavisan dokaz.",
+    "uncertainIdentifications": [
+      {
+        "name": "Ford-Chignet",
+        "note": "Izvor ne identifikuje tenk pod ovom oznakom.",
+        "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455"
+      },
+      {
+        "name": "Daimler Dingo / Lancia Lince",
+        "note": "Izvor ne razrešava da li je korišćena britanska ili italijanska izvedba.",
+        "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456"
+      }
+    ],
+    "categories": {
+      "Tenkovi i tankete": [
+        {
+          "name": "Carro Veloce L3/33 i L3/35",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "L3 (CV.33/35)"
+        },
+        {
+          "name": "Carro Armato L6/40",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "L6/40"
+        },
+        {
+          "name": "Carro Armato M13/40 i M13/41",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "M13/40"
+        },
+        {
+          "name": "Carro Armato M15/42",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "M15/42"
+        },
+        {
+          "name": "Carro Veloce L3 sa bacačem plamena",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "L3 (CV.33/35)"
+        },
+        {
+          "name": "LT vz. 35 / Panzer 35(t)",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer 35(t)"
+        },
+        {
+          "name": "LT vz. 38 / Panzer 38(t)",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer 38(t)"
+        },
+        {
+          "name": "Ursus TK-3",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Tanketa TK3"
+        },
+        {
+          "name": "Renault FT",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Renault FT"
+        },
+        {
+          "name": "Renault R35",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Renault R35"
+        },
+        {
+          "name": "Hotchkiss H35",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Hotchkiss H35"
+        },
+        {
+          "name": "Hotchkiss H39",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Hotchkiss H39"
+        },
+        {
+          "name": "Somua S35 i prerada s kupolom AEC",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Somua S35"
+        },
+        {
+          "name": "Panzer I Munitionsschlepper",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer I"
+        },
+        {
+          "name": "Panzer I Ausf. F / VK 18.01",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer I"
+        },
+        {
+          "name": "Panzer II Ausf. D i F",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer II"
+        },
+        {
+          "name": "Panzer II sa generatorom na drvo",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer II"
+        },
+        {
+          "name": "Panzer III",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer III"
+        },
+        {
+          "name": "Panzer IV Ausf. F1, G i H",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Panzer IV"
+        },
+        {
+          "name": "T-34 s topom 76 mm",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "T-34-76"
+        }
+      ],
+      "Samohodna oruđa i naoružani poluguseničari": [
+        {
+          "name": "Semovente M42 da 75/18",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Semovente 75/18"
+        },
+        {
+          "name": "Semovente L40 da 47/32",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Semovente L40 da 47/32"
+        },
+        {
+          "name": "StuG III Ausf. F/8 i G",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "StuG III"
+        },
+        {
+          "name": "StuG IV",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "StuG IV"
+        },
+        {
+          "name": "Jagdpanzer 38(t) Hetzer",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Jagdpanzer 38(t)"
+        },
+        {
+          "name": "Sd.Kfz. 250 s PaK 75 mm",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Sd.Kfz. 250"
+        },
+        {
+          "name": "Sd.Kfz. 250 n.A.",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Sd.Kfz. 250"
+        },
+        {
+          "name": "Sd.Kfz. 251/22",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Sd.Kfz. 251"
+        },
+        {
+          "name": "Sd.Kfz. 251/17",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455",
+          "catalogName": "Sd.Kfz. 251"
+        },
+        {
+          "name": "Sd.Kfz. sa oznakom MB 120",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456"
+        },
+        {
+          "name": "Sd.Kfz. 10/5 sa četvorocevnim Flakom 38",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 10"
+        }
+      ],
+      "Oklopni automobili i kamioni": [
+        {
+          "name": "Autoblinda AB 40/41/43",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "AB 41"
+        },
+        {
+          "name": "Fiat AS 37",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Fiat-SPA S37"
+        },
+        {
+          "name": "Fiat 626W",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Fiat 626W, oklopni kamion"
+        },
+        {
+          "name": "Fiat 665",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Fiat 665, oklopni kamion"
+        },
+        {
+          "name": "Lancia IZM",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Lancia IZM"
+        },
+        {
+          "name": "Panhard AMD 178",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Panhard 178 (P 204(f))"
+        },
+        {
+          "name": "Sd.Kfz. 221",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 221"
+        },
+        {
+          "name": "Sd.Kfz. 222",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 222"
+        },
+        {
+          "name": "Sd.Kfz. 223",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 223"
+        },
+        {
+          "name": "Sd.Kfz. 231",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456"
+        },
+        {
+          "name": "Sd.Kfz. 232",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 232, osmotočkaš"
+        },
+        {
+          "name": "Austro-Daimler ADGZ",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Steyr ADGZ"
+        }
+      ],
+      "Poluguseničari": [
+        {
+          "name": "Sd.Kfz. 9",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 9"
+        },
+        {
+          "name": "Sd.Kfz. 10",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 10"
+        },
+        {
+          "name": "Sd.Kfz. 250",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 250"
+        },
+        {
+          "name": "Sd.Kfz. 251",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Sd.Kfz. 251"
+        }
+      ],
+      "Tegljači": [
+        {
+          "name": "Renault UE / AMX UE",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Renault UE / AMX UE"
+        },
+        {
+          "name": "Steyr RSO",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Steyr RSO"
+        }
+      ],
+      "Oklopna železnička vozila": [
+        {
+          "name": "Steyr K-2670",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Steyr K-2670"
+        },
+        {
+          "name": "Ansaldo-Fossati Littorine blindate ALn56",
+          "source": "https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456",
+          "catalogName": "Ansaldo-Fossati Littorine blindate ALn56"
+        }
+      ]
+    }
+  }
+}

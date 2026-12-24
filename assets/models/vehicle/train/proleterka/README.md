@@ -1,0 +1,3 @@
+# Proleterka
+
+[model.glb](model.glb) je uskotračna parna lokomotiva sa bočnim rezervoarima i dva pogonska sklopa (Mallet), kakva je Proleterka (ŽNOV 12, Steinbeisbahn 12) sačuvana na Oštrelju. Napravljena je u Blenderu po [fotografijama](../../../../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore) i [snimku sa Commons-a](https://commons.wikimedia.org/wiki/File:O%C5%A1trelj_%E2%80%93_Proleterka_03.jpg). Boje su muzejske (vlasnik); boje i natpisi iz 1942. nisu poznati. Zvezdu na vratima dimne komore dodaje [Train](../../../../../core3d/actor/derived/Train.js). U katalogu: Vozovi; u igri: Oštrelj.

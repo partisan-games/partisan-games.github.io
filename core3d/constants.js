@@ -2,11 +2,8 @@ import * as THREE from 'three'
 
 const { Vector3 } = THREE
 
-export const CIRCLE = 2 * Math.PI
-
-export const DEGREE = Math.PI / 180
-
-export const RIGHT_ANGLE = Math.PI * .5
+/** The two ends of the gradient skies: blue overhead, white at the horizon. */
+export const skyColors = { top: 0x0077ff, horizon: 0xffffff }
 
 export const dir = {
   upForward: new Vector3(0, 1, -1),
@@ -17,35 +14,4 @@ export const dir = {
   right: new Vector3(1, 0, 0),
   up: new Vector3(0, 1, 0),
   down: new Vector3(0, -1, 0),
-}
-
-export const jumpStyles = {
-  ANIM_JUMP: 'ANIM_JUMP',
-  FLY_JUMP: 'FLY_JUMP',
-  FLY: 'FLY',
-}
-
-export const attackStyles = {
-  ONCE: 'ONCE',
-  LOOP: 'LOOP',
-}
-
-export const reactions = {
-  BOUNCE: 'BOUNCE',
-  TURN_SMOOTH: 'TURN_SMOOTH',
-  STEP_OFF: 'STEP_OFF',
-  STOP: 'STOP',
-}
-
-/**
- * pursue target: idle, patrol, wander
- * doesn't pursue: flee i follow
- */
-export const baseStates = {
-  idle: 'idle',
-  patrol: 'patrol',
-  wander: 'wander',
-  flee: 'flee',
-  follow: 'follow',
-  defend: 'defend',
 }

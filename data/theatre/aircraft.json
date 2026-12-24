@@ -1,0 +1,728 @@
+{
+  "notes": ["Za Aprilski rat izvor navodi raspored snaga, pa tip nije potvrđen za svaku borbu.", "Vojske su Kraljevsko vazduhoplovstvo, Luftwaffe, Regia Aeronautica, mađarsko, bugarsko, vazduhoplovstvo NDH, partizansko sa 351. i 352. eskadrilom RAF-a, Balkansko vazduhoplovstvo RAF-a (BAF), 15. vazduhoplovna armija SAD i sovjetski odred. Avion bez mesta i vremena kod Kraljevine je iz Aprilskog rata, a kod NDH iz borbi protiv partizana u Hrvatskoj i Bosni, 1941–1945.", "Spitfire Mk IV nije bio serijski lovac: tu oznaku je nosio jedini prototip sa motorom Griffon, DP845, koji je prvi put poleteo 27. 11. 1941. Oznaka je zatim promenjena u Mk XX, da se ne meša sa izviđačkim PR Mk IV, a u aprilu 1942. u Mk XII ([Vikipedija](https://en.wikipedia.org/wiki/Supermarine_Spitfire_(Griffon-powered_variants)), [Secret Projects](https://www.secretprojects.co.uk/threads/clarification-wanted-regarding-spitfire-marks-iv-12-xx-23.32790/)). Izvori se slažu oko DP845 i Mk XII, a razilaze oko toga da li je Mk XX bio DP845 ili drugi prototip DP851. Nenaoružani PR Mk IV leteo je na Mediteranu, ali nad Jugoslavijom nije potvrđen.", "**Neutvrđeno:** 12 sovjetskih Jakova uz Balkansko vazduhoplovstvo od juna 1944, kao i nemački Hs 129 i Do 217 i američki P-47 nad Jugoslavijom; svi su na Balkanu služili, ali ih nijedan pročitan izvor ne vezuje za ovo ratište. Izvori se razlikuju o broju IK-3 i Hurricana u Aprilskom ratu."],
+  "records": [
+    {
+      "name": "Douglas A-20 Havoc",
+      "country": "SAD",
+      "armies": ["Sovjeti"],
+      "whereWhen": "244. bombarderska divizija 17. vazdušne armije, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front))",
+      "sources": "[244. divizija](https://ru.wikipedia.org/wiki/244-я_бомбардировочная_авиационная_дивизия)",
+      "models": ["3d/douglas-a-20g-havoc"],
+      "statistics": ["a-20"]
+    },
+    {
+      "name": "Avia BH-33",
+      "country": "Čehoslovačka",
+      "armies": ["Kraljevina", "NDH"],
+      "variants": "E",
+      "whereWhen": "Aprilski rat; NDH protiv partizana",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Boeing B-17 Flying Fortress",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "variants": "G",
+      "whereWhen": "Leskovac 1944; oboreni nad Srbijom; neispravni kod Sombora",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Vazduhoplovstvo u strategiji NOR, str. 250–253](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/boeing-b-17-flying-fortress"],
+      "statistics": ["b-17"]
+    },
+    {
+      "name": "Consolidated B-24 Liberator",
+      "country": "SAD",
+      "armies": ["Amerikanci", "Britanci"],
+      "whereWhen": "Oboreni nad Srbijom 1944; britanski kod Zadra; američki na Visu 1944",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Vis](https://znaci.org/fotografija.php?br=12066), [Vazduhoplovstvo u NOR, str. 213](https://znaci.org/00003/719.pdf)",
+      "models": ["3d/consolidated-b-24-liberator"],
+      "statistics": ["b-24"]
+    },
+    {
+      "name": "North American B-25 Mitchell",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "whereWhen": "Aerodrom u Srbiji, januar 1945",
+      "sources": "[foto](https://znaci.org/fotografija.php?br=5446)",
+      "models": ["3d/north-american-b-25-mitchell"],
+      "statistics": ["b-25"]
+    },
+    {
+      "name": "Messerschmitt Bf 109",
+      "modelLabels": {"messerschmitt-bf-109-lowpoly-2":"Messerschmitt Bf 109 (lowpoly)","messerschmitt-bf-109-e-3":"Messerschmitt Bf 109 E-3"},
+      "country": "Nemačka",
+      "armies": ["Kraljevina", "Nemci", "NDH", "Bugari", "partizani"],
+      "variants": "E, G, K",
+      "whereWhen": "Aprilski rat; NDH 1944–1945; Bugari u Makedoniji 1944; Iz Tirane i Valone protiv 1. eskadrile NOVJ, 1944; dva Bf 109 G-10 Hrvatske zračne legije preleću Sovjetima, 20. 9. 1944; G-10 nad Viroviticom 1. 2. 1945 i nad dravskim mostobranom u martu, obara Il-2 kod Drava Sabolča 14. 3; ratni plen u partizanskoj mostarskoj eskadrili, dva uništena 9. 5. 1945; desetak u NDH krajem 1944, 10 u aprilu 1945; Bugari oko 143 u ratu; E u Aprilskom ratu, G i K kod NDH od 1944",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/), [Pejčić](https://znaci.org/00001/115_6.pdf), [Pejčić, str. 46](https://znaci.org/00001/115_3.pdf), [Pejčić 42. VD, str. 88](https://znaci.org/00001/238_6.pdf), [Pejčić 42. VD, str. 97, 105](https://znaci.org/00001/238_7.pdf), [Pejčić 42. VD, str. 158, 161](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u strategiji NOR, str. 93, 96](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/messerschmitt-bf-109", "3d/messerschmitt-bf-109-lowpoly-2", "3d/messerschmitt-bf-109-e-3"],
+      "defaultModel": "3d/messerschmitt-bf-109",
+      "statistics": ["bf-109", "bf-109-e3", "bf-109-k4"]
+    },
+    {
+      "name": "Messerschmitt Bf 110",
+      "country": "Nemačka",
+      "armies": ["Nemci", "NDH"],
+      "variants": "C, G-2",
+      "whereWhen": "C u Aprilskom ratu, G-2 kod NDH",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/messerschmitt-bf-110"],
+      "statistics": ["bf-110"]
+    },
+    {
+      "name": "Bristol Blenheim",
+      "country": "Britanija",
+      "armies": ["Kraljevina", "NDH", "Britanci"],
+      "variants": "I, IV",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 91](https://znaci.org/00003/741.pdf), [Blenheim](https://en.wikipedia.org/wiki/Bristol_Blenheim), [RAF 1939–1945, gl. X](https://ibiblio.org/hyperwar/UN/UK/UK-RAF-I/UK-RAF-I-10.html), [84. eskadrila](https://www.historyofwar.org/air/units/RAF/84_wwII.html)",
+      "whereWhen": "Sedam u NDH; I u Aprilskom ratu, a licencna proizvodnja IV počela je pred njega; britanski IV iz Grčke nad Bitoljem, 10. i 13. 4. 1941",
+      "models": ["3d/bristol-blenheim-iv"],
+      "statistics": ["blenheim-iv"]
+    },
+    {
+      "name": "Fiat BR.20 Cicogna",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH"],
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 87](https://znaci.org/00003/741.pdf)",
+      "whereWhen": "28 u 39. puku u Tirani, 1941"
+    },
+    {
+      "name": "Breguet 19",
+      "country": "Francuska, licenca u Kraljevu",
+      "armies": ["Kraljevina", "NDH", "partizani"],
+      "whereWhen": "Prebeg Čajavca partizanima, Kozara 1942; Kraljevina: oko 100 Breguet XIX i XXV u armijskom vazduhoplovstvu; Čajavčev ima jedan mitraljez na okretnici, prvi borbeni let 4. 6. 1942 nad Banjom Lukom; NDH: 13. jato iz Banje Luke, tri u Dubici od 19. 6. 1942 protiv Kozare; Čajavčev nosi crvene petokrake na krilima i repu; treći Breguet 19 popravljan u Ljubiji 1942; u 5. korpusu do kraja rata",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Kozara](/scenes/franjo-kluz/README.md#kozara-majjul-1942), [Lazarević, str. 17](https://znaci.org/00001/239_1.pdf), [Lazarević, str. 42–44](https://znaci.org/00001/239_2.pdf), [Leković, str. 36–41, 55](https://znaci.org/00001/295.pdf), [Vazduhoplovstvo u NOR, str. 12–16, 232](https://znaci.org/00003/719.pdf)",
+      "models": ["3d/breguet-14"],
+      "statistics": ["breguet"]
+    },
+    {
+      "name": "Bücker Bü 131 Jungmann",
+      "country": "Nemačka",
+      "armies": ["NDH", "partizani"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Pejčić, str. 44–45](https://znaci.org/00001/115_3.pdf), [Vazduhoplovstvo u NOR, str. 19–20, 231](https://znaci.org/00003/719.pdf)",
+      "whereWhen": "Prebeg Klokočovnika partizanima, 9. 10. 1943; sleteo kod 13. proleterske brigade 9. 10. 1943; u 5. korpusu probno bombarduje minama 80 mm, 17. 10. 1944"
+    },
+    {
+      "name": "Bücker Bü 133 Jungmeister",
+      "country": "Nemačka",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 92](https://znaci.org/00003/741.pdf)",
+      "whereWhen": "Obuka i veza NDH"
+    },
+    {
+      "name": "Douglas C-47 Skytrain",
+      "country": "SAD",
+      "armies": ["Amerikanci", "Britanci", "Sovjeti"],
+      "variants": "Dakota III",
+      "whereWhen": "Halijard: Pranjani i Boljanić 1944; sovjetski odred uz BAF od juna 1944; BAF: tri eskadrile (RAF i USAAF) od juna 1944; šest Dakota evakuiše oko 200 ranjenika, 23. 8. 1944; noćna sletanja na Medeno polje kod Bosanskog Petrovca 1944, 5–12 po noći i preko 2000 ranjenika za Bari; 36 sa 50 lovaca u pratnji evakuiše 1059 ranjenika iz Gornje Brezne, 22. 8. 1944",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Pejčić, str. 270](https://znaci.org/00001/115_10.pdf), [Vazduhoplovstvo u NOR, str. 72](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 447](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/douglas-c-47-skytrain"],
+      "statistics": ["c-47"]
+    },
+    {
+      "name": "Macchi C.200 Saetta",
+      "country": "Italija",
+      "armies": ["Italijani"],
+      "whereWhen": "Aprilski rat; 72 u Tirani, 1941",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Vazduhoplovstvo u strategiji NOR, str. 87](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/macchi-c-200-saetta"],
+      "statistics": ["c-200"]
+    },
+    {
+      "name": "Macchi C.202 Folgore",
+      "whereWhen": "Zapadno od Zagreba, mart 1944. NDH. Tokom 1944. i u Borovu i na Borongaju.",
+      "country": "Italija",
+      "armies": ["NDH"],
+      "sources": "[Macchi C.202](https://en.wikipedia.org/wiki/Macchi_C.202_Folgore), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/macchi-c-202-folgore"],
+      "statistics": ["c-202"]
+    },
+    {
+      "name": "Macchi C.205 Veltro",
+      "whereWhen": "Kod Bjelovara, 30. jun 1944. Lovci NDH u presretanju savezničkih bombardera.",
+      "country": "Italija",
+      "armies": ["NDH"],
+      "sources": "[Macchi C.205](https://en.wikipedia.org/wiki/Macchi_C.205_Veltro), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/macchi-c-205-veltro"],
+      "statistics": ["c-205"]
+    },
+    {
+      "name": "Caproni Ca.135",
+      "country": "Italija",
+      "armies": ["Mađari"],
+      "variants": "bis",
+      "whereWhen": "Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "Caproni Ca.311",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH", "partizani"],
+      "variants": "M",
+      "whereWhen": "Prebeg iz Rajlovca partizanima, septembar 1944; NDH: bombarduje partizansko letelište Lušci Palanka, 24. 6. 1942; NDH na zagrebačkim aerodromima, april 1945; Ca.313 u partizanskoj mostarskoj eskadrili, maj 1945; tri zaplenjena u Zalužanima 21. 9. 1944, bombe od 12 i 50 kg i zapaljive od 2 kg; italijanske izviđačke grupe u Mostaru 1941–1942; deset isporučeno NDH 1942; M kod NDH",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Pejčić, str. 45–46](https://znaci.org/00001/115_3.pdf), [Leković, str. 59](https://znaci.org/00001/295.pdf), [Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf), [Pejčić 42. VD, str. 158](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u NOR, str. 231, 236](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 87–91](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "CANT Z.1007 Alcione",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH"],
+      "variants": "bis",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Pejčić, str. 270–271](https://znaci.org/00001/115_10.pdf)",
+      "whereWhen": "Eskadrila italijanskog vazduhoplovstva u BAF, Lece 1944"
+    },
+    {
+      "name": "Fiat CR.42 Falco",
+      "country": "Italija",
+      "armies": ["Italijani", "Mađari", "NDH"],
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 89](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/fiat-cr-42-falco"],
+      "statistics": ["fiat-cr42"],
+      "whereWhen": "Italijanska jurišna sekcija od 3, pa 8 aviona; 22 u Jugoslaviji na dan kapitulacije Italije"
+    },
+    {
+      "name": "DFS 230",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Jedrilica, desant na Drvar, 25. 5. 1944; vuku ih Ju 87 iz Cerklja i Alibunara, mart 1944",
+      "sources": "[BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html), [Vazduhoplovstvo u strategiji NOR, str. 82](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/dfs-230"],
+      "statistics": ["dfs-230"]
+    },
+    {
+      "name": "Dornier Do J Wal",
+      "country": "Nemačka",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Hidroavion, Aprilski rat",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Dornier Do 17",
+      "country": "Nemačka, licenca u Kraljevu",
+      "armies": ["Kraljevina", "Nemci", "NDH", "partizani", "Bugari"],
+      "variants": "K, Z, P",
+      "whereWhen": "Bombardovanje Beograda, 6. 4. 1941; prebegli Do 17 NDH kod partizana u Glamoču, uništen 27. 11. 1943; NDH: bombarderska eskadrila sa 5–10 aviona; nad Viroviticom 1. 2. 1945; NDH Do 17 E-1 na zagrebačkim aerodromima, april 1945; ratni plen u partizanskoj mostarskoj eskadrili, maj 1945; izviđači u Zemunu 1941 i na Kozari 1942; 16 legionarskih NDH vraćeno krajem 1942; bugarska eskadrila u Kraljevu, decembar 1943; K kod Kraljevine, Z i P kod Nemaca",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html), [ASN](https://aviation-safety.net/wikibase/177027), [foto](https://znaci.org/odrednica.php?slug=partizanska-avijacija), [Lazarević, str. 37](https://znaci.org/00001/239_1.pdf), [Lazarević, str. 55–57](https://znaci.org/00001/239_2.pdf), [Pejčić 42. VD, str. 89](https://znaci.org/00001/238_6.pdf), [Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf), [Pejčić 42. VD, str. 158](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u strategiji NOR, str. 79–80, 91–92, 95](https://znaci.org/00003/741.pdf)",
+        "models": ["3d/dornier-do-17"],
+      "statistics": ["do-17"]
+    },
+    {
+      "name": "Dornier Do 22",
+      "country": "Nemačka",
+      "armies": ["Kraljevina"],
+      "variants": "K",
+      "whereWhen": "Hidroavion; osam je odletelo u Egipat",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Fieseler Fi 156 Storch",
+      "country": "Nemačka",
+      "armies": ["Kraljevina", "Nemci", "NDH", "partizani"],
+      "whereWhen": "Izviđač i veza SS divizije Prinz Eugen, Hercegovina 1943–1944; Glavni štab Hrvatske, 1943; partizanska „Roda” zaplenjena na Grobničkom polju 9. 1943, noću bombarduje Gospić bombama od 2,5 kg; eskadrila za vezu Vrhovnog štaba, Vis 1944",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0278](https://bandenkampf.blogspot.com/2017/10/bk0278.html), [BK 0279](https://bandenkampf.blogspot.com/2017/10/bk0279.html), [Pejčić, str. 44](https://znaci.org/00001/115_3.pdf), [Vazduhoplovstvo u NOR, str. 18–21, 244](https://znaci.org/00003/719.pdf)",
+      "models": ["3d/fieseler-fi-156-storch"],
+      "statistics": ["storch"]
+    },
+    {
+      "name": "Fieseler Fi 167",
+      "country": "Nemačka",
+      "armies": ["NDH", "partizani"],
+      "whereWhen": "Torpedni bombarder; verovatno „fizeler 168” eskadrile za vezu Vrhovnog štaba, Vis 1944; izgoreo u Šatoru; deset torpednih aviona NDH 1944",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u NOR, str. 244–245](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 93](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "Fizir FP-2",
+      "country": "Jugoslavija",
+      "armies": ["NDH", "partizani"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Lazarević, str. 104–105](https://znaci.org/00001/239_4.pdf), [Pejčić, str. 46](https://znaci.org/00001/115_3.pdf), [Pejčić 42. VD, str. 158, 161](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u NOR, str. 232](https://znaci.org/00003/719.pdf)",
+      "whereWhen": "Prebeg iz NDH; eskadrila za vezu Vrhovnog štaba, Vis 1944; verovatno i u partizanskoj mostarskoj eskadrili, oštećen 9. 5. 1945; u 5. korpusu do kraja rata"
+    },
+    {
+      "name": "Hawker Fury II",
+      "whereWhen": "Kosančić i Režanovačka kosa, aprila 1941. Kraljevsko vazduhoplovstvo.",
+      "country": "Britanija",
+      "armies": ["Kraljevina", "NDH"],
+      "sources": "[Raspored, april 1941](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Yugoslav), [Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Focke-Wulf Fw 190 A-5",
+      "modelLabels": {"focke-wulf-fw-190-wurger":"Focke-Wulf Fw 190 „Würger”","focke-wulf-fw-190-a-4":"Focke-Wulf Fw 190 A-4"},
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Napadaju savezničke transporte pod zaštitom 1. eskadrile NOVJ, 26. 3. 1945; varijanta nije navedena; grupe od 2–4 nad dravskim mostobranom, Donji Miholjac i Vukovar, mart 1945; sa Bf 109 protiv 1. eskadrile NOVJ kod Šibenika i Drniša, 24. 9. 1944; napadi u Banatu i kod Sunje i Kostajnice 7. 10. 1944",
+      "sources": "[Pejčić](https://znaci.org/00001/115_9.pdf), [Pejčić 42. VD, str. 107](https://znaci.org/00001/238_7.pdf), [Pejčić 42. VD, str. 139](https://znaci.org/00001/238_8.pdf), [Pejčić 42. VD, str. 247](https://znaci.org/00001/238_12.pdf), [Vazduhoplovstvo u NOR, str. 189–190](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 84](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/focke-wulf-fw-190", "3d/focke-wulf-fw-190-wurger", "3d/focke-wulf-fw-190-a-4"],
+      "defaultModel": "3d/focke-wulf-fw-190",
+      "statistics": ["fw-190"]
+    },
+    {
+      "name": "Fiat G.50 Freccia",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH", "partizani"],
+      "whereWhen": "Iz Albanije u Aprilskom ratu; NDH: lovačka eskadrila sa najviše 10; G.50bis prebegao partizanima 2. 9. 1944; NDH na zagrebačkim aerodromima, april 1945 (izveštaj Grupe vazduhoplovnih divizija)",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Lazarević, str. 37](https://znaci.org/00001/239_1.pdf), [Pejčić, str. 46](https://znaci.org/00001/115_3.pdf), [Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf), [Vazduhoplovstvo u strategiji NOR, str. 92](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/fiat-g-50-freccia"],
+      "statistics": ["g-50"]
+    },
+    {
+      "name": "Handley Page Halifax",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "Uništen na zemlji kod Grabovnice, 31. 12. 1944; 148. eskadrila BAF, snabdevanje iz Brindizija od juna 1944",
+      "sources": "[vazdušni rat](https://en.wikipedia.org/wiki/Air_warfare_in_Yugoslavia_(1941%E2%80%931945)), [Pejčić, str. 270–271](https://znaci.org/00001/115_10.pdf), [148. eskadrila](https://en.wikipedia.org/wiki/No._148_Squadron_RAF)",
+      "models": ["3d/handley-page-halifax"],
+      "statistics": ["halifax"]
+    },
+    {
+      "name": "Heinkel He 70 Blitz",
+      "country": "Nemačka",
+      "armies": ["Mađari"],
+      "whereWhen": "Izviđač, Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/heinkel-he-70-blitz"],
+      "statistics": ["he-70"]
+    },
+    {
+      "name": "Heinkel He 111",
+      "modelLabels": {"heinkel-he-111-b":"Heinkel He 111 B"},
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "H",
+      "whereWhen": "Aprilski rat, iz Austrije; Aerodrom Podgorica, 22. 5. 1943; bombarderska eskadrila u Zemunu, 28. 10. – 10. 12. 1941",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [BK 0252](https://bandenkampf.blogspot.com/2017/09/bk0252.html), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html), [Vazduhoplovstvo u strategiji NOR, str. 79](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/heinkel-he-111", "3d/heinkel-he-111-b"],
+      "defaultModel": "3d/heinkel-he-111",
+      "statistics": ["he-111"]
+    },
+    {
+      "name": "Focke-Wulf Fw 189 Uhu",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "A",
+      "whereWhen": "Zagreb, izviđanje protiv partizana; tri napadaju par Jak-1 113. puka kod Valpova, 21. 3. 1945",
+      "sources": "[ghostbombers.com](https://ghostbombers.com/miscellany/zbv1.html), [Vazduhoplovstvo u strategiji NOR, str. 276–279](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/focke-wulf-fw-189-uhu"],
+      "statistics": ["fw-189"]
+    },
+    {
+      "name": "Henschel Hs 123",
+      "modelLabels": {"henschel-hs-123":"Henschel Hs 123 (52+A13)"},
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "A",
+      "whereWhen": "Aprilski rat, iz Bugarske",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/henschel-hs-123"],
+      "statistics": ["hs-123"]
+    },
+    {
+      "name": "Henschel Hs 126",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Vukao jedrilice, desant na Drvar 1944; kod SS divizije Prinz Eugen, 1942–1943; Sa četiri bombe od 50 kg uništava partizanski Do 17 u Glamoču, 28. 11. 1943; nad Trnovom, 20. 3. 1945; izviđačka eskadrila u operaciji Weiss 1943",
+      "sources": "[Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [BK 0137](https://bandenkampf.blogspot.com/2016/02/bk0137.html), [Lazarević, str. 56](https://znaci.org/00001/239_2.pdf), [Pejčić](https://znaci.org/00001/115_9.pdf), [Vazduhoplovstvo u strategiji NOR, str. 80](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "Hawker Hurricane",
+      "country": "Britanija, licenca u Zemunu",
+      "armies": ["Kraljevina", "partizani", "Britanci"],
+      "variants": "I, IIC, IV RP",
+      "whereWhen": "Partizani sa Visa i iz Zemunika 1944–1945; 2. eskadrila NOVJ: 16 Mk IV sa raketama, od 14. 10. 1944; stigli sa četvorokrakim crvenim zvezdama, prepravljenim u petokrake; IV RP: 2 mitraljeza i 8 raketa po 27,2 kg; I u Aprilskom ratu; IIC i IV RP sa raketama kod 351. eskadrile, od 11. 9. 1944",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [351.](https://en.wikipedia.org/wiki/No._351_Squadron_RAF), [352.](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Pejčić, str. 328–329](https://znaci.org/00001/115_13.pdf), [Vazduhoplovstvo u NOR, str. 154, 157–158, 192](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 148, 212](https://znaci.org/00003/741.pdf)",
+      "statistics": ["hurricane"],
+      "models": ["3d/hawker-hurricane"]
+    },
+    {
+      "name": "Ikarus IK-2",
+      "whereWhen": "Bosanski Aleksandrovac, april 1941, Kraljevsko vazduhoplovstvo. Rajlovac, 1942, u službi NDH.",
+      "country": "Jugoslavija",
+      "armies": ["Kraljevina", "NDH"],
+      "sources": "[Raspored, april 1941](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Yugoslav), [IK Fighters, str. 13 PDF-a](https://www.gruppofalchi.com/files/Profile-Publications-Aircraft-242--Ik-Fighters.pdf#page=13), [Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Rogožarski IK-3",
+      "country": "Jugoslavija",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Odbrana Beograda 1941",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Ilyushin Il-2",
+      "modelLabels": {"ilyushin-il-2":"Ilyushin Il-2","ilyushin-il-2-sa-tockovima":"Ilyushin Il-2 (2)"},
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Sovjetske jurišne divizije od Beogradske operacije do maja 1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); partizanska jurišna divizija od januara 1945; 122 Il-2 i 3 dvoseda za obuku u 10. gardijskoj jurišnoj diviziji, 10. 11. 1944; 421, 422. i 423. puk 42. vazduhoplovne divizije na Drini, Dravi i Sremskom frontu, januar – maj 1945, 19 izgubljenih; uobičajen tovar 300 kg bombi (FAB, AO, PTAB) i 4 RS-82; od 2. 5. 1945. trobojka na repu i petokraka u plavom krugu umesto sovjetskih oznaka",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука), [Lazarević, str. 188, 204–205](https://znaci.org/00001/239_6.pdf), [Pejčić 42. VD, str. 289–290](https://znaci.org/00001/238_15.pdf), [Pejčić 42. VD, str. 72](https://znaci.org/00001/238_5.pdf), [Pejčić 42. VD, str. 214, 218](https://znaci.org/00001/238_11.pdf), [Pejčić 42. VD, str. 30](https://znaci.org/00001/238_2.pdf)",
+      "models": ["3d/ilyushin-il-2", "3d/ilyushin-il-2-sa-tockovima"],
+      "statistics": ["il2"]
+    },
+    {
+      "name": "Yakovlev Yak-1",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Vitrukova grupa, 1944–1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); 111. lovački puk, Kupusina kod Sombora, maj 1945; 103 u 236. lovačkoj diviziji, 10. 11. 1944; 119 u 236. lovačkoj diviziji, pratnja jurišnika 42. divizije na Dravi i u Sremu 1945",
+      "sources": "[foto](https://znaci.org/fotografija.php?br=16333), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука), [Lazarević, str. 207](https://znaci.org/00001/239_6.pdf), [Pejčić 42. VD, str. 9](https://znaci.org/00001/238_1.pdf)",
+      "statistics": ["yak"],
+      "models": ["3d/yakovlev-yak-1"]
+    },
+    {
+      "name": "Yakovlev Yak-3",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Vitrukova grupa i 288. lovačka divizija, Niš 1944 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata; 3 u 236. lovačkoj diviziji",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука), [Lazarević, str. 207](https://znaci.org/00001/239_6.pdf), [Pejčić 42. VD, str. 9](https://znaci.org/00001/238_1.pdf)",
+      "models": ["3d/yakovlev-yak-3"],
+      "statistics": ["yak-3"]
+    },
+    {
+      "name": "Yakovlev Yak-7",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Vitrukova grupa, 1944–1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata; jedan školski u 236. lovačkoj diviziji",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука), [Pejčić 42. VD, str. 9](https://znaci.org/00001/238_1.pdf)",
+      "models": ["3d/yakovlev-yak-7"],
+      "statistics": ["yak-7"]
+    },
+    {
+      "name": "Yakovlev Yak-9",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "variants": "T",
+      "whereWhen": "288. lovačka divizija, aerodrom Niš, novembar 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata; sa Jak-1 i Il-2 nad Bosnom 6. 5. 1945; sa topom od 37 mm",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Niški incident](https://en.wikipedia.org/wiki/Ni%C5%A1_incident), [Pejčić 42. VD, str. 240–250](https://znaci.org/00001/238_12.pdf), [Vazduhoplovstvo u strategiji NOR, str. 248, 251](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/yakovlev-yak-9"],
+      "statistics": ["yak-9"]
+    },
+    {
+      "name": "Junkers Ju 52",
+      "country": "Nemačka",
+      "armies": ["Nemci", "NDH", "partizani"],
+      "whereWhen": "Aprilski rat; desant na Drvar 1944; 4. transportna eskadra, iz Petrovgrada na Drvar, 25. 5. 1944; Zaplenjen kod Nikšića, eskadrila za vezu od 26. 10. 1944; drugi zaplenjen u maju 1945; zaplenjeni nosi petokraku preko nemačkih krstova, Nikšić – Beograd 26. 10. 1944",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0244](https://bandenkampf.blogspot.com/2017/08/bk0244.html), [BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html), [Lazarević, str. 106, 120](https://znaci.org/00001/239_4.pdf), [Vazduhoplovstvo u NOR, str. 248](https://znaci.org/00003/719.pdf)",
+      "models": ["3d/junkers-ju-52"],
+      "statistics": ["ju-52"]
+    },
+    {
+      "name": "Junkers Ju 86",
+      "country": "Nemačka",
+      "armies": ["Mađari"],
+      "whereWhen": "Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/junkers-ju-86"],
+      "statistics": ["ju-86"]
+    },
+    {
+      "name": "Junkers Ju 87",
+      "modelLabels": {"junkers-ju-87-lowpoly":"Junkers Ju 87 (lowpoly 1)","junkers-ju-87-b-2":"Junkers Ju 87 B-2","junkers-ju-87-lowpoly-2":"Junkers Ju 87 (lowpoly 2)"},
+      "country": "Nemačka",
+      "armies": ["Nemci", "Italijani", "NDH", "Bugari", "partizani"],
+      "variants": "B, R, D",
+      "whereWhen": "Aprilski rat; Drvar 1944; Bugari u Makedoniji 1944; StG 3 nad Bosnom u operaciji Weiss 1943; Kotor, septembar 1943; Ju 87 D 151. jurišne eskadre u Crnoj Gori, oktobar 1943; Bileća, maj 1943; ratni plen u partizanskoj mostarskoj eskadrili, dejstva po četnicima 6–9. 5. 1945; zaplenjen u Sanskom Mostu krajem februara 1945, bombarduje Busovaču bombama od 250 kg; 11 iz Zagreba kod Bosanskog Petrovca 4. 8. 1941; 12 iz Zemuna kod Krupnja, septembar 1941; 151. jurišna eskadra sa 143 aviona od maja 1943; vuku DFS 230 iz Cerklja i Alibunara 1944; 94 leta kod Batine 17. 11. 1944; B i R 1941, D kod NDH",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/), [BK 0338](https://bandenkampf.blogspot.com/2018/05/bk0338.html), [BK 0256](https://bandenkampf.blogspot.com/2017/09/bk0256.html), [BK 0144](https://bandenkampf.blogspot.com/2016/03/bk0144.html), [BK 0369](https://bandenkampf.blogspot.com/2018/10/bk0369.html), [Pejčić 42. VD, str. 158, 161](https://znaci.org/00001/238_10.pdf), [Vazduhoplovstvo u NOR, str. 232](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 78–85](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/junkers-ju-87-lowpoly", "3d/junkers-ju-87-b-2", "3d/junkers-ju-87-lowpoly-2"],
+      "statistics": ["ju-87"]
+    },
+    {
+      "name": "Junkers Ju 88",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "A, D",
+      "whereWhen": "Aprilski rat; nad dravskim mostobranom, mart 1945; Kozara 1942 i operacija Weiss 1943",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Pejčić 42. VD, str. 247](https://znaci.org/00001/238_12.pdf), [Vazduhoplovstvo u strategiji NOR, str. 80](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/junkers-ju-88"],
+      "statistics": ["ju-88"]
+    },
+    {
+      "name": "Lavochkin La-5",
+      "country": "SSSR",
+      "armies": ["Sovjeti"],
+      "variants": "FN",
+      "whereWhen": "295. lovačka divizija, 164. puk, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front))",
+      "sources": "[164. puk](https://www.armedconflicts.com/164-IAP-t23204), [295. divizija](https://ru.wikipedia.org/wiki/295-я_истребительная_авиационная_дивизия)",
+      "models": ["3d/lavochkin-la-5fn"],
+      "statistics": ["la-5fn"]
+    },
+    {
+      "name": "Messerschmitt Me 262 A-1a",
+      "modelLabels": {"messerschmitt-me-262":"Messerschmitt Me 262 A-1a"},
+      "country": "Nemačka",
+      "whereWhen": "Moguće prisustvo u Jugoslaviji: Jack Oliver je u naknadnom svedočenju opisao napad aviona identifikovanog kao Me 262 posle bombardovanja Zagreba. Njegova 53. misija datirana je 30. 6. 1944. u biografskom članku, a muzej USAF prvi dokumentovani borbeni napad Me 262 datira 25. 7. 1944. Razlika od 25 dana ostavlja mogućnost greške u datumu ili sećanju; svedočenje se ne odbacuje, ali traži nezavisnu potvrdu. Baziranje i organizovana borbena upotreba na jugoslovenskom ratištu nisu potvrđeni.",
+      "sources": "[Svedočenje Jacka Olivera, str. 8](https://www.glo.texas.gov/sites/default/files/oral-histories/oral-history/assets/oliver/Oliver_Jack_transcript.pdf#page=8), [biografski datum 53. misije](https://saladovillagevoice.com/jack-oliver-day-in-bell-county/), [prvi borbeni napad, muzej USAF](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196266/USAFmuseum/messerschmitt-me-262a-schwalbe/), [provera navoda i ograničenja](/docs/references/ww2-yu/me-262/README.md#prisustvo-u-jugoslaviji)",
+      "models": ["3d/messerschmitt-me-262"],
+      "statistics": ["me-262"]
+    },
+    {
+      "name": "Morane-Saulnier M.S.406",
+      "country": "Francuska",
+      "armies": ["NDH", "partizani"],
+      "whereWhen": "Oko 48 aviona isporučeno vazduhoplovstvu NDH tokom 1943; Eskadrila 5. korpusa, iz Zalužana u Sanski Most, septembar 1944; tri zaplenjena u Zalužanima 21. 9. 1944; obaraju Ju 52 kod Trapista 23. 9. i Fiat G.50 kod Bronzanog Majdana; 36 u 11. lovačkoj skupini NDH 1944, Zagreb, Banja Luka i Rajlovac",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [isporuka 1943](https://en.wikipedia.org/wiki/Morane-Saulnier_M.S.406#Operational_history), [Lazarević, str. 109–110](https://znaci.org/00001/239_4.pdf), [Vazduhoplovstvo u NOR, str. 229–236](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 92](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/morane-saulnier-m-s-406"],
+      "statistics": ["ms-406"]
+    },
+    {
+      "name": "Lockheed P-38 Lightning",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "whereWhen": "Pratnja Halijarda, 16 aviona 27. 12. 1944; oštećen nad Bečom, olupina kod Sombora",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [Vazduhoplovstvo u strategiji NOR, str. 250–253](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/lockheed-p-38-lightning"],
+      "statistics": ["p-38"]
+    },
+    {
+      "name": "Curtiss P-40 Warhawk",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "variants": "F",
+      "whereWhen": "Oboren kod Višića (Čapljina), 13. 11. 1943",
+      "sources": "[BK 0152](https://bandenkampf.blogspot.com/2016/04/bk0152.html)",
+      "models": ["3d/curtiss-p-40-warhawk"],
+      "statistics": ["p-40"]
+    },
+    {
+      "name": "Republic P-47D Thunderbolt",
+      "country": "SAD",
+      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
+      "models": ["3d/republic-p-47-thunderbolt"],
+      "statistics": ["p-47"]
+    },
+    {
+      "name": "North American P-51 Mustang",
+      "country": "SAD",
+      "armies": ["Amerikanci", "Britanci"],
+      "whereWhen": "Pratnja Halijarda; Mustang IV u 254. vingu BAF, Biferno 1944",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [Pejčić, str. 271](https://znaci.org/00001/115_10.pdf)",
+      "models": ["3d/north-american-p-51-mustang"],
+      "statistics": ["p-51"]
+    },
+    {
+      "name": "Polikarpov Po-2 (U-2)",
+      "country": "SSSR",
+      "armies": ["Partizani", "Sovjeti"],
+      "whereWhen": "Eskadrila za vezu na Visu 1944; 13 u sovjetskoj Vitrukovoj grupi ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); četiri iz sovjetske pomoći u eskadrili za vezu Vrhovnog štaba, Vis od 18. 8. 1944; obuka i veza 42. i 11. vazduhoplovne divizije, 1945",
+      "sources": "[foto](https://znaci.org/fotografija.php?br=5227), [hronologija](https://znaci.org/odrednica.php?slug=partizanska-avijacija), [Lazarević, str. 104–107](https://znaci.org/00001/239_4.pdf), [Pejčić 42. VD, str. 290](https://znaci.org/00001/238_15.pdf)",
+      "models": ["3d/polikarpov-po-2"],
+      "statistics": ["po-2"]
+    },
+    {
+      "name": "Potez 25",
+      "country": "Francuska, licenca Ikarus",
+      "armies": ["Kraljevina", "NDH", "partizani"],
+      "whereWhen": "Prebeg Kluza partizanima, Kozara 1942; NDH: izviđačke eskadrile; Kluzov Potez dobija mitraljez „šarac”, bombe se bacaju rukom, uništen na zemlji u Lušci Palanci 6. 7. 1942; Kluz isprva zadržava ustaške oznake; pred poslednji let spremljene bombe 2 × 100, 4 × 50 i nekoliko od 2 kg. Kluzov XXV A2 nosio je broj 5007. Likso i Čanak opisuju ga kao maslinastozelen. Naknadni izveštaj o letu nad Dubicom beleži delimično premazan grb na krilima i krug sa petokrakom pri rubu.",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz), [Lazarević, str. 41–46](https://znaci.org/00001/239_2.pdf), [Leković, str. 37, 69](https://znaci.org/00001/295.pdf), [Vazduhoplovstvo u NOR, str. 12–16, 23–24](https://znaci.org/00003/719.pdf), [Likso i Čanak, broj 5007 i boja](https://pdfcoffee.com/hrzuiisvjetskomratu-pdf-free.html), [Leković, str. 51](https://znaci.org/00001/295.pdf#page=47)",
+      "models": ["3d/potez-25"],
+      "statistics": ["potez"]
+    },
+    {
+      "name": "Potez 630",
+      "country": "Francuska",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Dva lovca",
+      "models": ["3d/potez-630"],
+      "statistics": ["potez-630"],
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Rogožarski PVT",
+      "country": "Jugoslavija",
+      "armies": ["NDH"],
+      "whereWhen": "Laki napadač",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Rogožarski R-100",
+      "country": "Jugoslavija",
+      "armies": ["NDH"],
+      "whereWhen": "Poslednji napad NDH, maj 1945; NDH: 1. zrakoplovna skupina patrolira nad Kozarom i traga za Kluzom, jun 1942; tri lovca NDH u aprilu 1945",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Leković, str. 41, 54–55](https://znaci.org/00001/295.pdf), [Vazduhoplovstvo u strategiji NOR, str. 93](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "IMAM Ro.37",
+      "country": "Italija",
+      "armies": ["Italijani"],
+      "variants": "bis",
+      "whereWhen": "Izviđač, Aprilski rat; italijansko jurišno odeljenje od marta 1942",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Vazduhoplovstvo u strategiji NOR, str. 88](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "Rogožarski SIM-XIV-H",
+      "country": "Jugoslavija",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Hidroavion",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Savoia-Marchetti SM.75",
+      "country": "Italija",
+      "armies": ["Mađari"],
+      "whereWhen": "Prevezao padobrance, Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "Savoia-Marchetti SM.79 Sparviero",
+      "country": "Italija",
+      "armies": ["Kraljevina", "Italijani", "NDH"],
+      "variants": "K",
+      "whereWhen": "K kod Kraljevine",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/savoia-marchetti-sm-79-sparviero"],
+      "statistics": ["sm-79"]
+    },
+    {
+      "name": "Savoia-Marchetti SM.82",
+      "country": "Italija",
+      "armies": ["NDH", "Italijani"],
+      "whereWhen": "Transport; Eskadrila italijanskog vazduhoplovstva u BAF, Lece 1944",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Pejčić, str. 270–271](https://znaci.org/00001/115_10.pdf)"
+    },
+    {
+      "name": "Supermarine Spitfire",
+      "modelLabels": {"supermarine-spitfire-lowpoly":"Supermarine Spitfire (lowpoly)"},
+      "country": "Britanija",
+      "armies": ["Partizani", "Britanci"],
+      "variants": "Vb, Vc, IX",
+      "whereWhen": "Sa Visa od avgusta 1944; 1. eskadrila NOVJ: 16 aviona, Kana od 18. 8. 1944, Vis od 31. 1. 1945, Škabrnje kod Zadra od 16. 4. 1945; obe eskadrile do maja 1945: 2180 letova, 1208 bombi i 4142 rakete; Vc: 4 mitraljeza, 2 topa i 2 bombe po 113,5 kg; Vb, Vc i IX kod 352. eskadrile; kroz nju je prošlo 82 Vc, a četiri IX od 17. 4. 1945. nisu leteli ratne zadatke",
+      "sources": "[352.](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Pejčić, str. 328–329](https://znaci.org/00001/115_13.pdf), [Vazduhoplovstvo u NOR, str. 154–156](https://znaci.org/00003/719.pdf), [Vazduhoplovstvo u strategiji NOR, str. 148](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/supermarine-spitfire", "3d/supermarine-spitfire-lowpoly"],
+      "defaultModel": "3d/supermarine-spitfire",
+      "statistics": ["spitfire", "spitfire-vc"]
+    },
+    {
+      "name": "North American Harvard",
+      "country": "SAD",
+      "armies": ["partizani"],
+      "variants": "AT-16 Harvard IIb",
+      "whereWhen": "Obuka 1. eskadrile NOVJ; deset za pilotsku školu u Zemuniku 1945",
+      "sources": "[Pejčić, str. 328](https://znaci.org/00001/115_13.pdf)"
+    },
+    {
+      "name": "Bücker Bü 181 Bestmann",
+      "country": "Nemačka",
+      "armies": ["NDH", "partizani"],
+      "whereWhen": "Četiri prebegla partizanima 1944; eskadrila 5. korpusa i eskadrila za vezu Vrhovnog štaba",
+      "sources": "[Pejčić, str. 46](https://znaci.org/00001/115_3.pdf), [Lazarević, str. 105, 110](https://znaci.org/00001/239_4.pdf)"
+    },
+    {
+      "name": "Saiman 200",
+      "country": "Italija",
+      "armies": ["NDH", "partizani"],
+      "whereWhen": "Dva prebegla 1944, eskadrila za vezu Vrhovnog štaba na Visu; u izvorima „sajman”; NDH na zagrebačkim aerodromima, april 1945 (izveštaj Grupe vazduhoplovnih divizija); zaplenjen u Gorici 9. 9. 1943, velike crvene petokrake pod krilima, slovenačka zastava oko trupa i znak OF na repu; Nemci ga spalili posle 25. 9. 1943",
+      "sources": "[Lazarević, str. 104–105](https://znaci.org/00001/239_4.pdf), [Pejčić, str. 46](https://znaci.org/00001/115_3.pdf), [Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf), [Vazduhoplovstvo u NOR, str. 21–22, 38–39](https://znaci.org/00003/719.pdf)"
+    },
+    {
+      "name": "Avia FL.3",
+      "country": "Italija",
+      "armies": ["NDH", "partizani"],
+      "whereWhen": "Prebeg pukovnika Pirca u Bugojno, 29. 10. 1943; spaljen pri napadu na Glamoč i Livno; NDH na zagrebačkim aerodromima, april 1945 (izveštaj Grupe vazduhoplovnih divizija)",
+      "sources": "[Lazarević, str. 55–56](https://znaci.org/00001/239_2.pdf), [Pejčić, str. 45](https://znaci.org/00001/115_3.pdf), [Pejčić 42. VD, str. 199–200](https://znaci.org/00001/238_11.pdf)"
+    },
+    {
+      "name": "Lisunov Li-2",
+      "country": "SSSR",
+      "armies": ["partizani"],
+      "whereWhen": "Dva sovjetska sa trobojkom i petokrakom u transportnoj grupi, Zemun 1945; Slavonija, april 1945; prebacuje štab puka 42. divizije na Mađarmečke, proleće 1945",
+      "sources": "[Lazarević, str. 120–121](https://znaci.org/00001/239_4.pdf), [Pejčić 42. VD, str. 285](https://znaci.org/00001/238_14.pdf), [Vazduhoplovstvo u strategiji NOR, str. 31–32, 445](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "Avro Anson",
+      "country": "Britanija",
+      "armies": ["partizani"],
+      "whereWhen": "Transportna grupa, od aprila 1945",
+      "sources": "[Lazarević, str. 120](https://znaci.org/00001/239_4.pdf)"
+    },
+    {
+      "name": "Percival Proctor",
+      "country": "Britanija",
+      "armies": ["partizani"],
+      "whereWhen": "Transportna grupa, od aprila 1945",
+      "sources": "[Lazarević, str. 120](https://znaci.org/00001/239_4.pdf)"
+    },
+    {
+      "name": "Westland Lysander",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "Eskadrila BAF od juna 1944; specijalni letovi do Podića kod Glamoča, septembar 1944",
+      "sources": "[Pejčić, str. 270](https://znaci.org/00001/115_10.pdf), [Pejčić](https://znaci.org/00001/115_6.pdf)",
+      "models": ["3d/westland-lysander"],
+      "statistics": ["lysander"]
+    },
+    {
+      "name": "Bristol Beaufighter",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "variants": "X i RP",
+      "whereWhen": "39. eskadrila 254. vinga BAF, Biferno 1944; Jablanac 1945",
+      "sources": "[Pejčić, str. 271](https://znaci.org/00001/115_10.pdf)",
+      "models": ["3d/bristol-beaufighter"],
+      "statistics": ["beaufighter"]
+    },
+    {
+      "name": "Martin Baltimore",
+      "country": "SAD",
+      "armies": ["Britanci"],
+      "variants": "V",
+      "whereWhen": "Južnoafrička eskadrila u 254. vingu BAF, Biferno 1944; na Visu, jul 1944",
+      "sources": "[Pejčić, str. 271](https://znaci.org/00001/115_10.pdf), [Vazduhoplovstvo u NOR, str. 213](https://znaci.org/00003/719.pdf)"
+    },
+    {
+      "name": "Martin B-26 Marauder",
+      "country": "SAD",
+      "armies": ["Britanci"],
+      "whereWhen": "Sredozemno savezničko vazduhoplovstvo nad Jugoslavijom 1944",
+      "sources": "[Pejčić, str. 270–273](https://znaci.org/00001/115_10.pdf)",
+      "models": ["3d/martin-b-26-marauder"],
+      "statistics": ["b-26"]
+    },
+    {
+      "name": "Focke-Wulf Fw 58 Weihe",
+      "country": "Nemačka",
+      "armies": ["Nemci", "Bugari"],
+      "whereWhen": "Kozara 1942; bugarska avijacija u Makedoniji i Srbiji",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 80, 96](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "Heinkel He 46",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Eskadrila za noćno uznemiravanje u operaciji Weiss 1943",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 80](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "Junkers W 34",
+      "country": "Nemačka",
+      "armies": ["Nemci", "partizani"],
+      "whereWhen": "Jedan oborio Selimbegović na M.S.406 iznad Banje Luke 23. 9. 1944; dva u partizanskoj transportnoj grupi, Zemun 1945",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 419, 427](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/junkers-w-34"],
+      "statistics": ["w-34"]
+    },
+    {
+      "name": "Arado Ar 196",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Hidroavion na severnom Jadranu, 1943",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 82](https://znaci.org/00003/741.pdf)",
+      "models": ["3d/arado-ar-196"],
+      "statistics": ["ar-196"]
+    },
+    {
+      "name": "Dornier Do 24",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Hidroavion na severnom Jadranu, 1943",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 82](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "CANT Z.501 Gabbiano",
+      "country": "Italija",
+      "armies": ["Italijani", "Nemci"],
+      "whereWhen": "Italijanske hidroeskadrile na Jadranu do 1943; zaplenjene kod Nemaca posle kapitulacije",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 82, 88](https://znaci.org/00003/741.pdf)"
+    },
+    {
+      "name": "CANT Z.506 Airone",
+      "country": "Italija",
+      "armies": ["Italijani", "Nemci"],
+      "whereWhen": "Italijanske hidroeskadrile na Jadranu do 1943; zaplenjene kod Nemaca posle kapitulacije",
+      "sources": "[Vazduhoplovstvo u strategiji NOR, str. 82, 88](https://znaci.org/00003/741.pdf)"
+    }
+  ]
+}

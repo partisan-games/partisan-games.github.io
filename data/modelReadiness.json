@@ -1,0 +1,1174 @@
+{
+  "lowpolyLimit": 3000,
+  "models": {
+    "ar-196": [
+      {
+        "file": "aircraft/arado-ar-196/model.glb",
+        "triangles": 3594,
+        "enemyReady": true
+      }
+    ],
+    "bombarder-b-17": [
+      {
+        "file": "aircraft/boeing-b-17-flying-fortress/model.glb",
+        "triangles": 4451,
+        "enemyReady": true
+      }
+    ],
+    "breguet-14": [
+      {
+        "file": "aircraft/breguet-14/model.glb",
+        "triangles": 6164,
+        "enemyReady": true
+      }
+    ],
+    "beaufighter": [
+      {
+        "file": "aircraft/bristol-beaufighter/light.glb",
+        "triangles": 7268,
+        "enemyReady": true
+      }
+    ],
+    "blenheim-iv": [
+      {
+        "file": "aircraft/bristol-blenheim-iv/model.glb",
+        "triangles": 15017,
+        "enemyReady": true
+      }
+    ],
+    "bombarder-b-24": [
+      {
+        "file": "aircraft/consolidated-b-24-liberator/model.glb",
+        "triangles": 4271,
+        "enemyReady": true
+      }
+    ],
+    "p-40": [
+      {
+        "file": "aircraft/curtiss-p-40-warhawk/model.glb",
+        "triangles": 7612,
+        "enemyReady": true
+      }
+    ],
+    "dfs-230": [
+      {
+        "file": "aircraft/dfs-230/light.glb",
+        "triangles": 18150,
+        "enemyReady": true
+      }
+    ],
+    "do-17": [
+      {
+        "file": "aircraft/dornier-do-17-lowpoly/model.glb",
+        "triangles": 3039,
+        "enemyReady": true
+      }
+    ],
+    "a-20": [
+      {
+        "file": "aircraft/douglas-a-20g-havoc/model.glb",
+        "triangles": 21136,
+        "enemyReady": true
+      }
+    ],
+    "c-47": [
+      {
+        "file": "aircraft/douglas-c-47/model.glb",
+        "triangles": 12550,
+        "enemyReady": true
+      }
+    ],
+    "fiat-cr42": [
+      {
+        "file": "aircraft/fiat-cr42/model.glb",
+        "triangles": 8842,
+        "enemyReady": true
+      }
+    ],
+    "g-50": [
+      {
+        "file": "aircraft/fiat-g-50/model.glb",
+        "triangles": 4753,
+        "enemyReady": true
+      }
+    ],
+    "storch": [
+      {
+        "file": "aircraft/fieseler-fi-156-storch/model.glb",
+        "triangles": 4738,
+        "enemyReady": true
+      }
+    ],
+    "fw-189-lowpoly": [
+      {
+        "file": "aircraft/focke-wulf-fw-189-lowpoly/model.glb",
+        "triangles": 689,
+        "enemyReady": true
+      }
+    ],
+    "fw-189": [
+      {
+        "file": "aircraft/focke-wulf-fw-189/model.glb",
+        "triangles": 14186,
+        "enemyReady": true
+      }
+    ],
+    "fw-190-a-4": [
+      {
+        "file": "aircraft/focke-wulf-fw-190-a-4/model.glb",
+        "triangles": 3000,
+        "enemyReady": true
+      }
+    ],
+    "fw-190-wurger": [
+      {
+        "file": "aircraft/focke-wulf-fw-190-wurger/model.glb",
+        "triangles": 8532,
+        "enemyReady": true
+      }
+    ],
+    "fw-190": [
+      {
+        "file": "aircraft/focke-wulf-fw-190/model.glb",
+        "triangles": 1978,
+        "enemyReady": true
+      }
+    ],
+    "halifax": [
+      {
+        "file": "aircraft/handley-page-halifax/light.glb",
+        "triangles": 25306,
+        "enemyReady": true
+      }
+    ],
+    "hurricane": [
+      {
+        "file": "aircraft/hawker-hurricane/model.glb",
+        "triangles": 9176,
+        "enemyReady": true
+      }
+    ],
+    "he-111-b": [
+      {
+        "file": "aircraft/heinkel-he-111-b/model.glb",
+        "triangles": 2774,
+        "enemyReady": true
+      }
+    ],
+    "he-111": [
+      {
+        "file": "aircraft/heinkel-he-111-h6/model.glb",
+        "triangles": 14245,
+        "enemyReady": true
+      }
+    ],
+    "he-70": [
+      {
+        "file": "aircraft/heinkel-he-70/model.glb",
+        "triangles": 12290,
+        "enemyReady": true
+      }
+    ],
+    "hs-123-52a13": [
+      {
+        "file": "aircraft/henschel-hs-123-52a13/model.glb",
+        "triangles": 4918,
+        "enemyReady": true
+      }
+    ],
+    "il-2-rockets": [
+      {
+        "file": "aircraft/ilyushin-il-2-sturmovik/model.glb",
+        "triangles": 3752,
+        "enemyReady": true
+      }
+    ],
+    "il-2": [
+      {
+        "file": "aircraft/ilyushin-il-2/model.glb",
+        "triangles": 4246,
+        "enemyReady": true
+      }
+    ],
+    "ju-86": [
+      {
+        "file": "aircraft/junkers-ju-86/model.glb",
+        "triangles": 6063,
+        "enemyReady": true
+      }
+    ],
+    "ju-87-b-2": [
+      {
+        "file": "aircraft/junkers-ju-87-b-2/model.glb",
+        "triangles": 2932,
+        "enemyReady": true
+      }
+    ],
+    "ju-87-lowpoly-2": [
+      {
+        "file": "aircraft/junkers-ju-87-lowpoly-2/model.glb",
+        "triangles": 485,
+        "enemyReady": true
+      }
+    ],
+    "ju-87-lowpoly": [
+      {
+        "file": "aircraft/junkers-ju-87-lowpoly/model.glb",
+        "triangles": 1938,
+        "enemyReady": true
+      }
+    ],
+    "ju-88": [
+      {
+        "file": "aircraft/junkers-ju-88/model.glb",
+        "triangles": 5974,
+        "enemyReady": true
+      }
+    ],
+    "w-34": [
+      {
+        "file": "aircraft/junkers-w-34/model.glb",
+        "triangles": 21577,
+        "enemyReady": true
+      }
+    ],
+    "la-5fn": [
+      {
+        "file": "aircraft/lavochkin-la-5fn/model.glb",
+        "triangles": 6862,
+        "enemyReady": true
+      }
+    ],
+    "p-38": [
+      {
+        "file": "aircraft/lockheed-p-38-lightning/model.glb",
+        "triangles": 298,
+        "enemyReady": true
+      }
+    ],
+    "c-200-lowpoly": [
+      {
+        "file": "aircraft/macchi-c-200-saetta-lowpoly/model.glb",
+        "triangles": 9946,
+        "enemyReady": true
+      }
+    ],
+    "c-200": [
+      {
+        "file": "aircraft/macchi-c-200-saetta/model.glb",
+        "triangles": 31431,
+        "enemyReady": true
+      }
+    ],
+    "c-202": [
+      {
+        "file": "aircraft/macchi-c-202-folgore/model.glb",
+        "triangles": 20025,
+        "enemyReady": true
+      }
+    ],
+    "c-205": [
+      {
+        "file": "aircraft/macchi-c-205-veltro/model.glb",
+        "triangles": 28949,
+        "enemyReady": true
+      }
+    ],
+    "b-26": [
+      {
+        "file": "aircraft/martin-b-26-marauder/model.glb",
+        "triangles": 25594,
+        "enemyReady": true
+      }
+    ],
+    "bf-109-e3": [
+      {
+        "file": "aircraft/messerschmitt-bf-109-e3/model.glb",
+        "triangles": 2038,
+        "enemyReady": true
+      }
+    ],
+    "bf-109-lowpoly-2": [
+      {
+        "file": "aircraft/messerschmitt-bf-109-lowpoly-2/model.glb",
+        "triangles": 966,
+        "enemyReady": true
+      }
+    ],
+    "bf-110": [
+      {
+        "file": "aircraft/messerschmitt-bf-110/model.glb",
+        "triangles": 8973,
+        "enemyReady": true
+      }
+    ],
+    "me-262": [
+      {
+        "file": "aircraft/messerschmitt-me-262/model.glb",
+        "triangles": 4956,
+        "enemyReady": false
+      }
+    ],
+    "ms-406": [
+      {
+        "file": "aircraft/morane-saulnier-ms-406/model.glb",
+        "triangles": 14126,
+        "enemyReady": true
+      }
+    ],
+    "b-25-lowpoly": [
+      {
+        "file": "aircraft/north-american-b-25-mitchell-lowpoly/model.glb",
+        "triangles": 3045,
+        "enemyReady": true
+      }
+    ],
+    "bombarder-b-25": [
+      {
+        "file": "aircraft/north-american-b-25-mitchell/light.glb",
+        "triangles": 5826,
+        "enemyReady": true
+      }
+    ],
+    "p-51": [
+      {
+        "file": "aircraft/north-american-p-51-mustang/model.glb",
+        "triangles": 8886,
+        "enemyReady": true
+      }
+    ],
+    "po-2": [
+      {
+        "file": "aircraft/polikarpov-po-2/model.glb",
+        "triangles": 5831,
+        "enemyReady": true
+      }
+    ],
+    "potez-25": [
+      {
+        "file": "aircraft/potez-25/model.glb",
+        "triangles": 10808,
+        "enemyReady": true
+      }
+    ],
+    "potez-630": [
+      {
+        "file": "aircraft/potez-630/model.glb",
+        "triangles": 13102,
+        "enemyReady": true
+      }
+    ],
+    "p-47": [
+      {
+        "file": "aircraft/republic-p-47-thunderbolt/model.glb",
+        "triangles": 456,
+        "enemyReady": true
+      }
+    ],
+    "sm-79": [
+      {
+        "file": "aircraft/savoia-marchetti-sm-79/model.glb",
+        "triangles": 25496,
+        "enemyReady": true
+      }
+    ],
+    "spitfire-lowpoly": [
+      {
+        "file": "aircraft/supermarine-spitfire-lowpoly/model.glb",
+        "triangles": 688,
+        "enemyReady": true
+      }
+    ],
+    "lysander": [
+      {
+        "file": "aircraft/westland-lysander/model.glb",
+        "triangles": 5435,
+        "enemyReady": true
+      }
+    ],
+    "yak-1": [
+      {
+        "file": "aircraft/yakovlev-yak-1/model.glb",
+        "triangles": 6104,
+        "enemyReady": true
+      }
+    ],
+    "yak-3": [
+      {
+        "file": "aircraft/yakovlev-yak-3/model.glb",
+        "triangles": 10978,
+        "enemyReady": true
+      }
+    ],
+    "yak-7": [
+      {
+        "file": "aircraft/yakovlev-yak-7/model.glb",
+        "triangles": 5124,
+        "enemyReady": true
+      }
+    ],
+    "yak-9": [
+      {
+        "file": "aircraft/yakovlev-yak-9/model.glb",
+        "triangles": 2895,
+        "enemyReady": true
+      }
+    ],
+    "hotchkiss-h35": [
+      {
+        "file": "tank/hotchkiss-h35/dunkelgrau.glb",
+        "triangles": 3305,
+        "enemyReady": true
+      }
+    ],
+    "isu-122": [
+      {
+        "file": "tank/isu-122/model.glb",
+        "triangles": 13889,
+        "enemyReady": false
+      }
+    ],
+    "isu-152": [
+      {
+        "file": "tank/isu-152/model.glb",
+        "triangles": 21895,
+        "enemyReady": false
+      }
+    ],
+    "jagdpanzer-38t": [
+      {
+        "file": "tank/jagdpanzer-38t/model.glb",
+        "triangles": 13029,
+        "enemyReady": false
+      }
+    ],
+    "jagdpanzer-iv-l70": [
+      {
+        "file": "tank/jagdpanzer-iv-l70/model.glb",
+        "triangles": 12224,
+        "enemyReady": false
+      }
+    ],
+    "jagdpanzer-iv": [
+      {
+        "file": "tank/jagdpanzer-iv/model.glb",
+        "triangles": 20482,
+        "enemyReady": false
+      }
+    ],
+    "l3": [
+      {
+        "file": "tank/l3/model.glb",
+        "triangles": 7186,
+        "enemyReady": false
+      }
+    ],
+    "l6-40": [
+      {
+        "file": "tank/l6-40/model.glb",
+        "triangles": 19550,
+        "enemyReady": true
+      }
+    ],
+    "m13-40": [
+      {
+        "file": "tank/m13-40/model.glb",
+        "triangles": 18505,
+        "enemyReady": true
+      }
+    ],
+    "m3a3-stuart-flak": [
+      {
+        "file": "tank/m3a3-stuart-flak/model.glb",
+        "triangles": 9692,
+        "enemyReady": true
+      }
+    ],
+    "m3a3-stuart-pak40": [
+      {
+        "file": "tank/m3a3-stuart-pak40/model.glb",
+        "triangles": 9261,
+        "enemyReady": false
+      }
+    ],
+    "sherman-lowpoly": [
+      {
+        "file": "tank/m4-sherman-lowpoly/pixel.glb",
+        "triangles": 1700,
+        "enemyReady": true
+      }
+    ],
+    "m4a1-sherman": [
+      {
+        "file": "tank/m4a1-sherman/model.glb",
+        "triangles": 3718,
+        "enemyReady": true
+      }
+    ],
+    "m4a3-sherman": [
+      {
+        "file": "tank/m4a3-sherman/model.glb",
+        "triangles": 3528,
+        "enemyReady": true
+      }
+    ],
+    "m7-priest": [
+      {
+        "file": "tank/m7-priest/model.glb",
+        "triangles": 13539,
+        "enemyReady": false
+      }
+    ],
+    "nimrod": [
+      {
+        "file": "tank/nimrod/model.glb",
+        "triangles": 19328,
+        "enemyReady": true
+      }
+    ],
+    "panzer-35t": [
+      {
+        "file": "tank/panzer-35t/model.glb",
+        "triangles": 11528,
+        "enemyReady": true
+      }
+    ],
+    "panzer-38t": [
+      {
+        "file": "tank/panzer-38t/model.glb",
+        "triangles": 3023,
+        "enemyReady": true
+      }
+    ],
+    "panzer-i-lowpoly": [
+      {
+        "file": "tank/panzer-i-lowpoly/model.glb",
+        "triangles": 2144,
+        "enemyReady": true
+      }
+    ],
+    "panzer-i": [
+      {
+        "file": "tank/panzer-i/model.glb",
+        "triangles": 9498,
+        "enemyReady": false
+      }
+    ],
+    "panzer-ii-lowpoly": [
+      {
+        "file": "tank/panzer-ii-lowpoly/model.glb",
+        "triangles": 2122,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iii": [
+      {
+        "file": "tank/panzer-III-detailed/model.glb",
+        "triangles": 2321,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iii-heavy": [
+      {
+        "file": "tank/panzer-III-heavy/model.glb",
+        "triangles": 5094,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iii-l": [
+      {
+        "file": "tank/panzer-iii-l/model.glb",
+        "triangles": 20825,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iii-lowpoly": [
+      {
+        "file": "tank/panzer-III-lowpoly/model.glb",
+        "triangles": 974,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iii-n": [
+      {
+        "file": "tank/panzer-iii-n/model.glb",
+        "triangles": 23031,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iv-ausf-g": [
+      {
+        "file": "tank/panzer-iv-ausf-g/german-dunkelgrau.glb",
+        "triangles": 11780,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iv-h": [
+      {
+        "file": "tank/panzer-iv-h/german-dunkelgrau.glb",
+        "triangles": 10849,
+        "enemyReady": true
+      }
+    ],
+    "panzer-iv": [
+      {
+        "file": "tank/panzer-iv/model.glb",
+        "triangles": 12880,
+        "enemyReady": true
+      }
+    ],
+    "tenk": [
+      {
+        "file": "tank/renault-ft/model.glb",
+        "triangles": 916,
+        "enemyReady": true
+      }
+    ],
+    "renault-r35": [
+      {
+        "file": "tank/renault-r35/model.glb",
+        "triangles": 3114,
+        "enemyReady": true
+      }
+    ],
+    "semovente-l40": [
+      {
+        "file": "tank/semovente-l40/model.glb",
+        "triangles": 9430,
+        "enemyReady": false
+      }
+    ],
+    "semovente-m42": [
+      {
+        "file": "tank/semovente-m42/model.glb",
+        "triangles": 14983,
+        "enemyReady": false
+      }
+    ],
+    "sherman-76-lowpoly": [
+      {
+        "file": "tank/sherman-76-lowpoly/model.glb",
+        "triangles": 3847,
+        "enemyReady": true
+      }
+    ],
+    "sherman-firefly": [
+      {
+        "file": "tank/sherman-firefly/model.glb",
+        "triangles": 15359,
+        "enemyReady": true
+      }
+    ],
+    "sherman-v": [
+      {
+        "file": "tank/sherman-v/model.glb",
+        "triangles": 4744,
+        "enemyReady": true
+      }
+    ],
+    "somua-s35": [
+      {
+        "file": "tank/somua-s35/model.glb",
+        "triangles": 11959,
+        "enemyReady": true
+      }
+    ],
+    "stug-iii-g": [
+      {
+        "file": "tank/stug-iii-g/pixel.glb",
+        "triangles": 12019,
+        "enemyReady": false
+      }
+    ],
+    "stug-iii": [
+      {
+        "file": "tank/stug-iii/model.glb",
+        "triangles": 7407,
+        "enemyReady": false
+      }
+    ],
+    "stug-iv-lowpoly": [
+      {
+        "file": "tank/stug-iv-lowpoly/model.glb",
+        "triangles": 9539,
+        "enemyReady": false
+      }
+    ],
+    "su-100": [
+      {
+        "file": "tank/su-100/model.glb",
+        "triangles": 22395,
+        "enemyReady": false
+      }
+    ],
+    "su-76": [
+      {
+        "file": "tank/su-76/model.glb",
+        "triangles": 5169,
+        "enemyReady": true
+      }
+    ],
+    "su-85": [
+      {
+        "file": "tank/su-85/model.glb",
+        "triangles": 5959,
+        "enemyReady": true
+      }
+    ],
+    "t-34-85-zis-s-53": [
+      {
+        "file": "tank/t-34-85-zis-s-53/model.glb",
+        "triangles": 4058,
+        "enemyReady": true
+      }
+    ],
+    "t-34-85": [
+      {
+        "file": "tank/t-34-85/model.glb",
+        "triangles": 1493,
+        "enemyReady": true
+      }
+    ],
+    "t-34-lowpoly": [
+      {
+        "file": "tank/t-34-lowpoly/detail.glb",
+        "triangles": 908,
+        "enemyReady": true
+      }
+    ],
+    "tk3": [
+      {
+        "file": "tank/tk3/model.glb",
+        "triangles": 12658,
+        "enemyReady": false
+      }
+    ],
+    "toldi": [
+      {
+        "file": "tank/toldi/model.glb",
+        "triangles": 15614,
+        "enemyReady": true
+      }
+    ],
+    "zrinyi-ii": [
+      {
+        "file": "tank/zrinyi-ii/model.glb",
+        "triangles": 7624,
+        "enemyReady": false
+      }
+    ],
+    "ab-41": [
+      {
+        "file": "vehicle/armored-car/ab-41/german-dunkelgrau-retopo.glb",
+        "triangles": 5077,
+        "enemyReady": true
+      }
+    ],
+    "ba-20-2": [
+      {
+        "file": "vehicle/armored-car/ba-20-2/model.glb",
+        "triangles": 19748,
+        "enemyReady": true
+      }
+    ],
+    "ba-20": [
+      {
+        "file": "vehicle/armored-car/ba-20/model.glb",
+        "triangles": 5741,
+        "enemyReady": true
+      }
+    ],
+    "ba-64": [
+      {
+        "file": "vehicle/armored-car/ba-64/model.glb",
+        "triangles": 4265,
+        "enemyReady": true
+      }
+    ],
+    "csaba-39m": [
+      {
+        "file": "vehicle/armored-car/csaba-39m/model.glb",
+        "triangles": 5619,
+        "enemyReady": true
+      }
+    ],
+    "m3a1-scout-car": [
+      {
+        "file": "vehicle/armored-car/m3a1-scout-car/model.glb",
+        "triangles": 17769,
+        "enemyReady": true
+      }
+    ],
+    "panhard-178": [
+      {
+        "file": "vehicle/armored-car/panhard-178/german-dunkelgrau.glb",
+        "triangles": 4851,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-222-2": [
+      {
+        "file": "vehicle/armored-car/sdkfz-222-2/model.glb",
+        "triangles": 6713,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-222": [
+      {
+        "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
+        "triangles": 3654,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-231": [
+      {
+        "file": "vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb",
+        "triangles": 4662,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-232-8rad": [
+      {
+        "file": "vehicle/armored-car/sdkfz-232-8rad/model.glb",
+        "triangles": 29154,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-233": [
+      {
+        "file": "vehicle/armored-car/sdkfz-233/model.glb",
+        "triangles": 2595,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-234-3": [
+      {
+        "file": "vehicle/armored-car/sdkfz-234-3/model.glb",
+        "triangles": 11637,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-234-4": [
+      {
+        "file": "vehicle/armored-car/sdkfz-234-4/model.glb",
+        "triangles": 12421,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-247": [
+      {
+        "file": "vehicle/armored-car/sdkfz-247/model.glb",
+        "triangles": 20816,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-250-11": [
+      {
+        "file": "vehicle/armored-car/sdkfz-250-11/model.glb",
+        "triangles": 17070,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-250-7": [
+      {
+        "file": "vehicle/armored-car/sdkfz-250-7/model.glb",
+        "triangles": 25806,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-250-9": [
+      {
+        "file": "vehicle/armored-car/sdkfz-250-9/model.glb",
+        "triangles": 12941,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-250": [
+      {
+        "file": "vehicle/armored-car/sdkfz-250/model.glb",
+        "triangles": 9637,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251-1-a": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251-1-a/model.glb",
+        "triangles": 17632,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251-1-stuka": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251-1-stuka/model.glb",
+        "triangles": 20410,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251-17": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251-17/model.glb",
+        "triangles": 22127,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251-8": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251-8/model.glb",
+        "triangles": 16744,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251-applepie": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251-applepie/german-dunkelgrau.glb",
+        "triangles": 11947,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251-lowpoly": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251-lowpoly/model.glb",
+        "triangles": 1314,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-251": [
+      {
+        "file": "vehicle/armored-car/sdkfz-251/model.glb",
+        "triangles": 9767,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-252": [
+      {
+        "file": "vehicle/armored-car/sdkfz-252/model.glb",
+        "triangles": 20021,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-253": [
+      {
+        "file": "vehicle/armored-car/sdkfz-253/model.glb",
+        "triangles": 20771,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-263-8rad": [
+      {
+        "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb",
+        "triangles": 14103,
+        "enemyReady": true
+      }
+    ],
+    "sdkfz-7-2": [
+      {
+        "file": "vehicle/armored-car/sdkfz-7-2/model.glb",
+        "triangles": 14583,
+        "enemyReady": true
+      }
+    ],
+    "steyr-adgz": [
+      {
+        "file": "vehicle/armored-car/steyr-adgz/model.glb",
+        "triangles": 20571,
+        "enemyReady": true
+      }
+    ],
+    "universal-carrier": [
+      {
+        "file": "vehicle/armored-car/universal-carrier/model.glb",
+        "triangles": 15390,
+        "enemyReady": true
+      }
+    ],
+    "ford-model-a-sedan": [
+      {
+        "file": "vehicle/car/ford-model-a-sedan/model.glb",
+        "triangles": 1200,
+        "enemyReady": true
+      }
+    ],
+    "ford-model-a": [
+      {
+        "file": "vehicle/car/ford-model-a/model.glb",
+        "triangles": 6537,
+        "enemyReady": true
+      }
+    ],
+    "horch-108-lowpoly": [
+      {
+        "file": "vehicle/car/horch-108-lowpoly/model.glb",
+        "triangles": 2437,
+        "enemyReady": true
+      }
+    ],
+    "horch-108": [
+      {
+        "file": "vehicle/car/horch-108/german-dunkelgrau.glb",
+        "triangles": 40316,
+        "enemyReady": true
+      }
+    ],
+    "horch-901": [
+      {
+        "file": "vehicle/car/horch-901/model.glb",
+        "triangles": 9189,
+        "enemyReady": true
+      }
+    ],
+    "kubelwagen-2": [
+      {
+        "file": "vehicle/car/kubelwagen-2/model.glb",
+        "triangles": 2886,
+        "enemyReady": true
+      }
+    ],
+    "kubelwagen": [
+      {
+        "file": "vehicle/car/kubelwagen/model.fbx",
+        "triangles": 6504,
+        "enemyReady": true
+      }
+    ],
+    "schwimmwagen": [
+      {
+        "file": "vehicle/car/schwimmwagen/model.glb",
+        "triangles": 9486,
+        "enemyReady": true
+      }
+    ],
+    "volkswagen-82e": [
+      {
+        "file": "vehicle/car/volkswagen-typ-82e/model.fbx",
+        "triangles": 9702,
+        "enemyReady": true
+      }
+    ],
+    "willys-mb-lowpoly": [
+      {
+        "file": "vehicle/car/willys-mb-lowpoly/model.glb",
+        "triangles": 1036,
+        "enemyReady": true
+      }
+    ],
+    "willys-mb-top": [
+      {
+        "file": "vehicle/car/willys-mb-top/model.glb",
+        "triangles": 5678,
+        "enemyReady": true
+      }
+    ],
+    "willys-mb": [
+      {
+        "file": "vehicle/car/willys-mb/model.glb",
+        "triangles": 5647,
+        "enemyReady": true
+      }
+    ],
+    "kettenkrad": [
+      {
+        "file": "vehicle/kettenkrad/model.glb",
+        "triangles": 9920,
+        "enemyReady": true
+      }
+    ],
+    "zundapp-ks750-solo": [
+      {
+        "file": "vehicle/motorcycle/zundapp-ks750-solo/model.glb",
+        "triangles": 13486,
+        "enemyReady": true
+      }
+    ],
+    "zundapp-ks750": [
+      {
+        "file": "vehicle/motorcycle/zundapp-ks750/model.glb",
+        "triangles": 8042,
+        "enemyReady": true
+      }
+    ],
+    "einheitsdiesel": [
+      {
+        "file": "vehicle/truck/einheitsdiesel/model.glb",
+        "triangles": 9873,
+        "enemyReady": true
+      }
+    ],
+    "fiat-618": [
+      {
+        "file": "vehicle/truck/fiat-618/model.glb",
+        "triangles": 5266,
+        "enemyReady": true
+      }
+    ],
+    "fiat-626": [
+      {
+        "file": "vehicle/truck/fiat-626/model.glb",
+        "triangles": 9289,
+        "enemyReady": true
+      }
+    ],
+    "gaz-aaa": [
+      {
+        "file": "vehicle/truck/GAZ-AAA.fbx",
+        "triangles": 3838,
+        "enemyReady": true
+      }
+    ],
+    "katyusha": [
+      {
+        "file": "vehicle/truck/katyusha/model.glb",
+        "triangles": 9715,
+        "enemyReady": true
+      }
+    ],
+    "krupp-protze": [
+      {
+        "file": "vehicle/truck/krupp-protze/german-dunkelgrau.glb",
+        "triangles": 11801,
+        "enemyReady": true
+      }
+    ],
+    "opel-blitz-sanitet": [
+      {
+        "file": "vehicle/truck/opel-blitz-ambulance/model.glb",
+        "triangles": 2066,
+        "enemyReady": true
+      }
+    ],
+    "opel-maultier": [
+      {
+        "file": "vehicle/truck/opel-maultier/model.glb",
+        "triangles": 14935,
+        "enemyReady": true
+      }
+    ],
+    "polski-fiat-621": [
+      {
+        "file": "vehicle/truck/polski-fiat-621/model.glb",
+        "triangles": 20868,
+        "enemyReady": true
+      }
+    ],
+    "steyr-rso": [
+      {
+        "file": "vehicle/truck/steyr-rso/german-dunkelgrau.glb",
+        "triangles": 16328,
+        "enemyReady": true
+      }
+    ],
+    "zis-5-flatbed": [
+      {
+        "file": "vehicle/truck/zis-5-flatbed/model.glb",
+        "triangles": 9109,
+        "enemyReady": true
+      }
+    ],
+    "zis-5": [
+      {
+        "file": "vehicle/truck/zis-5/model.glb",
+        "triangles": 3318,
+        "enemyReady": true
+      }
+    ]
+  }
+}

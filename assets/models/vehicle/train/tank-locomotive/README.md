@@ -1,0 +1,3 @@
+# Putnička lokomotiva
+
+[model.glb](model.glb) je putnička parna tenk-lokomotiva nepoznate serije. Izvor je STL za štampu `locomotive.stl` iz korena [3d-assets-history](https://github.com/mudroljub/3d-assets-history). Boja je crna, a točkovi crveni, RAL 3000, kakvi su bili ram i točkovi nemačkih lokomotiva do 1950 ([finescale](https://cs.finescale.com/fsm/modeling_subjects/f/3/t/181041.aspx), [rmweb](https://www.rmweb.co.uk/forums/topic/160045-underframe-and-wheels-what-red/)). Serija nije poznata, pa je razmeru po točkovima (prečnik 1,65 m) odobrio vlasnik. Nije u katalogu ni u igrama: telo se decimacijom ne smanjuje bez promene oblika, a takav model projektu ne treba (vlasnik).

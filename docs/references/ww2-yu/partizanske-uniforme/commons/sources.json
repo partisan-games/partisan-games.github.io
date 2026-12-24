@@ -1,0 +1,77 @@
+{
+  "purpose": "Research references, not game assets",
+  "images": [
+    {
+      "file": "borci-4-crnogorske-glamoc-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Borci_4._crnogorske_proleterske_brigade_kod_Glamo%C4%8Da,_septembra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Borci 4. crnogorske proleterske brigade kod Glamoča, septembra 1942. Između ostalih na fotografiji su: Boško Đuričković, Stana Tomašević, Puniša Perović",
+      "date": "1942-09",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "a0939aae9b7c0933b77799b13defe8a1fed7483e0513203e2cc2cdac55c75939",
+      "bytes": 341083
+    },
+    {
+      "file": "borci-4-proleterske-bosna-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Borci_5._bataljona_%C4%8Cetvrte_proleterske_brigade_u_Bosni_1942._godine.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Borci 5. bataljona Četvrte proleterske brigade u Bosni 1942. godine. S leva: Drago Dapčević, Radovan Nikitović, Zora Ćeranić, Voja Karadžić i Vidoje Žarković.",
+      "date": "1942",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "451303b7d9f29bf0112b2a8d4359b203a0ecc937cd018c9497561cb3f82a9e11",
+      "bytes": 424225
+    },
+    {
+      "file": "borci-2-proleterske-zapadna-bosna-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Borci_1._bataljona_2._proleterske_brigade_u_zapadnoj_Bosni,_decembra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Borci 1. bataljona 2. proleterske brigade u zapadnoj Bosni, decembra 1942.",
+      "date": "1942-12",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "aecb98482e0445f65bb9d685faf2e1b47e23b2b0e63fbfb9ce82f6032382b834",
+      "bytes": 961305
+    },
+    {
+      "file": "borci-2-proleterske-polozaj-jajce-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Borci_4._bataljone_2._proleterske_brigade_na_polo%C5%BEaju_kod_Jajca,_septembra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Borci 4. bataljone 2. proleterske brigade na polo%C5%BEaju kod Jajca, septembra 1942.jpg",
+      "date": "1942-09",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "0cb9398036f6db382dbc38e576b2bcf14908c4a5eb7d81b569d964be722bc4ab",
+      "bytes": 970153
+    },
+    {
+      "file": "borci-pozeske-cete-livno-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Borci_Po%C5%BEe%C5%A1ke_%C4%8Dete_1._bataljona_2._proleterske_brigade_na_Mitrovi%C4%87a_mostu_kod_Livna,_decembra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Borci Po%C5%BEe%C5%A1ke %C4%8Dete 1. bataljona 2. proleterske brigade na Mitrovi%C4%87a mostu kod Livna, decembra 1942.jpg",
+      "date": "1942-12",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "b584a088d9f33639724539cdad62c64aab8432582b636b04863bfca95d10bc66",
+      "bytes": 1252877
+    },
+    {
+      "file": "znacka-za-kapu.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Partizanska_metalna_zna%C4%8Dka_za_kapu.svg",
+      "credit": "Narodnooslobodilačka vojska i partizanski odredi Jugoslavije\n\nTata rufus (SVG FILE)",
+      "rights": "Public domain",
+      "description": "Partisan metal cap badge",
+      "date": "2025-08-26",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "4ddc8987228ad40bf95301861da96308979d8eeecd31191e7f12d98877e66c37",
+      "bytes": 23478
+    }
+  ]
+}

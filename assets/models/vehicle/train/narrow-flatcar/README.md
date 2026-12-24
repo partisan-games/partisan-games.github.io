@@ -1,0 +1,3 @@
+# Niska platforma
+
+[model.glb](model.glb) je niska otvorena platforma sa drvenim stranicama na dva obrtna postolja. Izvor: „Train_vagon_platforma”, autor Leafia dev., [Sketchfab](https://sketchfab.com/3d-models/train-vagon-platforma-7d7853f9d78b488d82be198e22492367), CC BY 4.0. Napravljena je za normalni kolosek, pa je u [Train](../../../../../core3d/actor/derived/Train.js) umanjena na 0,6, kao drveni vagon uz uskotračnu lokomotivu. Predstavlja platforme na kojima borci idu na front ([fotografije](../../../../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)). U katalogu: Vozovi; u igri još nije.

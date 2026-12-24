@@ -1,0 +1,3 @@
+# M1A1 haubica 75 mm
+
+[model.glb](model.glb) je vlasnikov `m116_howitzer.glb`: američka brdska haubica na lafetu M8, koju fajl zove posleratnim imenom M116. Haubica od 75 mm dokumentovana je u britansko-američkoj akciji na Pelješcu 24. juna 1944, bez potvrde podtipa i lafeta. Dužina 3,68 m. [Podaci i izvori](../../../../../data/modelStatistics.json). U katalogu je zasebna stavka „M1A1 haubica” u artiljeriji, iz [bazena](../../../../../core3d/actor/derived/ww2Guns.js); nije u nivoima. Autor [nicefilms.ua](https://sketchfab.com/nicefilms.ua), [izvorna stranica](https://sketchfab.com/3d-models/m116-howitzer-df06f5a00d6546deb55bb59f57e0b3fe).

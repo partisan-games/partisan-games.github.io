@@ -1,0 +1,119 @@
+{
+  "reviewed": "2026-11-29",
+  "scope": "Svi 2D i 3D likovi i njihovi izgledi. Od 2026-12-01 opis uniforme nemačkih likova sledi ono što crtež pokazuje: jedinica se upisuje samo uz vidljive oznake ili istorijsku ličnost, a jedinice sličnog kroja sa jugoslovenskog ratišta su u polju candidates (core/actor/soldiers/uniforms.js). Ovde su izvori o postojanju i ratnom putu jedinica i obrazloženja za likove bez utvrđene jedinice; ranije procene po nivou (717, 718, 117, Prinz Eugen, Einsatzgruppe) više nisu u kodu.",
+  "sources": [
+    {
+      "url": "https://znaci.org/zb/4_4_25_2.pdf",
+      "detail": "Zapovest 500. SS padobranskog bataljona od 23. maja 1944, PDF str. 34 i dalje; Drvar."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nema%C4%8Dki_padobranski_specijalci_u_Drvaru.jpg",
+      "detail": "Sačuvana fotografska referenca za padobranca."
+    },
+    {
+      "url": "https://znaci.org/zb/4_4_13_1.pdf",
+      "detail": "Naredba štaba 1. proleterske divizije od 3. maja 1943; Koča."
+    },
+    {
+      "url": "https://enciklopedija.hr/clanak/popovic-koca",
+      "detail": "Provera komandovanja Koče Popovića brigadom/divizijom/korpusom; ne mešati periode."
+    },
+    {
+      "url": "https://znaci.org/zb/4_2_9.pdf",
+      "detail": "Dokumenti april–maj 1943: Sava Kovačević komandant Pete crnogorske brigade."
+    },
+    {
+      "url": "https://znaci.org/odrednica.php?slug=sava-kovacevic",
+      "detail": "Dokumenti, 5. proleterska brigada i 3. udarna divizija."
+    },
+    {
+      "url": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero",
+      "detail": "Biografija, Srđa Martinović i Branislav Borilović; Neretva i Sutjeska."
+    },
+    {
+      "url": "https://znaci.org/dokument.php?br=295",
+      "detail": "Izveštaj 717. pešadijske divizije, Kraljevo 1941."
+    },
+    {
+      "url": "https://znaci.org/00001/4_14_2_48.htm",
+      "detail": "Dokumenti 7–24. februara 1943, napomene o Jablanici i 259. puku."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mostrina_-_259%C2%B0,_260%C2%B0_%22Murge%22.png",
+      "detail": "Crno-crveno-crne oznake pukova Murge; već sačuvano u istoriji Jablanice u IGRE.md."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:World_War_II_-_Mostrina_-_Battaglioni_mitraglieri.png",
+      "detail": "Posebne oznake mitraljeskih bataljona; već sačuvano u istoriji Jablanice u IGRE.md."
+    },
+    {
+      "url": "https://znaci.org/00001/183.pdf",
+      "detail": "Monografija: sastav štaba 5. proleterske (crnogorske) brigade, komandant Sava Kovačević; provera razlike u odnosu na 4. brigadu koja je zauzela Jablanicu."
+    },
+    {
+      "url": "https://znaci.org/zb/4_12_3_5.htm",
+      "detail": "Izveštaj 718. pešadijske divizije od 6. januara 1943. o dejstvima u Bosni; istorijsko polazište za procenu generičke pešadije."
+    },
+    {
+      "url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/",
+      "detail": "717. pešadijska divizija preformirana u 117. lovačku aprila 1943; datum procenjenog kasnijeg kompleta."
+    },
+    {
+      "url": "https://znaci.org/zb/4_12_4_218.htm",
+      "detail": "Dokumenta jul 1944: raspored i prikupljanje 117. lovačke divizije južno od Beograda."
+    },
+    {
+      "url": "https://znaci.org/odrednica.php?slug=7-ss-divizija-prinz-eugen",
+      "detail": "Dokumenti o 7. SS brdskoj diviziji na jugoslovenskom ratištu; pripadnost SS modela je procena."
+    },
+    {
+      "url": "https://www.bundesarchiv.de/assets/bundesarchiv/de/Downloads/Tessin/Bd_16-3_ocr.pdf",
+      "detail": "Tessin, raspored nemačkih jedinica: Einsatzgruppe Serbien; istorijska formacija za procenu crne SS i civilnog agenta."
+    },
+    {
+      "url": "https://nuremberg.law.harvard.edu/transcripts/12-transcript-for-nmt-11-ministries-case?seq=5369",
+      "detail": "Primarni sudski zapisnik, 13. maj 1948: Einsatzgruppen i Fuchs u Srbiji; ne potvrđuje uniformu konkretnog modela."
+    }
+  ],
+  "unidentified": {
+    "partizanski-strelac/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "italijanski-strelac/bocno": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "italijanski-strelac/spreda": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "zastavnik/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "zastavnik-italijanski/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "posada-topa/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "posada-topa-italijanska/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "posada-minobacaca/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "posada-minobacaca-italijanska/default": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941.",
+    "bombas/default": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "bombas-2/default": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "cetnik-strelac/spreda": "Komplet vojna uniforma i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-strelac/bocno": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-jurisnik/bocno": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-jurisnik/spreda": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-mitraljezac/bocno": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-mitraljezac/spreda": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "partizanski-strelac-trk/default": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "partizanski-puskomitraljezac/default": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "aerodromska-posada/default": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "partizanski-kurir/default": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "radnik-3d/osnovna": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "radnik-3d/vuna": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "radnik-3d/sivi": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "radnik-3d/oker": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "radnik-3d/pixel-art": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "radnik-3d/logoras-ilija": "Logoraš; vojna jedinica ove osobe nije utvrđena.",
+    "radnik-3d/logoras-jovan": "Logoraš; vojna jedinica ove osobe nije utvrđena.",
+    "borac-pokreta-otpora-3d-s-brkovima/indigo": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "borac-pokreta-otpora-3d-s-brkovima/brkovi": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "borac-pokreta-otpora-3d-s-brkovima/pixel-art": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "borac-pokreta-otpora-3d-s-brkovima/logoras-petar": "Logoraš; vojna jedinica ove osobe nije utvrđena.",
+    "sovjetski-partizan-3d/pixel-art": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "sovjetski-partizan-3d/jugoslovenska": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "sovjetski-partizan-3d/mitraljezac": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom.",
+    "cetnik-strelac-3d/original": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-strelac-3d/pixel-art": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-subara-3d/original": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu.",
+    "cetnik-subara-3d/pixel-art": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+  }
+}

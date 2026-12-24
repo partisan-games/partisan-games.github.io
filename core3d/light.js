@@ -1,12 +1,8 @@
 import * as THREE from 'three'
-import config from '/config.js'
 import { mapRange } from './helpers.js'
+import { assets } from '/config.js'
 
 const { randInt } = THREE.MathUtils
-
-let oldIntensity, oldBackground
-
-/* LIGHTS */
 
 export function dirLight({
   scene,
@@ -25,22 +21,12 @@ export function dirLight({
   if (scene) scene.add(light)
   light.shadow.camera.left = light.shadow.camera.bottom = -area
   light.shadow.camera.right = light.shadow.camera.top = area
-  // const helper = new THREE.CameraHelper(light.shadow.camera)
-  // scene.add(helper)
   return light
 }
 
 export function pointLight({ scene, color = 0xffffff, intensity = Math.PI, mapSize = 512, pos = [0, 30, 30] } = {}) {
   const light = new THREE.PointLight(color, intensity)
   light.position.set(...pos)
-  light.castShadow = true
-  light.shadow.mapSize.width = light.shadow.mapSize.height = mapSize
-  if (scene) scene.add(light)
-  return light
-}
-
-export function spotLight({ scene, color = 0xffffff, intensity = Math.PI, mapSize = 512 } = {}) {
-  const light = new THREE.SpotLight(color, intensity)
   light.castShadow = true
   light.shadow.mapSize.width = light.shadow.mapSize.height = mapSize
   if (scene) scene.add(light)
@@ -59,8 +45,6 @@ export function ambLight({ scene, color = 0xffffff, intensity = Math.PI } = {}) 
   return light
 }
 
-/* SUN */
-
 export function createSun({ color = 0xffffff, intensity = Math.PI * 1.5, target, pos = [15, 50, 50], mapSize = 1024, r = 1, transparent = false, planetColor = 0xFCE570, addLight = true, file } = {}) {
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(r),
@@ -68,7 +52,7 @@ export function createSun({ color = 0xffffff, intensity = Math.PI * 1.5, target,
       color: planetColor,
       transparent,
       opacity: transparent ? 0 : 1,
-      map: file ? new THREE.TextureLoader().load(`/assets/images/textures/${file}`) : null
+      map: file ? new THREE.TextureLoader().load(`${assets.textures}${file}`) : null
     })
   )
   if (addLight) {
@@ -84,16 +68,14 @@ export const createMoon = ({
   pos = [50, 100, 50], color = 0xFFF8DE, planetColor = 0xF6F1D5, r = 4, ...rest
 } = {}) => createSun({ pos, color, planetColor, r, ...rest })
 
-/* EFFECTS */
-
-export function lightningStrike(light, scene) {
-  if (!oldIntensity) oldIntensity = light.intensity
-  if (!oldBackground) oldBackground = new THREE.Color(scene.background)
-
-  const audio = new Audio('/assets/sounds/thunder.mp3')
+/** `scope` is the ResourceScope whose clock the flash and the thunder wait on. */
+export function lightningStrike(light, scene, scope) {
+  scene.userData.audio?.output.preload('thunder.mp3')
+  // the calm light and sky of this game, kept on them, so a strike over another one does not bring this one's back
+  const oldIntensity = light.userData.calmIntensity ??= light.intensity
+  const oldBackground = scene.userData.calmBackground ??= new THREE.Color(scene.background)
 
   const distance = randInt(100, 3000)
-  audio.volume = mapRange(distance, 3000, 100, config.volume / 4, config.volume)
   light.intensity = mapRange(distance, 3000, 100, 1.2, 2)
 
   const newColor = new THREE.Color().lerpColors(
@@ -102,33 +84,17 @@ export function lightningStrike(light, scene) {
 
   scene.background = newColor
 
-  setTimeout(() => {
+  scope.after(.5, () => {
     light.intensity = oldIntensity
     scene.background = oldBackground
-  }, 500)
+  })
 
-  setTimeout(() => {
-    audio.currentTime = 0
-    audio.play()
-  }, distance * 3)
+  // sound travels about 333 m in a second
+  scope.after(distance * .003, () => {
+    // No strike position is modelled here: this is explicitly a nonspatial weather event.
+    scene.userData.audio?.emit('thunder.mp3', { profile: 'ambience' })
+  })
 }
-
-/* UPDATES */
-
-export function sunFollow(sun, pos) {
-  sun.position.copy(pos)
-  sun.position.add(new THREE.Vector3(-10, 500, -10))
-  sun.target.position.copy(pos)
-  sun.updateMatrixWorld()
-  sun.target.updateMatrixWorld()
-}
-
-export function lightFollow(light, target, distance = [12, 8, 1]) {
-  const newPos = new THREE.Vector3(...distance).add(target.position)
-  light.position.copy(newPos)
-}
-
-/* ORBIT */
 
 export function orbiting(planet, time, radiusX = 8, axis = 0, radiusZ = radiusX) {
   const x = Math.cos(time) * radiusX
@@ -150,11 +116,4 @@ export function orbiting(planet, time, radiusX = 8, axis = 0, radiusZ = radiusX)
       planet.position.z = z
       break
   }
-}
-
-export function orbitAround({ moon, planet, time, radiusX = 8, axis = 0, radiusZ = radiusX }) {
-  orbiting(moon, time, radiusX, axis, radiusZ)
-  moon.position.x += planet.position.x
-  moon.position.y = planet.position.y
-  moon.position.z += planet.position.z
 }

@@ -1,29 +1,18 @@
-import Player from '/core3d/actor/Player.js'
-import AI from '/core3d/actor/AI.js'
-import { loadModel } from '/core3d/loaders.js'
+import { workerCovered } from './ResistanceFighter.js'
+import { falls } from '/core3d/actor/characters/falls.js'
 
 const animDict = {
   idle: 'Warrior Idle',
   walk: 'Walk',
+  dead: falls.standing,
 }
 
-/* LOADING */
+/* MODEL DESCRIPTION: the scene awaits requestModels(models) before construction. */
 
-const mesh = await loadModel({ file: 'resistance-fighter.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 })
+// without the pictures his looks cover, as the fighter's body of the same file loads it, so the file is read once
+export const model = { file: 'resistance-fighter/model.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8,
+  missingPictures: workerCovered, mergeAlike: true }
+export const models = [model]
 
-/* EXTENDED CLASSES */
-
-const sharedProps = { mesh, animations: mesh.userData.animations, animDict }
-
-export class WorkerPlayer extends Player {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-    if (this.chaseCamera) this.chaseCamera.distance = 1.5
-  }
-}
-
-export class WorkerAI extends AI {
-  constructor(props = {}) {
-    super({ ...sharedProps, ...props })
-  }
-}
+/** How it looks, sounds and acts, for a character made of a body and its model. */
+export const description = { model, animDict, body: {} }

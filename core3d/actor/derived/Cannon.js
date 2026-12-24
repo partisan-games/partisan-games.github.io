@@ -1,64 +1,28 @@
-import * as THREE from 'three'
-import Player from '/core3d/actor/Player.js'
-import { loadModel } from '/core3d/loaders.js'
-import { createSphere } from '/core3d/geometry/index.js'
-import { Ammo } from '/core3d/physics/index.js'
+export const model = { catalogId: 'poljski-top-3d', file: 'weapon/cannon/field-gun-75.glb', scale: 1 }
 
-/* LOADING */
+/** What to load; a game awaits requestModels(models) before it creates one. */
+export const models = [model]
 
-const mesh = await loadModel({ file: 'weapon/cannon/civil-war-cannon.fbx', size: 1.5 })
+/** The same assembled gun with permanent impact marks. */
+export const hitModel = { file: 'weapon/cannon/field-gun-75-hit.glb', scale: 1 }
 
-/* EXTENDED CLASSES */
+/** The same gun destroyed, Codex's wreck of its model, in the same place and facing (owner, 2026-11-28). */
+export const wreckModel = { file: 'weapon/cannon/field-gun-75-wreck.glb', scale: 1 }
 
-function createInputRange() {
-  const range = document.createElement('input')
-  range.type = 'range'
-  range.min = 10
-  range.max = 25
-  range.step = 0.2
-  range.style.position = 'absolute'
-  range.style.right = '20px'
-  range.style.top = '10px'
-  document.body.prepend(range)
-  return range
+/** The box a field gun stops shells with, in metres: across, high and along its barrel and trail. */
+export const hitBox = { x: 1.6, y: 1.3, z: 4 }
+
+/**
+ * The field gun turns in place and starts with the barrel raised toward the terrace; it stays standing when its crew
+ * falls. It swings nothing: its shot is its game's.
+ */
+export const description = {
+  model, animDict: {}, deathPose: 'intact',
+  body: { speed: .5, walks: false, pitch: .2, pitchRange: { min: .025, max: .6 }, actions: {} },
 }
 
-export class CannonPlayer extends Player {
-  constructor(props = {}) {
-    super({ mesh, showHealthBar: false, canMove: false, speed: .5, ...props })
-    this.range = createInputRange()
-    this.minImpulse = this.range.value = this.range.min
-    this.maxImpulse = 25
-    this.shots = 20
-  }
+/** How fast the barrel rises and sinks, in radians a second. */
+export const aimRate = .3
 
-  shoot = world => {
-    if (!this.shots) return
-
-    const ball = createSphere({ r: 0.2, color: 0x202020 })
-
-    const dir = new THREE.Vector3()
-    this.mesh.getWorldDirection(dir).negate() // smer topa
-
-    ball.position.copy(this.mesh.position)
-      .add({ x: 0, y: this.height * 0.66, z: 0 }) // gore
-      .addScaledVector(dir, 1.5)  // ispred
-
-    world.add(ball, 4)
-
-    dir.y += 0.25 // podizanje ugla pucanja
-    dir.normalize().multiplyScalar(this.range.value)
-
-    const velocity = new Ammo.btVector3(dir.x, dir.y, dir.z)
-    ball.userData.body.setLinearVelocity(velocity)
-
-    this.range.value = this.minImpulse
-    this.shots --
-  }
-
-  update(dt) {
-    super.update(dt)
-    if (this.input.pressed.pointer && this.range.value < this.maxImpulse)
-      this.range.value = parseFloat(this.range.value) + .2
-  }
-}
+/** How fast the gun turns on its trail, in radians a second: as it turned when it was walked round at its speed. */
+export const traverseRate = Math.PI / 16

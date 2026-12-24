@@ -2,14 +2,15 @@ import * as THREE from 'three'
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { createTexture, sample } from '/core3d/helpers.js'
 import { createBuildingTexture, createBuildingGeometry, createGraffitiBuilding } from '/core3d/city.js'
+import { streamFacadeMaps } from '/core3d/assets/facadeMaps.js'
 import chroma from '/libs/chroma.js'
+import { assets } from '/config.js'
+import mergeParts from '/core3d/geometry/mergeParts.js'
 
-const { Vector2, Vector3 } = THREE
+const { Vector3 } = THREE
 const { randInt, randFloat } = THREE.MathUtils
 
 const textureLoader = new THREE.TextureLoader()
-
-/* HELPERS */
 
 export const tileToPosition = (tilemap, [row, column], cellSize = 1) => {
   const x = column * cellSize + cellSize / 2 - tilemap[0].length / 2 * cellSize
@@ -25,12 +26,10 @@ const centerGeometry = geometry => {
   geometry.translate(_offset.x, 0, _offset.z)
 }
 
-/* MESH FROM TILEMAP */
-
 const scale = (value, range1, range2) =>
   (value - range1[0]) * (range2[1] - range2[0]) / (range1[1] - range1[0]) + range2[0]
 
-const isRing = (row, j, i, ringIndex) => i == ringIndex || j == ringIndex || j == row.length - (1 + ringIndex) || i == row.length - (1 + ringIndex)
+const isRing = (row, j, i, ringIndex) => i === ringIndex || j === ringIndex || j === row.length - (1 + ringIndex) || i === row.length - (1 + ringIndex)
 
 export const calcPyramidHeight = (row, j, i, size, maxHeight) => {
   const flatRoof = 2
@@ -87,17 +86,30 @@ export function meshFromTilemap({ tilemap, cellSize = 1, maxHeight = cellSize, t
 
   const options = {
     vertexColors: !texture,
-    map: cityTexture ? createBuildingTexture() : texture ? textureLoader.load(`/assets/images/textures/${texture}`) : null,
-    bumpMap: bumpFile ? textureLoader.load(`/assets/images/textures/${bumpFile}`) : null,
+    map: cityTexture ? createBuildingTexture() : texture ? textureLoader.load(`${assets.textures}${texture}`) : null,
+    bumpMap: bumpFile ? textureLoader.load(`${assets.textures}${bumpFile}`) : null,
   }
   const mesh = new THREE.Mesh(geometry, material || new THREE.MeshPhongMaterial(options))
   return mesh
 }
 
+/** The materials of `buildings` that look alike made one, the same picture, colour and kind, so they can be drawn together. */
+function shareMaterials(buildings) {
+  const shared = new Map()
+  const keyOf = ({ type, visible, color, map }) => [type, visible, color?.getHex(), map ? map.name || map.uuid : '', map?.repeat.x].join('|')
+  for (const building of buildings) building.material = building.material.map(material => {
+    const key = keyOf(material)
+    if (!shared.has(key)) shared.set(key, material)
+    else material.dispose()
+    return shared.get(key)
+  })
+}
+
 export function cityFromTilemap({
-  tilemap, cellSize = 1, maxHeight = cellSize, textures = [], ...rest
+  tilemap, cellSize = 1, maxHeight = cellSize, textures = [], facadeDistance, ...rest
 } = {}) {
   const group = new THREE.Group()
+  const buildings = []
   tilemap.forEach((row, j) => row.forEach((val, i) => {
     if (val > 0) {
       const height = randFloat(cellSize, maxHeight)
@@ -107,11 +119,28 @@ export function cityFromTilemap({
         width: cellSize,
         height,
         defaultFile: textures.length ? 'buildings/' + sample(textures) : null,
+        facadeDistance,
         ...rest
       })
-      group.add(building)
+      buildings.push(building)
     }
   }))
+  shareMaterials(buildings)
+  // the buildings never move: one mesh for each material within each square of `square` cells, so the camera and the
+  // sun skip the squares out of view
+  const square = 4 * cellSize
+  // a building stands where its geometry is, its mesh at the origin
+  const squareOf = ({ geometry }) => {
+    const { center: { x, z } } = geometry.boundingSphere ?? (geometry.computeBoundingSphere(), geometry.boundingSphere)
+    return `${Math.floor(x / square)} ${Math.floor(z / square)}`
+  }
+  for (const block of Map.groupBy(buildings, squareOf).values()) {
+    const merged = mergeParts(new THREE.Group().add(...block))
+    merged.traverse(part => {
+      if (part.isMesh) streamFacadeMaps(part, facadeDistance)
+    })
+    group.add(merged)
+  }
   const rows = (tilemap.length - 1) / 2
   const columns = (tilemap[0].length - 1) / 2
   group.translateX(-rows * cellSize)
@@ -119,24 +148,12 @@ export function cityFromTilemap({
   return group
 }
 
-/* MESH FROM GRID */
-
 const turnTo = (geometry, p1, p2) => {
   const mesh = new THREE.Mesh(geometry)
   mesh.position.set(p1.x, 0, p1.z)
   mesh.lookAt(p2)
   mesh.updateMatrix()
   geometry.applyMatrix4(mesh.matrix)
-}
-
-export function createPipe(p1, p2, radius = 2) {
-  const distance = p1.distanceTo(p2)
-  const geometry = new THREE.CylinderGeometry(radius, radius, distance, 12)
-  geometry.translate(0, -distance / 2, 0)
-  geometry.rotateX(-Math.PI / 2)
-
-  turnTo(geometry, p1, p2)
-  return geometry
 }
 
 export function createWall(p1, p2, width = randFloat(2, 4), height = randFloat(2, 8)) {
@@ -148,112 +165,34 @@ export function createWall(p1, p2, width = randFloat(2, 4), height = randFloat(2
   return geometry
 }
 
-export function createCityWall(p1, p2) {
-  const distanceToCenter = new Vector2(0, 0).distanceTo(new Vector2(p1.x, p1.z))
-  const width = randFloat(2, 4)
-  const height = (21 - distanceToCenter / 10) * 5
-  const depth = p1.distanceTo(p2)
-  const geometry = new THREE.BoxGeometry(width, height, depth)
-  geometry.translate(0, height / 2, depth / 2)
+/** The wall ends around one cell of a square maze: its open sides toward a linked neighbour get no wall. */
+function squareCellWalls(cell, cellSize) {
+  const x1 = cell.column * cellSize
+  const y1 = cell.row * cellSize
+  const x2 = (cell.column + 1) * cellSize
+  const y2 = (cell.row + 1) * cellSize
+  const walls = []
+  if (!cell.north) walls.push([x1, y1, x2, y1])
+  if (!cell.west) walls.push([x1, y1, x1, y2])
+  if (!cell.east || !cell.linked(cell.east)) walls.push([x2, y1, x2, y2])
+  if (!cell.south || !cell.linked(cell.south)) walls.push([x1, y2, x2, y2])
+  return walls
+}
 
-  turnTo(geometry, p1, p2)
-  return geometry
+function mazeMesh(walls, { connect, color, texture }) {
+  const geometries = walls.map(([x1, z1, x2, z2]) => connect(new Vector3(x1, 0, z1), new Vector3(x2, 0, z2)))
+  const geometry = BufferGeometryUtils.mergeGeometries(geometries)
+  geometry.translate(0, .5, 0)
+  const material = new THREE.MeshLambertMaterial({
+    color,
+    map: texture ? createTexture({ file: texture }) : null
+  })
+  return new THREE.Mesh(geometry, material)
 }
 
 export function meshFromMaze({ maze, cellSize = 10, connect = createWall, color = 'white', texture } = {}) {
-  const geometries = []
-
-  for (const row of maze.grid)
-    for (const cell of row) {
-      const x1 = cell.column * cellSize
-      const y1 = cell.row * cellSize
-      const x2 = (cell.column + 1) * cellSize
-      const y2 = (cell.row + 1) * cellSize
-
-      if (!cell.north) {
-        const p1 = new Vector3(x1, 0, y1)
-        const p2 = new Vector3(x2, 0, y1)
-        geometries.push(connect(p1, p2))
-      }
-      if (!cell.west) {
-        const p1 = new Vector3(x1, 0, y1)
-        const p2 = new Vector3(x1, 0, y2)
-        geometries.push(connect(p1, p2))
-      }
-      if ((cell.east && !cell.linked(cell.east)) || !cell.east) {
-        const p1 = new Vector3(x2, 0, y1)
-        const p2 = new Vector3(x2, 0, y2)
-        geometries.push(connect(p1, p2))
-      }
-      if ((cell.south && !cell.linked(cell.south)) || !cell.south) {
-        const p1 = new Vector3(x1, 0, y2)
-        const p2 = new Vector3(x2, 0, y2)
-        geometries.push(connect(p1, p2))
-      }
-    }
-
-  const geometry = BufferGeometryUtils.mergeGeometries(geometries)
-  geometry.translate(0, .5, 0)
-  centerGeometry(geometry)
-  const material = new THREE.MeshLambertMaterial({
-    color,
-    map: texture ? createTexture({ file: texture }) : null
-  })
-  const mesh = new THREE.Mesh(geometry, material)
-  return mesh
-}
-
-/* MESH FROM POLAR GRID */
-
-export function meshFromPolarMaze({ maze, cellSize = 10, connect = createPipe, color = 'gray', texture } = {}) {
-  const center = 0
-  const geometries = []
-
-  for (const row of maze.grid)
-    for (const cell of row) {
-      if (cell.row == 0) continue // center cell is empty
-
-      const cell_count = maze.grid[cell.row].length
-      const theta = 2 * Math.PI / cell_count
-      const inner_radius = cell.row * cellSize
-      const outer_radius = (cell.row + 1) * cellSize
-      const theta_ccw = cell.column * theta // counter-clockwise wall
-      const theta_cw = (cell.column + 1) * theta // clockwise wall
-
-      const ax = Math.round(center + (inner_radius * Math.cos(theta_ccw)))
-      const ay = Math.round(center + (inner_radius * Math.sin(theta_ccw)))
-      const bx = Math.round(center + (outer_radius * Math.cos(theta_ccw)))
-      const by = Math.round(center + (outer_radius * Math.sin(theta_ccw)))
-      const cx = Math.round(center + (inner_radius * Math.cos(theta_cw)))
-      const cy = Math.round(center + (inner_radius * Math.sin(theta_cw)))
-      const dx = Math.round(center + (outer_radius * Math.cos(theta_cw)))
-      const dy = Math.round(center + (outer_radius * Math.sin(theta_cw)))
-
-      if (!cell.linked(cell.inward)) {
-        const p1 = new Vector3(ax, 0, ay)
-        const p2 = new Vector3(cx, 0, cy)
-        geometries.push(connect(p1, p2))
-      }
-      if (!cell.linked(cell.cw)) {
-        const p1 = new Vector3(cx, 0, cy)
-        const p2 = new Vector3(dx, 0, dy)
-        geometries.push(connect(p1, p2))
-      }
-
-      // last ringIndex with entrance
-      if (cell.row === maze.size - 1 && cell.column !== row.length * 0.75) {
-        const p1 = new Vector3(bx, 0, by)
-        const p2 = new Vector3(dx, 0, dy)
-        geometries.push(connect(p1, p2))
-      }
-    }
-
-  const geometry = BufferGeometryUtils.mergeGeometries(geometries)
-  geometry.translate(0, .5, 0)
-  const material = new THREE.MeshLambertMaterial({
-    color,
-    map: texture ? createTexture({ file: texture }) : null
-  })
-  const mesh = new THREE.Mesh(geometry, material)
+  const walls = maze.grid.flatMap(row => row.flatMap(cell => squareCellWalls(cell, cellSize)))
+  const mesh = mazeMesh(walls, { connect, color, texture })
+  centerGeometry(mesh.geometry)
   return mesh
 }

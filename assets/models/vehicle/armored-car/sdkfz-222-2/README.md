@@ -1,0 +1,5 @@
+# Sd.Kfz. 222 (drugi)
+
+[model.glb](model.glb) je vlasnikov `free_sd.kfz.222.glb`, nemačka laka oklopna kola sa topom od 2 cm, *Dunkelgrau*. Autor [Ravrt](https://sketchfab.com/brzozaaa), [izvorna stranica](https://sketchfab.com/3d-models/free-sdkfz222-7aefaad84f8d4b6488117a66b97cbfe8). Napred je +x, pa je ugao `right`. Razmera je po srednjoj razmeri dužine i širine (4,8 × 1,95 m, [Wikipedia](https://en.wikipedia.org/wiki/Leichter_Panzersp%C3%A4hwagen)), jer duga antena nadvisuje krov. Točkovi su zasebni delovi `wheel-<osovina>-<strana>` ([glb-wheels.py](../../../../../scripts/glb-wheels.py)); rezervni ostaje na trupu. U katalogu je zasebna stavka „Sd.Kfz. 222” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima.
+
+Smanjen je [skriptom](../../../../../scripts/glb-decimate.py) sa 7.917 na 6.713 trouglova, samo trup `Object_3` (4.103 → 2.899, `--only Object_3 --texels 1 --shading 3 --tolerance .01`). Kupola, sitni delovi i točkovi ostaju celi: na njima i na manjem trupu slika klizi, pa se na pločama i torbama vide tamne mrlje i svetle crte.

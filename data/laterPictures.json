@@ -1,0 +1,9 @@
+{
+  "tank/condition/armor-hits.webp": "a tank's hits, shown once it is struck",
+  "tank/condition/armor-wreck.webp": "a tank's wreck, shown once it burns",
+  "vehicle/truck/opel-blitz/wreck.webp": "the lorry's wreck, shown once it burns",
+  "weapon/kar98k.webp": "the rifles of the riflemen along Ratweek's route, shown as the plane reaches them",
+  "building/town/cabin/default-grey.webp": "the cabin's floor, seen through its open door",
+  "character/soldier/resistance-fighter/color_0.467440-0.467440-0.467440.webp": "the worker's own nape, which his Teget look shows",
+  "character/soldier/soviet-partisan/texture.webp": "Nikoletina's own picture, which his looks cover; the Chetnik of the same file wears it (owner, 2026-12-20)"
+}

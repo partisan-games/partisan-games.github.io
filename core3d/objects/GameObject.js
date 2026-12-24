@@ -1,5 +1,8 @@
 import { getMesh, putOnSolids, getSize } from '/core3d/helpers.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
+import Health from '/core/gameplay/Health.js'
+
+const owners = new WeakMap()
 
 const getScene = object => {
   if (!object.parent) return null
@@ -9,6 +12,17 @@ const getScene = object => {
 
 export default class GameObject {
   #solids = []
+  #health
+  #pendingDamage = 0
+
+  /** Finds the nearest owning object, including for raycast hits on a model's children. */
+  static ownerOf(mesh) {
+    for (let node = mesh; node; node = node.parent) {
+      const owner = owners.get(node)
+      if (owner) return owner
+    }
+    return null
+  }
 
   constructor({ mesh, name, pos, color, solids, scale, rotateY, altitude = 0, energy = 100
   } = {}) {
@@ -18,8 +32,9 @@ export default class GameObject {
       this.mesh = mesh.clone()
 
     this.name = name
-    this.energy = this.maxEnergy = energy
-    this.damageAmount = 0
+    this.sounds = []
+    this.#health = new Health({ maximum: energy })
+    owners.set(this.mesh, this)
 
     if (pos) this.position = pos
 
@@ -27,7 +42,11 @@ export default class GameObject {
     if (solids) this.addSolids(solids)
 
     if (scale) this.mesh.scale.set(scale, scale, scale)
-    if (color != undefined) getMesh(this.mesh).material.color.setHex(color)
+    if (color != null) {
+      const colored = getMesh(this.mesh)
+      colored.material = colored.material.clone() // a clone shares the model's material; the color is this object's own
+      colored.material.color.setHex(color)
+    }
     if (rotateY) this.mesh.rotateY(rotateY)
 
     const { x, y, z } = getSize(this.mesh)
@@ -51,25 +70,33 @@ export default class GameObject {
   }
 
   get energy() {
-    return this.mesh.userData.energy
+    return this.#health.current
   }
 
   set energy(newEnergy) {
-    if (newEnergy < 0) this.mesh.userData.energy = 0
-    else if (newEnergy > this.maxEnergy) this.mesh.userData.energy = this.maxEnergy
-    else this.mesh.userData.energy = newEnergy
+    const amount = Math.max(0, Math.min(this.maxEnergy, newEnergy)) - this.energy
+    if (amount < 0) this.#health.damage(-amount)
+    else this.#health.heal(amount)
   }
 
-  get damageAmount() {
-    return this.mesh.userData.damageAmount
+  get health() {
+    return this.#health
   }
 
-  set damageAmount(damageAmount) {
-    this.mesh.userData.damageAmount = damageAmount
+  get maxEnergy() {
+    return this.#health.maximum
+  }
+
+  get pendingDamage() {
+    return this.#pendingDamage
+  }
+
+  set pendingDamage(pendingDamage) {
+    this.#pendingDamage = pendingDamage
   }
 
   get dead() {
-    return this.mesh.userData.energy <= 0
+    return !this.#health.alive
   }
 
   get position() {
@@ -90,8 +117,6 @@ export default class GameObject {
   get playerMesh() {
     return this.scene?.getObjectByName('player')
   }
-
-  /* UTILS */
 
   add(obj) {
     this.mesh.add(obj)
@@ -119,15 +144,13 @@ export default class GameObject {
   }
 
   applyDamage() {
-    this.energy -= this.damageAmount
-    this.damageAmount = 0
+    this.energy -= this.pendingDamage
+    this.pendingDamage = 0
   }
 
   checkHit() {
-    if (this.damageAmount) this.applyDamage()
+    if (this.pendingDamage) this.applyDamage()
   }
-
-  /* UPDATE */
 
   update() {
     this.checkHit()

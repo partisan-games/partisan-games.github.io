@@ -1,0 +1,3 @@
+# Potez 630
+
+[model.glb](model.glb) je francuski dvomotorni teški lovac Potez 630, koga je Kraljevina Jugoslavija imala dva u Aprilskom ratu ([Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)). Izvor je STL za štampu u razmeri 1:200 iz paketa „Battle planes of WWII, Vol. 1”. Prava boja jugoslovenskih Poteza 630 nije nađena, pa je približno kao [Potez 25](../potez-25/README.md); oznake Kraljevine u projektu nema. Prečnik elisa je procena. U [bazenu aviona](../../../../data/ww2Aircraft.json) ima pravi raspon krila; naoružanje su dva topa HS.404 pod trupom ([Potez 630](https://en.wikipedia.org/wiki/Potez_630)). U katalogu je među avionima.

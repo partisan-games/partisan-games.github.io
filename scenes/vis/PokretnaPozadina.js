@@ -1,19 +1,25 @@
-import Predmet from '/core/actor/Predmet.js'
+import GameObject2D from '/core/actor/sprites/GameObject2D.js'
 
-export default class PokretnaPozadina extends Predmet {
+/** The sea scrolling down under the aircraft: a picture of two same tiles, one above the other, as wide as the screen. */
+export default class PokretnaPozadina extends GameObject2D {
 
-  constructor(brzina = 10, sirina = window.innerWidth) {
-    super('textures/okean.gif', { sirina, z: 2 })
+  constructor(speed = 10, width = window.innerWidth, height = window.innerHeight, gameAssets) {
+    super('background/vis-ocean-redraw.webp', { width, z: 2, gameAssets, assetSize: { width: gameAssets?.width, minScale: .65 } })
+    this.screen = { width, height }
     this.dx = 0
-    this.dy = brzina
+    this.dy = speed
   }
 
   onload() {
-    this.postavi(this.sirina / 2, 0)
+    // on a screen taller than wide one tile, as wide as the screen, would not reach its bottom
+    const grow = Math.max(1, this.screen.height / (this.height / 2))
+    this.width *= grow
+    this.height *= grow
+    this.setPosition(this.screen.width / 2, 0)
   }
 
-  proveriGranice() {
-    if (this.y > this.visina / 2)
-      this.y -= this.visina / 2
+  checkBounds() {
+    if (this.y > this.height / 2)
+      this.y -= this.height / 2
   }
 }
