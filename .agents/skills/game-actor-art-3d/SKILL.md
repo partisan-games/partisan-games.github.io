@@ -68,7 +68,7 @@ Oznake vojske naslikane u teksturi vozila ili aviona (krst, zvezda, šahovnica, 
 
 Pri svakom precrtavanju obavezno proceni trošak modela u sceni koja ga koristi. Proveri broj trouglova, materijala i poziva za iscrtavanje, veličinu tekstura i koliko se primeraka vidi odjednom. Razmotri spajanje kompatibilnih delova, uklanjanje duplikata, ponovnu upotrebu materijala, lakše teksture ili jednostavniji prikaz na udaljenosti. Izaberi samo mere koje rešavaju utvrđeni trošak.
 
-Procena optimizacije je deo precrtavanja. Zahvate u geometriji predloži kao zaseban zadatak. Ako optimizuješ, uporedi stanje pre i posle istom merom u uporedivom prikazu. Izvorni model ostaje samo u gitu ([pravilo](../../../docs/ART.md#samo-ono-sto-se-ucitava)); proveri UV šavove, siluetu, providne i pokretne delove, kostur i animacije. Ako model već odgovara svojoj upotrebi, ukratko zabeleži razlog.
+Procena optimizacije je deo precrtavanja. Zahvate u geometriji predloži kao zaseban zadatak. Ako optimizuješ, uporedi stanje pre i posle istom merom u uporedivom prikazu. Izvorni model se ne čuva ([pravilo](../../../docs/ART.md#samo-ono-sto-se-ucitava)); proveri UV šavove, siluetu, providne i pokretne delove, kostur i animacije. Ako model već odgovara svojoj upotrebi, ukratko zabeleži razlog.
 
 ## Katalog i provera
 

@@ -334,7 +334,6 @@
   ],
   "assertionsPassed": true,
   "probeSha256": "849866bc036e30313ed8220cb43facd637e22390f64d9c20d2f5ef12cce5f781",
-  "head": "86f6c575b6af077ce4cc733913009471c36492eb",
   "sourceSha256": {
     "libs/ammo.js": "9ce5f6e8dd9da3aa70871786dad77dd87deb3b169f6e94d4f2d2a8d6bfe80ee9",
     "core3d/physics/PhysicsWorld.js": "9079f4ed6af00e701f938ceb4461b741b442090dd3d17d6fa0acac1f4ca02020",

@@ -1,39 +1,28 @@
 """Paint untextured vehicle models in their historical colours, with their parts in materials of their own.
 
-The Kubelwagen gets a Dunkelgrau (RAL 7021) body, rubber tyres on its five wheels, and a black MG 34, steering wheel,
-seats and folded top; the Panzer III Dunkelgrau, with steel tracks and rubber tyres. They start from the exports as
-they came, kept in git at ORIGINAL, once: run again, the script changes nothing already done. The other vehicles only get their colours set: the
-GAZ-AAA 4BO, and the Lancia 1ZM its author's colours as sRGB, since Blender wrote it linear; the glTF SU-85 its hull
+It starts from the models as they are in the project: run again, it changes nothing already done. The GAZ-AAA is 4BO,
+and the Lancia 1ZM its author's colours as sRGB, since Blender wrote it linear; the glTF SU-85 its hull
 and tool box 4BO, its tracks steel, its tyres rubber and its log wood, and the Ford Model A black, but for its hubcaps
 and chrome, its tyres reaching in to its hubcaps. The historical paints are a little lighter, as seen from afar
 (`from_afar`). Models with pictures lose the white sheen that made their pictures look like bare metal, and the Panzer
 38(t) and Fw 190 have their pictures as their paint, not as a glow over black; the T-34-85 shows its wheels, pictures
 on squares, without the corners that stuck out of its tracks, the T-26 its red streaks in 4BO, all but its star, the
-narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the
-BA-64 its snow, the wooden wagon weathered brown boards, and the detailed Panzer III a Dunkelgrau picture. The Kubelwagen and the Panzer III, painted anew from the exports, get the
-shade of their corners baked anew (scripts/fbx-bake-occlusion.py); the Panzer III then goes into a GLB
-(scripts/fbx-to-glb.py). The Panhard 178 loses its French roundels, its German crosses being add-ons (data/markings.json).
+narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the BA-64 its snow, and the wooden
+wagon weathered brown boards.
 
 python -B scripts/paint-vehicles.py   (rewrites the vehicle models in place)
 """
-import copy
 import importlib.util
 import io
 import json
 import struct
-import subprocess
-import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-ORIGINAL = '5c85b7d4'
-KUBELWAGEN = 'assets/models/vehicle/kubelwagen.fbx'
 GLOWING = ['assets/models/tank/panzer-38t/model.glb', 'assets/models/aircraft/focke-wulf-fw-190/model.glb']
-PANZER_III = 'assets/models/tank/panzer-III.fbx'
-PANZER_III_GLB = 'assets/models/tank/panzer-III-heavy/model.glb'
 
 spec = importlib.util.spec_from_file_location('fbx_patch', 'scripts/fbx-patch.py')
 fp = importlib.util.module_from_spec(spec)
@@ -97,195 +86,9 @@ WOOD = [.45, .33, .19]
 STONE = [.62, .60, .55]
 
 
-def original(path, commit=ORIGINAL):
-    return subprocess.run(['git', 'show', f'{commit}:{path}'], capture_output=True, check=True).stdout
-
-
 def linear(srgb):
     """A glTF colour factor, which is linear, from an sRGB colour."""
     return [round(c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4, 4) for c in srgb]
-
-
-def tyre(radii, rim, tread):
-    """A face of a tyre: tread, sidewalls and the ring in to the rim, not the rim and hub."""
-    return min(radii) > rim and max(radii) > tread
-
-
-def axis_distance(points):
-    """How far each point of a wheel is from its axis, the direction it is thinnest in."""
-    centre = (points.min(0) + points.max(0)) / 2
-    axis = np.linalg.eigh(np.cov((points - centre).T))[1][:, 0]
-    d = points - centre
-    return np.linalg.norm(d - np.outer(d @ axis, axis), axis=1)
-
-
-# FBX models: three.js reads their colours as sRGB
-
-def S(text):
-    return b'S' + struct.pack('<I', len(text)) + text
-
-
-def L(number):
-    return b'L' + struct.pack('<q', number)
-
-
-def name(node):
-    return fp.read_props(node[1], 0, node[2])[1][5:].split(b'\x00')[0]
-
-
-def colour(material, diffuse):
-    for group in material[3]:
-        if group[0] != b'Properties70':
-            continue
-        for i, p in enumerate(group[3]):
-            raw = fp.read_props(p[1], 0, p[2])
-            new = {b'DiffuseColor': diffuse, b'Diffuse': diffuse, b'SpecularColor': SHEEN, b'Specular': SHEEN}.get(raw[0][5:])
-            if new is not None:
-                group[3][i] = (p[0], b''.join(raw[:4]) + b''.join(b'D' + struct.pack('<d', v) for v in new), p[2], p[3],
-                               p[4])
-
-
-class Fbx:
-    """A model as it came, its one material repainted, with materials of its own for the parts named."""
-
-    def __init__(self, path, base_colour):
-        self.path = path
-        open(path, 'wb').write(original(path))
-        self.head, self.nodes, self.footer = fp.load(path)
-        self.objects = next(n for n in self.nodes if n[0] == b'Objects')[3]
-        self.connections = next(n for n in self.nodes if n[0] == b'Connections')[3]
-        self.base = next(n for n in self.objects if n[0] == b'Material')
-        self.base_id = self.made = fp.ids(self.base)[0]
-        colour(self.base, base_colour)
-        self.models = {name(n): fp.ids(n)[0] for n in self.objects if n[0] == b'Model'}
-        geometries = {fp.ids(n)[0]: n for n in self.objects if n[0] == b'Geometry'}
-        self.geometry_of = {}
-        for c in self.connections:
-            child, parent = fp.ids(c)
-            if child in geometries:
-                self.geometry_of[parent] = geometries[child]
-
-    def material(self, material_name, diffuse):
-        self.made += 1
-        props = fp.read_props(self.base[1], 0, self.base[2])
-        made = (self.base[0], L(self.made) + S(material_name + b'\x00\x01Material') + b''.join(props[2:]), self.base[2],
-                copy.deepcopy(self.base[3]), self.base[4])
-        colour(made, diffuse)
-        self.objects.insert(self.objects.index(self.base) + 1, made)
-        return self.made
-
-    def whole(self, model, material):
-        """`model` drawn all in `material` instead of the base one."""
-        for i, c in enumerate(self.connections):
-            if fp.ids(c) == [self.base_id, self.models[model]]:
-                kind = fp.read_props(c[1], 0, c[2])[0]
-                self.connections[i] = (c[0], kind + L(material) + L(self.models[model]), c[2], c[3], c[4])
-
-    def parts(self, model, materials, slot_of):
-        """`model` drawn with the base material and `materials`, each polygon in the slot `slot_of` gives it."""
-        for material in materials:
-            self.connections.append((b'C', S(b'OO') + L(material) + L(self.models[model]), 3, [], False))
-        geometry = self.geometry_of[self.models[model]]
-        points = np.array(fp.array(fp.child(geometry, b'Vertices')[1])).reshape(-1, 3)
-        polygons, current = [], []
-        for i in fp.array(fp.child(geometry, b'PolygonVertexIndex')[1]):
-            current.append(i if i >= 0 else ~i)
-            if i < 0:
-                polygons.append(current)
-                current = []
-        layer = fp.child(geometry, b'LayerElementMaterial')
-        for j, c in enumerate(layer[3]):
-            if c[0] == b'MappingInformationType':
-                layer[3][j] = (c[0], S(b'ByPolygon'), 1, c[3], c[4])
-        fp.set_array(layer, b'Materials', b'i', slot_of(points, polygons))
-
-    def save(self):
-        fp.save(self.path, self.head, self.nodes, self.footer)
-
-
-def pieces(points, polygons, weld=False):
-    """
-    The piece of each polygon and the corners of each piece: polygons that share a corner, or with `weld` a corner's
-    place, are one piece.
-    """
-    parent = list(range(len(points)))
-
-    def root(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    for p in polygons:
-        for q in p[1:]:
-            parent[root(q)] = root(p[0])
-    if weld:
-        seen = {}
-        for i, place in enumerate(map(tuple, points.round(3))):
-            parent[root(i)] = root(seen.setdefault(place, i))
-    piece = [root(p[0]) for p in polygons]
-    corners = {}
-    for p, k in zip(polygons, piece):
-        corners.setdefault(k, set()).update(p)
-    return piece, {k: sorted(c) for k, c in corners.items()}
-
-
-# the steering wheel with its spokes, the two front seats, the rear bench and the folded top with its straps
-BLACK_PARTS = [([2049, 10, -132.5], [2083.5, 44.5, -114.5]), ([1984.5, -29, -186], [2030, 42, -135]),
-               ([2045, -29, -186], [2090.5, 42, -135]), ([1978.5, -38.5, -284], [2096.5, 39, -218.5]),
-               ([1983, 41, -358], [2091, 61.5, -329]), ([1981.5, 41.5, -344.5], [1988, 57.5, -291.5]),
-               ([2086, 41.5, -344.5], [2092, 57.5, -291.5])]
-
-
-def paint_kubelwagen():
-    if b'Guma' in open(KUBELWAGEN, 'rb').read():
-        return False
-    car = Fbx(KUBELWAGEN, from_afar(GREY))
-    rubber = car.material(b'Guma', RUBBER)
-    black = car.material(b'Metal', BLACK)
-    car.whole(b'MG34:MG34.004', black)
-    for wheel in (m for m in car.models if m.startswith(b'Wheel_')):
-        car.parts(wheel, [rubber], lambda points, polygons: [int(tyre(axis_distance(points)[p], 22, 31)) for p in polygons])
-
-    def black_parts(points, polygons):
-        piece, corners = pieces(points, polygons)
-        inside = {k: any(np.all(points[c] >= low) and np.all(points[c] <= high) for low, high in BLACK_PARTS)
-                  for k, c in corners.items()}
-        return [int(inside[k]) for k in piece]
-
-    car.parts(b'Kubelwagen.001', [black], black_parts)
-    car.save()
-    return True
-
-
-def paint_panzer_iii():
-    """Its tracks pieces of the hull mesh, each road wheel and return roller a mesh of its own turning about x."""
-    if b'Gusenica' in open(PANZER_III, 'rb').read():
-        return False
-    tank = Fbx(PANZER_III, from_afar(GREY))
-    steel = tank.material(b'Gusenica', [.23, .21, .19])
-    rubber = tank.material(b'Guma', RUBBER)
-
-    def tracks(points, polygons):
-        piece, corners = pieces(points, polygons, weld=True)
-        track = {k for k, c in corners.items() if points[c].min(0)[1] < 3 and np.ptp(points[c][:, 2]) > 400}
-        return [int(k in track) for k in piece]
-
-    def tyres(rim, tread):
-        def slots(points, polygons):
-            middle = (points.min(0) + points.max(0)) / 2
-            radius = np.hypot(*(points[:, 1:] - middle[1:]).T)
-            return [int(tyre(radius[p], rim, tread)) for p in polygons]
-        return slots
-
-    tank.parts(b'PZ3_Casco', [steel], tracks)
-    for wheel in tank.models:
-        if wheel.startswith(b'Wheel'):
-            tank.parts(wheel, [rubber], tyres(20, 27.5))
-        elif wheel.startswith(b'Return_Roller'):
-            tank.parts(wheel, [rubber], tyres(10.5, 17))
-    tank.save()
-    return True
 
 
 def read_glb(data):
@@ -446,35 +249,6 @@ def type159_museum_green():
     write_glb(TYPE_159, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
-PANZER_III_DETAILED = 'assets/models/tank/panzer-III-detailed/model.glb'
-# the commit the model came in with its light grey picture
-PANZER_III_DETAILED_ORIGINAL = '766e32b7'
-
-
-def panzer_iii_detailed_dunkelgrau():
-    """
-    The light grey picture of the detailed Panzer III in Dunkelgrau, its tracks, hatches and gaps steel, each pixel as
-    light against its own kind as it was, so the drawing of plates and wheels stays; from the picture as it came.
-    """
-    gltf, binary = read_glb(open(PANZER_III_DETAILED, 'rb').read())
-    # painted, its pixels are mostly the dark paint and steel, around 60; as it came, around 112
-    if np.median(picture(gltf, binary, source(gltf, gltf['materials'][0])) @ WEIGHTS) < 90:
-        return False
-    gltf, binary = read_glb(original(PANZER_III_DETAILED, PANZER_III_DETAILED_ORIGINAL))
-    image = source(gltf, gltf['materials'][0])
-    pixels = picture(gltf, binary, image)
-    lightness = pixels @ WEIGHTS
-    # the picture has two kinds of pixels, the paint around 118 and the dark steel around 45, with few between; the
-    # steel a little darker than the bare steel of tracks, as it lies in the shadow of the fenders
-    paint = np.clip((lightness - 64) / 32, 0, 1)[..., None]
-    painted = np.array(from_afar(GREY)) * 255 * (lightness / 118)[..., None]
-    steel = np.array(TRACK) * 255 * (lightness / 60)[..., None]
-    redrawn = png(np.clip(paint * painted + (1 - paint) * steel, 0, 255))
-    write_glb(PANZER_III_DETAILED, gltf,
-              with_pictures(gltf, binary, {gltf['images'][image]['bufferView']: lambda _: redrawn}))
-    return True
-
-
 BA_64 = 'assets/models/vehicle/armored-car/ba-64/model.glb'
 
 
@@ -520,45 +294,6 @@ def ba64_without_snow():
                 changes[gltf['images'][image]['bufferView']] = lambda _, redrawn=redrawn: redrawn
     if changes:
         write_glb(BA_64, gltf, with_pictures(gltf, binary, changes))
-
-
-PANHARD_178 = 'assets/models/vehicle/armored-car/panhard-178/model.glb'
-# the commit the model came in with its French roundels
-PANHARD_178_ORIGINAL = '766e32b7'
-
-
-def roundels(pixels):
-    """
-    The French roundels painted on a picture, found by their blue middles, each as far round it as its red ring
-    reaches: three and a half times the half width of its middle, at its widest.
-    """
-    red, green, blue = pixels[..., 0], pixels[..., 1], pixels[..., 2]
-    middles, _ = ndimage.label((blue > red + 10) & (blue > green + 25))
-    rows, columns = np.mgrid[:pixels.shape[0], :pixels.shape[1]]
-    out = np.zeros(pixels.shape[:2], bool)
-    for k, (down, across) in enumerate(ndimage.find_objects(middles), 1):
-        if (middles[down, across] == k).sum() < 10:
-            continue
-        y, x = ndimage.center_of_mass(middles == k)
-        reach = 3.6 * (max(down.stop - down.start, across.stop - across.start) / 2 + .5)
-        out |= (rows - y) ** 2 + (columns - x) ** 2 <= reach ** 2
-    return out
-
-
-def panhard_without_roundels():
-    """
-    The Panhard 178 as the Germans used the ones they took: its French roundels painted over in the colours around
-    them, for its German crosses (data/markings.json); from the picture as it came.
-    """
-    gltf, binary = read_glb(open(PANHARD_178, 'rb').read())
-    if not roundels(picture(gltf, binary, source(gltf, gltf['materials'][0]))).any():
-        return False
-    gltf, binary = read_glb(original(PANHARD_178, PANHARD_178_ORIGINAL))
-    image = source(gltf, gltf['materials'][0])
-    pixels = picture(gltf, binary, image)
-    redrawn = png(filled(pixels, roundels(pixels)))
-    write_glb(PANHARD_178, gltf, with_pictures(gltf, binary, {gltf['images'][image]['bufferView']: lambda _: redrawn}))
-    return True
 
 
 COLOURS = {
@@ -912,29 +647,13 @@ def set_colours():
 
 
 if __name__ == '__main__':
-    # what is painted from the files as they came is painted only once: run again, the script changes nothing more
-    fbx = [path for path, paint in ((KUBELWAGEN, paint_kubelwagen), (PANZER_III, paint_panzer_iii)) if paint()]
     lit_pictures()
     round_wheels()
     type159_museum_green()
     locomotives_black()
     ba64_without_snow()
-    marked = [path for path, paint in ((PANZER_III_DETAILED, panzer_iii_detailed_dunkelgrau),
-                                       (PANHARD_178, panhard_without_roundels)) if paint()]
     ford_wider_tyres()
     set_colours()
     set_glb_colours()
     set_matte()
     set_bare_colours()
-    # the FBX painted from the files as they came lose the shade of their corners, which is baked anew
-    if fbx:
-        subprocess.run([sys.executable, '-B', 'scripts/fbx-bake-occlusion.py', *fbx], check=True)
-    # the Panzer III as a GLB, which the games load
-    if PANZER_III in fbx:
-        subprocess.run([sys.executable, '-B', 'scripts/fbx-to-glb.py', PANZER_III, PANZER_III_GLB], check=True)
-        marked.append(PANZER_III_GLB)
-    # the GLB made anew from the files as they came get WebP pictures and Draco anew; their markings are add-ons
-    # (data/markings.json)
-    if marked:
-        subprocess.run([sys.executable, '-B', 'scripts/glb-textures-webp.py', *marked], check=True)
-        subprocess.run(['node', 'scripts/glb-draco.mjs', *marked], check=True)

@@ -13,7 +13,7 @@ Pročitaj materijale u GLB-u: boju, metalnost i hrapavost, i slike koje nose, po
 
 ## Model bez slika
 
-1. **Polazni fajl:** original iz gita, bez Draco-a, a boja vojske iz [istorijske boje](../../../docs/OBRADA-3D.md#istorijska-boja), po veštini [history-research](../history-research/SKILL.md) kad je nema.
+1. **Polazni fajl:** postojeći model, bez Draco-a (`glb-draco.mjs --undo`), a boja vojske iz [istorijske boje](../../../docs/OBRADA-3D.md#istorijska-boja), po veštini [history-research](../history-research/SKILL.md) kad je nema.
 2. **Delovi i boje** po [redosledu za model bez slika](../../../docs/OBRADA-3D.md#redosled-za-model-bez-slika) i [standardu delova](../../../docs/OBRADA-3D.md#istorijska-boja); avion iz mnogo jednobojnih materijala spaja [glb-merge-flat-materials.mjs](../../../scripts/glb-merge-flat-materials.mjs) (korak 2 [obaveznih optimizacija](../../../docs/OBRADA-3D.md#obavezne-optimizacije)).
 3. **Nijanse detalja** ([suptilni detalji](../../../docs/OBRADA-3D.md#suptilni-detalji)).
 4. **Senke u uglovima** ([senke i uzor izgleda](../../../docs/OBRADA-3D.md#senke-u-uglovima)), pa **kamuflaža** i **oznake vojske** ([oznake](../../../docs/OBRADA-3D.md#oznake-vojske)).

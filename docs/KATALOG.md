@@ -20,7 +20,7 @@ Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke
 
 Kada vlasnik zatraži uklanjanje varijacije, ukloni njen izbor iz podataka aktera. Kada ostane jedan izgled, upiši ga kao osnovni fajl i ukloni suvišan spisak varijacija. Pri tome poveži preostale spoljne WebP fajlove kroz osnovni GLB; uklanjanje varijacije ne ugrađuje slike u GLB. Proveri potrošače stare putanje i ukloni njene zasebne oznake tek kada ih više niko ne koristi.
 
-Zajednički GLB ostaje dok ga koristi preostali izgled. Uklanjaju se slike koje više nijedan izgled ne koristi i eventualna suvišna kopija iste geometrije, posle provere potrošača. Za vraćanje uklonjenih resursa služi Git istorija prema [pravilu čuvanja resursa](ART.md#samo-ono-sto-se-ucitava); kopija GLB-a nije arhiva stare teksture.
+Zajednički GLB ostaje dok ga koristi preostali izgled. Uklanjaju se slike koje više nijedan izgled ne koristi i eventualna suvišna kopija iste geometrije, posle provere potrošača. Uklonjeni resurs se ne vraća, nego se prepravlja postojeći, prema [pravilu čuvanja resursa](ART.md#samo-ono-sto-se-ucitava); kopija GLB-a nije arhiva stare teksture.
 
 Posle uklanjanja izgleda obnovi spremnost preko `npm run models` i proveri da se osnovna adresa kataloga otvara bez uklonjenog izbora. Primeri su [Sherman M4](../pages/katalog.html#3d/sherman-m4) i [T-34](../pages/katalog.html#3d/t-34).
 

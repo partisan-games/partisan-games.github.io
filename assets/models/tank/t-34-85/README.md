@@ -6,4 +6,4 @@ Izgledi: „Original” i podrazumevani „Pixel art” (vlasnik), isti model.gl
 
 ## Gusenice
 
-Širina i položaj traka podešeni su prema modelu pre ugradnje pokretnih gusenica (`6f80a50d`). Lokalna ishodišta oba čvora leže na sredini trupa, odakle se meri razmak za pomeranje gusenica pri skretanju.
+Širina i položaj traka podešeni su prema modelu pre ugradnje pokretnih gusenica. Lokalna ishodišta oba čvora leže na sredini trupa, odakle se meri razmak za pomeranje gusenica pri skretanju.
